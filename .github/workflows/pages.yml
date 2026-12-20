@@ -1,7 +1,7 @@
 name: Publicar loja
 on:
   push:
-    branches: [main, Save]
+    branches: [Save]
   workflow_dispatch:
 permissions:
   contents: read
