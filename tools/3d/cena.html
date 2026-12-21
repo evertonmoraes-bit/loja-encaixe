@@ -87,6 +87,22 @@ const MODELOS={
       g.add(at(rbox(.62,1.25,.46,W,.14,CLEAR),x,1.12,-.1));g.add(at(rbox(.5,.75,.34,c,.1),x,.92,-.1));
       g.add(at(cyl(.08,.08,.18,INK),x,.42,.0));g.add(at(rot(cyl(.16,.16,.08,Y),Math.PI/2,0,0),x,2.0,.17))});
     return g},
+  liquidificador(){
+    return grp(at(cyl(.72,.86,.75,INK,{roughness:.4}),0,.375,0),at(rot(cyl(.17,.17,.12,Y),Math.PI/2,0,0),0,.38,.8),
+      at(cyl(.74,.5,1.65,W,CLEAR),0,1.58,0),at(cyl(.6,.47,.95,0xF28C28,{roughness:.35}),0,1.25,0),
+      at(cyl(.77,.77,.14,INK),0,2.47,0),at(cyl(.26,.26,.16,Y),0,2.6,0),
+      at(rot(tor(.42,.07,INK,Math.PI),0,0,-Math.PI/2),.66,1.62,0))},
+  sanduicheira(){
+    const tampa=grp(at(rbox(2.3,.42,1.75,INK,.16,{roughness:.4}),0,.21,.875),at(rbox(1.95,.06,1.42,METAL,.02,{metalness:.5,roughness:.35}),0,-.02,.875),at(rbox(.75,.16,.34,Y,.07),0,.21,1.9));
+    tampa.position.set(0,.5,-.875);tampa.rotation.x=-1.05;
+    return grp(at(rbox(2.3,.42,1.75,INK,.16,{roughness:.4}),0,.25,0),at(rbox(1.95,.06,1.42,METAL,.02,{metalness:.5,roughness:.35}),0,.48,0),
+      at(rbox(.82,.24,.82,0xE2B573,.09,{roughness:.8}),-.48,.62,.05),at(rbox(.82,.24,.82,0xE2B573,.09,{roughness:.8}),.48,.62,.05),
+      at(rbox(.84,.05,.84,0xF4C21B,.02),-.48,.6,.05),at(rbox(.84,.05,.84,0xF4C21B,.02),.48,.6,.05),tampa,
+      at(cyl(.07,.07,.06,Y),.9,.47,.8))},
+  tigelas(){
+    const st={metalness:.6,roughness:.25};
+    const t=(x,z,rt,rb,h,c)=>grp(at(cyl(rt,rb,h,METAL,st),x,h/2,z),at(cyl(rt+.05,rt+.05,.12,c),x,h+.06,z),at(cyl(.16,.16,.08,c),x,h+.16,z));
+    return grp(t(-.85,-.3,1.0,.62,.8,Y),t(.9,-.45,.78,.5,.64,INK),t(.25,.85,.58,.38,.5,0x7FA7C9))},
   lixeira(){
     const st={metalness:.5,roughness:.3};
     const tampa=sph(.82,INK);tampa.scale.set(1,.32,1);

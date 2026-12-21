@@ -130,5 +130,17 @@
  "vacuo": {
   "src": "fotos/3d-vacuo.jpg",
   "nota": "Ilustração 3D"
+ },
+ "liquidificador": {
+  "src": "fotos/3d-liquidificador.jpg",
+  "nota": "Ilustração 3D"
+ },
+ "sanduicheira": {
+  "src": "fotos/3d-sanduicheira.jpg",
+  "nota": "Ilustração 3D"
+ },
+ "tigelas": {
+  "src": "fotos/3d-tigelas.jpg",
+  "nota": "Ilustração 3D"
  }
 }
