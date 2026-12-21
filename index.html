@@ -229,15 +229,17 @@ let filtro="Tudo", termo="";
 const semAcento=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 
 function montarGaveta(){
-  const cel=[["a w","potes"],["b y","cabides"],["b","colmeia"],["c","caixa"],["d w","temperos"],["d y","geladeira"],["d","cesto"],["d w","prateleira"]];
-  $("gaveta").innerHTML=cel.map(([c,id])=>`<div class="${c}">${ART[id]}</div>`).join("");
+  // Abertura: fotos dos produtos nos compartimentos. Se uma foto não carregar, entra a ilustração.
+  const cel=[["a","talheres"],["b","temperos"],["b","maquiagem"],["c","cestoorg"],["d","lencois"],["d","sapateira"],["d","mesa"],["d","cabides"]];
+  $("gaveta").innerHTML=cel.map(([c,id])=>`<div class="${c} tem-foto"><img src="fotos/${id}.jpg" alt="" data-id="${id}"></div>`).join("");
 }
 function montarFiltros(){
   const cats=["Tudo",...new Set(PRODUTOS.map(p=>p.cat))];
   $("filtros").innerHTML=cats.map(c=>`<button aria-pressed="${c===filtro}" data-cat="${c}">${c}</button>`).join("");
 }
 function montarGrade(){
-  const lista=PRODUTOS.filter(p=>(filtro==="Tudo"||p.cat===filtro)&&(!termo||semAcento(p.nome+" "+p.desc+" "+p.cat).includes(termo)));
+  const lista=PRODUTOS.filter(p=>(filtro==="Tudo"||p.cat===filtro)&&(!termo||semAcento(p.nome+" "+p.desc+" "+p.cat).includes(termo)))
+    .sort((a,b)=>(FOTOS[b.id]?1:0)-(FOTOS[a.id]?1:0));   // produtos com foto aparecem primeiro
   $("grade").innerHTML=!lista.length?`<p class="nada">Nenhum produto encontrado. Tente outra palavra ou toque em Tudo.</p>`:lista.map(p=>`
     <article class="prod">
       <div class="foto${FOTOS[p.id]?" tem-foto":""}">${FOTOS[p.id]?`<img src="${FOTOS[p.id].src}" alt="${p.nome}" loading="lazy" data-id="${p.id}">${FOTOS[p.id].nota?`<span class="tag">${FOTOS[p.id].nota}</span>`:""}`:ART[p.id]}</div>
