@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Loja Encaixe</title>
-<meta name="claude:search" content="Vitrine de loja virtual brasileira de organização para casa, chamada Encaixe, em modo demonstração. O visitante filtra produtos por cômodo, adiciona ao carrinho e envia o pedido pelo WhatsApp. Visual claro em verde-petróleo com etiquetas amarelas e ilustrações de potes, cabides e caixas organizadoras. Também serve como modelo de e-commerce, dropshipping ou landing page de produtos para casa.">
+<meta name="claude:search" content="Vitrine brasileira de organização para casa, chamada Encaixe, com links de afiliado da Amazon. O visitante filtra tipos de produto por cômodo e toca em Ver na Amazon para abrir as opções no site da Amazon. Visual claro em verde-petróleo com etiquetas amarelas e ilustrações de potes, cabides e caixas organizadoras. Também serve como modelo de site de afiliados ou página de indicações de produtos para casa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
@@ -101,9 +101,9 @@ section{padding:72px 0}
 .prod .info{padding:16px;display:flex;flex-direction:column;gap:6px;flex:1}
 .prod h3{font-size:18px;font-weight:700;line-height:1.15;letter-spacing:-.01em}
 .prod p{margin:0;font-size:14px;color:var(--ink-soft);flex:1}
-.prod .pe{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.prod .pe{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin-top:10px}
 .preco{font:700 22px var(--display);font-variant-numeric:tabular-nums}
-.add{border:0;background:var(--ink);color:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px}
+.add{display:inline-block;text-decoration:none;border:0;background:var(--ink);color:#fff;border-radius:999px;padding:9px 16px;font-weight:600;font-size:14px}
 .add.ok{background:var(--tag);color:var(--tag-ink)}
 
 /* como funciona */
@@ -170,7 +170,7 @@ footer p{margin:6px 0 0;max-width:46ch}
 </head>
 <body>
 
-<div class="demo">Loja em modo demonstração. Produtos e preços são exemplos até a ligação com o fornecedor.</div>
+<div class="demo">Os botões levam à Amazon. Como Associado da Amazon, a Encaixe ganha com compras qualificadas.</div>
 
 <header>
   <div class="wrap bar">
@@ -180,7 +180,6 @@ footer p{margin:6px 0 0;max-width:46ch}
       <a href="#como-funciona">Como funciona</a>
       <a href="#duvidas">Dúvidas</a>
     </nav>
-    <button class="cartbtn" id="abrir" aria-haspopup="dialog">Carrinho <b id="conta">0</b></button>
   </div>
 </header>
 
@@ -189,7 +188,7 @@ footer p{margin:6px 0 0;max-width:46ch}
     <div>
       <span class="tag">Organização para casa</span>
       <h1>Cada coisa no seu <span>lugar.</span></h1>
-      <p>Potes, cabides, caixas e organizadores que fazem armário, cozinha e banheiro renderem mais espaço. Enviamos para todo o Brasil.</p>
+      <p>Potes, cabides, caixas e organizadores que fazem armário, cozinha e banheiro renderem mais espaço. A gente indica o que procurar; a compra e a entrega são pela Amazon.</p>
       <div class="cta">
         <a class="btn solid" href="#produtos">Ver produtos</a>
         <a class="btn" href="#como-funciona">Como funciona</a>
@@ -201,10 +200,10 @@ footer p{margin:6px 0 0;max-width:46ch}
   <div class="faixa">
     <div class="wrap">
       <ul>
-        <li><strong>Envio para todo o Brasil</strong>Com código de rastreio</li>
-        <li><strong>Pix ou cartão</strong>Você escolhe no fechamento</li>
-        <li><strong>7 dias para devolver</strong>Direito de arrependimento garantido por lei</li>
-        <li><strong>Atendimento no WhatsApp</strong>Gente de verdade responde</li>
+        <li><strong>Compra na Amazon</strong>O botão abre as opções no site deles</li>
+        <li><strong>Pagamento seguro</strong>Você paga na sua conta da Amazon</li>
+        <li><strong>Entrega e devolução</strong>Seguem as regras da Amazon</li>
+        <li><strong>Dúvidas pelo WhatsApp</strong>(14) 99653-4053</li>
       </ul>
     </div>
   </div>
@@ -223,9 +222,9 @@ footer p{margin:6px 0 0;max-width:46ch}
     <div class="wrap">
       <div class="head"><h2>Como funciona</h2></div>
       <ol class="passos">
-        <li><h3>Monte o carrinho</h3><p>Escolha os organizadores e as quantidades. O total aparece na hora.</p></li>
-        <li><h3>Feche pelo WhatsApp</h3><p>O pedido chega pronto para a gente. Confirmamos o frete para o seu CEP e a forma de pagamento.</p></li>
-        <li><h3>Receba em casa</h3><p>Depois do pagamento você recebe o código de rastreio e acompanha a entrega.</p></li>
+        <li><h3>Escolha o que organizar</h3><p>Filtre por cômodo e veja os tipos de produto que mais resolvem bagunça.</p></li>
+        <li><h3>Veja na Amazon</h3><p>O botão abre as opções na Amazon, com fotos, preços do dia e avaliações de quem comprou.</p></li>
+        <li><h3>Receba em casa</h3><p>Pagamento, entrega e devolução são feitos pela Amazon, na sua conta de lá.</p></li>
       </ol>
     </div>
   </section>
@@ -233,10 +232,10 @@ footer p{margin:6px 0 0;max-width:46ch}
   <section id="duvidas" style="padding-top:0">
     <div class="wrap"><div class="faq">
       <div class="head"><h2>Dúvidas</h2></div>
-      <details open><summary>Como é calculado o frete?</summary><p>O frete depende do seu CEP e do tamanho do pedido. Informamos o valor e o prazo antes de você pagar.</p></details>
-      <details><summary>Quais formas de pagamento vocês aceitam?</summary><p>Pix e cartão de crédito. O link de pagamento é enviado na conversa, depois da confirmação do frete.</p></details>
-      <details><summary>Posso devolver se não gostar?</summary><p>Sim. Em compras pela internet você tem 7 dias corridos depois do recebimento para desistir e receber o valor de volta, conforme o Código de Defesa do Consumidor.</p></details>
-      <details><summary>O produto chegou com defeito. E agora?</summary><p>Mande uma foto pelo WhatsApp. Trocamos o item ou devolvemos o valor.</p></details>
+      <details open><summary>A Encaixe vende os produtos?</summary><p>Não. A Encaixe indica produtos de organização e leva você até a Amazon, que vende, cobra e entrega. Como Associado da Amazon, a Encaixe ganha uma comissão nas compras qualificadas, sem custo extra para você.</p></details>
+      <details><summary>Por que não aparece o preço aqui?</summary><p>Os preços da Amazon mudam ao longo do dia. O valor certo é o que aparece no site deles quando você abre o produto.</p></details>
+      <details><summary>Como funcionam o frete e a devolução?</summary><p>Seguem as regras da Amazon para cada produto. Prazo, frete e política de devolução aparecem na página do item antes de você pagar.</p></details>
+      <details><summary>Tenho uma dúvida sobre qual produto escolher. E agora?</summary><p>Chame no WhatsApp (14) 99653-4053 e a gente ajuda a escolher.</p></details>
     </div>
     </div>
   </section>
@@ -246,7 +245,7 @@ footer p{margin:6px 0 0;max-width:46ch}
   <div class="wrap cols">
     <div>
       <a class="logo" href="#topo"><i></i>encaixe</a>
-      <p>Organização para casa, entregue em todo o Brasil.</p>
+      <p>Organização para casa. Como Associado da Amazon, a Encaixe ganha com compras qualificadas.</p>
     </div>
     <div>
       <p><strong>Atendimento</strong><br>WhatsApp: (14) 99653-4053<br>everton_moraes@icloud.com</p>
@@ -257,40 +256,28 @@ footer p{margin:6px 0 0;max-width:46ch}
   </div>
 </footer>
 
-<div class="veu" id="veu"></div>
-<aside class="sacola" id="sacola" role="dialog" aria-modal="true" aria-labelledby="sacola-t">
-  <div class="topo"><h2 id="sacola-t">Seu carrinho</h2><button class="x" id="fechar" aria-label="Fechar carrinho">✕</button></div>
-  <div class="itens" id="itens"></div>
-  <div class="fim">
-    <div class="total"><span>Subtotal</span><b id="total">R$ 0,00</b></div>
-    <small>Frete calculado no fechamento, de acordo com o seu CEP.</small>
-    <a class="btn solid" id="zap" target="_blank" rel="noopener" href="#">Finalizar pelo WhatsApp</a>
-    <button class="btn" id="copiar">Copiar pedido</button>
-  </div>
-</aside>
-
 <script>
 /* ===== Configuração da loja: troque aqui ===== */
-const WHATSAPP = "5514996534053";            // seu número com DDI e DDD, só dígitos. Ex.: "5511999998888"
+const TAG = "lojaencaixe-20";   // ID de Associado da Amazon
 const PRODUTOS = [
-  {id:"potes",    cat:"Cozinha",       nome:"Kit 5 potes herméticos",          desc:"Tampa com trava e vedação. Empilháveis.",              preco:89.90, selo:"Mais pedido"},
-  {id:"temperos", cat:"Cozinha",       nome:"Porta-temperos giratório",        desc:"Base 360° para alcançar tudo sem derrubar nada.",      preco:69.90},
-  {id:"geladeira",cat:"Cozinha",       nome:"Organizador de geladeira",        desc:"Acrílico transparente com alça. Puxa como gaveta.",    preco:54.90},
-  {id:"escorredor",cat:"Cozinha",      nome:"Escorredor dobrável",             desc:"Silicone que achata e some na gaveta depois do uso.",  preco:79.90},
-  {id:"garrafa",  cat:"Cozinha",       nome:"Garrafa térmica 1 litro",         desc:"Inox com parede dupla. Mantém quente ou gelado por horas.", preco:84.90},
-  {id:"panelas",  cat:"Cozinha",       nome:"Jogo de panelas antiaderentes, 5 peças", desc:"Tampas de vidro e cabos que não esquentam.",        preco:249.90},
-  {id:"torneira", cat:"Cozinha",       nome:"Torneira gourmet flexível",       desc:"Bica de silicone que dobra e direciona o jato.",       preco:119.90},
-  {id:"cabides",  cat:"Guarda-roupa",  nome:"Kit 20 cabides de veludo",        desc:"Finos e antideslizantes. Cabem mais peças na arara.",  preco:59.90, selo:"Mais pedido"},
-  {id:"colmeia",  cat:"Guarda-roupa",  nome:"Colmeia para gaveta",             desc:"Divisórias para meias, cuecas e lingerie.",            preco:39.90},
-  {id:"vacuo",    cat:"Guarda-roupa",  nome:"Sacos a vácuo, kit 6",            desc:"Reduzem edredons e casacos a uma fração do volume.",   preco:64.90},
-  {id:"caixa",    cat:"Guarda-roupa",  nome:"Caixa dobrável com visor",        desc:"Tecido estruturado, tampa e janela para ver o conteúdo.",preco:49.90},
-  {id:"sapateira",cat:"Guarda-roupa",  nome:"Sapateira modular 6 andares",     desc:"Monta sem ferramenta e empilha conforme o espaço.",    preco:119.90},
-  {id:"divisorias",cat:"Guarda-roupa", nome:"Divisórias ajustáveis de gaveta, kit 4", desc:"Travam por pressão e se ajustam à largura da gaveta.", preco:54.90},
-  {id:"empilhaveis",cat:"Guarda-roupa",nome:"Caixas empilháveis com tampa, kit 3", desc:"Transparentes. Encaixam uma na outra sem escorregar.", preco:89.90},
-  {id:"lencois",  cat:"Quarto",        nome:"Jogo de lençóis casal, 4 peças",  desc:"Lençol com elástico, lençol de cobrir e duas fronhas.", preco:99.90},
-  {id:"prateleira",cat:"Banheiro e lavanderia",nome:"Prateleira adesiva sem furos",desc:"Fixa no azulejo. Ideal para o box.",              preco:44.90},
-  {id:"dispenser",cat:"Banheiro e lavanderia",nome:"Dispenser de parede triplo",  desc:"Xampu, condicionador e sabonete sem frascos soltos.",preco:74.90},
-  {id:"cesto",    cat:"Banheiro e lavanderia",nome:"Cesto de roupa dobrável",     desc:"Alças reforçadas. Fecha plano quando vazio.",       preco:57.90},
+  {id:"potes",    cat:"Cozinha",       nome:"Potes herméticos", desc:"Para guardar grãos, farinhas e massas à vista e longe da umidade."},
+  {id:"temperos", cat:"Cozinha",       nome:"Porta-temperos giratório", desc:"Para alcançar todos os temperos sem tirar tudo do armário."},
+  {id:"geladeira",cat:"Cozinha",       nome:"Organizadores de geladeira", desc:"Para separar frutas, frios e latas e puxar tudo como gaveta."},
+  {id:"escorredor",cat:"Cozinha",      nome:"Escorredores dobráveis", desc:"Para secar a louça e liberar a pia depois do uso."},
+  {id:"garrafa",  cat:"Cozinha",       nome:"Garrafas térmicas", desc:"Para manter café quente ou água gelada ao longo do dia."},
+  {id:"panelas",  cat:"Cozinha",       nome:"Jogos de panelas", desc:"Para renovar a cozinha com um conjunto do mesmo padrão."},
+  {id:"torneira", cat:"Cozinha",       nome:"Torneiras gourmet flexíveis", desc:"Para direcionar o jato e facilitar a lavagem de panelas grandes."},
+  {id:"cabides",  cat:"Guarda-roupa",  nome:"Cabides de veludo", desc:"Para ganhar espaço na arara e a roupa não escorregar."},
+  {id:"colmeia",  cat:"Guarda-roupa",  nome:"Colmeias para gaveta", desc:"Para separar meias, cuecas e lingerie em divisórias."},
+  {id:"vacuo",    cat:"Guarda-roupa",  nome:"Sacos a vácuo", desc:"Para reduzir o volume de edredons e casacos guardados."},
+  {id:"caixa",    cat:"Guarda-roupa",  nome:"Caixas dobráveis com visor", desc:"Para guardar roupa de outra estação e ver o que há dentro."},
+  {id:"sapateira",cat:"Guarda-roupa",  nome:"Sapateiras modulares", desc:"Para empilhar os calçados conforme o espaço disponível."},
+  {id:"divisorias",cat:"Guarda-roupa", nome:"Divisórias ajustáveis de gaveta", desc:"Para dividir a gaveta do tamanho que cada coisa pede."},
+  {id:"empilhaveis",cat:"Guarda-roupa",nome:"Caixas empilháveis com tampa", desc:"Para aproveitar a altura de prateleiras e maleiros."},
+  {id:"lencois",  cat:"Quarto",        nome:"Jogos de lençóis", desc:"Para trocar a roupa de cama com lençol e fronhas combinando."},
+  {id:"prateleira",cat:"Banheiro e lavanderia",nome:"Prateleiras adesivas", desc:"Para apoiar xampu e sabonete no box sem furar o azulejo."},
+  {id:"dispenser",cat:"Banheiro e lavanderia",nome:"Dispensers de parede", desc:"Para tirar os frascos soltos do box e da pia."},
+  {id:"cesto",    cat:"Banheiro e lavanderia",nome:"Cestos de roupa dobráveis", desc:"Para juntar a roupa suja e guardar o cesto quando vazio."},
 ];
 /* ============================================ */
 
@@ -319,13 +306,10 @@ const ART={
   cesto:svg(`<path d="M20 44h80l-8 60H28z" ${W}/><path d="M16 44h88" ${S}/><path d="M38 44c0-22 44-22 44 0" ${S}/><path d="M24 62h72M27 80h66" ${S}/><path d="M42 44l4 60M60 44v60M78 44l-4 60" ${S}/><rect x="14" y="38" width="92" height="10" rx="4" ${Y}/>`),
 };
 
-const R$=n=>n.toLocaleString("pt-BR",{style:"currency",currency:"BRL"});
 const $=id=>document.getElementById(id);
-const CHAVE="encaixe-carrinho";
-let cart={}, filtro="Tudo";
-
-function guardar(){try{localStorage.setItem(CHAVE,JSON.stringify(cart))}catch(e){}}
-function ler(){try{return JSON.parse(localStorage.getItem(CHAVE))||{}}catch(e){return {}}}
+const BUSCA={potes:"kit potes herméticos",temperos:"porta temperos giratório",geladeira:"organizador de geladeira acrílico",escorredor:"escorredor de louça dobrável silicone",garrafa:"garrafa térmica 1 litro inox",panelas:"jogo de panelas antiaderente 5 peças",torneira:"torneira gourmet flexível",cabides:"kit cabides de veludo",colmeia:"colmeia organizadora de gaveta",vacuo:"saco a vácuo para roupas kit",caixa:"caixa organizadora dobrável com visor",sapateira:"sapateira modular",divisorias:"divisória ajustável para gaveta",empilhaveis:"caixa organizadora empilhável com tampa",lencois:"jogo de lençol casal 4 peças",prateleira:"prateleira adesiva banheiro sem furo",dispenser:"dispenser triplo de parede banheiro",cesto:"cesto de roupa dobrável"};
+const link=id=>`https://www.amazon.com.br/s?k=${encodeURIComponent(BUSCA[id])}&tag=${TAG}`;
+let filtro="Tudo";
 
 function montarGaveta(){
   const cel=[["a w","potes"],["b y","cabides"],["b","colmeia"],["c","caixa"],["d w","temperos"],["d y","geladeira"],["d","cesto"],["d w","prateleira"]];
@@ -339,68 +323,20 @@ function montarGrade(){
   const lista=PRODUTOS.filter(p=>filtro==="Tudo"||p.cat===filtro);
   $("grade").innerHTML=lista.map(p=>`
     <article class="prod">
-      <div class="foto">${p.selo?`<span class="tag">${p.selo}</span>`:""}${ART[p.id]}</div>
+      <div class="foto">${ART[p.id]}</div>
       <div class="info">
         <h3>${p.nome}</h3>
         <p>${p.desc}</p>
-        <div class="pe"><span class="preco">${R$(p.preco)}</span>
-        <button class="add" data-add="${p.id}" aria-label="Adicionar ${p.nome} ao carrinho">Adicionar</button></div>
+        <div class="pe"><a class="add" href="${link(p.id)}" target="_blank" rel="noopener sponsored" aria-label="Ver opções de ${p.nome} na Amazon">Ver opções na Amazon</a></div>
       </div>
     </article>`).join("");
 }
-function textoPedido(){
-  const linhas=Object.entries(cart).map(([id,q])=>{const p=PRODUTOS.find(x=>x.id===id);return `• ${q}x ${p.nome} (${R$(p.preco*q)})`});
-  return `Olá! Quero fazer este pedido na Encaixe:\n${linhas.join("\n")}\nSubtotal: ${R$(total())}\nMeu CEP para o frete é: `;
-}
-const total=()=>Object.entries(cart).reduce((s,[id,q])=>s+PRODUTOS.find(p=>p.id===id).preco*q,0);
-function montarCarrinho(){
-  const ids=Object.keys(cart);
-  $("conta").textContent=ids.reduce((s,id)=>s+cart[id],0);
-  $("itens").innerHTML=ids.length?ids.map(id=>{const p=PRODUTOS.find(x=>x.id===id);return `
-    <div class="item">
-      <div class="mini">${ART[id]}</div>
-      <div><h4>${p.nome}</h4>
-        <span class="qtd"><button data-q="-1" data-id="${id}" aria-label="Diminuir ${p.nome}">−</button><span>${cart[id]}</span><button data-q="1" data-id="${id}" aria-label="Aumentar ${p.nome}">+</button></span>
-      </div>
-      <span class="v">${R$(p.preco*cart[id])}</span>
-    </div>`}).join(""):`<p class="vazio">Seu carrinho está vazio.<br>Adicione um produto para começar.</p>`;
-  $("total").textContent=R$(total());
-  const z=$("zap");
-  z.href=`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(textoPedido())}`;
-  z.setAttribute("aria-disabled",String(!ids.length));
-  $("copiar").disabled=!ids.length;
-  guardar();
-}
-function abrir(v){document.body.classList.toggle("aberto",v);if(v)$("fechar").focus();else $("abrir").focus()}
-
 document.addEventListener("click",e=>{
-  const t=e.target.closest("button,a");if(!t)return;
-  if(t.dataset.cat){filtro=t.dataset.cat;montarFiltros();montarGrade()}
-  if(t.dataset.add){
-    cart[t.dataset.add]=(cart[t.dataset.add]||0)+1;montarCarrinho();
-    t.textContent="Adicionado";t.classList.add("ok");
-    setTimeout(()=>{t.textContent="Adicionar";t.classList.remove("ok")},1100);
-  }
-  if(t.dataset.q){
-    const id=t.dataset.id;cart[id]+=Number(t.dataset.q);if(cart[id]<=0)delete cart[id];montarCarrinho();
-  }
-  if(t.id==="abrir")abrir(true);
-  if(t.id==="fechar")abrir(false);
-  if(t.id==="copiar"){
-    navigator.clipboard.writeText(textoPedido()).then(()=>{t.textContent="Pedido copiado"},()=>{t.textContent="Não foi possível copiar"});
-    setTimeout(()=>{t.textContent="Copiar pedido"},1600);
-  }
+  const t=e.target.closest("button");
+  if(t&&t.dataset.cat){filtro=t.dataset.cat;montarFiltros();montarGrade()}
 });
-$("veu").addEventListener("click",()=>abrir(false));
-document.addEventListener("keydown",e=>{if(e.key==="Escape"&&document.body.classList.contains("aberto"))abrir(false)});
-
-function iniciar(d){
-  cart=(d&&d.cart)||ler();
-  for(const id in cart)if(!PRODUTOS.some(p=>p.id===id))delete cart[id];
-  montarGaveta();montarFiltros();montarGrade();montarCarrinho();
-}
-const hot=window.claude&&window.claude.hot;
-if(hot){hot.snapshot(()=>({cart}));hot.ready?hot.ready(iniciar):iniciar(hot.data||{})}else iniciar({});
+addEventListener("claude:export",e=>e.detail.setRows("#grade",PRODUTOS.map(p=>({Produto:p.nome,"Cômodo":p.cat,"Descrição":p.desc,Link:link(p.id)}))));
+montarGaveta();montarFiltros();montarGrade();
 </script>
 </body>
 </html>
