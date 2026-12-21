@@ -267,6 +267,11 @@ const PRODUTOS = [
   {id:"garrafa",  cat:"Cozinha",       nome:"Garrafas térmicas", desc:"Para manter café quente ou água gelada ao longo do dia."},
   {id:"panelas",  cat:"Cozinha",       nome:"Jogos de panelas", desc:"Para renovar a cozinha com um conjunto do mesmo padrão."},
   {id:"torneira", cat:"Cozinha",       nome:"Torneiras gourmet flexíveis", desc:"Para direcionar o jato e facilitar a lavagem de panelas grandes."},
+  {id:"airfryer", cat:"Cozinha",       nome:"Air fryers", desc:"Para fritar e assar com pouco óleo no dia a dia."},
+  {id:"ventilador",cat:"Verão",        nome:"Ventiladores de mesa", desc:"Para refrescar o quarto ou o escritório nos dias quentes."},
+  {id:"copo",     cat:"Verão",         nome:"Copos térmicos com tampa", desc:"Para manter a bebida gelada por mais tempo fora de casa."},
+  {id:"gelo",     cat:"Verão",         nome:"Formas de gelo com tampa", desc:"Para ter gelo sempre pronto sem pegar cheiro do freezer."},
+  {id:"bolsa",    cat:"Verão",         nome:"Bolsas térmicas", desc:"Para levar bebida e lanche gelados à praia ou à piscina."},
   {id:"cabides",  cat:"Guarda-roupa",  nome:"Cabides de veludo", desc:"Para ganhar espaço na arara e a roupa não escorregar."},
   {id:"colmeia",  cat:"Guarda-roupa",  nome:"Colmeias para gaveta", desc:"Para separar meias, cuecas e lingerie em divisórias."},
   {id:"vacuo",    cat:"Guarda-roupa",  nome:"Sacos a vácuo", desc:"Para reduzir o volume de edredons e casacos guardados."},
@@ -275,6 +280,7 @@ const PRODUTOS = [
   {id:"divisorias",cat:"Guarda-roupa", nome:"Divisórias ajustáveis de gaveta", desc:"Para dividir a gaveta do tamanho que cada coisa pede."},
   {id:"empilhaveis",cat:"Guarda-roupa",nome:"Caixas empilháveis com tampa", desc:"Para aproveitar a altura de prateleiras e maleiros."},
   {id:"lencois",  cat:"Quarto",        nome:"Jogos de lençóis", desc:"Para trocar a roupa de cama com lençol e fronhas combinando."},
+  {id:"mop",      cat:"Banheiro e lavanderia", nome:"Mops giratórios com balde", desc:"Para limpar o chão sem molhar as mãos nem torcer pano."},
   {id:"prateleira",cat:"Banheiro e lavanderia",nome:"Prateleiras adesivas", desc:"Para apoiar xampu e sabonete no box sem furar o azulejo."},
   {id:"dispenser",cat:"Banheiro e lavanderia",nome:"Dispensers de parede", desc:"Para tirar os frascos soltos do box e da pia."},
   {id:"cesto",    cat:"Banheiro e lavanderia",nome:"Cestos de roupa dobráveis", desc:"Para juntar a roupa suja e guardar o cesto quando vazio."},
@@ -296,6 +302,12 @@ const ART={
   torneira:svg(`<rect x="22" y="96" width="44" height="10" rx="3" ${Y}/><path d="M44 96V50c0-26 40-26 40 0v12" fill="none" stroke="#10302C" stroke-width="10" stroke-linecap="round"/><path d="M44 94V50c0-26 40-26 40 0v10" fill="none" stroke="#F9FBF9" stroke-width="4" stroke-linecap="round"/><path d="M40 76H26" ${S}/><circle cx="84" cy="80" r="4" ${Y}/><circle cx="84" cy="94" r="3" ${Y}/>`),
   divisorias:svg(`<rect x="12" y="28" width="96" height="64" rx="6" ${W}/><path d="M12 60h40M52 28v64M52 46h56M84 46v46" ${S}/><rect x="20" y="36" width="24" height="16" rx="3" ${Y}/><rect x="60" y="56" width="16" height="28" rx="3" ${Y}/><rect x="90" y="54" width="12" height="12" rx="3" fill="#10302C" opacity=".2"/>`),
   empilhaveis:svg(`<rect x="22" y="72" width="76" height="30" rx="5" ${W}/><rect x="22" y="44" width="76" height="28" rx="5" ${Y}/><rect x="22" y="16" width="76" height="28" rx="5" ${W}/><path d="M50 30h20M50 58h20M50 87h20" ${S}/>`),
+  airfryer:svg(`<rect x="24" y="16" width="72" height="90" rx="16" ${W}/><path d="M24 66h72" ${S}/><rect x="42" y="76" width="36" height="12" rx="6" ${Y}/><circle cx="60" cy="42" r="13" ${Y}/><path d="M60 33v9" ${S}/>`),
+  ventilador:svg(`<circle cx="60" cy="48" r="34" ${W}/><path d="M60 42c-6-14 4-24 10-20s2 14-10 20zM66 50c14-4 24 6 20 12s-14 0-20-12zM55 52c-4 14-16 16-20 10s6-12 20-10z" ${Y}/><circle cx="60" cy="48" r="5" ${W}/><path d="M60 82v18M40 104h40" ${S}/>`),
+  copo:svg(`<path d="M36 36h44l-6 68H42z" ${W}/><rect x="32" y="26" width="52" height="12" rx="4" ${Y}/><path d="M64 26l8-16" ${S}/><path d="M39 62h38" ${S}/><path d="M79 48h7a8 8 0 0 1 8 8v8a8 8 0 0 1-8 8h-9" ${S}/>`),
+  gelo:svg(`<rect x="14" y="36" width="92" height="50" rx="8" ${W}/><path d="M37 36v50M60 36v50M83 36v50M14 61h92" ${S}/><rect x="20" y="43" width="11" height="11" rx="2" ${Y}/><rect x="66" y="68" width="11" height="11" rx="2" ${Y}/><rect x="89" y="43" width="11" height="11" rx="2" ${Y}/><rect x="43" y="68" width="11" height="11" rx="2" ${Y}/>`),
+  bolsa:svg(`<path d="M38 48c0-30 44-30 44 0" ${S}/><rect x="20" y="46" width="80" height="56" rx="8" ${W}/><rect x="20" y="46" width="80" height="16" rx="6" ${Y}/><path d="M50 80h20" ${S}/>`),
+  mop:svg(`<path d="M22 60h58l-6 44H28z" ${W}/><path d="M18 60h66" ${S}/><path d="M96 12L66 72" ${S}/><path d="M54 68h24l5 16H48z" ${Y}/>`),
   cabides:svg(`<path d="M60 40c0-9 13-8 13-18a13 13 0 0 0-26 0" ${S}/><path d="M60 40l46 34H14z" ${Y}/><path d="M60 62l46 34H14z" ${W}/>`),
   colmeia:svg(`<rect x="12" y="24" width="96" height="72" rx="8" ${W}/><path d="M44 24v72M76 24v72M12 60h96" ${S}/><circle cx="28" cy="42" r="9" ${Y}/><circle cx="60" cy="78" r="9" ${Y}/><circle cx="92" cy="42" r="9" ${Y}/><circle cx="92" cy="78" r="9" fill="#10302C" opacity=".2"/>`),
   vacuo:svg(`<rect x="16" y="22" width="88" height="80" rx="8" ${W}/><path d="M16 36h88" ${S}/><rect x="16" y="22" width="88" height="14" rx="6" ${Y}/><circle cx="84" cy="54" r="8" ${Y}/><path d="M28 62q8-8 16 0t16 0M28 76q10-8 20 0t20 0t20 0M28 90q10-8 20 0t20 0t20 0" ${S}/>`),
@@ -307,7 +319,7 @@ const ART={
 };
 
 const $=id=>document.getElementById(id);
-const BUSCA={potes:"kit potes herméticos",temperos:"porta temperos giratório",geladeira:"organizador de geladeira acrílico",escorredor:"escorredor de louça dobrável silicone",garrafa:"garrafa térmica 1 litro inox",panelas:"jogo de panelas antiaderente 5 peças",torneira:"torneira gourmet flexível",cabides:"kit cabides de veludo",colmeia:"colmeia organizadora de gaveta",vacuo:"saco a vácuo para roupas kit",caixa:"caixa organizadora dobrável com visor",sapateira:"sapateira modular",divisorias:"divisória ajustável para gaveta",empilhaveis:"caixa organizadora empilhável com tampa",lencois:"jogo de lençol casal 4 peças",prateleira:"prateleira adesiva banheiro sem furo",dispenser:"dispenser triplo de parede banheiro",cesto:"cesto de roupa dobrável"};
+const BUSCA={potes:"kit potes herméticos",temperos:"porta temperos giratório",geladeira:"organizador de geladeira acrílico",escorredor:"escorredor de louça dobrável silicone",garrafa:"garrafa térmica 1 litro inox",panelas:"jogo de panelas antiaderente 5 peças",torneira:"torneira gourmet flexível",cabides:"kit cabides de veludo",colmeia:"colmeia organizadora de gaveta",vacuo:"saco a vácuo para roupas kit",caixa:"caixa organizadora dobrável com visor",sapateira:"sapateira modular",divisorias:"divisória ajustável para gaveta",empilhaveis:"caixa organizadora empilhável com tampa",lencois:"jogo de lençol casal 4 peças",prateleira:"prateleira adesiva banheiro sem furo",dispenser:"dispenser triplo de parede banheiro",cesto:"cesto de roupa dobrável",airfryer:"air fryer",ventilador:"ventilador de mesa",copo:"copo térmico com tampa",gelo:"forma de gelo com tampa",bolsa:"bolsa térmica",mop:"mop giratório com balde"};
 const link=id=>`https://www.amazon.com.br/s?k=${encodeURIComponent(BUSCA[id])}&tag=${TAG}`;
 let filtro="Tudo";
 
