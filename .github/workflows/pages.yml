@@ -24,3 +24,9 @@ jobs:
           path: .
       - id: deployment
         uses: actions/deploy-pages@v5
+        continue-on-error: true
+      # A publicação às vezes falha com "No artifacts named github-pages"; tenta de novo após uma pausa.
+      - if: steps.deployment.outcome == 'failure'
+        run: sleep 45
+      - if: steps.deployment.outcome == 'failure'
+        uses: actions/deploy-pages@v5
