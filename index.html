@@ -226,6 +226,7 @@ const GUIA={colmeia:"gaveta",divisorias:"gaveta",cabides:"guarda-roupa",vacuo:"g
 // Produto sem foto, ou com foto que não carrega, mostra a ilustração.
 let FOTOS={};
 let filtro="Tudo", termo="";
+const nota=p=>!FOTOS[p.id]?0:FOTOS[p.id].nota==="Ilustração 3D"?1:2;
 const semAcento=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 
 function montarGaveta(){
@@ -239,7 +240,7 @@ function montarFiltros(){
 }
 function montarGrade(){
   const lista=PRODUTOS.filter(p=>(filtro==="Tudo"||p.cat===filtro)&&(!termo||semAcento(p.nome+" "+p.desc+" "+p.cat).includes(termo)))
-    .sort((a,b)=>(FOTOS[b.id]?1:0)-(FOTOS[a.id]?1:0));   // produtos com foto aparecem primeiro
+    .sort((a,b)=>nota(b)-nota(a));   // fotos reais primeiro, depois ilustrações 3D
   $("grade").innerHTML=!lista.length?`<p class="nada">Nenhum produto encontrado. Tente outra palavra ou toque em Tudo.</p>`:lista.map(p=>`
     <article class="prod">
       <div class="foto${FOTOS[p.id]?" tem-foto":""}">${FOTOS[p.id]?`<img src="${FOTOS[p.id].src}" alt="${p.nome}" loading="lazy" data-id="${p.id}">${FOTOS[p.id].nota?`<span class="tag">${FOTOS[p.id].nota}</span>`:""}`:ART[p.id]}</div>

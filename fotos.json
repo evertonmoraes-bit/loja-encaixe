@@ -78,5 +78,57 @@
  "cabos": {
   "src": "fotos/cabos.jpg",
   "nota": "Imagem ilustrativa"
+ },
+ "airfryer": {
+  "src": "fotos/3d-airfryer.jpg",
+  "nota": "Ilustração 3D"
+ },
+ "bolsa": {
+  "src": "fotos/3d-bolsa.jpg",
+  "nota": "Ilustração 3D"
+ },
+ "caixa": {
+  "src": "fotos/3d-caixa.jpg",
+  "nota": "Ilustração 3D"
+ },
+ "copo": {
+  "src": "fotos/3d-copo.jpg",
+  "nota": "Ilustração 3D"
+ },
+ "dispenser": {
+  "src": "fotos/3d-dispenser.jpg",
+  "nota": "Ilustração 3D"
+ },
+ "divisorias": {
+  "src": "fotos/3d-divisorias.jpg",
+  "nota": "Ilustração 3D"
+ },
+ "etiquetas": {
+  "src": "fotos/3d-etiquetas.jpg",
+  "nota": "Ilustração 3D"
+ },
+ "garrafa": {
+  "src": "fotos/3d-garrafa.jpg",
+  "nota": "Ilustração 3D"
+ },
+ "geladeira": {
+  "src": "fotos/3d-geladeira.jpg",
+  "nota": "Ilustração 3D"
+ },
+ "lixeira": {
+  "src": "fotos/3d-lixeira.jpg",
+  "nota": "Ilustração 3D"
+ },
+ "portasapatos": {
+  "src": "fotos/3d-portasapatos.jpg",
+  "nota": "Ilustração 3D"
+ },
+ "prateleira": {
+  "src": "fotos/3d-prateleira.jpg",
+  "nota": "Ilustração 3D"
+ },
+ "vacuo": {
+  "src": "fotos/3d-vacuo.jpg",
+  "nota": "Ilustração 3D"
  }
 }
