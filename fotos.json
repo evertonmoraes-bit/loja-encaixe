@@ -1,1 +1,30 @@
-{}
+{
+ "colmeia": {
+  "src": "fotos/colmeia.jpg",
+  "nota": "Imagem ilustrativa"
+ },
+ "cabides": {
+  "src": "fotos/cabides.jpg",
+  "nota": "Imagem ilustrativa"
+ },
+ "temperos": {
+  "src": "fotos/temperos.jpg",
+  "nota": "Imagem ilustrativa"
+ },
+ "cesto": {
+  "src": "fotos/cesto.jpg",
+  "nota": "Imagem ilustrativa"
+ },
+ "escorredor": {
+  "src": "fotos/escorredor.jpg",
+  "nota": "Imagem ilustrativa"
+ },
+ "panelas": {
+  "src": "fotos/panelas.jpg",
+  "nota": "Imagem ilustrativa"
+ },
+ "maquiagem": {
+  "src": "fotos/maquiagem.jpg",
+  "nota": "Imagem ilustrativa"
+ }
+}
