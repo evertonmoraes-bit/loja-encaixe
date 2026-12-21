@@ -72,15 +72,6 @@
   "origem": "https://www.flickr.com/photos/202846129@N03/54577038729"
  },
  {
-  "id": "garrafa",
-  "titulo": "Thermos Heater",
-  "autor": "Nathan Dumlao",
-  "autor_url": "https://stocksnap.io/author/52301",
-  "licenca": "CC0 1.0",
-  "licenca_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "origem": "https://stocksnap.io/photo/thermos-heater-Q9JPW18WWZ"
- },
- {
   "id": "torneira",
   "titulo": "Sink Faucet",
   "autor": "Fernando Arcos",
@@ -178,15 +169,6 @@
   "licenca": "CC0 1.0",
   "licenca_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "origem": "https://www.rawpixel.com/image/6040512/green-crates-stack-free-public-domain-cc0-photo"
- },
- {
-  "id": "geladeira",
-  "titulo": "Refrigerator with well placed items",
-  "autor": "U.S. Department of Agriculture",
-  "autor_url": null,
-  "licenca": "CC0 1.0",
-  "licenca_url": "https://creativecommons.org/publicdomain/zero/1.0/",
-  "origem": "https://www.rawpixel.com/image/3306096/free-photo-image-fridge-food-safety-refrigerator-food"
  },
  {
   "id": "cabos",

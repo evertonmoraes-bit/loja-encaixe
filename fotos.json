@@ -31,10 +31,6 @@
   "src": "fotos/potes.jpg",
   "nota": "Imagem ilustrativa"
  },
- "garrafa": {
-  "src": "fotos/garrafa.jpg",
-  "nota": "Imagem ilustrativa"
- },
  "torneira": {
   "src": "fotos/torneira.jpg",
   "nota": "Imagem ilustrativa"
@@ -77,10 +73,6 @@
  },
  "empilhaveis": {
   "src": "fotos/empilhaveis.jpg",
-  "nota": "Imagem ilustrativa"
- },
- "geladeira": {
-  "src": "fotos/geladeira.jpg",
   "nota": "Imagem ilustrativa"
  },
  "cabos": {
