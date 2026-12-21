@@ -26,5 +26,57 @@
  "maquiagem": {
   "src": "fotos/maquiagem.jpg",
   "nota": "Imagem ilustrativa"
+ },
+ "potes": {
+  "src": "fotos/potes.jpg",
+  "nota": "Imagem ilustrativa"
+ },
+ "garrafa": {
+  "src": "fotos/garrafa.jpg",
+  "nota": "Imagem ilustrativa"
+ },
+ "torneira": {
+  "src": "fotos/torneira.jpg",
+  "nota": "Imagem ilustrativa"
+ },
+ "talheres": {
+  "src": "fotos/talheres.jpg",
+  "nota": "Imagem ilustrativa"
+ },
+ "ventilador": {
+  "src": "fotos/ventilador.jpg",
+  "nota": "Imagem ilustrativa"
+ },
+ "gelo": {
+  "src": "fotos/gelo.jpg",
+  "nota": "Imagem ilustrativa"
+ },
+ "sapateira": {
+  "src": "fotos/sapateira.jpg",
+  "nota": "Imagem ilustrativa"
+ },
+ "lencois": {
+  "src": "fotos/lencois.jpg",
+  "nota": "Imagem ilustrativa"
+ },
+ "mesa": {
+  "src": "fotos/mesa.jpg",
+  "nota": "Imagem ilustrativa"
+ },
+ "cestoorg": {
+  "src": "fotos/cestoorg.jpg",
+  "nota": "Imagem ilustrativa"
+ },
+ "mop": {
+  "src": "fotos/mop.jpg",
+  "nota": "Imagem ilustrativa"
+ },
+ "ganchos": {
+  "src": "fotos/ganchos.jpg",
+  "nota": "Imagem ilustrativa"
+ },
+ "empilhaveis": {
+  "src": "fotos/empilhaveis.jpg",
+  "nota": "Imagem ilustrativa"
  }
 }
