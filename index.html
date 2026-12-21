@@ -21,6 +21,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="site.css">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","name":"Encaixe","url":"https://lojaencaixe.com.br/","logo":"https://lojaencaixe.com.br/og.png","description":"Indicações e guias de organização para casa.","sameAs":["https://www.instagram.com/loja.encaixe/"]}</script>
 </head>
 <body>
 
@@ -70,6 +71,7 @@
         <h2>Escolha por cômodo</h2>
         <div class="filtros" id="filtros" role="group" aria-label="Filtrar por cômodo"></div>
       </div>
+      <label class="busca"><span>Buscar produto</span><input id="busca" type="search" placeholder="Ex.: potes, cabides, gelo" autocomplete="off"></label>
       <div class="grade" id="grade"></div>
     </div>
   </section>
@@ -200,7 +202,10 @@ const ART={
 const $=id=>document.getElementById(id);
 const BUSCA={potes:"kit potes herméticos",temperos:"porta temperos giratório",geladeira:"organizador de geladeira acrílico",escorredor:"escorredor de louça dobrável silicone",garrafa:"garrafa térmica 1 litro inox",panelas:"jogo de panelas antiaderente 5 peças",torneira:"torneira gourmet flexível",cabides:"kit cabides de veludo",colmeia:"colmeia organizadora de gaveta",vacuo:"saco a vácuo para roupas kit",caixa:"caixa organizadora dobrável com visor",sapateira:"sapateira modular",divisorias:"divisória ajustável para gaveta",empilhaveis:"caixa organizadora empilhável com tampa",lencois:"jogo de lençol casal 4 peças",prateleira:"prateleira adesiva banheiro sem furo",dispenser:"dispenser triplo de parede banheiro",cesto:"cesto de roupa dobrável",airfryer:"air fryer",ventilador:"ventilador de mesa",copo:"copo térmico com tampa",gelo:"forma de gelo com tampa",bolsa:"bolsa térmica",mop:"mop giratório com balde"};
 const link=id=>`https://www.amazon.com.br/s?k=${encodeURIComponent(BUSCA[id])}&tag=${TAG}`;
-let filtro="Tudo";
+// Guia relacionado a cada produto (arquivo em guias/). Produto sem guia fica de fora.
+const GUIA={colmeia:"gaveta",divisorias:"gaveta",cabides:"guarda-roupa",vacuo:"guarda-roupa",caixa:"guarda-roupa",sapateira:"guarda-roupa",potes:"despensa",temperos:"despensa",empilhaveis:"despensa",geladeira:"geladeira",escorredor:"pia",torneira:"pia",prateleira:"banheiro",dispenser:"banheiro",cesto:"lavanderia",mop:"lavanderia",copo:"verao",gelo:"verao",ventilador:"verao",bolsa:"verao"};
+let filtro="Tudo", termo="";
+const semAcento=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 
 function montarGaveta(){
   const cel=[["a w","potes"],["b y","cabides"],["b","colmeia"],["c","caixa"],["d w","temperos"],["d y","geladeira"],["d","cesto"],["d w","prateleira"]];
@@ -211,14 +216,14 @@ function montarFiltros(){
   $("filtros").innerHTML=cats.map(c=>`<button aria-pressed="${c===filtro}" data-cat="${c}">${c}</button>`).join("");
 }
 function montarGrade(){
-  const lista=PRODUTOS.filter(p=>filtro==="Tudo"||p.cat===filtro);
-  $("grade").innerHTML=lista.map(p=>`
+  const lista=PRODUTOS.filter(p=>(filtro==="Tudo"||p.cat===filtro)&&(!termo||semAcento(p.nome+" "+p.desc+" "+p.cat).includes(termo)));
+  $("grade").innerHTML=!lista.length?`<p class="nada">Nenhum produto encontrado. Tente outra palavra ou toque em Tudo.</p>`:lista.map(p=>`
     <article class="prod">
       <div class="foto">${ART[p.id]}</div>
       <div class="info">
         <h3>${p.nome}</h3>
         <p>${p.desc}</p>
-        <div class="pe">${LOJAS.filter(l=>l.ativo).map(l=>`<a class="add" href="${l.url(BUSCA[p.id])}" target="_blank" rel="noopener sponsored" aria-label="Ver opções de ${p.nome} na ${l.nome}">Ver opções na ${l.nome}</a>`).join("")}</div>
+        <div class="pe">${LOJAS.filter(l=>l.ativo).map(l=>`<a class="add" href="${l.url(BUSCA[p.id])}" target="_blank" rel="noopener sponsored" aria-label="Ver opções de ${p.nome} na ${l.nome}">Ver opções na ${l.nome}</a>`).join("")}${GUIA[p.id]?`<a class="mais" href="guias/${GUIA[p.id]}.html">Ler o guia</a>`:""}</div>
       </div>
     </article>`).join("");
 }
@@ -227,6 +232,7 @@ document.addEventListener("click",e=>{
   if(t&&t.dataset.cat){filtro=t.dataset.cat;montarFiltros();montarGrade()}
 });
 addEventListener("claude:export",e=>e.detail.setRows("#grade",PRODUTOS.map(p=>({Produto:p.nome,"Cômodo":p.cat,"Descrição":p.desc,Link:link(p.id)}))));
+$("busca").addEventListener("input",e=>{termo=semAcento(e.target.value.trim());montarGrade()});
 montarGaveta();montarFiltros();montarGrade();
 </script>
 </body>
