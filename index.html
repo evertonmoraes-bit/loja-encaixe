@@ -222,6 +222,9 @@ const BUSCA={potes:"kit potes herméticos",temperos:"porta temperos giratório",
 const link=id=>`https://www.amazon.com.br/s?k=${encodeURIComponent(BUSCA[id])}&tag=${TAG}`;
 // Guia relacionado a cada produto (arquivo em guias/). Produto sem guia fica de fora.
 const GUIA={colmeia:"gaveta",divisorias:"gaveta",cabides:"guarda-roupa",vacuo:"guarda-roupa",caixa:"guarda-roupa",sapateira:"guarda-roupa",potes:"despensa",temperos:"despensa",empilhaveis:"despensa",geladeira:"geladeira",escorredor:"pia",torneira:"pia",prateleira:"banheiro",dispenser:"banheiro",cesto:"lavanderia",mop:"lavanderia",copo:"verao",gelo:"verao",ventilador:"verao",bolsa:"verao",etiquetas:"despensa",ganchos:"banheiro",lixeira:"banheiro",portasapatos:"guarda-roupa"};
+// Fotos opcionais: fotos.json traz {"id-do-produto":{"src":"fotos/arquivo.jpg","nota":"Imagem ilustrativa"}}.
+// Produto sem foto, ou com foto que não carrega, mostra a ilustração.
+let FOTOS={};
 let filtro="Tudo", termo="";
 const semAcento=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 
@@ -237,7 +240,7 @@ function montarGrade(){
   const lista=PRODUTOS.filter(p=>(filtro==="Tudo"||p.cat===filtro)&&(!termo||semAcento(p.nome+" "+p.desc+" "+p.cat).includes(termo)));
   $("grade").innerHTML=!lista.length?`<p class="nada">Nenhum produto encontrado. Tente outra palavra ou toque em Tudo.</p>`:lista.map(p=>`
     <article class="prod">
-      <div class="foto">${ART[p.id]}</div>
+      <div class="foto${FOTOS[p.id]?" tem-foto":""}">${FOTOS[p.id]?`<img src="${FOTOS[p.id].src}" alt="${p.nome}" loading="lazy" data-id="${p.id}">${FOTOS[p.id].nota?`<span class="tag">${FOTOS[p.id].nota}</span>`:""}`:ART[p.id]}</div>
       <div class="info">
         <h3>${p.nome}</h3>
         <p>${p.desc}</p>
@@ -251,7 +254,12 @@ document.addEventListener("click",e=>{
 });
 addEventListener("claude:export",e=>e.detail.setRows("#grade",PRODUTOS.map(p=>({Produto:p.nome,"Cômodo":p.cat,"Descrição":p.desc,Link:link(p.id)}))));
 $("busca").addEventListener("input",e=>{termo=semAcento(e.target.value.trim());montarGrade()});
+document.addEventListener("error",e=>{
+  const t=e.target;
+  if(t.tagName==="IMG"&&t.dataset.id&&ART[t.dataset.id]){const d=t.parentElement;d.classList.remove("tem-foto");d.innerHTML=ART[t.dataset.id]}
+},true);
 montarGaveta();montarFiltros();montarGrade();
+fetch("fotos.json").then(r=>r.ok?r.json():{}).then(j=>{if(j&&Object.keys(j).length){FOTOS=j;montarGrade()}}).catch(()=>{});
 </script>
 </body>
 </html>
