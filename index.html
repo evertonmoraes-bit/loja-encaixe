@@ -244,9 +244,10 @@ function montarGrade(){
     <article class="prod">
       <div class="foto${FOTOS[p.id]?" tem-foto":""}">${FOTOS[p.id]?`<img src="${FOTOS[p.id].src}" alt="${p.nome}" loading="lazy" data-id="${p.id}">${FOTOS[p.id].nota?`<span class="tag">${FOTOS[p.id].nota}</span>`:""}`:ART[p.id]}</div>
       <div class="info">
+        <span class="cat">${p.cat}</span>
         <h3>${p.nome}</h3>
         <p>${p.desc}</p>
-        <div class="pe">${LOJAS.filter(l=>l.ativo).map(l=>`<a class="add" href="${l.url(BUSCA[p.id])}" target="_blank" rel="noopener sponsored" aria-label="Ver opções de ${p.nome} na ${l.nome}">Ver opções na ${l.nome}</a>`).join("")}${GUIA[p.id]?`<a class="mais" href="guias/${GUIA[p.id]}.html">Ler o guia</a>`:""}</div>
+        <div class="pe">${LOJAS.filter(l=>l.ativo).map(l=>`<a class="add" href="${l.url(BUSCA[p.id])}" target="_blank" rel="noopener sponsored" aria-label="Ver opções de ${p.nome} na ${l.nome}">Ver opções na ${l.nome} <span aria-hidden="true">→</span></a>`).join("")}${GUIA[p.id]?`<a class="mais" href="guias/${GUIA[p.id]}.html">Ler o guia</a>`:""}</div>
       </div>
     </article>`).join("");
 }
