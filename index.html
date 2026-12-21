@@ -30,14 +30,15 @@
 <header>
   <div class="wrap bar">
     <a class="logo" href="#topo"><i></i>encaixe</a>
+    <label class="busca"><span>Buscar produto</span><input id="busca" type="search" placeholder="Buscar na Encaixe: potes, cabides, air fryer" autocomplete="off"></label>
     <nav aria-label="Principal">
-      <a href="#produtos">Produtos</a>
       <a href="#guias">Guias</a>
       <a href="#como-funciona">Como funciona</a>
       <a href="#duvidas">Dúvidas</a>
       <a href="sobre.html">Sobre</a>
     </nav>
   </div>
+  <div class="cats"><div class="wrap"><div class="filtros" id="filtros" role="group" aria-label="Filtrar por cômodo"></div></div></div>
 </header>
 
 <main id="topo">
@@ -68,10 +69,8 @@
   <section id="produtos">
     <div class="wrap">
       <div class="head">
-        <h2>Escolha por cômodo</h2>
-        <div class="filtros" id="filtros" role="group" aria-label="Filtrar por cômodo"></div>
+        <h2 id="titulo-grade">Todos os produtos</h2>
       </div>
-      <label class="busca"><span>Buscar produto</span><input id="busca" type="search" placeholder="Ex.: potes, cabides, gelo" autocomplete="off"></label>
       <div class="grade" id="grade"></div>
     </div>
   </section>
@@ -81,7 +80,7 @@
       <div class="head"><h2>Guias de organização</h2><a class="btn" href="guias/index.html">Ver os 8 guias</a></div>
       <div class="guias">
         <a class="guia" href="guias/gaveta.html"><img src="fotos/colmeia.jpg" alt="" loading="lazy" width="600" height="375"><div class="corpo"><span class="tag">Guarda-roupa</span><h3>Como organizar a gaveta de meias e roupa íntima</h3><p>Passo a passo para a gaveta parar de virar bagunça em uma semana.</p><b>Ler o guia</b></div></a>
-        <a class="guia" href="guias/geladeira.html"><img src="fotos/3d-geladeira.jpg" alt="" loading="lazy" width="600" height="375"><div class="corpo"><span class="tag">Cozinha</span><h3>Como organizar a geladeira e desperdiçar menos</h3><p>Onde vai cada alimento e como enxergar tudo ao abrir a porta.</p><b>Ler o guia</b></div></a>
+        <a class="guia" href="guias/geladeira.html"><img src="fotos/talheres.jpg" alt="" loading="lazy" width="600" height="375"><div class="corpo"><span class="tag">Cozinha</span><h3>Como organizar a geladeira e desperdiçar menos</h3><p>Onde vai cada alimento e como enxergar tudo ao abrir a porta.</p><b>Ler o guia</b></div></a>
         <a class="guia" href="guias/despensa.html"><img src="fotos/potes.jpg" alt="" loading="lazy" width="600" height="375"><div class="corpo"><span class="tag">Cozinha</span><h3>Como organizar a despensa com potes</h3><p>Do pacote aberto ao armário em que você acha tudo.</p><b>Ler o guia</b></div></a>
         <a class="guia" href="guias/guarda-roupa.html"><img src="fotos/cabides.jpg" alt="" loading="lazy" width="600" height="375"><div class="corpo"><span class="tag">Guarda-roupa</span><h3>Como ganhar espaço no guarda-roupa</h3><p>O que pendurar, o que dobrar e o que guardar no alto.</p><b>Ler o guia</b></div></a>
       </div>
@@ -143,7 +142,7 @@ const LOJAS = [
 const PRODUTOS = [
   {id:"potes",    cat:"Cozinha",       nome:"Potes herméticos", desc:"Para guardar grãos, farinhas e massas à vista e longe da umidade."},
   {id:"temperos", cat:"Cozinha",       nome:"Porta-temperos giratório", desc:"Para alcançar todos os temperos sem tirar tudo do armário."},
-  {id:"geladeira",cat:"Cozinha",       nome:"Organizadores de geladeira", desc:"Para separar frutas, frios e latas e puxar tudo como gaveta."},
+  {id:"geladeira",cat:"Cozinha",       nome:"Organizadores de geladeira", desc:"Para separar frutas, frios e latas e puxar tudo como gaveta.", oculto:true},
   {id:"escorredor",cat:"Cozinha",      nome:"Escorredores dobráveis", desc:"Para secar a louça e liberar a pia depois do uso."},
   {id:"garrafa",  cat:"Cozinha",       nome:"Garrafas térmicas", desc:"Para manter café quente ou água gelada ao longo do dia."},
   {id:"panelas",  cat:"Cozinha",       nome:"Jogos de panelas", desc:"Para renovar a cozinha com um conjunto do mesmo padrão."},
@@ -160,20 +159,20 @@ const PRODUTOS = [
   {id:"bolsa",    cat:"Verão",         nome:"Bolsas térmicas", desc:"Para levar bebida e lanche gelados à praia ou à piscina."},
   {id:"cabides",  cat:"Guarda-roupa",  nome:"Cabides de veludo", desc:"Para ganhar espaço na arara e a roupa não escorregar."},
   {id:"colmeia",  cat:"Guarda-roupa",  nome:"Colmeias para gaveta", desc:"Para separar meias, cuecas e lingerie em divisórias."},
-  {id:"vacuo",    cat:"Guarda-roupa",  nome:"Sacos a vácuo", desc:"Para reduzir o volume de edredons e casacos guardados."},
+  {id:"vacuo",    cat:"Guarda-roupa",  nome:"Sacos a vácuo", desc:"Para reduzir o volume de edredons e casacos guardados.", oculto:true},
   {id:"caixa",    cat:"Guarda-roupa",  nome:"Caixas dobráveis com visor", desc:"Para guardar roupa de outra estação e ver o que há dentro."},
   {id:"sapateira",cat:"Guarda-roupa",  nome:"Sapateiras modulares", desc:"Para empilhar os calçados conforme o espaço disponível."},
   {id:"divisorias",cat:"Guarda-roupa", nome:"Divisórias ajustáveis de gaveta", desc:"Para dividir a gaveta do tamanho que cada coisa pede."},
   {id:"empilhaveis",cat:"Guarda-roupa",nome:"Caixas empilháveis com tampa", desc:"Para aproveitar a altura de prateleiras e maleiros."},
-  {id:"portasapatos",cat:"Guarda-roupa",nome:"Sapateiras de porta", desc:"Para guardar calçados atrás da porta, sem ocupar o chão."},
+  {id:"portasapatos",cat:"Guarda-roupa",nome:"Sapateiras de porta", desc:"Para guardar calçados atrás da porta, sem ocupar o chão.", oculto:true},
   {id:"lencois",  cat:"Quarto",        nome:"Jogos de lençóis", desc:"Para trocar a roupa de cama com lençol e fronhas combinando."},
   {id:"maquiagem",cat:"Quarto",        nome:"Organizadores de maquiagem", desc:"Para reunir pincéis, batons e cremes em um só lugar."},
   {id:"cabos",    cat:"Sala e escritório", nome:"Organizadores de cabos", desc:"Para prender os fios do carregador e da mesa de trabalho."},
   {id:"mesa",     cat:"Sala e escritório", nome:"Organizadores de mesa", desc:"Para manter canetas e papéis no lugar na mesa de trabalho."},
   {id:"cestoorg", cat:"Sala e escritório", nome:"Cestos organizadores", desc:"Para juntar brinquedos, mantas e objetos soltos da sala."},
   {id:"mop",      cat:"Banheiro e lavanderia", nome:"Mops giratórios com balde", desc:"Para limpar o chão sem molhar as mãos nem torcer pano."},
-  {id:"prateleira",cat:"Banheiro e lavanderia",nome:"Prateleiras adesivas", desc:"Para apoiar xampu e sabonete no box sem furar o azulejo."},
-  {id:"dispenser",cat:"Banheiro e lavanderia",nome:"Dispensers de parede", desc:"Para tirar os frascos soltos do box e da pia."},
+  {id:"prateleira",cat:"Banheiro e lavanderia",nome:"Prateleiras adesivas", desc:"Para apoiar xampu e sabonete no box sem furar o azulejo.", oculto:true},
+  {id:"dispenser",cat:"Banheiro e lavanderia",nome:"Dispensers de parede", desc:"Para tirar os frascos soltos do box e da pia.", oculto:true},
   {id:"ganchos",  cat:"Banheiro e lavanderia", nome:"Ganchos adesivos", desc:"Para pendurar toalhas e utensílios sem furar a parede."},
   {id:"lixeira",  cat:"Banheiro e lavanderia", nome:"Lixeiras com pedal", desc:"Para abrir a tampa sem usar as mãos no banheiro ou na cozinha."},
   {id:"cesto",    cat:"Banheiro e lavanderia",nome:"Cestos de roupa dobráveis", desc:"Para juntar a roupa suja e guardar o cesto quando vazio."},
@@ -245,7 +244,8 @@ function montarFiltros(){
   $("filtros").innerHTML=cats.map(c=>`<button aria-pressed="${c===filtro}" data-cat="${c}">${c}</button>`).join("");
 }
 function montarGrade(){
-  const lista=PRODUTOS.filter(p=>(filtro==="Tudo"||p.cat===filtro)&&(!termo||semAcento(p.nome+" "+p.desc+" "+p.cat).includes(termo)))
+  // "oculto:true" tira o produto da vitrine sem apagar os dados (usado enquanto a imagem não está boa).
+  const lista=PRODUTOS.filter(p=>!p.oculto&&(filtro==="Tudo"||p.cat===filtro)&&(!termo||semAcento(p.nome+" "+p.desc+" "+p.cat).includes(termo)))
     .sort((a,b)=>nota(b)-nota(a));   // fotos reais primeiro, depois ilustrações 3D
   $("grade").innerHTML=!lista.length?`<p class="nada">Nenhum produto encontrado. Tente outra palavra ou toque em Tudo.</p>`:lista.map(p=>`
     <article class="prod">
@@ -254,16 +254,21 @@ function montarGrade(){
         <span class="cat">${p.cat}</span>
         <h3>${p.nome}</h3>
         <p>${p.desc}</p>
-        <div class="pe">${LOJAS.filter(l=>l.ativo).map(l=>`<a class="add" href="${l.url(BUSCA[p.id])}" target="_blank" rel="noopener sponsored" aria-label="Ver opções de ${p.nome} na ${l.nome}">Ver opções na ${l.nome} <span aria-hidden="true">→</span></a>`).join("")}${GUIA[p.id]?`<a class="mais" href="guias/${GUIA[p.id]}.html">Ler o guia</a>`:""}</div>
+        <div class="pe">${LOJAS.filter(l=>l.ativo).map(l=>`<a class="add" href="${l.url(BUSCA[p.id])}" target="_blank" rel="noopener sponsored" aria-label="Ver opções de ${p.nome} na ${l.nome}">Ver na ${l.nome} <span aria-hidden="true">→</span></a>`).join("")}${GUIA[p.id]?`<a class="mais" href="guias/${GUIA[p.id]}.html">Ler o guia</a>`:""}</div>
       </div>
     </article>`).join("");
 }
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");
-  if(t&&t.dataset.cat){filtro=t.dataset.cat;montarFiltros();montarGrade()}
+  if(t&&t.dataset.cat){filtro=t.dataset.cat;montarFiltros();montarGrade();irParaGrade()}
 });
-addEventListener("claude:export",e=>e.detail.setRows("#grade",PRODUTOS.map(p=>({Produto:p.nome,"Cômodo":p.cat,"Descrição":p.desc,Link:link(p.id)}))));
-$("busca").addEventListener("input",e=>{termo=semAcento(e.target.value.trim());montarGrade()});
+addEventListener("claude:export",e=>e.detail.setRows("#grade",PRODUTOS.filter(p=>!p.oculto).map(p=>({Produto:p.nome,"Cômodo":p.cat,"Descrição":p.desc,Link:link(p.id)}))));
+function irParaGrade(){
+  $("titulo-grade").textContent=termo?"Resultado da busca":filtro==="Tudo"?"Todos os produtos":filtro;
+  const y=$("produtos").getBoundingClientRect().top+scrollY-document.querySelector("header").offsetHeight-8;
+  if(Math.abs(scrollY-y)>40)scrollTo({top:y,behavior:"smooth"});
+}
+$("busca").addEventListener("input",e=>{termo=semAcento(e.target.value.trim());montarGrade();irParaGrade()});
 document.addEventListener("error",e=>{
   const t=e.target;
   if(t.tagName==="IMG"&&t.dataset.id&&ART[t.dataset.id]){const d=t.parentElement;d.classList.remove("tem-foto");d.innerHTML=ART[t.dataset.id]}

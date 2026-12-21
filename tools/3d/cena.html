@@ -8,7 +8,7 @@ import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js'
 import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
 // Acabamento realista: preto fosco, aço, branco, tecido; fundo de estúdio.
-const INK=0x1E2022, Y=0xC9CDCF, W=0xF3F2EE, G=0xCDBFA8, BG=0xECECE8, METAL=0xD5D8DA, MAD=0xC49A62, AZUL=0x33445C;
+const INK=0x1E2022, Y=0xC9CDCF, W=0xF3F2EE, G=0xCDBFA8, BG=0xFFFFFF, METAL=0xD5D8DA, MAD=0xC49A62, AZUL=0x33445C;
 const M=(c,o={})=>{
   if(o.clear)return new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:.96,thickness:.2,roughness:.05,ior:1.45,transparent:true,opacity:1,depthWrite:false});
   const base=c===Y||c===METAL?{metalness:1,roughness:.24}:c===INK?{roughness:.42,metalness:.05}:c===G||c===AZUL?{roughness:.95,metalness:0}:c===MAD?{roughness:.7,metalness:0}:{roughness:.5,metalness:.02};
