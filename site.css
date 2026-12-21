@@ -131,8 +131,10 @@ footer .fim{border-top:1px solid rgba(255,255,255,.16);margin-top:32px;padding-t
 
 /* guias na página inicial */
 .guias{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
-.guia{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;text-decoration:none;display:flex;flex-direction:column;gap:10px;transition:transform .15s}
-.guia:hover{transform:translateY(-3px)}
+.guia{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;text-decoration:none;display:flex;flex-direction:column;transition:transform .18s,box-shadow .18s}
+.guia img{width:100%;height:auto;aspect-ratio:16/10;object-fit:cover;background:var(--tray)}
+.guia .corpo{padding:18px 20px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.guia:hover{transform:translateY(-4px);box-shadow:0 16px 34px rgba(16,48,44,.14)}
 .guia .tag{align-self:flex-start}
 .guia h3{font-size:22px;font-weight:700;line-height:1.1}
 .guia p{margin:0;font-size:14px;color:var(--ink-soft);flex:1}
@@ -148,6 +150,9 @@ footer .fim{border-top:1px solid rgba(255,255,255,.16);margin-top:32px;padding-t
 .artigo p{margin:0 0 14px}
 .artigo ol,.artigo ul{padding-left:22px;margin:0 0 14px;display:grid;gap:8px}
 .artigo a{text-decoration-thickness:2px;text-underline-offset:3px;text-decoration-color:var(--tag)}
+.artigo .capa{margin:22px 0 8px}
+.artigo .capa img{width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:16px;background:var(--tray)}
+.artigo .capa figcaption{font-size:13px;color:var(--ink-soft);margin-top:6px}
 .artigo .nota{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--tag);border-radius:10px;padding:14px 18px;font-size:15px;color:var(--ink-soft);margin:22px 0}
 .artigo .lista-prod{list-style:none;padding:0;display:grid;gap:10px}
 .artigo .lista-prod li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:16px}

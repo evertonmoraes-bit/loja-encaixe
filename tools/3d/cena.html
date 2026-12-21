@@ -128,7 +128,7 @@ window.render=function(nome){
   const box=new THREE.Box3().setFromObject(m),c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3());
   m.position.x-=c.x;m.position.z-=c.z;
   const cam=new THREE.PerspectiveCamera(26,larg/alt,.1,100);
-  const raio=Math.max(s.x*.5,s.y*.5,s.z*.5)+.28,dist=raio/Math.tan(13*Math.PI/180)*1.0;
+  const raio=Math.max(s.x*.56,s.y*.6,s.z*.56)+.3,dist=raio/Math.tan(13*Math.PI/180)*1.0;
   const dir=new THREE.Vector3(.62,.5,1).normalize();
   cam.position.copy(dir.multiplyScalar(dist)).add(new THREE.Vector3(0,s.y*.46,0));cam.lookAt(0,s.y*.46,0);
   renderer.render(scene,cam);return true;
