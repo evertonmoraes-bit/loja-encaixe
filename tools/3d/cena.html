@@ -5,9 +5,14 @@
 <script type="module">
 import * as THREE from 'three';
 import {RoundedBoxGeometry} from 'three/addons/geometries/RoundedBoxGeometry.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
 
-const INK=0x10302C, Y=0xF4C21B, W=0xF9FBF9, G=0xC3CEC9, BG=0xDCE4DF, METAL=0xCBD3D0;
-const M=(c,o={})=>new THREE.MeshStandardMaterial({color:c,roughness:.55,metalness:.04,...o});
+// Acabamento realista: preto fosco, aço, branco, tecido; fundo de estúdio.
+const INK=0x1E2022, Y=0xC9CDCF, W=0xF3F2EE, G=0xCDBFA8, BG=0xECECE8, METAL=0xD5D8DA, MAD=0xC49A62, AZUL=0x33445C;
+const M=(c,o={})=>{
+  if(o.clear)return new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:.96,thickness:.2,roughness:.05,ior:1.45,transparent:true,opacity:1,depthWrite:false});
+  const base=c===Y||c===METAL?{metalness:1,roughness:.24}:c===INK?{roughness:.42,metalness:.05}:c===G||c===AZUL?{roughness:.95,metalness:0}:c===MAD?{roughness:.7,metalness:0}:{roughness:.5,metalness:.02};
+  return new THREE.MeshStandardMaterial({color:c,...base,...o})};
 const sh=m=>{m.castShadow=true;m.receiveShadow=true;return m};
 const rbox=(w,h,d,c,r=.08,o)=>sh(new THREE.Mesh(new RoundedBoxGeometry(w,h,d,5,Math.min(r,w/2-.001,h/2-.001,d/2-.001)),M(c,o)));
 const cyl=(rt,rb,h,c,o)=>sh(new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,56),M(c,o)));
@@ -16,80 +21,80 @@ const tor=(R,r,c,arc=Math.PI*2,o)=>sh(new THREE.Mesh(new THREE.TorusGeometry(R,r
 const at=(m,x,y,z)=>{m.position.set(x,y,z);return m};
 const rot=(m,x,y,z)=>{m.rotation.set(x,y,z);return m};
 const grp=(...a)=>{const g=new THREE.Group();a.forEach(x=>g.add(x));return g};
-const CLEAR={transparent:true,opacity:.38,roughness:.15,depthWrite:false};
+const CLEAR={clear:true};
 
 const MODELOS={
   geladeira(){ // organizador transparente com alça e frutas
     const g=grp(at(rbox(2.7,.08,1.7,W,.03,CLEAR),0,.04,0),
       at(rbox(2.7,1.0,.08,W,.03,CLEAR),0,.5,.81),at(rbox(2.7,1.0,.08,W,.03,CLEAR),0,.5,-.81),
       at(rbox(.08,1.0,1.7,W,.03,CLEAR),1.31,.5,0),at(rbox(.08,1.0,1.7,W,.03,CLEAR),-1.31,.5,0),
-      at(rbox(.9,.22,.1,Y,.08),0,.62,.86));
+      at(rbox(.9,.22,.1,W,.08),0,.62,.86));
     [[-.8,.5,.2,.42,0xF28C28],[0,.52,-.1,.46,0xF4C21B],[.8,.48,.25,.4,0x6BAF6B],[.45,.44,-.35,.36,0xD9534F],[-.4,.44,-.4,.36,0xF28C28]]
       .forEach(([x,y,z,r,c])=>g.add(at(sph(r,c,{roughness:.45}),x,y,z)));
     return g},
   airfryer(){
     return grp(at(rbox(1.9,2.3,1.9,INK,.5,{roughness:.4}),0,1.15,0),
-      at(rbox(1.5,.95,.25,0x1c4640,.2),0,.72,.88),
+      at(rbox(1.5,.95,.25,0x2B2D30,.2),0,.72,.88),
       at(rbox(.7,.2,.5,Y,.09),0,.72,1.1),
       at(rot(cyl(.34,.34,.1,Y),Math.PI/2,0,0),0,1.72,.93),
       at(rot(cyl(.2,.2,.12,W),Math.PI/2,0,0),0,1.72,.95),
-      at(cyl(.78,.78,.06,0x1c4640),0,2.29,0))},
+      at(cyl(.78,.78,.06,0x2B2D30),0,2.29,0))},
   garrafa(){
     const st={metalness:.55,roughness:.28};
-    return grp(at(cyl(.58,.58,2.1,METAL,st),0,1.05,0),at(cyl(.585,.585,.55,Y),0,1.05,0),
+    return grp(at(cyl(.58,.58,2.1,METAL,st),0,1.05,0),at(cyl(.585,.585,.55,INK,{roughness:.8}),0,1.05,0),
       at(cyl(.42,.58,.32,METAL,st),0,2.26,0),at(cyl(.44,.44,.4,INK),0,2.62,0),
       at(cyl(.46,.46,.08,INK),0,2.86,0),
       at(rot(tor(.5,.075,INK,Math.PI),0,0,-Math.PI/2),.6,1.25,0))},
   etiquetas(){
     const pote=(x,z,h,c)=>grp(at(cyl(.5,.5,h,W,CLEAR),x,h/2,z),at(cyl(.44,.44,h*.6,c,{roughness:.8}),x,h*.32,z),
-      at(cyl(.53,.53,.2,INK),x,h+.1,z),at(rbox(.62,.4,.06,Y,.04),x,h*.5,z+.5),at(rbox(.4,.05,.07,INK,.02),x,h*.56,z+.5),at(rbox(.28,.05,.07,INK,.02),x,h*.44,z+.5));
+      at(cyl(.53,.53,.2,MAD),x,h+.1,z),at(rbox(.62,.4,.06,W,.04),x,h*.5,z+.5),at(rbox(.4,.05,.07,INK,.02),x,h*.56,z+.5),at(rbox(.28,.05,.07,INK,.02),x,h*.44,z+.5));
     return grp(pote(-1.15,0,1.3,0xD8B48A),pote(0,.15,1.7,0xF3E7CF),pote(1.15,0,1.1,0x8B5E3C))},
   copo(){
-    return grp(at(cyl(.62,.46,1.9,INK,{roughness:.35,metalness:.25}),0,.95,0),at(cyl(.635,.585,.5,Y),0,1.25,0),
-      at(cyl(.66,.66,.16,W),0,1.98,0),at(rot(cyl(.055,.055,1.5,W),0,0,-.22),.2,2.55,0),
+    return grp(at(cyl(.62,.46,1.9,METAL),0,.95,0),at(cyl(.635,.585,.5,INK,{roughness:.85}),0,1.25,0),
+      at(cyl(.66,.66,.16,INK),0,1.98,0),at(rot(cyl(.055,.055,1.5,METAL),0,0,-.22),.2,2.55,0),
       at(rot(tor(.42,.08,INK,Math.PI,{roughness:.35}),0,0,-Math.PI/2),.6,1.15,0))},
   bolsa(){
-    return grp(at(rbox(2.3,1.45,1.35,Y,.28,{roughness:.75}),0,.73,0),at(rbox(2.34,.42,1.39,INK,.2,{roughness:.75}),0,1.42,0),
-      at(rbox(2.36,.05,1.41,W,.02),0,1.2,0),at(rbox(.9,.5,.06,INK,.08,{roughness:.75}),0,.62,.69),
+    return grp(at(rbox(2.3,1.45,1.35,AZUL,.28),0,.73,0),at(rbox(2.34,.42,1.39,0x27354A,.2,{roughness:.95}),0,1.42,0),
+      at(rbox(2.36,.05,1.41,W,.02),0,1.2,0),at(rbox(.9,.5,.06,0x27354A,.08,{roughness:.95}),0,.62,.69),
       at(rot(tor(.72,.07,INK,Math.PI),0,0,0),0,1.6,0),at(rbox(.22,.1,.1,W,.04),.2,1.22,.71))},
   vacuo(){
     const saco=(y,c1,c2)=>grp(at(rbox(2.5,.42,1.8,W,.18,CLEAR),0,y,0),at(rbox(1.0,.26,1.4,c1,.1,{roughness:.9}),-.55,y,0),at(rbox(1.0,.26,1.4,c2,.1,{roughness:.9}),.55,y,0),
       at(rbox(2.5,.07,.14,INK,.03),0,y+.2,.78),at(cyl(.17,.17,.1,Y),.85,y+.24,-.45),at(cyl(.07,.07,.14,INK),.85,y+.26,-.45));
     return grp(saco(.21,0x7FA7C9,0xE8B4B8),rot(at(saco(.66,0xA9C7A0,0xF3E7CF),0,0,0),0,.12,0))},
   caixa(){
-    return grp(at(rbox(2.3,1.35,1.55,G,.1,{roughness:.9}),0,.68,0),at(rbox(2.4,.32,1.65,INK,.1,{roughness:.9}),0,1.45,0),
-      at(rbox(1.1,.6,.05,W,.06,{transparent:true,opacity:.75,roughness:.1}),0,.62,.78),at(rbox(1.2,.7,.03,INK,.07),0,.62,.775),
-      at(rbox(.55,.12,.08,Y,.05),0,1.45,.83))},
+    return grp(at(rbox(2.3,1.35,1.55,G,.1,{roughness:.9}),0,.68,0),at(rbox(2.4,.32,1.65,0xB9A98E,.1,{roughness:.95}),0,1.45,0),
+      at(rbox(1.1,.6,.05,W,.06,{transparent:true,opacity:.75,roughness:.1}),0,.62,.78),at(rbox(1.2,.7,.03,0x8C7B62,.07),0,.62,.775),
+      at(rbox(.55,.12,.08,0x8C7B62,.05),0,1.45,.83))},
   divisorias(){
-    const g=grp(at(rbox(2.9,.1,2.0,W,.04),0,.05,0),at(rbox(2.9,.55,.1,W,.04),0,.32,.95),at(rbox(2.9,.55,.1,W,.04),0,.32,-.95),
-      at(rbox(.1,.55,2.0,W,.04),1.4,.32,0),at(rbox(.1,.55,2.0,W,.04),-1.4,.32,0),
-      at(rbox(.08,.46,1.8,Y,.03),-.45,.33,0),at(rbox(.08,.46,1.8,Y,.03),.5,.33,0),at(rbox(.88,.46,.08,Y,.03),.95,.33,-.1));
+    const g=grp(at(rbox(2.9,.1,2.0,MAD,.04),0,.05,0),at(rbox(2.9,.55,.1,MAD,.04),0,.32,.95),at(rbox(2.9,.55,.1,MAD,.04),0,.32,-.95),
+      at(rbox(.1,.55,2.0,MAD,.04),1.4,.32,0),at(rbox(.1,.55,2.0,MAD,.04),-1.4,.32,0),
+      at(rbox(.08,.46,1.8,W,.03),-.45,.33,0),at(rbox(.08,.46,1.8,W,.03),.5,.33,0),at(rbox(.88,.46,.08,W,.03),.95,.33,-.1));
     [[-.93,.3,.45,.7,.3,.6,INK],[-.93,.28,-.45,.7,.25,.6,0x7FA7C9],[.02,.3,0,.7,.3,1.5,0xE8B4B8],[.95,.28,.45,.7,.25,.7,0xA9C7A0],[.95,.26,-.52,.7,.2,.55,G]]
       .forEach(([x,y,z,w,h,d,c])=>g.add(at(rbox(w,h,d,c,.1,{roughness:.9}),x,y,z)));
     return g},
   portasapatos(){
     const g=grp(at(rbox(2.0,3.3,.08,W,.04),0,1.65,0),at(rot(tor(.14,.04,INK,Math.PI),0,0,0),-.6,3.3,0),at(rot(tor(.14,.04,INK,Math.PI),0,0,0),.6,3.3,0));
     for(let r=0;r<4;r++)for(let c=0;c<2;c++){const x=c?.5:-.5,y=.35+r*.78;
-      g.add(at(rbox(.82,.5,.3,G,.08,{roughness:.9}),x,y,.18));
-      g.add(at(rot(rbox(.34,.2,.5,[Y,INK,0xD9534F,0x7FA7C9][(r+c)%4],.09),-.5,0,0),x-.18,y+.3,.2));
-      g.add(at(rot(rbox(.34,.2,.5,[Y,INK,0xD9534F,0x7FA7C9][(r+c)%4],.09),-.5,0,0),x+.18,y+.3,.2))}
+      g.add(at(rbox(.82,.5,.3,0xA9AEB1,.08,{roughness:.95}),x,y,.18));
+      g.add(at(rot(rbox(.34,.2,.5,[0x8B5A3C,INK,0xB5483F,0x6F8FAF][(r+c)%4],.09),-.5,0,0),x-.18,y+.3,.2));
+      g.add(at(rot(rbox(.34,.2,.5,[0x8B5A3C,INK,0xB5483F,0x6F8FAF][(r+c)%4],.09),-.5,0,0),x+.18,y+.3,.2))}
     return g},
   prateleira(){
-    return grp(at(rbox(3.2,2.6,.1,W,.04),0,1.3,-.45),at(rbox(2.4,.12,.8,INK,.05),0,.8,0),
+    return grp(at(rbox(3.2,2.6,.1,W,.04),0,1.3,-.45),at(rbox(2.4,.12,.8,W,.05),0,.8,0),
       at(rot(cyl(.03,.03,2.4,METAL,{metalness:.6,roughness:.3}),0,0,Math.PI/2),0,1.1,.36),
       at(rbox(.06,.32,.06,METAL),-1.17,.95,.36),at(rbox(.06,.32,.06,METAL),1.17,.95,.36),
-      at(cyl(.26,.26,.95,Y),-.75,1.34,0),at(cyl(.12,.12,.2,INK),-.75,1.9,0),
+      at(cyl(.26,.26,.95,0xE7D9B5,{roughness:.4}),-.75,1.34,0),at(cyl(.12,.12,.2,INK),-.75,1.9,0),
       at(cyl(.24,.24,.7,W),-.1,1.21,0),at(cyl(.1,.1,.16,INK),-.1,1.64,0),
       at(rbox(.55,.5,.42,0x7FA7C9,.12),.7,1.11,0),at(cyl(.08,.08,.2,W),.7,1.45,0))},
   dispenser(){
-    const g=grp(at(rbox(3.0,2.6,.1,W,.04),0,1.3,-.4),at(rbox(2.5,.5,.5,INK,.14),0,2.0,-.1));
-    [[-.8,Y],[0,0xA9C7A0],[.8,0xE8B4B8]].forEach(([x,c])=>{
+    const g=grp(at(rbox(3.0,2.6,.1,W,.04),0,1.3,-.4),at(rbox(2.5,.5,.5,W,.14),0,2.0,-.1));
+    [[-.8,0xE2C06A],[0,0xA9C7A0],[.8,0xE8B4B8]].forEach(([x,c])=>{
       g.add(at(rbox(.62,1.25,.46,W,.14,CLEAR),x,1.12,-.1));g.add(at(rbox(.5,.75,.34,c,.1),x,.92,-.1));
       g.add(at(cyl(.08,.08,.18,INK),x,.42,.0));g.add(at(rot(cyl(.16,.16,.08,Y),Math.PI/2,0,0),x,2.0,.17))});
     return g},
   liquidificador(){
     return grp(at(cyl(.72,.86,.75,INK,{roughness:.4}),0,.375,0),at(rot(cyl(.17,.17,.12,Y),Math.PI/2,0,0),0,.38,.8),
-      at(cyl(.74,.5,1.65,W,CLEAR),0,1.58,0),at(cyl(.6,.47,.95,0xF28C28,{roughness:.35}),0,1.25,0),
+      at(cyl(.74,.5,1.65,W,CLEAR),0,1.58,0),at(cyl(.6,.47,.95,0xE48A9B,{roughness:.35}),0,1.25,0),
       at(cyl(.77,.77,.14,INK),0,2.47,0),at(cyl(.26,.26,.16,Y),0,2.6,0),
       at(rot(tor(.42,.07,INK,Math.PI),0,0,-Math.PI/2),.66,1.62,0))},
   sanduicheira(){
@@ -97,33 +102,34 @@ const MODELOS={
     tampa.position.set(0,.5,-.875);tampa.rotation.x=-1.05;
     return grp(at(rbox(2.3,.42,1.75,INK,.16,{roughness:.4}),0,.25,0),at(rbox(1.95,.06,1.42,METAL,.02,{metalness:.5,roughness:.35}),0,.48,0),
       at(rbox(.82,.24,.82,0xE2B573,.09,{roughness:.8}),-.48,.62,.05),at(rbox(.82,.24,.82,0xE2B573,.09,{roughness:.8}),.48,.62,.05),
-      at(rbox(.84,.05,.84,0xF4C21B,.02),-.48,.6,.05),at(rbox(.84,.05,.84,0xF4C21B,.02),.48,.6,.05),tampa,
+      at(rbox(.84,.05,.84,0xF2B632,.02),-.48,.6,.05),at(rbox(.84,.05,.84,0xF2B632,.02),.48,.6,.05),tampa,
       at(cyl(.07,.07,.06,Y),.9,.47,.8))},
   tigelas(){
     const st={metalness:.6,roughness:.25};
     const t=(x,z,rt,rb,h,c)=>grp(at(cyl(rt,rb,h,METAL,st),x,h/2,z),at(cyl(rt+.05,rt+.05,.12,c),x,h+.06,z),at(cyl(.16,.16,.08,c),x,h+.16,z));
-    return grp(t(-.85,-.3,1.0,.62,.8,Y),t(.9,-.45,.78,.5,.64,INK),t(.25,.85,.58,.38,.5,0x7FA7C9))},
+    return grp(t(-.85,-.3,1.0,.62,.8,0x7C8F9E),t(.9,-.45,.78,.5,.64,0x9BAE9A),t(.25,.85,.58,.38,.5,0xC7B299))},
   lixeira(){
     const st={metalness:.5,roughness:.3};
     const tampa=sph(.82,INK);tampa.scale.set(1,.32,1);
     return grp(at(cyl(.8,.68,1.9,METAL,st),0,1.0,0),at(cyl(.72,.72,.12,INK),0,.06,0),at(cyl(.83,.83,.1,INK),0,1.98,0),at(tampa,0,2.03,0),
-      at(rbox(.5,.08,.36,Y,.04),0,.1,.86),at(rbox(.1,.1,.3,INK,.03),0,.1,.72),at(cyl(.1,.1,.06,Y),0,2.3,0))},
+      at(rbox(.5,.08,.36,INK,.04),0,.1,.86),at(rbox(.1,.1,.3,INK,.03),0,.1,.72))},
 };
 
 const larg=1200,alt=900;
 const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 renderer.setSize(larg,alt);renderer.setPixelRatio(1);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
-renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.0;
+const AMB=new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(),.04).texture;
 document.body.appendChild(renderer.domElement);
 
 window.render=function(nome){
-  const scene=new THREE.Scene();scene.background=new THREE.Color(BG);
-  scene.add(new THREE.HemisphereLight(0xffffff,0xb9c7c0,1.35));
-  const sol=new THREE.DirectionalLight(0xffffff,2.3);sol.position.set(4.5,8,5.5);sol.castShadow=true;
+  const scene=new THREE.Scene();scene.background=new THREE.Color(BG);scene.environment=AMB;
+  scene.add(new THREE.HemisphereLight(0xffffff,0xd8d8d2,.35));
+  const sol=new THREE.DirectionalLight(0xffffff,1.5);sol.position.set(4.5,8,5.5);sol.castShadow=true;
   sol.shadow.mapSize.set(2048,2048);Object.assign(sol.shadow.camera,{left:-6,right:6,top:6,bottom:-6,near:1,far:30});sol.shadow.radius=6;sol.shadow.bias=-.0005;scene.add(sol);
-  const fill=new THREE.DirectionalLight(0xffffff,.55);fill.position.set(-5,3,2);scene.add(fill);
-  const chao=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({opacity:.32}));chao.rotation.x=-Math.PI/2;chao.receiveShadow=true;scene.add(chao);
+  const fill=new THREE.DirectionalLight(0xffffff,.25);fill.position.set(-5,3,2);scene.add(fill);
+  const chao=new THREE.Mesh(new THREE.PlaneGeometry(60,60),new THREE.ShadowMaterial({opacity:.26}));chao.rotation.x=-Math.PI/2;chao.receiveShadow=true;scene.add(chao);
   const m=MODELOS[nome]();scene.add(m);
   const box=new THREE.Box3().setFromObject(m),c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3());
   m.position.x-=c.x;m.position.z-=c.z;
