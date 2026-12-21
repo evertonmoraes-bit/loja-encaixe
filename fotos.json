@@ -78,5 +78,13 @@
  "empilhaveis": {
   "src": "fotos/empilhaveis.jpg",
   "nota": "Imagem ilustrativa"
+ },
+ "geladeira": {
+  "src": "fotos/geladeira.jpg",
+  "nota": "Imagem ilustrativa"
+ },
+ "cabos": {
+  "src": "fotos/cabos.jpg",
+  "nota": "Imagem ilustrativa"
  }
 }
