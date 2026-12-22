@@ -162,7 +162,7 @@ const TAG = "lojaencaixe-20";   // ID de Associado da Amazon
 const ID_SHOPEE = "";    // número de afiliado, mostrado em affiliate.shopee.com.br
 const ID_MAGALU = "";    // nome da loja no Parceiro Magalu, como aparece em magazinevoce.com.br/NOME
 const LINKS_ML  = {};
-const PERFIL_ML = "";    // link do seu Perfil de afiliado no Mercado Livre (botão "Compartilhar perfil" no painel)    // Mercado Livre: link gerado no painel, um por produto. Ex.: {potes:"https://..."}
+const PERFIL_ML = "https://meli.la/29gaSdg";    // link do seu Perfil de afiliado no Mercado Livre (botão "Compartilhar perfil" no painel)    // Mercado Livre: link gerado no painel, um por produto. Ex.: {potes:"https://..."}
 const LOJAS = [
   {nome:"na Amazon",        url:q=>`https://www.amazon.com.br/s?k=${encodeURIComponent(q)}&tag=${TAG}`},
   {nome:"na Shopee",        url:q=>ID_SHOPEE&&`https://s.shopee.com.br/an_redir?origin_link=${encodeURIComponent("https://shopee.com.br/search?keyword="+encodeURIComponent(q))}&affiliate_id=${ID_SHOPEE}&sub_id=site`},
