@@ -4,6 +4,8 @@ O conteúdo dos posts de @loja.encaixe (textos, ordem e datas) fica em `posts.js
 
 - `carrossel.js` gera as imagens dos carrosséis (1080x1350), um carrossel por guia.
 - `reels.js` gera os vídeos verticais para Reels (1080x1920, 14 s, sem som). Todo vídeo termina pedindo para seguir o perfil.
+- `destaques.js` gera as capas dos destaques do perfil.
+- `og.js` gera a imagem que aparece quando o link de um guia é compartilhado (pasta `og/`, que faz parte do site).
 - `kit.js` monta a página do kit: calendário, arquivos para salvar e legendas para copiar. Também grava `legendas.txt`.
 
 Os posts usam as ilustrações 3D em alta resolução. Com o servidor de `tools/3d` ligado (veja "Ilustrações 3D"):
@@ -15,7 +17,9 @@ node render.js colmeia,escorredor,geladeira,potes,prateleira,cabides,cesto,gelo 
 cd ../..
 node tools/carrossel.js posts/_img posts
 node tools/reels.js posts/_img posts
+node tools/destaques.js posts
 node tools/kit.js posts posts/kit
+node tools/og.js posts/_img
 ```
 
 Precisa de Node com Playwright, `ffmpeg` e ImageMagick. A pasta `posts/` não entra no repositório. Os geradores param com erro se um texto não couber no slide ou sair da área segura do Reel.
