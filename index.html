@@ -68,12 +68,21 @@
     </div>
   </div>
 
-  <section id="produtos">
+  <section id="comodos">
+    <div class="wrap">
+      <div class="head"><h2>Compre por cômodo</h2></div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </section>
+
+  <section id="produtos" style="padding-top:0">
     <div class="wrap">
       <div class="head">
         <h2 id="titulo-grade">Todos os produtos</h2>
+        <p class="nota-grade">As imagens ilustram o tipo de produto. O item exato, o preço e a entrega você confere na Amazon.</p>
       </div>
       <div class="grade" id="grade"></div>
+      <div class="mais-linha" id="mais-linha"></div>
     </div>
   </section>
 
@@ -128,7 +137,7 @@
       <p><strong>Empresa</strong><br>CNPJ 44.766.480/0001-71</p>
     </div>
   </div>
-  <div class="wrap"><div class="fim"><a href="sobre.html">Sobre a Encaixe</a><a href="transparencia.html">Como ganhamos dinheiro</a><a href="privacidade.html">Privacidade</a><a href="creditos.html">Créditos das fotos</a></div></div>
+  <div class="wrap"><div class="fim"><a href="sobre.html">Sobre a Encaixe</a><a href="transparencia.html">Como ganhamos dinheiro</a><a href="privacidade.html">Privacidade</a><a href="creditos.html">Créditos das fotos</a><span>© 2026 Encaixe</span></div></div>
 </footer>
 
 <script>
@@ -233,6 +242,7 @@ const GUIA={colmeia:"gaveta",divisorias:"gaveta",cabides:"guarda-roupa",vacuo:"g
 // Produto sem foto, ou com foto que não carrega, mostra a ilustração.
 let FOTOS={};
 let filtro="Tudo", termo="";
+const PASSO=12; let limite=PASSO;   // a vitrine mostra 12 produtos por vez
 const nota=p=>!FOTOS[p.id]?0:FOTOS[p.id].nota==="Ilustração 3D"?1:2;
 const semAcento=t=>t.normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 
@@ -249,9 +259,10 @@ function montarGrade(){
   // "oculto:true" tira o produto da vitrine sem apagar os dados (usado enquanto a imagem não está boa).
   const lista=PRODUTOS.filter(p=>!p.oculto&&(filtro==="Tudo"||p.cat===filtro)&&(!termo||semAcento(p.nome+" "+p.desc+" "+p.cat).includes(termo)))
     .sort((a,b)=>nota(b)-nota(a));   // fotos reais primeiro, depois ilustrações 3D
-  $("grade").innerHTML=!lista.length?`<p class="nada">Nenhum produto encontrado. Tente outra palavra ou toque em Tudo.</p>`:lista.map(p=>`
+  $("mais-linha").innerHTML=lista.length>limite?`<button class="btn" id="ver-mais">Mostrar mais produtos (${lista.length-limite})</button>`:"";
+  $("grade").innerHTML=!lista.length?`<p class="nada">Nenhum produto encontrado. Tente outra palavra ou toque em Tudo.</p>`:lista.slice(0,limite).map(p=>`
     <article class="prod">
-      <div class="foto${FOTOS[p.id]?" tem-foto":""}">${FOTOS[p.id]?`<img src="${FOTOS[p.id].src}" alt="${p.nome}" loading="lazy" decoding="async" width="600" height="600" data-id="${p.id}">${FOTOS[p.id].nota?`<span class="tag">${FOTOS[p.id].nota}</span>`:""}`:ART[p.id]}</div>
+      <div class="foto${FOTOS[p.id]?" tem-foto":""}">${FOTOS[p.id]?`<img src="${FOTOS[p.id].src}" alt="${p.nome}" loading="lazy" decoding="async" width="600" height="600" data-id="${p.id}">`:ART[p.id]}</div>
       <div class="info">
         <span class="cat">${p.cat}</span>
         <h3>${p.nome}</h3>
@@ -262,7 +273,8 @@ function montarGrade(){
 }
 document.addEventListener("click",e=>{
   const t=e.target.closest("button");
-  if(t&&t.dataset.cat){filtro=t.dataset.cat;montarFiltros();montarGrade();irParaGrade()}
+  if(t&&t.dataset.cat){filtro=t.dataset.cat;limite=PASSO;montarFiltros();montarGrade();irParaGrade()}
+  if(t&&t.id==="ver-mais"){limite+=PASSO;montarGrade()}
 });
 addEventListener("claude:export",e=>e.detail.setRows("#grade",PRODUTOS.filter(p=>!p.oculto).map(p=>({Produto:p.nome,"Cômodo":p.cat,"Descrição":p.desc,Link:link(p.id)}))));
 function irParaGrade(){
@@ -270,13 +282,20 @@ function irParaGrade(){
   const y=$("produtos").getBoundingClientRect().top+scrollY-document.querySelector("header").offsetHeight-8;
   if(Math.abs(scrollY-y)>40)scrollTo({top:y,behavior:"smooth"});
 }
-$("busca").addEventListener("input",e=>{termo=semAcento(e.target.value.trim());montarGrade();irParaGrade()});
+$("busca").addEventListener("input",e=>{termo=semAcento(e.target.value.trim());limite=PASSO;montarGrade();irParaGrade()});
+// Atalhos por cômodo: usa a imagem do primeiro produto com foto de cada categoria.
+function montarTiles(){
+  const cats=[...new Set(PRODUTOS.filter(p=>!p.oculto).map(p=>p.cat))];
+  $("tiles").innerHTML=cats.map(c=>{
+    const p=PRODUTOS.filter(x=>!x.oculto&&x.cat===c).sort((a,b)=>nota(b)-nota(a))[0];
+    return `<button class="tile" data-cat="${c}">${FOTOS[p.id]?`<img src="${FOTOS[p.id].src}" alt="" loading="lazy" data-id="${p.id}">`:ART[p.id]}<span>${c}</span></button>`}).join("");
+}
 document.addEventListener("error",e=>{
   const t=e.target;
   if(t.tagName==="IMG"&&t.dataset.id&&ART[t.dataset.id]){const d=t.parentElement;d.classList.remove("tem-foto");d.innerHTML=ART[t.dataset.id]}
 },true);
-montarGaveta();montarFiltros();montarGrade();
-fetch("fotos.json").then(r=>r.ok?r.json():{}).then(j=>{if(j&&Object.keys(j).length){FOTOS=j;montarGrade()}}).catch(()=>{});
+montarGaveta();montarFiltros();montarGrade();montarTiles();
+fetch("fotos.json").then(r=>r.ok?r.json():{}).then(j=>{if(j&&Object.keys(j).length){FOTOS=j;montarGrade();montarTiles()}}).catch(()=>{});
 </script>
 </body>
 </html>

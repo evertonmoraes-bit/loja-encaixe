@@ -93,6 +93,17 @@ section{padding:48px 0}
 .cats .filtros button{border:0;border-radius:6px;background:transparent;color:#fff;padding:8px 12px;font-size:14px;white-space:nowrap}
 .cats .filtros button:hover{background:rgba(255,255,255,.12)}
 .cats .filtros button[aria-pressed="true"]{background:var(--tag);color:var(--tag-ink);font-weight:600}
+.nota-grade{margin:0;font-size:14px;color:var(--ink-soft);max-width:52ch}
+.mais-linha{display:flex;justify-content:center;margin-top:26px}
+.mais-linha:empty{display:none}
+.mais-linha .btn{background:#fff;cursor:pointer}
+.tiles{display:grid;grid-template-columns:repeat(6,1fr);gap:14px}
+.tile{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;padding:0;aspect-ratio:1;display:block;transition:box-shadow .18s,transform .18s}
+.tile:hover{box-shadow:0 8px 22px rgba(16,48,44,.16);transform:translateY(-3px)}
+.tile img,.tile svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.tile svg{inset:18px;width:calc(100% - 36px);height:calc(100% - 36px)}
+.tile span{position:absolute;left:0;right:0;bottom:0;padding:26px 10px 10px;background:linear-gradient(transparent,rgba(16,48,44,.88));color:#fff;font:600 14px/1.2 var(--body);text-align:left}
+footer .fim span{margin-left:auto;color:#9FB3AD}
 .nada{grid-column:1/-1;color:var(--ink-soft);margin:0;padding:24px 0}
 .grade{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .prod{background:var(--card);border:1px solid var(--line);border-radius:10px;display:flex;flex-direction:column;overflow:hidden;transition:box-shadow .18s}
@@ -171,6 +182,7 @@ footer .fim{border-top:1px solid rgba(255,255,255,.16);margin-top:32px;padding-t
   .hero .gaveta{order:-1;grid-auto-rows:88px}
   .hero .gaveta div:nth-child(n+4){display:none}
   .grade{grid-template-columns:repeat(3,1fr);gap:12px}
+  .tiles{grid-template-columns:repeat(3,1fr);gap:10px}
   .faixa ul{grid-template-columns:repeat(2,1fr)}
   .passos{grid-template-columns:1fr}
   .bar{height:auto;flex-wrap:wrap;gap:8px 14px;padding-block:8px}
@@ -195,6 +207,13 @@ footer .fim{border-top:1px solid rgba(255,255,255,.16);margin-top:32px;padding-t
   .guias{grid-template-columns:1fr}
   .gaveta{gap:7px;padding:7px}
   .hero .gaveta{grid-auto-rows:80px}
+  .hero h1{margin:12px 0 12px}
+  .hero p{font-size:16px;margin-bottom:18px}
+  .btn{padding:12px 20px}
+  .faixa ul{padding:12px 0;gap:10px 14px}
+  .faixa li{font-size:12.5px}
+  .faixa strong{font-size:14px}
+  footer .fim span{margin-left:0;flex-basis:100%}
   section{padding:36px 0}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
