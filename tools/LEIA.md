@@ -13,7 +13,9 @@ Os posts usam as ilustrações 3D em alta resolução. Com o servidor de `tools/
 ```
 cd tools/3d
 node render.js "" 1600 1200 0.84 ../../posts/_img
-node render.js colmeia,escorredor,geladeira,potes,prateleira,cabides,cesto,gelo 1840 1220 0.86 ../../posts/_img capa-
+node render.js colmeia,escorredor,geladeira,potes,cabides,cesto,gelo 1840 1220 0.86 ../../posts/_img capa-
+node render.js vacuo,portasapatos,prateleira,dispenser 1600 1200 0.88 ../../posts/_img "" "quadrado&suave=48"
+cp ../../posts/_img/prateleira.png ../../posts/_img/capa-prateleira.png
 cd ../..
 node tools/carrossel.js posts/_img posts
 node tools/reels.js posts/_img posts
@@ -52,5 +54,11 @@ mkdir -p out && node render.js      # gera out/<id>.jpg para cada modelo de MODE
 ```
 
 `node render.js <ids> <largura> <altura> <fit> <pasta> <prefixo>` muda o tamanho e o destino. Com `fit` (por exemplo `0.84`), o objeto é centralizado, ocupa essa fração do quadro e sai em PNG; é o que os posts usam.
+
+As cenas de sacos a vácuo, sapateira de porta, prateleira adesiva e dispenser usam luz suave (`suave=48`, cerca de um minuto por imagem). Na vitrine elas são os mesmos PNG dos posts, reduzidos:
+
+```
+convert posts/_img/vacuo.png -resize 760x570 -strip -interlace Plane -quality 83 fotos/3d-vacuo.jpg
+```
 
 Para um produto novo, acrescente uma função em `MODELOS` com o id do produto, renderize, copie para `fotos/3d-<id>.jpg` e registre em `fotos.json` com `"nota": "Ilustração 3D"`.
