@@ -143,12 +143,15 @@
 <script>
 /* ===== Configuração da loja: troque aqui ===== */
 const TAG = "lojaencaixe-20";   // ID de Associado da Amazon
-// Lojas parceiras. Para ligar outra loja, preencha o id de afiliado dela e mude ativo para true.
+// Lojas parceiras. O botão de cada loja só aparece quando há um ID (ou link) de afiliado, para não mandar visita sem comissão.
+const ID_SHOPEE = "";    // número de afiliado, mostrado em affiliate.shopee.com.br
+const ID_MAGALU = "";    // nome da loja no Parceiro Magalu, como aparece em magazinevoce.com.br/NOME
+const LINKS_ML  = {};    // Mercado Livre: link gerado no painel, um por produto. Ex.: {potes:"https://..."}
 const LOJAS = [
-  {nome:"Amazon",        ativo:true,  url:q=>`https://www.amazon.com.br/s?k=${encodeURIComponent(q)}&tag=${TAG}`},
-  {nome:"Shopee",        ativo:false, id:"", url:q=>`https://shopee.com.br/search?keyword=${encodeURIComponent(q)}`},
-  {nome:"Mercado Livre", ativo:false, id:"", url:q=>`https://lista.mercadolivre.com.br/${encodeURIComponent(q)}`},
-  {nome:"Magalu",        ativo:false, id:"", url:q=>`https://www.magazineluiza.com.br/busca/${encodeURIComponent(q)}/`},
+  {nome:"na Amazon",        url:q=>`https://www.amazon.com.br/s?k=${encodeURIComponent(q)}&tag=${TAG}`},
+  {nome:"na Shopee",        url:q=>ID_SHOPEE&&`https://s.shopee.com.br/an_redir?origin_link=${encodeURIComponent("https://shopee.com.br/search?keyword="+encodeURIComponent(q))}&affiliate_id=${ID_SHOPEE}&sub_id=site`},
+  {nome:"no Mercado Livre", url:(q,id)=>LINKS_ML[id]},
+  {nome:"no Magalu",        url:q=>ID_MAGALU&&`https://www.magazinevoce.com.br/${ID_MAGALU}/busca/${encodeURIComponent(q)}/`},
 ];
 const PRODUTOS = [
   {id:"potes",    cat:"Cozinha",       nome:"Potes herméticos", desc:"Para guardar grãos, farinhas e massas à vista e longe da umidade."},
@@ -267,7 +270,7 @@ function montarGrade(){
         <span class="cat">${p.cat}</span>
         <h3>${p.nome}</h3>
         <p>${p.desc}</p>
-        <div class="pe">${LOJAS.filter(l=>l.ativo).map(l=>`<a class="add" href="${l.url(BUSCA[p.id])}" target="_blank" rel="noopener sponsored" aria-label="Ver opções de ${p.nome} na ${l.nome}">Ver na ${l.nome} <span aria-hidden="true">→</span></a>`).join("")}${GUIA[p.id]?`<a class="mais" href="guias/${GUIA[p.id]}.html">Ler o guia</a>`:""}</div>
+        <div class="pe">${LOJAS.map(l=>({nome:l.nome,href:l.url(BUSCA[p.id],p.id)})).filter(l=>l.href).map((l,i)=>`<a class="add${i?" outra":""}" href="${l.href}" target="_blank" rel="noopener sponsored" aria-label="Ver opções de ${p.nome} ${l.nome}">Ver ${l.nome} <span aria-hidden="true">→</span></a>`).join("")}${GUIA[p.id]?`<a class="mais" href="guias/${GUIA[p.id]}.html">Ler o guia</a>`:""}</div>
       </div>
     </article>`).join("");
 }
