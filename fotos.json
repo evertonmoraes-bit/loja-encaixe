@@ -1,7 +1,7 @@
 {
  "colmeia": {
-  "src": "fotos/colmeia.jpg",
-  "nota": "Imagem ilustrativa"
+  "src": "fotos/3d-colmeia.jpg",
+  "nota": "Ilustração 3D"
  },
  "cabides": {
   "src": "fotos/cabides.jpg",
@@ -44,8 +44,8 @@
   "nota": "Imagem ilustrativa"
  },
  "gelo": {
-  "src": "fotos/gelo.jpg",
-  "nota": "Imagem ilustrativa"
+  "src": "fotos/3d-gelo.jpg",
+  "nota": "Ilustração 3D"
  },
  "sapateira": {
   "src": "fotos/sapateira.jpg",
