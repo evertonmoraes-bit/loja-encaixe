@@ -3,8 +3,10 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Loja Encaixe</title>
+<title>Loja Encaixe | Organização para casa</title>
 <meta name="claude:search" content="Vitrine brasileira de organização para casa, chamada Encaixe, com links de afiliado da Amazon. O visitante filtra tipos de produto por cômodo e toca em Ver na Amazon para abrir as opções no site da Amazon. Visual claro em verde-petróleo com etiquetas amarelas e ilustrações de potes, cabides e caixas organizadoras. Também serve como modelo de site de afiliados ou página de indicações de produtos para casa.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Achados para organizar a casa: potes, organizadores, cabides, caixas e utilidades para cozinha, guarda-roupa, quarto e banheiro. Veja as opções na Amazon.">
 <link rel="canonical" href="https://lojaencaixe.com.br/">
 <meta property="og:type" content="website">
@@ -249,7 +251,7 @@ function montarGrade(){
     .sort((a,b)=>nota(b)-nota(a));   // fotos reais primeiro, depois ilustrações 3D
   $("grade").innerHTML=!lista.length?`<p class="nada">Nenhum produto encontrado. Tente outra palavra ou toque em Tudo.</p>`:lista.map(p=>`
     <article class="prod">
-      <div class="foto${FOTOS[p.id]?" tem-foto":""}">${FOTOS[p.id]?`<img src="${FOTOS[p.id].src}" alt="${p.nome}" loading="lazy" data-id="${p.id}">${FOTOS[p.id].nota?`<span class="tag">${FOTOS[p.id].nota}</span>`:""}`:ART[p.id]}</div>
+      <div class="foto${FOTOS[p.id]?" tem-foto":""}">${FOTOS[p.id]?`<img src="${FOTOS[p.id].src}" alt="${p.nome}" loading="lazy" decoding="async" width="600" height="600" data-id="${p.id}">${FOTOS[p.id].nota?`<span class="tag">${FOTOS[p.id].nota}</span>`:""}`:ART[p.id]}</div>
       <div class="info">
         <span class="cat">${p.cat}</span>
         <h3>${p.nome}</h3>
