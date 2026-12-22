@@ -2,7 +2,7 @@
 // Uso: node tools/kit.js <pasta-dos-posts> <pasta-de-saida>
 // Lê tools/posts.js e os arquivos gerados por tools/carrossel.js e tools/reels.js. Precisa do ImageMagick (convert).
 const fs = require('fs'); const path = require('path'); const { execFileSync } = require('child_process');
-const { PERFIL, SITE, AVISO, CARROSSEIS, REELS, CALENDARIO } = require('./posts.js');
+const { PERFIL, SITE, AVISO, CARROSSEIS, REELS, CALENDARIO, DESTAQUES } = require('./posts.js');
 const POSTS = path.resolve(process.argv[2] || 'posts'), SAIDA = path.resolve(process.argv[3] || 'posts/kit');
 fs.rmSync(SAIDA, { recursive: true, force: true }); fs.mkdirSync(path.join(SAIDA, 'm'), { recursive: true });
 
@@ -55,6 +55,8 @@ const posts = CALENDARIO.map(([data, arq]) => {
   if (o.legenda.match(/#/g).length > 5) throw new Error('Mais de 5 hashtags em ' + arq);
   return o;
 });
+// capas dos destaques, se já foram geradas por tools/destaques.js
+const capas = DESTAQUES.filter(([id]) => fs.existsSync(path.join(POSTS, `destaque-${id}.jpg`))).map(([id, nome]) => ({ nome, url: copia(path.join(POSTS, `destaque-${id}.jpg`), `destaque-${id}.jpg`) }));
 fs.writeFileSync(path.join(POSTS, 'legendas.txt'), posts.map(o => `===== ${o.quando} · ${o.reel ? 'Reel' : 'Carrossel'} · ${o.titulo} (${o.arq}) =====\n\n${o.legenda}\n`).join('\n'));
 
 const fases = [['Aquecimento', 'Verão, cozinha e a chamada do desafio.', p => p.data < '2027-01-04'],
@@ -156,6 +158,10 @@ video{width:min(240px,70%);border-radius:14px;background:var(--ink);aspect-ratio
 .trilho img{width:100%;height:auto;border-radius:10px;border:1px solid var(--line)}
 .trilho figcaption{display:flex;align-items:center;justify-content:space-between;font:500 12px/1 var(--mono);color:var(--soft);padding-top:6px;min-height:28px}
 .acoes{display:flex;flex-wrap:wrap;gap:8px}
+.capas{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.capas figure{margin:0;min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.capas img{width:100%;height:auto;aspect-ratio:1;object-fit:cover;border-radius:50%}
+.capas figcaption{display:flex;flex-direction:column;align-items:center;gap:6px;font-size:13px;font-weight:600;text-align:center}
 .leg{background:var(--paper)}
 .story{font-size:15px}
 .check{display:flex;align-items:center;gap:10px;font-weight:600;cursor:pointer}
@@ -183,12 +189,13 @@ footer{border-top:1px solid var(--line);padding:22px 0 40px;font-size:14px;color
   <p class="intro">Quem chega por um Reel decide em segundos se segue. O perfil precisa dizer o que a pessoa ganha.</p>
   ${copiavel('perfil-nome', 'Nome do perfil', 'Encaixe | Organização da casa', 'É o campo Nome, não o @. As palavras dele aparecem na busca do Instagram.')}
   ${copiavel('perfil-bio', 'Bio', 'Cada coisa no seu lugar.\nPasso a passo e achados para organizar a casa.\nDesafio 7 cantos: um canto por dia.\nGuias e produtos no link', '')}
-  ${copiavel('perfil-link', 'Link da bio', 'https://' + SITE, 'Quando a página do desafio estiver publicada no site, troque por ' + SITE + '/desafio.html')}
+  ${copiavel('perfil-link', 'Link da bio', 'https://' + SITE + '/desafio', 'Leva direto à página do Desafio 7 cantos, que já está no ar. Depois do dia 10/1, troque por ' + SITE + '.')}
   <ul class="lista">
     <li>Use conta profissional (Criador de conteúdo ou Empresa). É grátis e mostra quais posts trazem seguidores.</li>
     <li>Crie os destaques Desafio, Cozinha, Guarda-roupa e Banheiro e guarde neles os Stories de cada assunto.</li>
     <li>Durante o desafio, fixe no topo do perfil a chamada do desafio e o dia 1.</li>
   </ul>
+  ${capas.length ? `<div class="campo"><h4>Capas dos destaques</h4><div class="capas">${capas.map(d => `<figure><img src="${d.url}" alt="Capa do destaque ${d.nome}" width="1080" height="1920" loading="lazy"><figcaption>${d.nome}<button type="button" class="mini salvar" hidden data-url="${d.url}" data-nome="${d.url.slice(2)}">Salvar</button></figcaption></figure>`).join('')}</div><p class="dica">Salve as imagens. No Instagram, segure o dedo no destaque, toque em Editar destaque e depois em Editar capa.</p></div>` : ''}
 </section>
 
 <section>

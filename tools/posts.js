@@ -278,4 +278,8 @@ const CALENDARIO = [
   ["2027-01-25", "reel-erros-lavanderia"], ["2027-01-27", "reel-lavanderia"],
 ];
 
-module.exports = { PERFIL, SITE, AVISO, CARROSSEIS, REELS, CALENDARIO };
+// Capas dos destaques do perfil: id do arquivo, nome do destaque e ilustração de traço (ART em index.html).
+// Sem ilustração, a capa leva o 7 do Desafio 7 cantos.
+const DESTAQUES = [["desafio", "Desafio", null], ["cozinha", "Cozinha", "potes"], ["guarda-roupa", "Guarda-roupa", "cabides"], ["banheiro", "Banheiro", "prateleira"]];
+
+module.exports = { PERFIL, SITE, AVISO, CARROSSEIS, REELS, CALENDARIO, DESTAQUES };
