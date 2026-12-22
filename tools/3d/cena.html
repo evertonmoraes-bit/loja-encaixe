@@ -25,10 +25,10 @@ const CLEAR={clear:true};
 
 const MODELOS={
   geladeira(){ // organizador transparente com alça e frutas
+    const alca=at(rbox(.9,.22,.1,W,.08),0,.62,.86);alca.castShadow=false; // sem a sombra da alça atravessando a parede
     const g=grp(at(rbox(2.7,.08,1.7,W,.03,CLEAR),0,.04,0),
       at(rbox(2.7,1.0,.08,W,.03,CLEAR),0,.5,.81),at(rbox(2.7,1.0,.08,W,.03,CLEAR),0,.5,-.81),
-      at(rbox(.08,1.0,1.7,W,.03,CLEAR),1.31,.5,0),at(rbox(.08,1.0,1.7,W,.03,CLEAR),-1.31,.5,0),
-      at(rbox(.9,.22,.1,W,.08),0,.62,.86));
+      at(rbox(.08,1.0,1.7,W,.03,CLEAR),1.31,.5,0),at(rbox(.08,1.0,1.7,W,.03,CLEAR),-1.31,.5,0),alca);
     [[-.8,.5,.2,.42,0xF28C28],[0,.52,-.1,.46,0xF4C21B],[.8,.48,.25,.4,0x6BAF6B],[.45,.44,-.35,.36,0xD9534F],[-.4,.44,-.4,.36,0xF28C28]]
       .forEach(([x,y,z,r,c])=>g.add(at(sph(r,c,{roughness:.45}),x,y,z)));
     return g},
