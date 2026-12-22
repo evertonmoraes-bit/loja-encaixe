@@ -13,7 +13,7 @@ const M=(c,o={})=>{
   if(o.clear)return new THREE.MeshPhysicalMaterial({color:0xffffff,transmission:.96,thickness:.2,roughness:.05,ior:1.45,transparent:true,opacity:1,depthWrite:false});
   const base=c===Y||c===METAL?{metalness:1,roughness:.24}:c===INK?{roughness:.42,metalness:.05}:c===G||c===AZUL?{roughness:.95,metalness:0}:c===MAD?{roughness:.7,metalness:0}:{roughness:.5,metalness:.02};
   return new THREE.MeshStandardMaterial({color:c,...base,...o})};
-const sh=m=>{m.castShadow=true;m.receiveShadow=true;return m};
+const sh=m=>{const t=m.material;m.castShadow=!(t.transmission>0||(t.transparent&&t.opacity<.5));m.receiveShadow=true;return m}; // vidro e plástico transparente não fazem sombra dura
 const rbox=(w,h,d,c,r=.08,o)=>sh(new THREE.Mesh(new RoundedBoxGeometry(w,h,d,5,Math.min(r,w/2-.001,h/2-.001,d/2-.001)),M(c,o)));
 const cyl=(rt,rb,h,c,o)=>sh(new THREE.Mesh(new THREE.CylinderGeometry(rt,rb,h,56),M(c,o)));
 const sph=(r,c,o)=>sh(new THREE.Mesh(new THREE.SphereGeometry(r,40,28),M(c,o)));
@@ -139,6 +139,59 @@ const MODELOS={
       for(let i=0;i<n;i++)for(let k=0;k<3;k++)g.add(at(rbox(lw-.08,h*.24,d-.3,cores[(i+k)%cores.length],.07,T),-w/2+.15+lw*(i+.5),y0+.08+h*.13+k*h*.26,0));
       return g};
     return grp(cx(0,2.5,1.6,.86,[0x33445C,0xD9C7B0,0x8E9AA6]),cx(.98,2.5,1.6,.86,[0xE9E4DA,0x9BAE9A,0xC9A36B]),cx(1.96,2.5,1.6,.86,[0xB9C7D6,0xF1EFEA,0x7A6A5A]))},
+  cabides(){ // arara com cabides finos e camisetas
+    const g=grp(),P={roughness:.5};
+    for(const x of [-1.8,1.8]){g.add(at(cyl(.05,.05,3.1,INK,P),x,1.55,0));g.add(at(rot(cyl(.05,.05,1.3,INK,P),Math.PI/2,0,0),x,.05,0))}
+    g.add(at(rot(cyl(.05,.05,3.7,INK,P),0,0,Math.PI/2),0,3.1,0));
+    [0xF1EFEA,0x33445C,0xB5483F,0x9BAE9A,0xC9A36B,0x8E9AA6,0xE8B4B8].forEach((c,i)=>{const x=-1.29+i*.43;
+      g.add(at(rot(tor(.1,.024,METAL,Math.PI*1.35),0,Math.PI/2,-.3),x,2.98,0));
+      g.add(at(cyl(.024,.024,.14,METAL),x,2.82,0));
+      for(const s of [1,-1])g.add(at(rot(rbox(.06,.05,.62,INK,.02,{roughness:.9}),s*.36,0,0),x,2.66,s*.28));
+      g.add(at(rbox(.1,.26,.95,c,.05,{roughness:.95}),x,2.5,0));
+      g.add(at(rbox(.11,1.25,1.12,c,.05,{roughness:.95}),x,1.82,0))});
+    return g},
+  escorredor(){ // escorredor dobrável de silicone com pratos e copos
+    const SIL=0x8FA9B5,o={roughness:.7},g=grp(at(rbox(3.0,.12,1.9,SIL,.05,o),0,.06,0),
+      at(rbox(3.0,.5,.1,SIL,.05,o),0,.31,.9),at(rbox(3.0,.5,.1,SIL,.05,o),0,.31,-.9),
+      at(rbox(.1,.5,1.9,SIL,.05,o),1.45,.31,0),at(rbox(.1,.5,1.9,SIL,.05,o),-1.45,.31,0));
+    for(let i=0;i<5;i++){const x=-1.1+i*.36;g.add(at(rot(cyl(.72,.72,.05,W,{roughness:.25}),0,0,Math.PI/2-.16),x,.86,-.15));
+      g.add(at(rot(cyl(.5,.5,.052,0xE9EDF0,{roughness:.25}),0,0,Math.PI/2-.16),x+.004,.86,-.15))}
+    g.add(at(cyl(.3,.24,.62,0xE8B4B8,{roughness:.35}),.95,.43,.42),at(cyl(.3,.24,.62,0xA9C7A0,{roughness:.35}),.95,.43,-.38));
+    g.add(at(cyl(.22,.22,.5,INK,{roughness:.5}),-.2,.37,.6));
+    for(const [dx,dz,r] of [[-.06,.02,.1],[.07,-.04,-.12],[0,.08,.05]])g.add(at(rot(cyl(.025,.025,.9,METAL),r,0,r),-.2+dx,.75,.6+dz));
+    return g},
+  cesto(){ // cesto de roupa de tecido com alças e roupas
+    const TEC=0xCFC4B0,o={roughness:1},g=grp(at(cyl(1.08,.86,1.75,TEC,o),0,.875,0),at(rot(tor(1.08,.06,0x8C7B62,Math.PI*2,o),Math.PI/2,0,0),0,1.75,0),
+      at(cyl(.875,.875,.08,0x8C7B62,o),0,.04,0));
+    for(const s of [1,-1])g.add(at(rot(tor(.26,.05,0x8C7B62,Math.PI,o),0,Math.PI/2,0),s*1.1,1.5,0));
+    [[-.35,1.78,.2,.62,0x7FA7C9],[.4,1.8,-.1,.58,0xF1EFEA],[0,1.92,-.45,.5,0xE8B4B8],[.1,1.9,.5,.48,0xA9C7A0],[-.5,1.86,-.4,.46,0xE2C06A]]
+      .forEach(([x,y,z,r,c])=>{const m=sph(r,c,{roughness:1});m.scale.set(1.15,.5,1);g.add(at(m,x,y,z))});
+    return g},
+  temperos(){ // porta-temperos giratório com potes de vidro
+    const st={metalness:.7,roughness:.28},g=grp(at(cyl(1.3,1.3,.1,METAL,st),0,.05,0),at(cyl(.07,.07,1.9,METAL,st),0,1.0,0),
+      at(rot(tor(.2,.05,METAL,Math.PI*2,st),0,Math.PI/2,0),0,2.12,0));
+    [0xB5483F,0xC9A36B,0x6B8E4E,0xE2C06A,0x8B5E3C,0xD9534F,0x9BAE9A,0xF3E7CF].forEach((c,i)=>{const a=i/8*Math.PI*2,x=Math.cos(a)*.92,z=Math.sin(a)*.92;
+      g.add(at(cyl(.27,.27,.8,W,CLEAR),x,.5,z),at(cyl(.23,.23,.5,c,{roughness:.9}),x,.37,z),at(cyl(.28,.28,.16,INK,{roughness:.4}),x,.98,z))});
+    return g},
+  mop(){ // balde com centrífuga e mop giratório ao lado
+    const BAL=0x8FB0C2,ESC=0x6F93A6,o={roughness:.45},st={metalness:.6,roughness:.3};
+    const cabeca=sph(.6,0xF1EFEA,{roughness:1});cabeca.scale.set(1,.22,1);
+    return grp(at(rbox(2.5,1.1,1.5,BAL,.3,o),.5,.55,0),at(rbox(2.56,.14,1.56,ESC,.07,o),.5,1.1,0),
+      at(cyl(.56,.5,.5,METAL,st),1.05,1.2,0),at(cyl(.5,.5,.06,INK),1.05,1.46,0),
+      at(rbox(.9,.06,1.0,0x7FA0B2,.03,o),-.1,1.18,0),
+      at(cabeca,-1.75,.13,.5),at(cyl(.2,.2,.16,ESC,o),-1.75,.3,.5),
+      at(cyl(.045,.045,3.3,METAL,st),-1.75,2.0,.5),at(cyl(.07,.07,.55,ESC,o),-1.75,3.9,.5))},
+  torneira(){ // torneira gourmet com bica flexível colorida
+    const st={metalness:.8,roughness:.22},FLEX=0xE2572B,f={roughness:.6};
+    return grp(at(rbox(3.0,.14,1.6,0xE9E7E2,.05,{roughness:.6}),0,.07,0),at(cyl(.3,.34,.12,METAL,st),0,.2,0),at(cyl(.2,.22,.7,METAL,st),0,.6,0),
+      at(rot(cyl(.05,.05,.5,METAL,st),0,0,Math.PI/2-.35),.34,.78,0),at(sph(.08,METAL,st),.58,.86,0),
+      at(cyl(.085,.085,1.25,FLEX,f),0,1.55,0),at(rot(tor(.5,.085,FLEX,Math.PI,f),0,0,0),-.5,2.17,0),
+      at(cyl(.085,.085,.35,FLEX,f),-1.0,2.0,0),at(cyl(.13,.1,.3,METAL,st),-1.0,1.7,0))},
+  potes(){ // potes herméticos retangulares com tampa de trava
+    const pote=(x,z,w,h,d,c,f)=>grp(at(rbox(w,h,d,W,.08,CLEAR),x,h/2,z),at(rbox(w-.14,h*f,d-.14,c,.06,{roughness:.9}),x,h*f/2+.05,z),
+      at(rbox(w+.08,.14,d+.08,W,.06),x,h+.05,z),at(rbox(.1,.2,d*.5,0x8FA9B5,.04),x+w/2+.04,h-.02,z),at(rbox(.1,.2,d*.5,0x8FA9B5,.04),x-w/2-.04,h-.02,z));
+    return grp(pote(-1.05,-.2,.95,2.2,.95,0xE9D9A8,.8),pote(.05,-.2,.95,1.55,.95,0xF3EFE6,.72),pote(1.15,-.2,.95,1.0,.95,0x8B5E3C,.7),
+      pote(-.5,.95,.95,.7,.95,0xC9A36B,.65),pote(.62,.95,.95,.7,.95,0xB5483F,.6))},
   lixeira(){
     const st={metalness:.5,roughness:.3};
     const tampa=sph(.82,INK);tampa.scale.set(1,.32,1);
@@ -146,7 +199,7 @@ const MODELOS={
       at(rbox(.5,.08,.36,INK,.04),0,.1,.86),at(rbox(.1,.1,.3,INK,.03),0,.1,.72))},
 };
 
-const larg=1200,alt=900;
+const QS=new URLSearchParams(location.search);const larg=+QS.get('w')||1200,alt=+QS.get('h')||900;
 const renderer=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
 renderer.setSize(larg,alt);renderer.setPixelRatio(1);
 renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
@@ -165,9 +218,22 @@ window.render=function(nome){
   const box=new THREE.Box3().setFromObject(m),c=box.getCenter(new THREE.Vector3()),s=box.getSize(new THREE.Vector3());
   m.position.x-=c.x;m.position.z-=c.z;
   const cam=new THREE.PerspectiveCamera(26,larg/alt,.1,100);
-  const raio=Math.max(s.x*.56,s.y*.6,s.z*.56)+.3,dist=raio/Math.tan(13*Math.PI/180)*1.0;
+  const raio=Math.max(s.x*.56,s.y*.6,s.z*.56)+.3,dist=raio/Math.tan(13*Math.PI/180)*(+QS.get('z')||1);
   const dir=new THREE.Vector3(.62,.5,1).normalize();
   cam.position.copy(dir.multiplyScalar(dist)).add(new THREE.Vector3(0,s.y*.46,0));cam.lookAt(0,s.y*.46,0);
+  // Com ?fit=0.84 o objeto é centralizado e ocupa essa fração do quadro (usado nas imagens dos posts).
+  const alvo=+QS.get('fit');
+  if(alvo){const alvoCam=new THREE.Vector3(0,s.y*.46,0),v=new THREE.Vector3();
+    for(let k=0;k<8;k++){cam.updateMatrixWorld(true);m.updateMatrixWorld(true);
+      let x0=9,x1=-9,y0=9,y1=-9;
+      m.traverse(o=>{if(!o.isMesh)return;const pos=o.geometry.attributes.position;
+        for(let i=0;i<pos.count;i++){v.fromBufferAttribute(pos,i).applyMatrix4(o.matrixWorld).project(cam);x0=Math.min(x0,v.x);x1=Math.max(x1,v.x);y0=Math.min(y0,v.y);y1=Math.max(y1,v.y)}});
+      const d=cam.position.distanceTo(alvoCam),th=Math.tan(13*Math.PI/180),tw=th*larg/alt;
+      const dir3=new THREE.Vector3(),dx=new THREE.Vector3(),dy=new THREE.Vector3();cam.matrixWorld.extractBasis(dx,dy,dir3);
+      const desl=dx.multiplyScalar((x0+x1)/2*tw*d).add(dy.multiplyScalar((y0+y1)/2*th*d));
+      alvoCam.add(desl);cam.position.add(desl);
+      const f=Math.max(x1-x0,y1-y0)/2/alvo;
+      cam.position.sub(alvoCam).multiplyScalar(f).add(alvoCam);cam.lookAt(alvoCam)}}
   renderer.render(scene,cam);return true;
 };
 window.pronto=Object.keys(MODELOS);
