@@ -179,6 +179,7 @@ footer .fim{border-top:1px solid rgba(255,255,255,.16);margin-top:32px;padding-t
 .artigo .lista-prod{list-style:none;padding:0;display:grid;gap:10px}
 .artigo .lista-prod li{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px;font-size:16px}
 .artigo .lista-prod a{background:var(--ink);color:#fff;text-decoration:none;border-radius:999px;padding:8px 14px;font-weight:600;font-size:14px;white-space:nowrap}
+.artigo .lista-prod li>span{flex:1 1 300px;min-width:0} /* o texto ocupa a esquerda e o botão fica sempre à direita; no celular o botão desce */
 
 /* seguir no Instagram: faixa amarela com o cartão do perfil */
 .siga-in{background:var(--tag);border-radius:22px;padding:40px 44px;display:grid;grid-template-columns:1.15fr .85fr;gap:40px;align-items:center}
@@ -210,6 +211,7 @@ footer .fim{border-top:1px solid rgba(255,255,255,.16);margin-top:32px;padding-t
 /* desafio 7 cantos */
 .dias{display:grid;grid-template-columns:repeat(4,1fr);gap:18px;padding-bottom:36px}
 .dias .guia .tag{background:var(--ink);color:#fff}
+.dias .guia .tag.bonus{background:var(--tag);color:var(--tag-ink)}
 .dias .guia h3{font-size:21px}
 .desafio-pe{padding-bottom:72px}
 
