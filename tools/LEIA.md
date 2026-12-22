@@ -1,12 +1,26 @@
-# Ferramentas de conteúdo
+# Posts do Instagram
 
-`reels.js` gera vídeos verticais para Reels a partir das ilustrações de `index.html`.
+O conteúdo dos posts de @loja.encaixe (textos, ordem e datas) fica em `posts.js`. Três geradores leem esse arquivo:
+
+- `carrossel.js` gera as imagens dos carrosséis (1080x1350), um carrossel por guia.
+- `reels.js` gera os vídeos verticais para Reels (1080x1920, 14 s, sem som). Todo vídeo termina pedindo para seguir o perfil.
+- `kit.js` monta a página do kit: calendário, arquivos para salvar e legendas para copiar. Também grava `legendas.txt`.
+
+Os posts usam as ilustrações 3D em alta resolução. Com o servidor de `tools/3d` ligado (veja "Ilustrações 3D"):
 
 ```
-node tools/reels.js config.json pasta-de-saida
+cd tools/3d
+node render.js "" 1600 1200 0.84 ../../posts/_img
+node render.js colmeia,escorredor,geladeira,potes,prateleira,cabides,cesto,gelo 1840 1220 0.86 ../../posts/_img capa-
+cd ../..
+node tools/carrossel.js posts/_img posts
+node tools/reels.js posts/_img posts
+node tools/kit.js posts posts/kit
 ```
 
-Precisa de Node com Playwright e de `ffmpeg`. O formato do `config.json` está descrito no topo do arquivo.
+Precisa de Node com Playwright, `ffmpeg` e ImageMagick. A pasta `posts/` não entra no repositório. Os geradores param com erro se um texto não couber no slide ou sair da área segura do Reel.
+
+Para um post novo, acrescente o item em `CARROSSEIS` ou `REELS` e a data em `CALENDARIO`, tudo em `posts.js`. Cada legenda leva no máximo 5 hashtags e o aviso de link de afiliado.
 
 # Fotos dos produtos
 
@@ -32,5 +46,7 @@ cd tools/3d && npm i three@0.160.0
 python3 -m http.server 8766 --bind 127.0.0.1 &
 mkdir -p out && node render.js      # gera out/<id>.jpg para cada modelo de MODELOS
 ```
+
+`node render.js <ids> <largura> <altura> <fit> <pasta> <prefixo>` muda o tamanho e o destino. Com `fit` (por exemplo `0.84`), o objeto é centralizado, ocupa essa fração do quadro e sai em PNG; é o que os posts usam.
 
 Para um produto novo, acrescente uma função em `MODELOS` com o id do produto, renderize, copie para `fotos/3d-<id>.jpg` e registre em `fotos.json` com `"nota": "Ilustração 3D"`.
