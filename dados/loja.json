@@ -543,6 +543,35 @@
    "ml_nota": ""
   },
   {
+   "id": "mouse-sem-fio-ergonomico",
+   "nome": "Mouse sem fio com botões laterais",
+   "dep": "tecnologia",
+   "busca": "mouse sem fio ergonômico botões laterais",
+   "ml": "",
+   "resumo": "Avança e volta de página com o polegar.",
+   "texto": "O corpo maior apoia melhor a mão, e os botões laterais poupam idas ao menu. O botão abre a busca na Amazon, com vários modelos para comparar.",
+   "bom": [
+    "Botões laterais para avançar e voltar",
+    "Corpo mais alto, com apoio para o polegar",
+    "Sem fio na mesa"
+   ],
+   "confira": [
+    "Se é para destro ou canhoto",
+    "Conexão: receptor USB, Bluetooth ou os dois",
+    "Pilha ou bateria recarregável",
+    "Se os botões laterais funcionam no seu sistema"
+   ],
+   "combina": [
+    "suporte-notebook-aluminio",
+    "mouse-logitech-m170",
+    "suporte-monitor-elg-f80n"
+   ],
+   "alt": "Mouse preto sem fio com dois botões laterais, sobre uma mesa cinza",
+   "palavras": "mouse wireless bluetooth usb ergonomico computador notebook",
+   "vitrines": [],
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
    "id": "camera-tapo-c210",
    "nome": "Câmera Wi-Fi Tapo C210",
    "dep": "tecnologia",
@@ -797,6 +826,35 @@
    "ml_nota": ""
   },
   {
+   "id": "ssd-nvme-com-dissipador",
+   "nome": "SSD NVMe com dissipador",
+   "dep": "tecnologia",
+   "busca": "SSD NVMe M.2 com dissipador de calor",
+   "ml": "",
+   "resumo": "Armazenamento rápido, com uma peça que ajuda a espalhar o calor.",
+   "texto": "O dissipador é a peça de metal sobre a placa. Faz mais sentido em PC de mesa e console, onde há espaço para a altura extra.",
+   "bom": [
+    "Encaixa direto na placa-mãe, sem cabos",
+    "O dissipador ajuda a controlar a temperatura",
+    "Bem mais rápido que um HD comum"
+   ],
+   "confira": [
+    "Encaixe M.2 para NVMe no computador ou console",
+    "Altura com o dissipador: em notebook, quase sempre não cabe",
+    "Comprimento: 2280 é o mais comum",
+    "Capacidade e garantia do anúncio"
+   ],
+   "combina": [
+    "ssd-kingston-nv3-1tb",
+    "headset-jbl-quantum-100",
+    "mouse-sem-fio-ergonomico"
+   ],
+   "alt": "Placa de SSD preta com dissipador de metal e contatos dourados, sobre uma mesa cinza",
+   "palavras": "ssd m2 nvme heatsink armazenamento pc console hd",
+   "vitrines": [],
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
    "id": "suporte-monitor-elg-f80n",
    "nome": "Suporte articulado para monitor ELG F80N",
    "dep": "tecnologia",
@@ -865,12 +923,13 @@
     "n": 13,
     "data": "2026-12-22"
    },
-   "alt": "Notebook prateado apoiado em um suporte de alumínio, ao lado de uma caneca e de uma planta",
+   "alt": "Notebook cinza fechado sobre um suporte dobrável de alumínio, em fundo cinza",
    "palavras": "suporte notebook macbook aluminio ajustavel dobravel ergonomico",
    "ml_igual": "nao",
    "ml_pagina": "",
    "ml_prova": "",
-   "ml_nota": "A Amazon informa marca WR Acessórios & Cia, fabricante Coytech, peça 817115, com 6 níveis de altura. No ML só apareceram outros modelos; o único da mesma marca (CL-03-C) tem altura fixa."
+   "ml_nota": "A Amazon informa marca WR Acessórios & Cia, fabricante Coytech, peça 817115, com 6 níveis de altura. No ML só apareceram outros modelos; o único da mesma marca (CL-03-C) tem altura fixa.",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "galaxy-a17",
