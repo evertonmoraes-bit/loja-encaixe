@@ -9,7 +9,8 @@ modulos, ids, tam, amostras, pasta = arg[0], arg[1], int(arg[2]), int(arg[3]), o
 limiar = float(arg[5]) if len(arg) > 5 else .05
 for m in modulos.split(','): importlib.import_module(m)
 os.makedirs(pasta, exist_ok=True); falhou = False
-for n in (list(estudio.CENAS) if ids == 'todos' else ids.split(',')):
+todos = [n for n, f in estudio.CENAS.items() if getattr(f, 'modulo', f.__module__) in modulos.split(',')]   # um módulo pode importar outro
+for n in (todos if ids == 'todos' else ids.split(',')):
     try: estudio.CENAS[n](os.path.join(pasta, n+'.png'), tam, amostras, limiar, *([True] if larga else []))
     except Exception: falhou = True; print('ERRO', n); traceback.print_exc(limit=3)
 sys.exit(falhou)

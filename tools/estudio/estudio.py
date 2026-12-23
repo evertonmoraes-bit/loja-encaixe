@@ -268,5 +268,5 @@ def cena(piso='madeira', parede=PAREDE, **cam):
             limpa(); f(); o = {k: v for k, v in cam.items() if k != 'larga'}
             if larga: o.update(cam.get('larga', {}))
             fundo(parede, {'madeira': bancada, 'pedra': pedra}[piso]() if piso else None); luz(contra=bool(piso)); camera(larg=int(tam*1.6) if larga else tam, alt=int(tam*.9) if larga else tam, **o); rende(arq, am, limiar=limiar)
-        CENAS[f.__name__] = roda; return f
+        roda.modulo = f.__module__; CENAS[f.__name__] = roda; return f
     return deco
