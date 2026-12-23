@@ -6,9 +6,8 @@ const { PERFIL, SITE, AVISO, CARROSSEIS, REELS, CALENDARIO, DESTAQUES } = requir
 const POSTS = path.resolve(process.argv[2] || 'posts'), SAIDA = path.resolve(process.argv[3] || 'posts/kit');
 fs.rmSync(SAIDA, { recursive: true, force: true }); fs.mkdirSync(path.join(SAIDA, 'm'), { recursive: true });
 
-// nomes e descrições dos produtos vêm da vitrine (index.html)
-const idx = fs.readFileSync(path.resolve(__dirname, '..', 'index.html'), 'utf8');
-const PRODUTOS = new Function('return [' + idx.match(/const PRODUTOS = \[([\s\S]*?)\n\];/)[1] + ']')();
+// nomes e descrições dos produtos vêm da vitrine (tools/site/dados.js)
+const PRODUTOS = require('./site/dados.js').PRODUTOS.map(p => ({ id: p.id, nome: p.nome, desc: p.resumo }));
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const min = t => t[0].toLowerCase() + t.slice(1);
 const limpo = c => c.titulo.join(' ').replace(/\*/g, '');
