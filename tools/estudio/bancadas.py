@@ -135,7 +135,7 @@ def f_tipos():
     [maca(p,.42) if c else laranja(p,.44) for p,c in (((-.45,-.35,0),1),((.45,-.45,0),0),((.0,.45,0),0),((.05,-.1,.68),1))]
     frasco(.36,1.9,'#C22A25',(1.95,.35,0),'MOLHO',0,'rosca',tcor='#F8FAFC'); frasco(.36,1.7,'#E9B92F',(2.85,.2,0),'MOSTARDA',-.1,'rosca',tcor='#F8FAFC'); frasco(.34,1.45,'#5C8A3C',(2.4,-.7,0),'PESTO',0,'rosca',tcor='#F8FAFC')
 def f_lugares():
-    movel(6.4,2.5,(0,2.05)); T = '#1B2B4D'; pote_vidro(-1.95,-.1,1.75,1.3,.8,0,arroz,T,2.19); pote_vidro(-1.95,-.1,1.65,1.2,.7,.05,cenoura,T,3.16); iogurte((-.2,-.35,2.19),0); iogurte((.85,-.3,2.19),0,'#F3DAD0',rcor='#FFFFFF'); frasco(.42,1.75,'#FBFCFD',(2.15,.1,2.19),'LEITE',0,'rosca',tcor='#1E63B0',rcor='#1E63B0',txt='#FFFFFF')
+    movel(6.4,2.5,(0,2.05)); T = '#1B2B4D'; pote_vidro(-1.95,-.1,1.75,1.3,.8,0,arroz,T,2.19); pote_vidro(-1.95,-.1,1.65,1.2,.7,.05,cenoura,T,3.16); iogurte((-.3,-.35,2.19),0); iogurte((.96,-.3,2.19),0,'#F3DAD0',rcor='#FFFFFF'); frasco(.42,1.75,'#FBFCFD',(2.15,.1,2.19),'LEITE',0,'rosca',tcor='#1E63B0',rcor='#1E63B0',txt='#FFFFFF')
     with grupo((0,0,.14)):
         cestinha(2.7,2.1,1.25,-1.5,-.1,lambda: [tomate((x,y,z),.33) for x,y,z in ((-.85,-.6,.06),(0,-.6,.06),(.85,-.6,.06),(-.45,.2,.06),(.45,.2,.06),(-.4,-.35,.62),(.4,-.3,.62))]); cestinha(2.7,2.1,1.25,1.5,-.1,lambda: ([limao((x,y,z),.36,'#8DB83A',(PI/2,0,x*2)) for x,y,z in ((-.8,-.55,.06),(.1,-.6,.06),(.9,-.5,.06),(-.4,.2,.06),(.5,.25,.06),(-.3,-.3,.62),(.5,-.25,.62))]))
 def f_organizador():
