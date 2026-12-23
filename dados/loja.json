@@ -3115,8 +3115,9 @@
     "escorredor"
    ],
    "vitrines": [],
-   "alt": "Porta-temperos giratório de metal com oito frascos de vidro identificados",
-   "palavras": "condimento especiaria pimenta"
+   "alt": "Porta-temperos giratório de inox com frascos de páprica, cominho e cúrcuma",
+   "palavras": "condimento especiaria pimenta",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "geladeira",
@@ -3144,8 +3145,9 @@
     "etiquetas"
    ],
    "vitrines": [],
-   "alt": "Duas caixas transparentes na prateleira da geladeira, uma com frutas e outra com latas",
-   "palavras": "refrigerador fruta lata"
+   "alt": "Duas caixas transparentes com alça, uma com frutas e outra com latas e garrafas",
+   "palavras": "refrigerador fruta lata",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "escorredor",
@@ -3173,8 +3175,9 @@
     "talheres"
    ],
    "vitrines": [],
-   "alt": "Escorredor dobrável com pratos brancos, copos e talheres",
-   "palavras": "louca prato pia"
+   "alt": "Escorredor dobrável branco e cinza com pratos, copos e talheres",
+   "palavras": "louca prato pia",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "garrafa",
@@ -3202,8 +3205,9 @@
     "sanduicheira"
    ],
    "vitrines": [],
-   "alt": "Garrafa térmica azul ao lado de um copo de inox com café",
-   "palavras": "cafe cha agua"
+   "alt": "Garrafa térmica azul com alça, ao lado de um copinho e de grãos de café",
+   "palavras": "cafe cha agua",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "panelas",
@@ -3231,8 +3235,9 @@
     "airfryer"
    ],
    "vitrines": [],
-   "alt": "Jogo de panelas azuis com cabos de madeira e tampas de vidro",
-   "palavras": "frigideira cacarola fogao"
+   "alt": "Duas panelas azuis com cabo de madeira e tampa de vidro",
+   "palavras": "frigideira cacarola fogao",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas. O número de peças muda de um jogo para outro"
   },
   {
    "id": "torneira",
@@ -3260,8 +3265,9 @@
     "lixeira"
    ],
    "vitrines": [],
-   "alt": "Torneira gourmet com bica flexível preta e água caindo na cuba",
-   "palavras": "pia cozinha agua"
+   "alt": "Torneira gourmet cromada com ducha que puxa e água caindo na cuba de inox",
+   "palavras": "pia cozinha agua",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas. Este modelo tem a ducha que puxa; nos de bica flexível, a mangueira fica aparente"
   },
   {
    "id": "airfryer",
@@ -3745,8 +3751,9 @@
    "vitrines": [
     "achadinhos"
    ],
-   "alt": "Gaveta aberta com colmeia e peças enroladas em cada divisória",
-   "palavras": "meia cueca calcinha lingerie gaveta"
+   "alt": "Gaveta azul aberta com colmeia de tecido e meias e gravatas enroladas em cada divisória",
+   "palavras": "meia cueca calcinha lingerie gaveta",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "vacuo",
@@ -3776,8 +3783,9 @@
    "vitrines": [
     "achadinhos"
    ],
-   "alt": "Saco a vácuo com edredons dobrados, válvula azul e bomba manual",
-   "palavras": "edredom cobertor casaco inverno"
+   "alt": "Saco a vácuo transparente com mantas dobradas, válvula azul e bomba manual ao lado",
+   "palavras": "edredom cobertor casaco inverno",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "caixa",
@@ -3805,8 +3813,9 @@
     "cabides"
    ],
    "vitrines": [],
-   "alt": "Caixas de tecido com visor transparente e roupas dobradas",
-   "palavras": "maleiro roupa armario"
+   "alt": "Seis caixas de tecido bege com visor, empilhadas e cheias de roupas dobradas",
+   "palavras": "maleiro roupa armario",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "sapateira",
@@ -3834,8 +3843,9 @@
     "caixa"
    ],
    "vitrines": [],
-   "alt": "Sapateira de quatro andares com pares de tênis e sapatilhas",
-   "palavras": "sapato tenis calcado"
+   "alt": "Sapateira preta de metal com cinco andares e pares de tênis, com um vaso em cima",
+   "palavras": "sapato tenis calcado",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "divisorias",
@@ -4097,8 +4107,9 @@
     "ganchos"
    ],
    "vitrines": [],
-   "alt": "Mop giratório ao lado do balde branco",
-   "palavras": "esfregao rodo vassoura balde chao limpeza"
+   "alt": "Mop giratório azul e branco ao lado do balde com cesto de inox para torcer",
+   "palavras": "esfregao rodo vassoura balde chao limpeza",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "balde-com-bico",
