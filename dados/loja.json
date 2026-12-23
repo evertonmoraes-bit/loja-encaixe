@@ -3022,8 +3022,9 @@
     "empilhaveis"
    ],
    "vitrines": [],
-   "alt": "Cinco potes transparentes com tampa branca, cheios de massa, arroz, feijão, café e aveia, sobre bancada de madeira",
-   "palavras": "vasilha mantimento arroz feijao massa tampa"
+   "alt": "Cinco potes de vidro com tampa azul de travas, com frutas, macarrão, legumes e castanhas",
+   "palavras": "vasilha mantimento arroz feijao massa tampa",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "temperos",
@@ -3436,8 +3437,9 @@
    "vitrines": [
     "tendencias"
    ],
-   "alt": "Três copos térmicos com tampa, canudo e alça, com limões e gelo",
-   "palavras": "caneca garrafa canudo"
+   "alt": "Copo térmico verde com tampa, canudo e alça, em fundo cinza",
+   "palavras": "caneca garrafa canudo",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "gelo",
@@ -3527,8 +3529,69 @@
     "sapateira"
    ],
    "vitrines": [],
-   "alt": "Arara com camisas em cabides de veludo",
-   "palavras": "arara roupa camisa"
+   "alt": "Cabide preto de veludo com barra para calça",
+   "palavras": "arara roupa camisa",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "cabides-de-madeira",
+   "nome": "Cabides de madeira",
+   "comodo": "guarda-roupa",
+   "busca": "kit cabides de madeira",
+   "ml": "",
+   "guia": "guarda-roupa",
+   "resumo": "Firme para blazer, camisa e casaco.",
+   "texto": "O ombro mais largo ajuda a manter a forma da roupa. Bom para as peças pesadas; para as leves, o de veludo ocupa menos espaço.",
+   "bom": [
+    "Firme para peças mais pesadas",
+    "Ajuda a manter o formato do ombro",
+    "Deixa a arara com a mesma cara"
+   ],
+   "confira": [
+    "Quantidade no conjunto",
+    "Largura e espessura do ombro",
+    "Se vem com barra para calça",
+    "Se o gancho gira"
+   ],
+   "combina": [
+    "cabides",
+    "vacuo",
+    "sapateira"
+   ],
+   "alt": "Cabide de madeira clara com gancho de metal",
+   "palavras": "cabide arara roupa blazer camisa casaco",
+   "vitrines": [],
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "cabides-de-acrilico",
+   "nome": "Cabides de acrílico",
+   "comodo": "guarda-roupa",
+   "busca": "kit cabides de acrílico transparente",
+   "ml": "",
+   "guia": "guarda-roupa",
+   "resumo": "Transparente, deixa só a roupa aparecer.",
+   "texto": "O visual limpo combina com closet aberto e arara à vista. Como o acrílico é liso, prefira o de veludo para alças finas e seda.",
+   "bom": [
+    "Visual leve para closet aberto",
+    "Combina com qualquer cor de armário",
+    "Fácil de limpar com pano úmido"
+   ],
+   "confira": [
+    "Se o anúncio diz acrílico ou plástico",
+    "Quantidade no conjunto",
+    "Peso que aguenta",
+    "Entalhe para alças"
+   ],
+   "combina": [
+    "cabides",
+    "cabides-de-madeira",
+    "caixa"
+   ],
+   "alt": "Cabide transparente de acrílico com gancho de metal",
+   "palavras": "cabide transparente closet arara roupa",
+   "vitrines": [],
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "colmeia",
@@ -3912,6 +3975,36 @@
    "vitrines": [],
    "alt": "Mop giratório ao lado do balde branco",
    "palavras": "esfregao rodo vassoura balde chao limpeza"
+  },
+  {
+   "id": "balde-com-bico",
+   "nome": "Balde com bico e alça",
+   "comodo": "banheiro-e-lavanderia",
+   "busca": "balde plástico com bico e alça",
+   "ml": "",
+   "guia": "lavanderia",
+   "resumo": "Despeja a água no lugar certo, sem molhar o chão.",
+   "texto": "O bico direciona a água na hora de esvaziar. Serve para limpar a casa, deixar roupa de molho e lavar o quintal.",
+   "bom": [
+    "O bico ajuda a despejar sem respingar",
+    "A alça facilita carregar cheio",
+    "Serve para limpeza, roupa de molho e quintal"
+   ],
+   "confira": [
+    "Capacidade em litros",
+    "Se a alça tem pegada confortável",
+    "Marcação de litros, se você dilui produtos",
+    "Altura, para caber embaixo da torneira do tanque"
+   ],
+   "combina": [
+    "mop",
+    "cesto",
+    "ganchos"
+   ],
+   "alt": "Balde amarelo com bico e alça preta, em fundo cinza",
+   "palavras": "balde limpeza faxina quintal molho lavanderia",
+   "vitrines": [],
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "prateleira",
