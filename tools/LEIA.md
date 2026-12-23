@@ -48,42 +48,27 @@ Os textos ficam no começo de `pecas.js`; as imagens são as mesmas da loja. As 
 
 O conteúdo dos posts de @loja.encaixe (textos, ordem e datas) fica em `posts.js`. Estes geradores leem esse arquivo:
 
-- `carrossel.js` gera as imagens dos carrosséis (1080x1350), um carrossel por guia.
-- `reels.js` gera os vídeos verticais para Reels (1080x1920, 14 s, sem som). Todo vídeo termina pedindo para seguir o perfil.
+- `estudio/bancadas.py` cria os cenários no Blender: uma bancada contínua por guia, com uma parada para cada slide.
+- `estudio/perfil.py` cria a foto de perfil, que também aparece no fim dos carrosséis e dos Reels.
+- `carrossel.js` gera as imagens dos carrosséis (1080x1350), um carrossel por guia. Cada slide é o pedaço seguinte da bancada, então a cena continua quando a pessoa arrasta.
+- `reels.js` gera os vídeos verticais para Reels (1080x1920, 14 s, sem som) e a capa de cada um. A câmera desliza pela mesma bancada, e todo vídeo termina pedindo para seguir o perfil.
 - `destaques.js` gera as capas dos destaques do perfil.
 - `kit.js` monta a página do kit: calendário, arquivos para salvar e legendas para copiar. Também grava `legendas.txt`.
-
-Os posts usam as ilustrações 3D em alta resolução. Com o servidor de `tools/3d` ligado (veja "Ilustrações 3D dos posts"):
+- `marca.js` tem as fontes, o logotipo e os ícones que os geradores dividem.
 
 ```
-cd tools/3d
-node render.js "" 1600 1200 0.84 ../../posts/_img
-node render.js colmeia,escorredor,geladeira,potes,cabides,cesto,gelo 1840 1220 0.86 ../../posts/_img capa-
-node render.js vacuo,portasapatos,prateleira,dispenser 1600 1200 0.88 ../../posts/_img "" "quadrado&suave=48"
-cp ../../posts/_img/prateleira.png ../../posts/_img/capa-prateleira.png
+cd tools/estudio
+<python-com-bpy> perfil.py ../../posts/foto-de-perfil.png 1080 64
+<python-com-bpy> bancadas.py todas 1080 32 ../../posts/bancadas .04   # todas as bancadas (mais de uma hora); pula as que já existem
+<python-com-bpy> bancadas.py pia 270 8 teste.png .1 2-4               # teste rápido, só das paradas 2 a 4
 cd ../..
-node tools/carrossel.js posts/_img posts
-node tools/reels.js posts/_img posts
+node tools/carrossel.js posts/bancadas posts                          # no fim, aceita uma lista: dia2-pia,verao
+node tools/reels.js posts/bancadas posts                              # idem: reel-pia,reel-verao (cerca de um minuto por vídeo)
+node tools/reels.js posts/bancadas posts reel-pia 0,4.4,13.8          # só estes instantes, em posts/quadros, para conferir
 node tools/destaques.js posts
 node tools/kit.js posts posts/kit
 ```
 
-Precisa de Node com Playwright, `ffmpeg` e ImageMagick. A pasta `posts/` não entra no repositório. Os geradores param com erro se um texto não couber no slide ou sair da área segura do Reel.
+Precisa de Node com Playwright, `ffmpeg` e ImageMagick, além do Blender como módulo do Python (veja "Imagens"). A pasta `posts/` não entra no repositório. Os geradores param com erro se um texto encostar na cena, não couber no slide ou sair da área segura do Reel.
 
-Para um post novo, acrescente o item em `CARROSSEIS` ou `REELS` e a data em `CALENDARIO`, tudo em `posts.js`. Cada legenda leva no máximo 5 hashtags e o aviso de link de afiliado.
-
-# Ilustrações 3D dos posts
-
-Os posts do Instagram usam ilustrações geradas por `tools/3d/cena.html` (modelos em Three.js) e `tools/3d/render.js`. O site usa as cenas de `tools/estudio/`.
-
-```
-cd tools/3d && npm i three@0.160.0
-python3 -m http.server 8766 --bind 127.0.0.1 &
-mkdir -p out && node render.js      # gera out/<id>.jpg para cada modelo de MODELOS
-```
-
-`node render.js <ids> <largura> <altura> <fit> <pasta> <prefixo>` muda o tamanho e o destino. Com `fit` (por exemplo `0.84`), o objeto é centralizado, ocupa essa fração do quadro e sai em PNG; é o que os posts usam.
-
-As cenas de sacos a vácuo, sapateira de porta, prateleira adesiva e dispenser usam luz suave (`suave=48`, cerca de um minuto por imagem).
-
-Para um produto novo nos posts, acrescente uma função em `MODELOS` com o id do produto e renderize.
+Para um post novo, acrescente o item em `CARROSSEIS` ou `REELS` e a data em `CALENDARIO`, tudo em `posts.js`, e o cenário em `BANCADAS`, em `estudio/bancadas.py`. As imagens não levam preço nem nome ou marca de loja e fabricante. Cada legenda leva no máximo 5 hashtags e o aviso de afiliado (`AVISO`), que traz a frase exigida pelo programa da Amazon e não deve ser reescrito.

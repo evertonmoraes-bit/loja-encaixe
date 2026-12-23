@@ -1,18 +1,19 @@
 // Conteúdo dos posts do Instagram (@loja.encaixe): carrosséis e Reels.
-// Os geradores tools/carrossel.js e tools/reels.js leem este arquivo.
-// Em títulos, *asteriscos* marcam o trecho com destaque amarelo.
-// "img" e "ajuda[].id" são ids das ilustrações 3D (MODELOS em tools/3d/cena.html).
+// Os geradores tools/carrossel.js, tools/reels.js e tools/kit.js leem este arquivo.
+// O cenário de cada carrossel é a bancada com o nome do guia (tools/estudio/bancadas.py): a parada 0 é a capa e a parada N é o passo N.
+// "ajuda[].id" são ids de produtos da loja: a foto vem de img/produtos/<id>-640.webp.
 
 const PERFIL = "@loja.encaixe";
 const SITE = "lojaencaixe.com.br";
-const AVISO = "Os links da bio são de afiliado: a Encaixe ganha comissão da Amazon nas compras qualificadas, sem custo extra para você.";
+// A primeira frase identifica a publicidade; a segunda é a declaração do programa de associados, que deve ser usada palavra por palavra.
+const AVISO = "Publicidade: os links da bio são de afiliado. Como participante do Programa de Associados da Amazon, sou remunerado pelas compras qualificadas efetuadas.";
 
 // Desafio 7 cantos: um carrossel por dia, do canto mais rápido ao mais demorado.
 const CARROSSEIS = [
   {
-    arq: "dia1-gaveta", dia: 1, canto: "Gaveta de meias", guia: "gaveta", img: "colmeia",
+    arq: "dia1-gaveta", dia: 1, canto: "Gaveta de meias", guia: "gaveta",
     chamada: "Como organizar a gaveta de meias em 6 passos.",
-    titulo: ["Gaveta de meias", "*sem bagunça*"],
+    titulo: ["Gaveta de meias", "sem bagunça"],
     sub: "6 passos para cada peça ter lugar fixo.",
     passos: [
       ["Esvazie a gaveta inteira", "Coloque tudo em cima da cama. Arrumar com as peças dentro não funciona."],
@@ -37,9 +38,9 @@ const CARROSSEIS = [
     tags: "#organização #casaorganizada #organizaçãodacasa #gavetaorganizada #dicasdeorganização",
   },
   {
-    arq: "dia2-pia", dia: 2, canto: "Pia da cozinha", guia: "pia", img: "escorredor",
+    arq: "dia2-pia", dia: 2, canto: "Pia da cozinha", guia: "pia",
     chamada: "Como manter a pia da cozinha livre em 6 passos.",
-    titulo: ["Pia da cozinha", "*sempre livre*"],
+    titulo: ["Pia da cozinha", "sempre livre"],
     sub: "6 passos para nada morar na bancada.",
     passos: [
       ["Tire tudo da bancada", "Volte só com o que é usado todo dia."],
@@ -64,9 +65,9 @@ const CARROSSEIS = [
     tags: "#organização #casaorganizada #cozinhaorganizada #organizaçãodacasa #dicasdecasa",
   },
   {
-    arq: "dia3-geladeira", dia: 3, canto: "Geladeira", guia: "geladeira", img: "geladeira",
+    arq: "dia3-geladeira", dia: 3, canto: "Geladeira", guia: "geladeira",
     chamada: "Como organizar a geladeira e desperdiçar menos, em 6 passos.",
-    titulo: ["Geladeira", "*sem desperdício*"],
+    titulo: ["Geladeira", "sem desperdício"],
     sub: "6 passos para enxergar tudo ao abrir a porta.",
     passos: [
       ["Tire tudo e limpe", "Aproveite para conferir as validades e descartar o que venceu."],
@@ -91,9 +92,9 @@ const CARROSSEIS = [
     tags: "#organização #casaorganizada #geladeiraorganizada #cozinhaorganizada #dicasdecasa",
   },
   {
-    arq: "dia4-despensa", dia: 4, canto: "Despensa", guia: "despensa", img: "potes",
+    arq: "dia4-despensa", dia: 4, canto: "Despensa", guia: "despensa",
     chamada: "Como organizar a despensa com potes em 6 passos.",
-    titulo: ["Despensa", "*em ordem*"],
+    titulo: ["Despensa", "em ordem"],
     sub: "6 passos para achar tudo, usando potes.",
     passos: [
       ["Esvazie o armário", "Junte tudo na bancada e confira as validades."],
@@ -118,9 +119,9 @@ const CARROSSEIS = [
     tags: "#organização #casaorganizada #despensaorganizada #cozinhaorganizada #potesherméticos",
   },
   {
-    arq: "dia5-banheiro", dia: 5, canto: "Banheiro", guia: "banheiro", img: "prateleira",
+    arq: "dia5-banheiro", dia: 5, canto: "Banheiro", guia: "banheiro",
     chamada: "Como organizar um banheiro pequeno em 6 passos, sem furar o azulejo.",
-    titulo: ["Banheiro pequeno,", "*tudo no lugar*"],
+    titulo: ["Banheiro pequeno,", "tudo no lugar"],
     sub: "6 passos usando a parede, sem furar o azulejo.",
     passos: [
       ["Tire tudo da pia e do box", "Descarte os frascos vencidos e os quase vazios que ninguém usa."],
@@ -145,9 +146,9 @@ const CARROSSEIS = [
     tags: "#organização #casaorganizada #banheiropequeno #banheiroorganizado #dicasdecasa",
   },
   {
-    arq: "dia6-guarda-roupa", dia: 6, canto: "Guarda-roupa", guia: "guarda-roupa", img: "cabides",
+    arq: "dia6-guarda-roupa", dia: 6, canto: "Guarda-roupa", guia: "guarda-roupa",
     chamada: "Como ganhar espaço no guarda-roupa em 6 passos, sem trocar de móvel.",
-    titulo: ["Mais espaço no", "*guarda-roupa*"],
+    titulo: ["Mais espaço no", "guarda-roupa"],
     sub: "6 passos, sem trocar de móvel.",
     passos: [
       ["Separe o que você não usa", "O que não foi vestido no último ano pode ser doado ou vendido."],
@@ -172,9 +173,9 @@ const CARROSSEIS = [
     tags: "#organização #casaorganizada #guardaroupaorganizado #closetorganizado #dicasdeorganização",
   },
   {
-    arq: "dia7-lavanderia", dia: 7, canto: "Lavanderia", guia: "lavanderia", img: "cesto",
+    arq: "dia7-lavanderia", dia: 7, canto: "Lavanderia", guia: "lavanderia",
     chamada: "Como organizar a lavanderia e a área de serviço em 3 zonas.",
-    titulo: ["Lavanderia", "em *3 zonas*"],
+    titulo: ["Lavanderia", "em 3 zonas"],
     sub: "Roupa, limpeza e depósito, em 6 passos.",
     passos: [
       ["Esvazie e descarte", "Produto vencido, pano velho e embalagem vazia saem primeiro."],
@@ -199,9 +200,9 @@ const CARROSSEIS = [
     tags: "#organização #casaorganizada #lavanderiaorganizada #áreadeserviço #dicasdecasa",
   },
   {
-    arq: "verao", dia: 0, canto: "Verão", guia: "verao", img: "gelo", rotulo: "Verão",
+    arq: "verao", dia: 0, canto: "Verão", guia: "verao", rotulo: "Verão",
     chamada: "Casa pronta para o verão: 5 ideias simples para os dias quentes.",
-    titulo: ["Casa pronta", "para o *verão*"],
+    titulo: ["Casa pronta", "para o verão"],
     sub: "5 ideias simples para os dias quentes.",
     passos: [
       ["Deixe o gelo sempre pronto", "Formas com tampa empilham no freezer e o gelo não pega cheiro."],
@@ -227,41 +228,42 @@ const CARROSSEIS = [
 ];
 
 // Reels de 14 s. tipo "achados": três tipos de produto. tipo "erros": três erros comuns de um guia.
-// tipo "desafio": chamada do Desafio 7 cantos. "bg" é "claro", "amarelo" ou "escuro".
-// Em "t2", a barra | quebra a linha de destaque em duas.
+// tipo "desafio": chamada do Desafio 7 cantos, que passa pela capa dos sete dias.
+// "cena" é a bancada e "paradas" diz onde a câmera para: na abertura e em cada um dos três itens.
+// "vapor" desenha a fumaça da panela: parada, posição x e altura y.
 const REELS = [
-  { arq: "reel-verao", tipo: "achados", bg: "amarelo", tag: "Verão", t1: "3 achados", t2: "para o verão", itens: ["gelo", "copo", "bolsa"], guia: "verao",
+  { arq: "reel-verao", tipo: "achados", cena: "verao", paradas: [0, 1, 2, 4], tag: "Verão", t1: "3 achados", t2: "para o verão", itens: ["gelo", "copo", "bolsa"], guia: "verao",
     gancho: "Três coisas simples que deixam o calor mais fácil.",
     tags: "#verão #achadinhos #casaorganizada #dicasdecasa #organização" },
-  { arq: "reel-cozinha-pratica", tipo: "achados", bg: "claro", tag: "Cozinha", t1: "3 achados", t2: "para a cozinha", itens: ["airfryer", "liquidificador", "sanduicheira"],
+  { arq: "reel-cozinha-pratica", tipo: "achados", cena: "cozinha", paradas: [0, 1, 2, 3], tag: "Cozinha", t1: "3 achados", t2: "para a cozinha", itens: ["airfryer", "liquidificador", "sanduicheira"],
     gancho: "Três eletros que resolvem o lanche e o jantar do dia a dia.",
     tags: "#cozinha #achadinhos #airfryer #dicasdecasa #casaorganizada" },
-  { arq: "reel-desafio", tipo: "desafio", bg: "escuro",
+  { arq: "reel-desafio", tipo: "desafio",
     tags: "#organização #casaorganizada #desafio #organizaçãodacasa #anonovo" },
-  { arq: "reel-gaveta", tipo: "achados", bg: "claro", tag: "Guarda-roupa", t1: "3 achados", t2: "para a gaveta", itens: ["colmeia", "divisorias", "caixa"], guia: "gaveta",
+  { arq: "reel-gaveta", tipo: "achados", cena: "gaveta", paradas: [1, 0, 6, 7], tag: "Guarda-roupa", t1: "3 achados", t2: "para a gaveta", itens: ["colmeia", "divisorias", "caixa"], guia: "gaveta",
     gancho: "Três organizadores para a gaveta parar de virar bagunça.",
     tags: "#organização #gavetaorganizada #achadinhos #casaorganizada #dicasdeorganização" },
-  { arq: "reel-erros-geladeira", tipo: "erros", bg: "escuro", tag: "Geladeira", t1: "3 erros", t2: "na geladeira", de: "dia3-geladeira",
+  { arq: "reel-erros-geladeira", tipo: "erros", cena: "geladeira-noite", paradas: [0, 1, 2, 3], vapor: [2, 430, 1130], tag: "Geladeira", t1: "3 erros", t2: "na geladeira", de: "dia3-geladeira",
     tags: "#organização #geladeiraorganizada #cozinhaorganizada #dicasdecasa #casaorganizada" },
-  { arq: "reel-despensa", tipo: "achados", bg: "amarelo", tag: "Cozinha", t1: "3 achados", t2: "para a despensa", itens: ["potes", "etiquetas", "temperos"], guia: "despensa",
+  { arq: "reel-despensa", tipo: "achados", cena: "despensa", paradas: [0, 4, 5, 7], tag: "Cozinha", t1: "3 achados", t2: "para a despensa", itens: ["potes", "etiquetas", "temperos"], guia: "despensa",
     gancho: "Três itens para achar tudo na despensa sem tirar nada do lugar.",
     tags: "#organização #despensaorganizada #achadinhos #cozinhaorganizada #casaorganizada" },
-  { arq: "reel-erros-guarda-roupa", tipo: "erros", bg: "escuro", tag: "Guarda-roupa", t1: "3 erros", t2: "no guarda-roupa", de: "dia6-guarda-roupa",
+  { arq: "reel-erros-guarda-roupa", tipo: "erros", cena: "guarda-roupa-noite", paradas: [0, 1, 2, 3], tag: "Guarda-roupa", t1: "3 erros", t2: "no guarda-roupa", de: "dia6-guarda-roupa",
     tags: "#organização #guardaroupaorganizado #closetorganizado #dicasdeorganização #casaorganizada" },
-  { arq: "reel-pia", tipo: "achados", bg: "claro", tag: "Cozinha", t1: "3 achados", t2: "para a pia", itens: ["escorredor", "torneira", "lixeira"], guia: "pia",
+  { arq: "reel-pia", tipo: "achados", cena: "pia", paradas: [0, 3, 5, 7], tag: "Cozinha", t1: "3 achados", t2: "para a pia", itens: ["escorredor", "torneira", "lixeira"], guia: "pia",
     gancho: "Três itens para a pia da cozinha ficar livre.",
     tags: "#organização #cozinhaorganizada #achadinhos #casaorganizada #dicasdecasa" },
-  { arq: "reel-erros-despensa", tipo: "erros", bg: "escuro", tag: "Despensa", t1: "3 erros", t2: "na despensa", de: "dia4-despensa",
+  { arq: "reel-erros-despensa", tipo: "erros", cena: "despensa-noite", paradas: [0, 1, 2, 3], tag: "Despensa", t1: "3 erros", t2: "na despensa", de: "dia4-despensa",
     tags: "#organização #despensaorganizada #cozinhaorganizada #dicasdecasa #casaorganizada" },
-  { arq: "reel-banheiro", tipo: "achados", bg: "amarelo", tag: "Banheiro", t1: "3 achados", t2: "para o banheiro", itens: ["prateleira", "dispenser", "cesto"], guia: "banheiro",
+  { arq: "reel-banheiro", tipo: "achados", cena: "banheiro", paradas: [0, 3, 4, 5], tag: "Banheiro", t1: "3 achados", t2: "para o banheiro", itens: ["prateleira", "dispenser", "cesto"], guia: "banheiro",
     gancho: "Três itens para um banheiro pequeno render mais espaço.",
     tags: "#organização #banheiropequeno #achadinhos #banheiroorganizado #casaorganizada" },
-  { arq: "reel-erros-lavanderia", tipo: "erros", bg: "escuro", tag: "Lavanderia", t1: "3 erros", t2: "na lavanderia", de: "dia7-lavanderia",
+  { arq: "reel-erros-lavanderia", tipo: "erros", cena: "lavanderia-noite", paradas: [0, 1, 2, 3], tag: "Lavanderia", t1: "3 erros", t2: "na lavanderia", de: "dia7-lavanderia",
     tags: "#organização #lavanderiaorganizada #áreadeserviço #dicasdecasa #casaorganizada" },
-  { arq: "reel-guarda-roupa", tipo: "achados", bg: "claro", tag: "Guarda-roupa", t1: "3 achados", t2: "para o|guarda-roupa", itens: ["cabides", "vacuo", "empilhaveis"], guia: "guarda-roupa",
+  { arq: "reel-guarda-roupa", tipo: "achados", cena: "guarda-roupa", paradas: [0, 3, 4, 5], tag: "Guarda-roupa", t1: "3 achados", t2: "para o guarda-roupa", itens: ["cabides", "vacuo", "empilhaveis"], guia: "guarda-roupa",
     gancho: "Três itens para caber mais no mesmo guarda-roupa.",
     tags: "#organização #guardaroupaorganizado #achadinhos #closetorganizado #casaorganizada" },
-  { arq: "reel-lavanderia", tipo: "achados", bg: "amarelo", tag: "Lavanderia", t1: "3 achados", t2: "para a lavanderia", itens: ["cesto", "mop", "empilhaveis"], guia: "lavanderia",
+  { arq: "reel-lavanderia", tipo: "achados", cena: "lavanderia", paradas: [3, 0, 5, 7], tag: "Lavanderia", t1: "3 achados", t2: "para a lavanderia", itens: ["cesto", "empilhaveis", "mop"], guia: "lavanderia",
     gancho: "Três itens para a área de serviço ficar em ordem.",
     tags: "#organização #lavanderiaorganizada #achadinhos #áreadeserviço #casaorganizada" },
 ];
@@ -278,8 +280,7 @@ const CALENDARIO = [
   ["2027-01-25", "reel-erros-lavanderia"], ["2027-01-27", "reel-lavanderia"],
 ];
 
-// Capas dos destaques do perfil: id do arquivo, nome do destaque e ilustração de traço (tools/art.js).
-// Sem ilustração, a capa leva o 7 do Desafio 7 cantos.
-const DESTAQUES = [["desafio", "Desafio", null], ["cozinha", "Cozinha", "potes"], ["guarda-roupa", "Guarda-roupa", "cabides"], ["banheiro", "Banheiro", "prateleira"]];
+// Capas dos destaques do perfil: id do arquivo, nome do destaque e ícone (tools/destaques.js).
+const DESTAQUES = [["desafio", "Desafio", "sete"], ["cozinha", "Cozinha", "pote"], ["guarda-roupa", "Guarda-roupa", "cabide"], ["banheiro", "Banheiro", "frasco"]];
 
 module.exports = { PERFIL, SITE, AVISO, CARROSSEIS, REELS, CALENDARIO, DESTAQUES };
