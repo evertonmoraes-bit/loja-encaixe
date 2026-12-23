@@ -16,14 +16,14 @@ module.exports = {
         ['imac-24-m6', '24 pol.', 'M6', '256 GB a 2 TB', 'usa tomada'], ['mac-mini-m6', 'sem tela', 'M6', '256 GB a 2 TB', 'usa tomada']] }],
   },
   infantil: {
-    destaque: { titulo: 'Ideias para o Natal e o Dia das Crianças', texto: 'Cinco clássicos fáceis de acertar, do bebê às crianças de 10 anos.', itens: ['cachorrinho-aprender-brincar', 'mega-bloks-sacola', 'hot-wheels-carrinhos', 'lego-city', 'banco-imobiliario'] },
+    destaque: { titulo: 'Ideias para o Natal e o Dia das Crianças', texto: 'Clássicos fáceis de acertar, do bebê às crianças de 10 anos.', itens: ['cachorrinho-aprender-brincar', 'mega-bloks-sacola', 'hot-wheels-carrinhos', 'lego-city', 'banco-imobiliario'] },
     kits: { titulo: 'Kits de presente', texto: 'Combinações para comprar junto. Some os preços na loja antes de fechar.', lista: [
       { nome: 'Primeiro Natal do bebê', texto: 'Um para abraçar, um para a fase dos dentes e um para folhear.', itens: ['cachorrinho-aprender-brincar', 'mordedores-silicone', 'livro-de-pano'] },
       { nome: 'Presente para 3 anos', texto: 'Criar com as mãos, montar e correr pela casa.', itens: ['play-doh-potes', 'quebra-cabeca-progressivo', 'hot-wheels-carrinhos'] },
       { nome: 'Pequeno cientista de 8 anos', texto: 'Experiência, robô e um desafio de bolso.', itens: ['kit-ciencias', 'kit-robotica-stem', 'cubo-magico'] }] },
   },
   bebe: {
-    lista: { id: 'enxoval', titulo: 'Lista do enxoval', texto: 'Quinze itens para começar. As quantidades são sugestões nossas: ajuste ao tamanho do bebê e à sua rotina de lavar roupa.', itens: [
+    lista: { id: 'enxoval', titulo: 'Lista do enxoval', texto: 'O básico para começar. As quantidades são sugestões nossas: ajuste ao tamanho do bebê e à sua rotina de lavar roupa.', itens: [
       ['fralda-pampers-rn', 'Fralda RN', '1 ou 2 pacotes'], ['fralda-huggies-p', 'Fralda P', '2 pacotes'], ['lenco-umedecido-sem-perfume', 'Lenço umedecido sem perfume', '1 combo pequeno'], ['pomada-assaduras', 'Pomada para assaduras', '1'], ['sabonete-liquido-infantil', 'Sabonete líquido infantil', '1'],
       ['haste-flexivel-infantil', 'Haste flexível infantil', '1 caixa'], ['banheira-bebe', 'Banheira', '1'], [null, 'Toalha de banho com capuz', '3', 'toalha de banho bebê com capuz'], ['kit-unhas-bebe', 'Kit de unhas', '1'], ['termometro-digital-bebe', 'Termômetro digital', '1'],
       ['paninhos-de-boca', 'Paninhos de boca', '10 a 12'], [null, 'Bodies de algodão', '6 a 8, entre RN e P', 'kit body bebê algodão recém-nascido'], [null, 'Manta de algodão', '2', 'manta bebê algodão'], ['trocador-portatil', 'Trocador portátil', '1'], ['bolsa-maternidade-mochila', 'Bolsa maternidade', '1']] },

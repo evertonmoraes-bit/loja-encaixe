@@ -4059,7 +4059,8 @@
    ],
    "vitrines": [],
    "alt": "Suporte preto com cinco tampas de panela em pé, da maior para a menor",
-   "palavras": "tampa panela suporte armário"
+   "palavras": "tampa panela suporte armário",
+   "ativo": false
   },
   {
    "id": "organizador-embaixo-da-pia",
@@ -4086,7 +4087,8 @@
    ],
    "vitrines": [],
    "alt": "Estante baixa de duas prateleiras com produtos de limpeza, bacias e esponjas",
-   "palavras": "pia armário extensível limpeza gabinete"
+   "palavras": "pia armário extensível limpeza gabinete",
+   "ativo": false
   },
   {
    "id": "prato-giratorio-organizador",
@@ -4113,7 +4115,8 @@
    ],
    "vitrines": [],
    "alt": "Prato giratório de madeira com azeite, molho e potes de tempero",
-   "palavras": "bandeja giratória tempero armário"
+   "palavras": "bandeja giratória tempero armário",
+   "ativo": false
   },
   {
    "id": "varal-de-chao",
@@ -4140,7 +4143,8 @@
    ],
    "vitrines": [],
    "alt": "Varal branco de chão com abas abertas e panos coloridos pendurados",
-   "palavras": "varal roupa secar dobrável lavanderia"
+   "palavras": "varal roupa secar dobrável lavanderia",
+   "ativo": false
   },
   {
    "id": "bolsas-organizadoras-de-mala",
@@ -4167,7 +4171,8 @@
    ],
    "vitrines": [],
    "alt": "Bolsas de viagem azuis e laranja empilhadas, com tela na parte de cima",
-   "palavras": "mala viagem bolsa cubo organizador necessaire"
+   "palavras": "mala viagem bolsa cubo organizador necessaire",
+   "ativo": false
   },
   {
    "id": "porta-detergente",
@@ -4194,7 +4199,8 @@
    ],
    "vitrines": [],
    "alt": "Suporte de metal com detergente verde, esponja e escova, ao lado de um prato",
-   "palavras": "detergente esponja pia suporte dispenser"
+   "palavras": "detergente esponja pia suporte dispenser",
+   "ativo": false
   },
   {
    "id": "iphone-18-pro-max",
@@ -4591,7 +4597,8 @@
    ],
    "vitrines": [],
    "alt": "Tablet pequeno em pé, ao lado de dois livros empilhados e de uma caneca",
-   "palavras": "apple tablet pequeno leitura viagem"
+   "palavras": "apple tablet pequeno leitura viagem",
+   "ativo": false
   },
   {
    "id": "airpods-pro-3",
@@ -4620,7 +4627,8 @@
    ],
    "vitrines": [],
    "alt": "Estojo branco aberto com dois fones sem fio dentro e outros dois na frente",
-   "palavras": "apple fone de ouvido bluetooth sem fio airpod"
+   "palavras": "apple fone de ouvido bluetooth sem fio airpod",
+   "ativo": false
   },
   {
    "id": "apple-watch-series-12",
@@ -4650,7 +4658,8 @@
    ],
    "vitrines": [],
    "alt": "Dois relógios inteligentes, um de pulseira azul e outro de pulseira clara, com anéis coloridos na tela",
-   "palavras": "apple relógio inteligente smartwatch"
+   "palavras": "apple relógio inteligente smartwatch",
+   "ativo": false
   },
   {
    "id": "carregador-magsafe",
@@ -4680,7 +4689,8 @@
    ],
    "vitrines": [],
    "alt": "Carregador redondo preso nas costas de um celular azul, ligado a um adaptador de tomada",
-   "palavras": "apple magsafe carregador sem fio indução iphone"
+   "palavras": "apple magsafe carregador sem fio indução iphone",
+   "ativo": false
   },
   {
    "id": "capinha-magsafe-iphone",
@@ -4709,7 +4719,8 @@
    ],
    "vitrines": [],
    "alt": "Três capinhas em pé, azul, verde e laranja, com o anel do ímã à mostra",
-   "palavras": "apple capa case iphone proteção magsafe"
+   "palavras": "apple capa case iphone proteção magsafe",
+   "ativo": false
   },
   {
    "id": "pelicula-iphone",
@@ -4738,7 +4749,8 @@
    ],
    "vitrines": [],
    "alt": "Película transparente em pé na frente de um celular, com panos de limpeza ao lado",
-   "palavras": "apple película vidro temperado iphone proteção tela"
+   "palavras": "apple película vidro temperado iphone proteção tela",
+   "ativo": false
   },
   {
    "id": "cabo-usb-c-apple",
@@ -4768,7 +4780,8 @@
    ],
    "vitrines": [],
    "alt": "Cabo branco enrolado com duas pontas USB-C, ao lado de um adaptador de tomada",
-   "palavras": "apple cabo carregador usb-c iphone ipad mac original"
+   "palavras": "apple cabo carregador usb-c iphone ipad mac original",
+   "ativo": false
   },
   {
    "id": "cachorrinho-aprender-brincar",
@@ -4793,7 +4806,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Cachorro de pelúcia sentado, com um coração no peito e dois cubos coloridos ao lado",
-   "palavras": "pelúcia musical fisher-price bebê presente brinquedo educativo"
+   "palavras": "pelúcia musical fisher-price bebê presente brinquedo educativo",
+   "ativo": false
   },
   {
    "id": "mordedores-silicone",
@@ -4818,7 +4832,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Quatro mordedores coloridos: um aro com bolinhas, uma flor, um bastão e uma argola",
-   "palavras": "mordedor dentição bebê dentes kit bpa"
+   "palavras": "mordedor dentição bebê dentes kit bpa",
+   "ativo": false
   },
   {
    "id": "mobile-musical-berco",
@@ -4843,7 +4858,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Móbile branco de berço com nuvem, lua, balão e estrela pendurados",
-   "palavras": "mobile berço música quarto bebê enxoval"
+   "palavras": "mobile berço música quarto bebê enxoval",
+   "ativo": false
   },
   {
    "id": "ginasio-atividades-bebe",
@@ -4868,7 +4884,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Tapete redondo azul com arcos coloridos e brinquedos pendurados",
-   "palavras": "tapete atividades bebê arco academia fisher-price"
+   "palavras": "tapete atividades bebê arco academia fisher-price",
+   "ativo": false
   },
   {
    "id": "chocalhos-sensoriais",
@@ -4893,7 +4910,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Três chocalhos coloridos com ponta de bola, flor e estrela",
-   "palavras": "chocalho bebê sensorial kit brinquedo"
+   "palavras": "chocalho bebê sensorial kit brinquedo",
+   "ativo": false
   },
   {
    "id": "brinquedos-de-banho",
@@ -4918,7 +4936,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Patinhos amarelos, barco vermelho e copinhos coloridos entre bolhas de espuma",
-   "palavras": "banho bebê patinho banheira brinquedo"
+   "palavras": "banho bebê patinho banheira brinquedo",
+   "ativo": false
   },
   {
    "id": "mega-bloks-sacola",
@@ -4942,7 +4961,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Blocos grandes de montar, coloridos, empilhados em forma de parede",
-   "palavras": "blocos montar fisher-price encaixe brinquedo educativo"
+   "palavras": "blocos montar fisher-price encaixe brinquedo educativo",
+   "ativo": false
   },
   {
    "id": "andador-de-empurrar",
@@ -4967,7 +4987,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Carrinho branco de empurrar com painel colorido, alça vermelha e quatro rodas",
-   "palavras": "andador empurrar primeiros passos bebê"
+   "palavras": "andador empurrar primeiros passos bebê",
+   "ativo": false
   },
   {
    "id": "livro-de-pano",
@@ -4991,7 +5012,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Livro de tecido aberto com sol, estrelas e círculo aplicados",
-   "palavras": "livro pano bebê leitura sensorial"
+   "palavras": "livro pano bebê leitura sensorial",
+   "ativo": false
   },
   {
    "id": "pote-de-formas",
@@ -5015,7 +5037,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Pote azul com tampa amarela de encaixe e peças em cubo, cilindro, estrela e triângulo",
-   "palavras": "encaixe formas geométricas brinquedo educativo bebê"
+   "palavras": "encaixe formas geométricas brinquedo educativo bebê",
+   "ativo": false
   },
   {
    "id": "xilofone-infantil",
@@ -5039,7 +5062,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Xilofone de madeira com oito teclas coloridas e duas baquetas de ponta vermelha",
-   "palavras": "instrumento musical madeira musicalização brinquedo"
+   "palavras": "instrumento musical madeira musicalização brinquedo",
+   "ativo": false
   },
   {
    "id": "bolas-sensoriais",
@@ -5063,7 +5087,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Cinco bolas coloridas com pontinhos e ranhuras",
-   "palavras": "bola sensorial bebê textura kit"
+   "palavras": "bola sensorial bebê textura kit",
+   "ativo": false
   },
   {
    "id": "lego-duplo",
@@ -5087,7 +5112,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Portal de blocos grandes coloridos com uma ovelhinha de brinquedo na frente",
-   "palavras": "lego blocos montar infantil construção"
+   "palavras": "lego blocos montar infantil construção",
+   "ativo": false
   },
   {
    "id": "play-doh-potes",
@@ -5111,7 +5137,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Sete potes de massinha empilhados, com formas coloridas na frente",
-   "palavras": "massinha modelar hasbro criativo"
+   "palavras": "massinha modelar hasbro criativo",
+   "ativo": false
   },
   {
    "id": "kit-medico-infantil",
@@ -5135,7 +5162,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Maleta azul com cruz verde, seringa de brinquedo e estetoscópio",
-   "palavras": "médico doutor maleta faz de conta profissão"
+   "palavras": "médico doutor maleta faz de conta profissão",
+   "ativo": false
   },
   {
    "id": "quebra-cabeca-progressivo",
@@ -5159,7 +5187,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Três quebra-cabeças coloridos de tamanhos diferentes e uma peça solta",
-   "palavras": "quebra cabeça grow raciocínio educativo"
+   "palavras": "quebra cabeça grow raciocínio educativo",
+   "ativo": false
   },
   {
    "id": "pula-macaco",
@@ -5183,7 +5212,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Palmeira de brinquedo com macaquinhos coloridos pendurados e em volta",
-   "palavras": "jogo estrela tabuleiro família clássico"
+   "palavras": "jogo estrela tabuleiro família clássico",
+   "ativo": false
   },
   {
    "id": "hot-wheels-carrinhos",
@@ -5208,7 +5238,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Quatro carrinhos de metal, azul, amarelo, vermelho e verde",
-   "palavras": "carrinho mattel hotwheels coleção pista"
+   "palavras": "carrinho mattel hotwheels coleção pista",
+   "ativo": false
   },
   {
    "id": "lego-city",
@@ -5232,7 +5263,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Posto de bombeiros e caminhão vermelho feitos de blocos de montar",
-   "palavras": "lego blocos montar bombeiros polícia cidade"
+   "palavras": "lego blocos montar bombeiros polícia cidade",
+   "ativo": false
   },
   {
    "id": "banco-imobiliario",
@@ -5256,7 +5288,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Tabuleiro de propriedades com casinhas, pinos, dados e cédulas de brinquedo",
-   "palavras": "jogo tabuleiro estrela família dinheiro"
+   "palavras": "jogo tabuleiro estrela família dinheiro",
+   "ativo": false
   },
   {
    "id": "kit-ciencias",
@@ -5281,7 +5314,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Frasco com líquido azul, tubos de ensaio coloridos, vulcão e lupa",
-   "palavras": "ciência experiências química stem educativo laboratório"
+   "palavras": "ciência experiências química stem educativo laboratório",
+   "ativo": false
   },
   {
    "id": "kit-robotica-stem",
@@ -5306,7 +5340,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Robô de brinquedo com rodas e tela no rosto, ao lado de engrenagens e parafusos",
-   "palavras": "robô robótica stem circuitos educativo montar"
+   "palavras": "robô robótica stem circuitos educativo montar",
+   "ativo": false
   },
   {
    "id": "detetive-jogo",
@@ -5330,7 +5365,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Tabuleiro com cômodos coloridos, pinos, lupa, dado e cartas",
-   "palavras": "jogo tabuleiro estrela mistério família"
+   "palavras": "jogo tabuleiro estrela mistério família",
+   "ativo": false
   },
   {
    "id": "cubo-magico",
@@ -5354,7 +5390,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Dois cubos mágicos, um embaralhado e um menor quase montado",
-   "palavras": "cubo 3x3 raciocínio passatempo"
+   "palavras": "cubo 3x3 raciocínio passatempo",
+   "ativo": false
   },
   {
    "id": "lego-technic",
@@ -5378,7 +5415,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Carro de vigas laranja com rodas grandes e engrenagens à mostra",
-   "palavras": "lego engenharia montar carro máquina"
+   "palavras": "lego engenharia montar carro máquina",
+   "ativo": false
   },
   {
    "id": "drone-iniciante",
@@ -5403,7 +5441,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Drone azul com quatro hélices protegidas por aros, sobre um controle branco",
-   "palavras": "drone voar controle remoto quadricóptero"
+   "palavras": "drone voar controle remoto quadricóptero",
+   "ativo": false
   },
   {
    "id": "war-jogo",
@@ -5427,7 +5466,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Tabuleiro com continentes coloridos, pinos e dados vermelhos e amarelos",
-   "palavras": "jogo tabuleiro grow estratégia guerra"
+   "palavras": "jogo tabuleiro grow estratégia guerra",
+   "ativo": false
   },
   {
    "id": "xadrez-jogo",
@@ -5451,7 +5491,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Tabuleiro de xadrez de madeira com peças claras e escuras no meio de uma partida",
-   "palavras": "xadrez tabuleiro madeira estratégia"
+   "palavras": "xadrez tabuleiro madeira estratégia",
+   "ativo": false
   },
   {
    "id": "catan-jogo",
@@ -5475,7 +5516,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Mapa de peças hexagonais coloridas com casinhas, dados e cartas",
-   "palavras": "jogo tabuleiro moderno estratégia board game"
+   "palavras": "jogo tabuleiro moderno estratégia board game",
+   "ativo": false
   },
   {
    "id": "quebra-cabeca-1000",
@@ -5499,7 +5541,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Quebra-cabeça grande de paisagem quase pronto, com peças soltas na mesa",
-   "palavras": "quebra cabeça grow puzzle passatempo adulto"
+   "palavras": "quebra cabeça grow puzzle passatempo adulto",
+   "ativo": false
   },
   {
    "id": "fralda-pampers-rn",
@@ -5851,7 +5894,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Frasco branco de sabonete infantil com válvula azul, patinho e espuma",
-   "palavras": "sabonete bebê granado johnson banho"
+   "palavras": "sabonete bebê granado johnson banho",
+   "ativo": false
   },
   {
    "id": "shampoo-infantil",
@@ -5875,7 +5919,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Frasco amarelo de shampoo infantil, toalhas dobradas, pente e espuma",
-   "palavras": "shampoo bebê cabelo cachos banho johnson granado"
+   "palavras": "shampoo bebê cabelo cachos banho johnson granado",
+   "ativo": false
   },
   {
    "id": "pomada-assaduras",
@@ -5899,7 +5944,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Bisnaga branca de pomada, fraldas dobradas e um pouco de creme",
-   "palavras": "pomada assadura bepantol baby hipoglós"
+   "palavras": "pomada assadura bepantol baby hipoglós",
+   "ativo": false
   },
   {
    "id": "haste-flexivel-infantil",
@@ -5923,7 +5969,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Pote transparente cheio de hastes flexíveis azuis, com duas na frente",
-   "palavras": "cotonete bebê ouvido higiene"
+   "palavras": "cotonete bebê ouvido higiene",
+   "ativo": false
   },
   {
    "id": "termometro-digital-bebe",
@@ -5947,7 +5994,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Termômetro digital branco e azul, com urso de pelúcia e paninhos",
-   "palavras": "termômetro febre bebê infravermelho testa"
+   "palavras": "termômetro febre bebê infravermelho testa",
+   "ativo": false
   },
   {
    "id": "kit-unhas-bebe",
@@ -5971,7 +6019,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Tesoura, cortador e lixa sobre um paninho azul, com um patinho ao lado",
-   "palavras": "manicure bebê tesoura cortador lixa"
+   "palavras": "manicure bebê tesoura cortador lixa",
+   "ativo": false
   },
   {
    "id": "banheira-bebe",
@@ -5996,7 +6045,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Banheira azul com borda branca, água, espuma e patinho",
-   "palavras": "banheira dobrável suporte banho enxoval"
+   "palavras": "banheira dobrável suporte banho enxoval",
+   "ativo": false
   },
   {
    "id": "copo-360-infantil",
@@ -6020,7 +6070,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Dois copos infantis com alças, verde e laranja, com morango e laranja na frente",
-   "palavras": "copo treinamento transição antivazamento"
+   "palavras": "copo treinamento transição antivazamento",
+   "ativo": false
   },
   {
    "id": "babador-silicone",
@@ -6044,7 +6095,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Dois babadores de silicone com bolso, verde e laranja",
-   "palavras": "babador silicone introdução alimentar"
+   "palavras": "babador silicone introdução alimentar",
+   "ativo": false
   },
   {
    "id": "prato-ventosa-infantil",
@@ -6068,7 +6120,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Prato azul com três divisórias e legumes, tigela e colher cor de pêssego",
-   "palavras": "prato silicone ventosa introdução alimentar"
+   "palavras": "prato silicone ventosa introdução alimentar",
+   "ativo": false
   },
   {
    "id": "colheres-silicone-bebe",
@@ -6092,7 +6145,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Quatro colheres de silicone coloridas e uma tigela de papinha",
-   "palavras": "colher silicone papinha introdução alimentar"
+   "palavras": "colher silicone papinha introdução alimentar",
+   "ativo": false
   },
   {
    "id": "paninhos-de-boca",
@@ -6116,7 +6170,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Pilha de paninhos dobrados em tons claros, com um patinho na frente",
-   "palavras": "fralda de pano paninho boca enxoval algodão"
+   "palavras": "fralda de pano paninho boca enxoval algodão",
+   "ativo": false
   },
   {
    "id": "bolsa-maternidade-mochila",
@@ -6140,7 +6195,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Mochila cinza com bolsos, urso de pelúcia e uma fralda na frente",
-   "palavras": "bolsa maternidade mochila mala enxoval"
+   "palavras": "bolsa maternidade mochila mala enxoval",
+   "ativo": false
   },
   {
    "id": "baba-eletronica-camera",
@@ -6164,7 +6220,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Monitor com a imagem de um bebê dormindo, ao lado de uma câmera branca",
-   "palavras": "babá eletrônica câmera monitor wifi"
+   "palavras": "babá eletrônica câmera monitor wifi",
+   "ativo": false
   },
   {
    "id": "protetor-de-tomada",
@@ -6188,7 +6245,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Duas tomadas na parede, uma delas tampada, e três protetores coloridos",
-   "palavras": "protetor tomada segurança bebê"
+   "palavras": "protetor tomada segurança bebê",
+   "ativo": false
   },
   {
    "id": "trava-gaveta-armario",
@@ -6212,7 +6270,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Armário branco com duas travas adesivas azuis",
-   "palavras": "trava segurança gaveta armário geladeira bebê"
+   "palavras": "trava segurança gaveta armário geladeira bebê",
+   "ativo": false
   },
   {
    "id": "protetor-de-quina",
@@ -6236,7 +6295,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Canto de mesa de madeira com protetor azul macio",
-   "palavras": "quina cantoneira segurança bebê mesa"
+   "palavras": "quina cantoneira segurança bebê mesa",
+   "ativo": false
   },
   {
    "id": "trocador-portatil",
@@ -6260,7 +6320,8 @@
    "combina": [],
    "vitrines": [],
    "alt": "Trocador aberto com apoio para a cabeça, fraldas e pacote de lenços ao lado",
-   "palavras": "trocador portátil troca fralda passeio"
+   "palavras": "trocador portátil troca fralda passeio",
+   "ativo": false
   }
  ]
 }
