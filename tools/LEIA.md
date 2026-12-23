@@ -12,6 +12,7 @@ Os dois primeiros só precisam do Node e rodam sozinhos no GitHub a cada publica
 - `tools/site/dados.js`: contato, combinações, guias e seleção da página inicial.
 - `tools/site/base.js`: moldura das páginas, cartões, botões das lojas e vitrines.
 - `tools/site/registrar.js`: anotação diária em `dados/registro.json`.
+- `tools/site/aplicar.js`: grava em `dados/loja.json` o texto do botão "Copiar as mudanças" do painel (`node tools/site/aplicar.js mudancas.json`).
 - `painel/`: o painel. É escrito à mão, não é gerado.
 
 Campos de um produto: `asin` (abre a página exata na Amazon) ou `busca` (abre uma busca); `ml` (link de afiliado do Mercado Livre, como foi gerado na conta); `ml_igual: "sim"` com `ml_prova` põe o produto no comparador; `posicao` guarda lista, número e data; `vitrines` aceita `achadinhos`, `tendencias` e `aulas`.
