@@ -80,6 +80,8 @@ const CATALOGO = [{"id":"echo-dot","nome":"Echo Dot com Alexa","cat":"Tecnologia
 {"id":"panelas","nome":"Jogos de panelas","cat":"Cozinha","resumo":"Um conjunto que combina entre si e com o seu fogão.","busca":"jogo de panelas antiaderente 5 peças","palavras":"frigideira cacarola fogao"},
 {"id":"torneira","nome":"Torneiras gourmet flexíveis","cat":"Cozinha","resumo":"O jato chega à panela grande e ao canto da cuba.","busca":"torneira gourmet flexível","palavras":"pia cozinha agua"},
 {"id":"airfryer","nome":"Air fryers","cat":"Cozinha","resumo":"Batata crocante e jantar pronto com pouco óleo.","busca":"air fryer","palavras":"fritadeira sem oleo batata eletrica"},
+{"id":"forno-eletrico","nome":"Fornos elétricos de bancada","cat":"Cozinha","resumo":"Assa, gratina e aquece sem ligar o forno do fogão.","busca":"forno elétrico de bancada","palavras":"forninho forno bancada assar gratinar inox"},
+{"id":"cafeteira-eletrica","nome":"Cafeteiras elétricas com jarra","cat":"Cozinha","resumo":"Café para a casa toda de uma vez.","busca":"cafeteira elétrica com jarra de vidro","palavras":"cafe cafeteira jarra filtro programavel inox"},
 {"id":"talheres","nome":"Organizadores de talheres","cat":"Cozinha","resumo":"Garfo com garfo, faca com faca, gaveta em ordem.","busca":"organizador de talheres para gaveta","palavras":"garfo faca colher gaveta"},
 {"id":"etiquetas","nome":"Etiquetas para potes","cat":"Cozinha","resumo":"O nome na frente, e ninguém abre o pote errado.","busca":"etiquetas adesivas para potes","palavras":"adesivo rotulo nome"},
 {"id":"liquidificador","nome":"Liquidificadores","cat":"Cozinha","resumo":"Vitamina, molho e massa de panqueca em poucos minutos.","busca":"liquidificador","palavras":"vitamina suco eletrico"},
