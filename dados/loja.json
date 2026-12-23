@@ -4373,6 +4373,35 @@
    "palavras": "apple celular smartphone geração anterior barato 128gb"
   },
   {
+   "id": "macbook-neo",
+   "nome": "MacBook Neo de 13 polegadas",
+   "dep": "apple",
+   "grupo": "Mac",
+   "busca": "MacBook Neo 13",
+   "ml": "",
+   "resumo": "O caçula da linha: cores alegres e bateria para o dia de aula.",
+   "texto": "Para estudar, navegar, editar textos e planilhas e assistir a séries. Usa o chip A18 Pro e tem corpo de alumínio, em quatro cores: prateado, blush, amarelo-cítrico e índigo.",
+   "bom": [
+    "Tela Liquid Retina de 13 polegadas",
+    "Chip A18 Pro, 8 GB de memória e SSD de 256 ou 512 GB",
+    "Até 16 horas de streaming de vídeo, segundo a Apple"
+   ],
+   "confira": [
+    "Touch ID: só vem em uma das versões, leia o anúncio",
+    "As duas portas são USB-C, e só uma delas liga monitor",
+    "Teclado: padrão brasileiro ou americano",
+    "Vendedor: prefira o que é vendido e entregue pela Amazon, com nota fiscal"
+   ],
+   "combina": [
+    "cabo-usb-c-apple",
+    "airpods-pro-3"
+   ],
+   "vitrines": [],
+   "foto": "padrao",
+   "alt": "Sacola e caixa de presente da Encaixe, imagem usada enquanto a do MacBook Neo não fica pronta",
+   "palavras": "apple notebook computador laptop mac estudo faculdade a18"
+  },
+  {
    "id": "macbook-air-13-m5",
    "nome": "MacBook Air de 13 polegadas (M5)",
    "dep": "apple",

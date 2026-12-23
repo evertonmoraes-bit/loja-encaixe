@@ -29,6 +29,19 @@ const FAQ = [
   ['Como funcionam o frete e a devolução?', 'Seguem as regras da loja para cada produto. Prazo, frete e política de devolução aparecem na página do item antes de você pagar. Veja um resumo em <a href="comparar/#lojas">Comparar lojas</a>.'],
   ['Tenho uma dúvida sobre qual produto escolher. E agora?', `Chame no <a href="${CONTATO.whatsLink}" target="_blank" rel="noopener">WhatsApp ${CONTATO.whats}</a> e a gente ajuda a escolher.`],
 ];
+/* iPhone e Mac em destaque: some da página inicial se a categoria Apple ficar sem um dos dois grupos */
+const TAB = Object.fromEntries((require('./extras.js').apple.tabelas).map(t => [t.id, t.linhas.filter(l => existe(l[0])).length > 1])), temGrupo = g => TODOS.some(p => p.dep === 'apple' && p.grupo === g);
+const cartaoMaca = (cor, t, linha, bt, ancora, tab, perg, id, alt) => `<article class="maca maca-${cor}${cor === 'azul' ? ' escuro' : ''}"><div class="txt"><h3>${t}</h3><p>${linha}</p><div class="acoes"><a class="btn ${cor === 'azul' ? 'claro' : 'escura'}" href="departamentos/apple.html#${ancora}">${bt}</a>${TAB[tab] ? `<a class="seta" href="departamentos/apple.html#${tab}">${perg}</a>` : ''}</div></div><div class="foto">${foto('', id, '(max-width:860px) 92vw, 610px', { alt })}</div></article>`;
+const SEIS = ['iphone-17', 'macbook-air-13-m5', 'iphone-17e', 'macbook-pro-14-m6', 'iphone-18-pro', 'mac-mini-m6'].filter(existe).map(prod);
+const fotoMaca = (g, id) => existe(id) ? id : TODOS.find(p => p.dep === 'apple' && p.grupo === g).id;
+const maca = temGrupo('iPhone') && temGrupo('Mac') ? `<section class="sec primeira" id="iphone-e-mac"><div class="wrap">
+  <div class="cab"><div><h2>iPhone e Mac</h2><p>Compare tela, chip e bateria antes de comprar.</p></div></div>
+  <div class="macas">${cartaoMaca('azul', 'iPhone', 'Do 17e ao 18 Pro Max', 'Ver iPhones', 'g-iphone', 'qual-iphone', 'Qual iPhone escolher?', fotoMaca('iPhone', 'iphone-17'), '')}
+  ${cartaoMaca('claro', 'Mac', 'Do Mac mini ao MacBook Pro', 'Ver Macs', 'g-mac', 'qual-mac', 'Qual Mac escolher?', fotoMaca('Mac', 'macbook-air-13-m5'), '')}</div>
+  ${SEIS.length ? grade('', SEIS, { classe: ' seis' }) : ''}
+</div></section>
+
+` : '';
 pagina({
   arq: 'index.html', og: 'og/inicio.jpg', aba: 'inicio', mudou: HOJE,
   titulo: 'Encaixe | Mais vendidos, achadinhos e organização para casa',
@@ -45,12 +58,12 @@ pagina({
     <div class="wrap hero-larg"><div class="hero-txt">
       <h1>Cada coisa no seu lugar.</h1>
       <p>Organizadores, eletros, tecnologia e achados que facilitam a casa. Você escolhe aqui, sabendo o que conferir, e compra na loja parceira.</p>
-      <div class="acoes"><a class="btn claro" href="mais-vendidos/">Mais vendidos</a><a class="btn linha" href="produtos/">Todos os produtos</a></div>
+      <div class="acoes"><a class="btn claro" href="mais-vendidos/">Mais vendidos</a><a class="btn linha" href="produtos/">Todos os produtos</a>${maca ? '<a class="btn linha" href="departamentos/apple.html">iPhone e Mac</a>' : ''}</div>
     </div></div>
   </div>
 </section>
 
-<section class="sec primeira" aria-labelledby="t-vit"><div class="wrap">
+${maca}<section class="sec ${maca ? 'junto' : 'primeira'}" aria-labelledby="t-vit"><div class="wrap">
   <h2 class="so-leitor" id="t-vit">Vitrines da loja</h2>
   ${vitrines('')}
 </div></section>
