@@ -1,12 +1,12 @@
 // Gera as capas dos destaques do Instagram (1080x1920, desenho no centro) a partir de DESTAQUES em tools/posts.js.
 // Uso: node tools/destaques.js <pasta-de-saida>
-// Saída: <pasta-de-saida>/destaque-<id>.jpg. Os desenhos são as ilustrações de traço de index.html.
+// Saída: <pasta-de-saida>/destaque-<id>.jpg. Os desenhos são as ilustrações de traço de tools/art.js.
 const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
 const { DESTAQUES } = require('./posts.js');
 const SAIDA = path.resolve(process.argv[2] || 'posts'); fs.mkdirSync(SAIDA, { recursive: true });
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  await p.goto('file://' + path.resolve(__dirname, '..', 'index.html')); const ART = await p.evaluate(() => ART);
+  const ART = require('./art.js');
   const f = path.join(SAIDA, '.destaque.html');
   for (const [id, nome, arte] of DESTAQUES) {
     if (arte && !ART[arte]) throw new Error('Não existe a ilustração ' + arte);

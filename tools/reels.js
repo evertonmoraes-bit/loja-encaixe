@@ -112,8 +112,8 @@ ${fim(9.6, 'Começa <em>segunda</em>.', 'Siga para acompanhar o desafio')}`;
 
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1920 }, deviceScaleFactor: 1 });
-  // nomes e descrições dos produtos vêm da vitrine (index.html)
-  await p.goto('file://' + path.resolve(__dirname, '..', 'index.html')); const P = await p.evaluate(() => PRODUTOS);
+  // nomes e descrições dos produtos vêm da vitrine (tools/site/dados.js)
+  const P = require('./site/dados.js').PRODUTOS.map(x => ({ id: x.id, nome: x.nome, desc: x.resumo }));
   for (const r of REELS) {
     if (SO && !SO.includes(r.arq)) continue;
     const html = `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
