@@ -33,7 +33,9 @@ ${p.imgs ? `<div class="f${p.imgs.length > 1 ? ' quatro' : ''}">${p.imgs.map(i =
       fs.writeFileSync(f, html(p)); await pg.goto('file://' + f, { waitUntil: 'load' }); await pg.evaluate(() => document.fonts.ready);
       // o título diminui até o texto caber na coluna
       const r = await pg.evaluate(() => { const h = document.querySelector('h1'), t = document.querySelector('.txt'), m = document.querySelector('.meio'); let s = 78;
-        const passa = () => h.scrollWidth > h.clientWidth + 1 || m.scrollHeight > m.clientHeight + 1 || t.scrollHeight > 630; while (passa() && s > 40) h.style.fontSize = --s + 'px';
+        const folga = 28;   // respiro mínimo entre o logo, o texto e o endereço
+        const passa = () => { const r = m.getBoundingClientRect(); return h.scrollWidth > h.clientWidth + 1 || t.scrollHeight > 630 || m.firstElementChild.getBoundingClientRect().top - r.top < folga || r.bottom - m.lastElementChild.getBoundingClientRect().bottom < folga; };
+        while (passa() && s > 40) h.style.fontSize = --s + 'px';
         return { s, ok: !passa() && document.fonts.check('700 40px B') && document.fonts.check('400 20px I') && [...document.images].every(i => i.complete && i.naturalWidth) } });
       if (!r.ok) throw new Error('Texto, fonte ou imagem com problema em ' + p.arq);
       await pg.screenshot({ path: path.join(SAIDA, p.arq + '.jpg'), type: 'jpeg', quality: 82 }); n++;
