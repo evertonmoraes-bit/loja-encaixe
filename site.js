@@ -1,26 +1,13 @@
-/* Comportamento da loja: busca, filtros, lojas parceiras, compartilhar.
-   Os links de afiliado vêm de config.js e a lista de produtos de catalogo.js (gerado por tools/site/gerar.js). */
+/* Comportamento da loja: busca, filtros, prateleiras, compartilhar.
+   Os botões das lojas já vêm prontos em cada página. A lista de produtos vem de catalogo.js (gerado por tools/site/gerar.js) e os IDs de afiliado, de config.js. */
 (() => {
-  const $ = id => document.getElementById(id), raiz = document.documentElement.dataset.raiz || "", ini = raiz || "./";
+  const $ = id => document.getElementById(id), raiz = document.documentElement.dataset.raiz || "";
   const P = typeof CATALOGO === "undefined" ? [] : CATALOGO, lojas = typeof LOJAS === "undefined" ? [] : LOJAS;
   const porId = Object.fromEntries(P.map(p => [p.id, p])), amazon = lojas.find(l => l.id === "amazon");
 
-  /* ---- links das lojas: o endereço já vem na página; aqui ele acompanha o que estiver em config.js ---- */
-  document.querySelectorAll("[data-lojas]").forEach(el => {
-    const p = porId[el.dataset.lojas]; if (!p) return;
-    for (const l of lojas) {
-      const url = l.url(p.busca, p.id), ja = el.querySelector(`[data-loja="${l.id}"]`);
-      if (!url) continue;
-      if (ja) { ja.href = url; continue }
-      const a = document.createElement("a");
-      a.className = "btn outra" + (el.classList.contains("pe") ? " peq" : ""); a.dataset.loja = l.id;
-      a.href = url; a.target = "_blank"; a.rel = "noopener sponsored"; a.textContent = "Ver " + l.nome;
-      a.setAttribute("aria-label", `Ver ${l.nome}: ${p.nome} (abre em outra aba)`); el.append(a);
-    }
-  });
-  document.querySelectorAll("[data-lojas-fixo]").forEach(a => { const p = porId[a.dataset.lojasFixo]; if (p && amazon) a.href = amazon.url(p.busca, p.id) });
-  if (typeof OFERTAS !== "undefined") document.querySelectorAll("[data-oferta]").forEach(a => { if (OFERTAS[a.dataset.oferta]) a.href = OFERTAS[a.dataset.oferta] });
-  if ($("vitrine-ml") && typeof PERFIL_ML !== "undefined") { $("vitrine-ml").hidden = !PERFIL_ML; if (PERFIL_ML) $("vitrine-ml").href = PERFIL_ML }
+  /* ---- informação com prazo (posição na lista, oferta): some sozinha se a página ficar velha ---- */
+  const hoje = new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
+  document.querySelectorAll("[data-ate]").forEach(e => { if (hoje > e.dataset.ate) e.remove() });
 
   /* ---- busca ---- */
   const semAcento = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
@@ -42,8 +29,9 @@
     if (texto.length < 2) { fechar(); $("busca-aviso").textContent = ""; return }
     for (const p of achados.slice(0, 6)) {
       const a = document.createElement("a"), img = new Image(52, 52), s = document.createElement("span"), b = document.createElement("b"), m = document.createElement("small");
-      a.href = `${raiz}produtos/${p.id}.html`; img.src = `${raiz}img/produtos/${p.id}-320.webp`; img.alt = ""; b.textContent = p.nome; m.textContent = p.cat; s.append(b, m); a.append(img, s); caixa.append(a);
+      a.href = `${raiz}produtos/${p.id}.html`; img.src = `${raiz}img/produtos/${p.foto || p.id}-320.${p.ext || "webp"}`; img.alt = ""; b.textContent = p.nome; m.textContent = p.cat; s.append(b, m); a.append(img, s); caixa.append(a);
     }
+    if (achados.length > 6) { const a = document.createElement("a"); a.className = "todos"; a.href = `${raiz}produtos/?busca=${encodeURIComponent(texto)}`; a.textContent = `Ver os ${achados.length} resultados`; caixa.append(a) }
     if (!achados.length) { const q = document.createElement("p"); q.append("Ainda não temos esse produto na vitrine. "); q.append(naAmazon(texto)); caixa.append(q) }
     $("busca-aviso").textContent = achados.length ? `${achados.length} ${achados.length > 1 ? "produtos encontrados" : "produto encontrado"}` : "Nenhum produto encontrado";
     caixa.hidden = false;
@@ -66,34 +54,55 @@
     });
   }
 
-  /* ---- vitrine (página inicial e catálogo): filtro por cômodo, resultado da busca e "mostrar mais" ---- */
+  /* ---- vitrine (página inicial e catálogo): filtro por categoria e por loja, resultado da busca e "mostrar mais" ---- */
   const grade = $("grade"), mostra = (id, sim) => { if ($(id)) $(id).hidden = !sim };
   if (grade && P.length) {
-    const ordem = [...grade.children], passo = +grade.dataset.passo || Infinity, inicial = grade.dataset.filtro, TITULO = $("titulo-grade").textContent, SUB = $("sub-grade").textContent;
-    let filtro = inicial, limite = passo;
-    const termo = (new URLSearchParams(location.search).get("busca") || "").trim(); let buscando = !!termo;
+    const ordem = [...grade.children], passo = +grade.dataset.passo || Infinity, inicial = grade.dataset.filtro, TITULO = $("titulo-grade").textContent, SUB = $("sub-grade").textContent, segmento = $("filtro-loja");
+    const url = new URLSearchParams(location.search), NOME = { amazon: "na Amazon", ml: "no Mercado Livre" };
+    let filtro = inicial, limite = passo, loja = segmento && NOME[url.get("loja")] ? url.get("loja") : "";
+    const termo = (url.get("busca") || "").trim(); let buscando = !!termo;
+    const plural = n => `${n} ${n > 1 ? "produtos" : "produto"}`;
     const montar = () => {
-      const serve = p => filtro === "Seleção" ? p.sel : filtro === "Tudo" || p.cat === filtro;
-      const lista = buscando ? achar(termo).map(p => ordem.find(li => li.dataset.id === p.id)) : ordem.filter(li => serve(porId[li.dataset.id]));
+      const serve = p => filtro === "Seleção" ? p.sel : filtro === "Tudo" || p.cat === filtro, naLoja = li => !loja || li.querySelector(`[data-loja="${loja}"]`);
+      const lista = (buscando ? achar(termo).map(p => ordem.find(li => li.dataset.id === p.id)).filter(Boolean) : ordem.filter(li => serve(porId[li.dataset.id]))).filter(naLoja);
       const visiveis = new Set(lista.slice(0, limite)), sobra = lista.length - visiveis.size;
       for (const li of ordem) li.hidden = !visiveis.has(li);
       grade.append(...(buscando ? [...lista, ...ordem.filter(li => !lista.includes(li))] : ordem));   // na busca, o mais parecido vem primeiro
       document.querySelectorAll("#filtros button").forEach(b => b.setAttribute("aria-pressed", String(!buscando && b.dataset.cat === filtro)));
+      document.querySelectorAll("#filtro-loja button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.loja === loja)));
       $("titulo-grade").textContent = buscando ? `Resultado para “${termo}”` : filtro === inicial ? TITULO : filtro === "Tudo" ? "Todos os produtos" : filtro;
-      $("sub-grade").textContent = buscando ? (lista.length ? `${lista.length} ${lista.length > 1 ? "produtos encontrados" : "produto encontrado"}` : "Nenhum produto encontrado") : filtro === inicial ? SUB : `${lista.length} produtos`;
+      $("sub-grade").textContent = !lista.length ? (loja && !buscando ? `Nenhum produto ${NOME[loja]} aqui ainda` : "Nenhum produto encontrado") : buscando ? `${plural(lista.length)} ${lista.length > 1 ? "encontrados" : "encontrado"}` : filtro === inicial && !loja ? SUB : `${plural(lista.length)}${loja ? " " + NOME[loja] : ""}`;
       mostra("ver-todos", filtro === "Seleção"); mostra("ver-mais", sobra > 0); if ($("ver-mais")) $("ver-mais").textContent = `Mostrar mais produtos (${sobra})`;
       const v = $("vazio"); v.hidden = !!lista.length; v.textContent = "";
-      if (!lista.length) { v.append("Ainda não temos esse produto na vitrine. "); v.append(naAmazon(termo)) }
+      if (!lista.length) {
+        if (loja === "ml" && $("sem-ml")) v.append($("sem-ml").content.cloneNode(true));
+        else { v.append("Ainda não temos esse produto na vitrine. "); v.append(naAmazon(termo)) }
+      }
     };
-    $("filtros").hidden = false;
+    $("filtros").hidden = false; if (segmento) segmento.hidden = false;
     $("filtros").addEventListener("click", e => { const b = e.target.closest("button"); if (b) { filtro = b.dataset.cat; buscando = false; limite = passo; montar() } });
+    if (segmento) segmento.addEventListener("click", e => { const b = e.target.closest("button"); if (b) { loja = b.dataset.loja; limite = passo; montar() } });
     if ($("ver-mais")) $("ver-mais").addEventListener("click", () => {
-      const antes = ordem.filter(li => !li.hidden); limite += passo; montar();
-      const novo = ordem.find(li => !li.hidden && !antes.includes(li)); if (novo) novo.querySelector("a").focus({ preventScroll: true });
+      const antes = [...grade.children].filter(li => !li.hidden); limite += passo; montar();
+      const novo = [...grade.children].find(li => !li.hidden && !antes.includes(li)); if (novo) novo.querySelector("a").focus({ preventScroll: true });
     });
-    if (buscando) { campo.value = termo; montar() }
-    addEventListener("claude:export", e => e.detail.setRows("#grade", P.map(p => ({ Produto: p.nome, "Cômodo": p.cat, "Descrição": p.resumo, Link: amazon ? amazon.url(p.busca, p.id) : "" }))));
+    if (buscando) campo.value = termo;
+    if (buscando || loja || ordem.filter(li => !li.hidden).length > passo) montar();
+    addEventListener("claude:export", e => e.detail.setRows("#grade", P.map(p => ({ Produto: p.nome, Categoria: p.cat, "Descrição": p.resumo, Amazon: amazon ? amazon.url(p.busca, p.id, p) || "" : "", "Mercado Livre": p.ml || "" }))));
   }
+
+  /* ---- prateleiras: setas para quem usa mouse; no celular, é só arrastar ---- */
+  document.querySelectorAll("[data-rola]").forEach(ul => {
+    const calma = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const [ant, prox] = [["ant", "Voltar"], ["prox", "Avançar"]].map(([c, t], i) => {
+      const b = document.createElement("button"), s = document.createElementNS("http://www.w3.org/2000/svg", "svg"), g = document.createElementNS(s.namespaceURI, "path");
+      b.type = "button"; b.className = c; b.setAttribute("aria-label", `${t} em ${ul.dataset.rola}`); s.setAttribute("viewBox", "0 0 24 24"); s.setAttribute("aria-hidden", "true");
+      for (const [k, v] of Object.entries({ d: "M9 5l7 7-7 7", fill: "none", stroke: "currentColor", "stroke-width": "2.4", "stroke-linecap": "round", "stroke-linejoin": "round" })) g.setAttribute(k, v);
+      s.append(g); b.append(s); b.addEventListener("click", () => ul.scrollBy({ left: (i ? 1 : -1) * ul.clientWidth * .8, behavior: calma ? "auto" : "smooth" })); ul.parentElement.append(b); return b;
+    });
+    const estado = () => { ant.disabled = ul.scrollLeft < 8; prox.disabled = ul.scrollLeft + ul.clientWidth > ul.scrollWidth - 8 };
+    ul.addEventListener("scroll", estado, { passive: true }); addEventListener("resize", estado); estado();
+  });
 
   /* ---- página de produto: o botão fixo do celular só aparece quando o botão principal sai da tela ---- */
   if ($("fixo") && $("comprar") && "IntersectionObserver" in window) new IntersectionObserver(([e]) => { $("fixo").classList.toggle("some", e.isIntersecting) }).observe($("comprar"));

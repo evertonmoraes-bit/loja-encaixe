@@ -1,23 +1,39 @@
+# Publica a loja. Roda a cada mudança em Save (do painel ou de um pedido aceito) e todo dia de manhã cedo.
+# As páginas são sempre refeitas e conferidas aqui: se um link perder o identificador de afiliado ou uma página quebrar, a publicação para e a loja no ar continua como estava.
 name: Publicar loja
 on:
   push:
     branches: [Save]
+  schedule:
+    - cron: "23 9 * * *"   # 6h23 em Brasília
   workflow_dispatch:
 permissions:
   contents: read
-  pages: write
-  id-token: write
 concurrency:
   group: pages
   cancel-in-progress: true
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    outputs:
+      entrada: ${{ steps.registro.outputs.entrada }}
     steps:
       - uses: actions/checkout@v7
+      - name: Refazer as páginas
+        run: node tools/site/gerar.js
+      - name: Conferir links, avisos e imagens
+        run: node tools/site/conferir.js
+      - name: Anotar no registro
+        id: registro
+        if: github.event_name != 'push'
+        run: node tools/site/registrar.js
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:
@@ -30,3 +46,31 @@ jobs:
         run: sleep 45
       - if: steps.deployment.outcome == 'failure'
         uses: actions/deploy-pages@v5
+      - name: Abrir a loja no ar
+        run: |
+          for p in "" mais-vendidos/ achadinhos/ tendencias/ ofertas/ comparar/ produtos/ transparencia.html dados/loja.json; do
+            curl -fsS -o /dev/null --retry 5 --retry-delay 6 --retry-all-errors "https://lojaencaixe.com.br/$p"
+            echo "ok /$p"
+          done
+  # Guarda o registro do dia no projeto. Só este passo pode gravar, e só mexe em dados/registro.json.
+  registro:
+    needs: deploy
+    if: github.event_name != 'push'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: Save
+      - env:
+          ENTRADA: ${{ needs.deploy.outputs.entrada }}
+        run: node tools/site/registrar.js
+      - run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/registro.json
+          git diff --cached --quiet && exit 0
+          git commit -m "Conferencia diaria da loja"
+          for i in 1 2 3; do git push && exit 0; git pull --rebase; done
+          exit 1

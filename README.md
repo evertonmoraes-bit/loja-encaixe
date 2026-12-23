@@ -1,30 +1,50 @@
 # Loja Encaixe
 
-Vitrine de afiliados de organização para casa: https://lojaencaixe.com.br
+Vitrine de afiliados da Amazon e do Mercado Livre para casa e dia a dia: https://lojaencaixe.com.br
 
-O site é estático e publicado pelo GitHub Pages. Tudo o que entra no branch `Save` vai ao ar em cerca de um minuto (Actions, "Publicar loja").
+O site é estático e publicado pelo GitHub Pages. Tudo o que entra no branch `Save` é refeito, conferido e vai ao ar em um ou dois minutos (Actions, "Publicar loja").
+
+## Painel da loja
+
+https://lojaencaixe.com.br/painel/ cadastra produtos, imagens, links de afiliado das duas lojas, categorias, ofertas e posições dos mais vendidos, sem mexer em arquivo.
+
+- O painel grava em `dados/loja.json` usando uma chave do GitHub que vale só para este repositório (permissão "Contents: Read and write"). A chave fica no aparelho de quem usa e nunca vai para o projeto. O passo a passo está na própria tela "Chave".
+- Sem chave, dá para preparar tudo e usar "Copiar as mudanças".
+- As regras do que pode ser publicado estão em `painel/regras.js`. A conferência automática usa o mesmo arquivo.
 
 ## Onde mudar cada coisa
 
-| Quero mudar | Arquivo | Depois |
+| Quero mudar | Onde | Depois |
 | --- | --- | --- |
-| ID da Amazon, Shopee ou Magalu, links do Mercado Livre | `config.js` | nada: basta salvar no branch `Save` |
-| Produtos, textos, categorias, destaques, combinações, guias | `tools/site/dados.js` | `node tools/site/gerar.js` |
-| Texto dos guias e das páginas Sobre, Privacidade, Créditos e Como ganhamos dinheiro | `tools/site/conteudo/` | `node tools/site/gerar.js` |
-| Estrutura das páginas | `tools/site/gerar.js` | `node tools/site/gerar.js` |
-| Cores, letras e espaçamento | `site.css` | `node tools/site/gerar.js` |
-| Busca, filtros e botões das lojas | `site.js` | `node tools/site/gerar.js` |
-| Imagem de um produto | `img/produtos/` | veja "Imagens" em `tools/LEIA.md` |
+| Produtos, links, categorias, ofertas, posições | painel (ou `dados/loja.json`) | nada: a publicação refaz as páginas |
+| ID da Amazon, Shopee ou Magalu, vitrine do Mercado Livre | `config.js` | nada |
+| Contato, combinações, guias, seleção da página inicial | `tools/site/dados.js` | nada |
+| Texto dos guias e das páginas Sobre, Privacidade, Créditos e Como ganhamos dinheiro | `tools/site/conteudo/` | nada |
+| Estrutura das páginas | `tools/site/gerar.js` e `tools/site/base.js` | `node tools/site/gerar.js` para ver antes |
+| Cores, letras e espaçamento | `site.css` | nada |
+| Busca, filtros e prateleiras | `site.js` | nada |
+| Comparador de lojas | `comparar.js` | nada |
 
-As páginas `.html`, o `catalogo.js` e o `sitemap.xml` são gerados. Não edite esses arquivos à mão: a próxima geração apaga a mudança.
+As páginas `.html`, o `catalogo.js` e o `sitemap.xml` são gerados. Não edite esses arquivos à mão: cada publicação refaz todos eles.
 
-Ao ligar a Shopee ou o Magalu em `config.js`, os botões aparecem sozinhos. Os textos que citam "Amazon" e "Mercado Livre" (garantias e dúvidas da página inicial, em `tools/site/gerar.js`, e `transparencia.html`) precisam ser atualizados.
+## O que acontece sozinho
+
+A cada mudança em `Save` e todo dia às 6h23 (Brasília), o GitHub:
+
+1. refaz as páginas: troca os produtos de "Vale conferir o preço hoje" e a ordem dos Achadinhos, tira ofertas vencidas e posições de mais vendidos com mais de 14 dias;
+2. confere tudo com `tools/site/conferir.js`. Se um link perder o ID de afiliado, uma página quebrar ou faltar imagem, a publicação para e a loja no ar continua como estava;
+3. publica e abre as páginas principais para ver se estão no ar;
+4. na rodada diária, anota o resultado em `dados/registro.json`, que aparece em Painel > Registro.
+
+Nada disso abre a Amazon nem o Mercado Livre: os programas não permitem coleta automática. Preço, nota e posição ao vivo só podem entrar pela API de cada loja, que pede aprovação da conta de afiliado.
 
 ## Regras que o site segue
 
-- Todo link de loja leva o ID de afiliado, abre em outra aba e é marcado como `sponsored`. O botão de uma loja só aparece quando há ID ou link para ela.
-- O aviso de Associado da Amazon aparece no topo e no rodapé de todas as páginas, nos guias e ao lado do botão de compra.
-- Sem preço, desconto, avaliação ou contagem regressiva inventados. As ofertas apontam para as páginas oficiais da loja.
-- As imagens são próprias e ilustram o tipo de produto.
+- Todo link da Amazon leva o ID de afiliado. O botão do Mercado Livre só aparece quando há um link gerado na conta de afiliado, e esse link nunca é alterado.
+- Links de loja abrem em outra aba, são marcados como `sponsored` e dizem para onde levam.
+- A frase pedida pela Amazon aparece no topo e no rodapé de todas as páginas, com a palavra "Publicidade".
+- Sem preço, desconto, avaliação, estoque ou contagem regressiva escritos no site. A posição nos mais vendidos aparece com a data da consulta.
+- O comparador só junta produtos com marca, modelo e medida conferidos nos dois anúncios. A conta usa os números que o visitante digita.
+- As imagens são próprias ou autorizadas. Foto de anúncio não pode ser copiada.
 
 Mais detalhes dos geradores em `tools/LEIA.md`.

@@ -1,22 +1,29 @@
 # Site
 
 ```
-node tools/site/gerar.js     # páginas, catalogo.js e sitemap.xml, a partir de tools/site/dados.js e tools/site/conteudo/
-node tools/site/og.js        # imagens de compartilhamento (og/), depois de mudar produto, guia ou imagem
+node tools/site/gerar.js      # páginas, catalogo.js e sitemap.xml, a partir de dados/loja.json, dados.js e conteudo/
+node tools/site/conferir.js   # confere links de afiliado, avisos, páginas e imagens
+node tools/site/og.js         # imagens de compartilhamento (og/), depois de mudar produto, guia ou imagem
 ```
 
-O primeiro comando só precisa do Node. O segundo usa o Playwright. O gerador para com erro se um link de guia não corresponder a um produto e avisa quando falta imagem.
+Os dois primeiros só precisam do Node e rodam sozinhos no GitHub a cada publicação. O terceiro usa o Playwright e roda à mão; sem ele, a página nova usa a imagem da página inicial. `HOJE=2027-01-10 node tools/site/gerar.js` mostra a loja como ela ficará em outro dia.
 
-Produto novo: acrescente um item em `PRODUTOS`, `FOTO` e `PALAVRAS` (em `dados.js`), prepare a imagem e rode os dois comandos. O `id` é o endereço da página (`produtos/<id>.html`); não troque o de um produto que já está no ar.
+- `dados/loja.json`: produtos, departamentos, cômodos, listas oficiais e ofertas. É o arquivo que o painel edita. O `id` é o endereço da página (`produtos/<id>.html`): não troque o de um produto que já está no ar. Para esconder um produto, use `"ativo": false`.
+- `tools/site/dados.js`: contato, combinações, guias e seleção da página inicial.
+- `tools/site/base.js`: moldura das páginas, cartões, botões das lojas e vitrines.
+- `tools/site/registrar.js`: anotação diária em `dados/registro.json`.
+- `painel/`: o painel. É escrito à mão, não é gerado.
+
+Campos de um produto: `asin` (abre a página exata na Amazon) ou `busca` (abre uma busca); `ml` (link de afiliado do Mercado Livre, como foi gerado na conta); `ml_igual: "sim"` com `ml_prova` põe o produto no comparador; `posicao` guarda lista, número e data; `vitrines` aceita `achadinhos`, `tendencias` e `aulas`.
 
 As cores estão no começo de `site.css`: azul `#0F172A` (topo, rodapé e títulos), cinza `#F1F5F9` (fundos), verde `#047857` (só botão de compra), dourado `#D97706` (só ofertas). O verde do botão é mais escuro que o `#059669` da paleta porque o texto branco precisa de contraste.
 
 # Imagens
 
-As imagens da loja são cenas 3D próprias, feitas em `tools/estudio/` com o Blender como módulo do Python (`pip install bpy==5.3.1`, em um ambiente separado). `estudio.py` tem luz, câmera e materiais; `pecas.py`, os objetos de apoio; `cenas1.py` a `cenas4.py`, as cenas (cozinha, verão e guarda-roupa, demais cômodos, banner).
+As imagens da loja são cenas 3D próprias, feitas em `tools/estudio/` com o Blender como módulo do Python (`pip install bpy==5.3.1`, em um ambiente separado). `estudio.py` tem luz, câmera e materiais; `pecas.py`, `pecas2.py` e `pecas3.py`, os objetos; `cenas1.py` a `cenas4.py`, as cenas dos organizadores e o banner; `cenas5.py` a `cenas11.py`, os produtos dos departamentos; `cenas12.py`, os cinco banners das vitrines e a imagem padrão. Os produtos com marca são desenhados sem logotipo e sem o nome da marca.
 
 ```
-tools/estudio/gerar.sh <python-com-bpy> <pasta>                       # tudo, em qualidade final
+tools/estudio/gerar.sh <python-com-bpy> <pasta>                       # tudo, em qualidade final; pula o que já existe na pasta
 <python-com-bpy> tools/estudio/roda.py cenas1 potes 420 12 teste .2   # teste rápido de uma cena
 python3 tools/site/imagens.py <pasta>/produtos <pasta>/largas         # grava os WebP que o site usa
 ```
@@ -24,6 +31,15 @@ python3 tools/site/imagens.py <pasta>/produtos <pasta>/largas         # grava os
 Para usar uma foto no lugar da cena de um produto, salve-a quadrada como `<id>.jpg` em uma pasta e rode `imagens.py` nessa pasta. Use só foto própria ou com licença, e atualize `conteudo/paginas/creditos.html`. Fotos de anúncio da Amazon não podem ser copiadas: elas só podem ser exibidas pela API da Amazon.
 
 `fotos/` e `fotos.json` são as imagens da versão anterior do site. As páginas não usam mais esses arquivos; os créditos dos autores continuam em `creditos.html`.
+
+# Peças de divulgação
+
+```
+node tools/pecas.js posts/pecas            # todas as artes em post, story e banner, legendas.txt e index.html (página para salvar e copiar)
+node tools/pecas.js posts/pecas airfryer   # só as que têm "airfryer" no nome
+```
+
+Os textos ficam no começo de `pecas.js`; as imagens são as mesmas da loja. As peças circulam fora do site, então não levam nome nem marca de loja ou fabricante, não têm preço e sempre dizem "Publicidade". O gerador para com erro se um texto não couber ou se a legenda citar uma dessas marcas ou um preço.
 
 # Posts do Instagram
 
