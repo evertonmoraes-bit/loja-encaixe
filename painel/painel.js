@@ -206,7 +206,7 @@
     const a = ativos(), ml = a.filter(p => p.ml), falta = a.filter(p => !p.ml && p.ml_igual === "sim"), cmp = a.filter(p => p.asin && p.ml && p.ml_igual === "sim"), of = dados.ofertas.filter(o => o.ate >= hoje()), v = vencePos();
     const num = (n, t, u) => h("a", { href: u }, h("b", {}, String(n)), h("span", {}, t)), tarefa = (t, d, u, b) => h("li", {}, h("div", {}, h("b", {}, t), h("p", {}, d)), h("a", { class: "btn peq escura", href: u }, b));
     const l = [];
-    if (!ligado) l.push(tarefa(chave ? "Confira a chave" : "Crie a chave do painel", "É ela que deixa este aparelho publicar na loja. Você faz isso uma vez, em uns 3 minutos.", "#chave", chave ? "Conferir" : "Criar chave"));
+    if (!ligado) l.push(tarefa(chave ? "Confira a chave" : "Crie a chave do painel", "É ela que deixa este aparelho publicar na loja. Vale por 90 dias; depois é só criar outra.", "#chave", chave ? "Conferir" : "Criar chave"));
     if (falta.length) l.push(tarefa("Coloque os links do Mercado Livre", `${n1(falta.length, "produto já tem", "produtos já têm")} o mesmo modelo conferido por lá. Falta o link da sua conta para o botão aparecer.`, "#ml", "Colocar links"));
     if (v && v < soma(hoje(), 4)) l.push(tarefa("Atualize os mais vendidos", v < hoje() ? "As posições passaram de 14 dias e já saíram da loja." : `As posições saem da loja em ${BR(v)}.`, "#mais", "Atualizar"));
     if (!of.length) l.push(tarefa("Cadastre uma oferta", "Viu uma boa página de ofertas? Coloque o link com a data final. Ela sai sozinha quando acabar.", "#ofertas", "Cadastrar"));
