@@ -1,194 +1,18 @@
-// Conteúdo da loja: categorias, produtos, guias e destaques. Depois de mudar algo aqui, rode: node tools/site/gerar.js
-// Não apague nem troque o "id" de um produto: ele é o endereço da página e o nome da foto.
+// Conteúdo fixo da loja: contato, combinações, guias e destaques. Produtos, categorias e links ficam em dados/loja.json, o arquivo que o painel edita.
+// Depois de mudar algo aqui, rode: node tools/site/gerar.js (o GitHub também refaz as páginas a cada publicação).
+const LOJA = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", "..", "dados", "loja.json"), "utf8"));
 const SITE = "https://lojaencaixe.com.br/";
 const CONTATO = { whats: "(14) 99653-4053", whatsLink: "https://wa.me/5514996534053", email: "everton_merchioli@hotmail.com", insta: "https://www.instagram.com/loja.encaixe/", instaNome: "@loja.encaixe", cnpj: "44.766.480/0001-71" };
 
-// "larga" é a foto panorâmica do topo da página; "tambem" são produtos de outras categorias que ajudam nesse cômodo; "seo" é o título para os buscadores.
-const CATEGORIAS = [
-  { guias: ["pia", "geladeira", "despensa"], tambem: ["empilhaveis", "copo", "gelo"], seo: "Organizadores e utilidades para cozinha", id: "cozinha", curto: "Potes, panelas, air fryer", nome: "Cozinha", foto: "panelas", larga: "potes", titulo: "Organização e utilidades para cozinha", desc: "Potes, organizadores, panelas e eletros para a cozinha render mais espaço. Veja o que conferir antes de comprar cada um.",
-    abre: "Cozinha boa é a que devolve a bancada. Aqui estão os organizadores que tiram a bagunça da frente e os eletros que resolvem o dia a dia.", dicas: ["Meça antes: altura entre as prateleiras, profundidade do armário e largura da gaveta.", "Comece pelo que você usa todo dia. Pia, gaveta de talheres e despensa dão o maior alívio.", "Em eletros, confira a voltagem da sua tomada e o espaço na bancada com o aparelho aberto."] },
-  { guias: ["verao"], tambem: ["garrafa", "geladeira", "liquidificador", "tigelas"], seo: "Produtos para o verão: ventilador, copo térmico e gelo", id: "verao", curto: "Copos, gelo, ventilador", nome: "Verão", foto: "copo", larga: "copo", titulo: "Achados para o verão", desc: "Ventiladores, copos e bolsas térmicas e formas de gelo para os dias quentes, com o que conferir antes de comprar.",
-    abre: "Gelo pronto, bebida que continua gelada e ar circulando. São coisas simples que mudam um dia de calor, em casa, na praia ou no trabalho.", dicas: ["Bolsa e copo térmico conservam o frio, mas não gelam: coloque a bebida já gelada.", "Para dormir, prefira ventilador com nível de ruído baixo informado na página do produto.", "Forma de gelo com tampa empilha no freezer e evita cheiro."] },
-  { guias: ["guarda-roupa", "gaveta"], tambem: [], seo: "Organizadores de guarda-roupa: cabides, colmeias e caixas", id: "guarda-roupa", curto: "Cabides, caixas, sapateiras", nome: "Guarda-roupa", foto: "cabides", larga: "cabides", titulo: "Organização de guarda-roupa", desc: "Cabides finos, colmeias, caixas, sapateiras e sacos a vácuo para caber mais no mesmo guarda-roupa.",
-    abre: "Quase sempre falta aproveitamento, e não espaço. Cabides finos, divisórias na gaveta e a altura do maleiro bem usada fazem caber mais no mesmo armário.", dicas: ["Tire o que não foi usado no último ano antes de comprar organizador.", "Cabides iguais e finos costumam ser a troca que mais rende espaço na arara.", "Roupa de outra estação vai para o alto, em caixa com visor ou saco a vácuo."] },
-  { guias: ["gaveta", "guarda-roupa"], tambem: ["vacuo", "caixa", "cabides", "empilhaveis", "divisorias", "ventilador"], seo: "Quarto organizado: lençóis e organizador de maquiagem", id: "quarto", curto: "Lençóis e maquiagem", nome: "Quarto", foto: "lencois", larga: "lencois", titulo: "Quarto arrumado", desc: "Jogos de lençóis e organizadores de maquiagem para um quarto arrumado, com o que conferir antes de comprar.",
-    abre: "Cama com o jogo combinando e a penteadeira em ordem deixam o quarto inteiro com cara de arrumado.", dicas: ["Meça a altura do colchão: lençol baixo demais escapa dos cantos.", "Dois jogos por cama bastam: um em uso e outro lavando.", "Na penteadeira, deixe à vista só o que você usa todo dia."] },
-  { guias: [], tambem: ["etiquetas", "divisorias", "empilhaveis", "ventilador", "ganchos"], seo: "Organizadores para sala e escritório: cabos, mesa e cestos", id: "sala-e-escritorio", curto: "Cabos, mesa e cestos", nome: "Sala e escritório", foto: "mesa", larga: "mesa", titulo: "Organização para sala e escritório", desc: "Organizadores de mesa, de cabos e cestos para a sala e o escritório ficarem em ordem em poucos minutos.",
-    abre: "Fio solto, papel empilhado e brinquedo no chão têm a mesma solução: um lugar fixo, fácil de alcançar e bonito o bastante para ficar à mostra.", dicas: ["Resolva os cabos primeiro. É o que mais muda a aparência da mesa.", "Um cesto por assunto: brinquedos, mantas, controles.", "Adesivo só segura em superfície lisa, limpa e seca."] },
-  { guias: ["banheiro", "lavanderia"], tambem: ["empilhaveis", "cestoorg"], seo: "Organizadores de banheiro e lavanderia sem furar a parede", id: "banheiro-e-lavanderia", curto: "Prateleiras, mops, lixeiras", nome: "Banheiro e lavanderia", foto: "prateleira", larga: "prateleira", titulo: "Organização de banheiro e lavanderia", desc: "Prateleiras e ganchos adesivos, dispensers, lixeiras, mops e cestos de roupa para liberar pia, box e área de serviço.",
-    abre: "Em cômodo pequeno, o espaço que sobra está na parede. Tire os frascos da pia e do chão do box e dê um lugar para cada coisa da limpeza.", dicas: ["Antes de colar, limpe, seque e respeite o tempo indicado pelo fabricante.", "Confira o peso máximo de prateleiras e ganchos.", "Nunca misture produtos de limpeza nem troque a embalagem original."] },
-];
+/* Produtos: "dep" é o departamento (tecnologia, beleza…) e "comodo" é o cômodo dos organizadores. Quem tem "asin" abre a página exata na Amazon; quem tem "busca" abre uma busca.
+   "ativo": false tira o produto da loja sem apagar nada. */
+const COMODOS = LOJA.comodos, LISTAS = LOJA.listas;
+const DEPARTAMENTOS = LOJA.departamentos.map(d => ({ curto: "", dicas: [], ...d, titulo: d.titulo || d.nome, desc: d.desc || `${d.nome}: produtos escolhidos pela Encaixe, com o que conferir antes de comprar na loja parceira.`, abre: d.abre || "Veja para que serve cada produto e o que conferir antes de comprar." }));
+const TUDO = LOJA.produtos.map(p => ({ vitrines: [], combina: [], palavras: "", ...p, cat: ((p.dep ? DEPARTAMENTOS : COMODOS).find(c => c.id === (p.dep || p.comodo)) || {}).nome }));
+const TODOS = TUDO.filter(p => p.ativo !== false), PRODUTOS = TODOS.filter(p => p.comodo), NOVOS = TODOS.filter(p => p.dep);
+const FOTO = Object.fromEntries(TUDO.map(p => [p.id, p.alt]));
 
-const c = (cat, id, nome, busca, guia, resumo, texto, bom, confira, combina) => ({ cat, id, nome, busca, guia, resumo, texto, bom, confira, combina });
-const V = "Voltagem: 110 V ou 220 V, igual à da sua tomada";
-const PRODUTOS = [
-  c("Cozinha", "potes", "Potes herméticos", "kit potes herméticos", "despensa", "Grãos, massas e farinhas à vista e longe da umidade.",
-    "Pacote aberto preso com pregador derrama, atrai inseto e esconde o que você tem. No pote com vedação, cada alimento fica à mostra, seco e fácil de pegar.",
-    ["Você vê quanto ainda tem antes de ir ao mercado", "A vedação ajuda a manter umidade e insetos longe", "Modelos iguais empilham e rendem mais prateleira"],
-    ["Altura entre as prateleiras e profundidade do seu armário", "Vedação: prefira tampa com anel de silicone e travas", "Formato: quadrado ou retangular aproveita melhor o espaço", "Material livre de BPA e se pode ir à lava-louças"], ["etiquetas", "temperos", "empilhaveis"]),
-  c("Cozinha", "temperos", "Porta-temperos giratório", "porta temperos giratório", "despensa", "Um giro, e o tempero certo está na sua mão.",
-    "Frasco no fundo do armário é frasco esquecido. Na base giratória todos ficam na frente, sem tirar nada do lugar.",
-    ["Todos os frascos ao alcance, sem esvaziar o armário", "Ocupa pouco espaço na bancada ou na prateleira", "Evita comprar de novo o que você já tem"],
-    ["Diâmetro da base e o espaço onde ela vai ficar", "Se os frascos já vêm no conjunto e quantos são", "Giro firme e base antiderrapante", "Tampa com furos ou bico, para dosar"], ["potes", "etiquetas", "escorredor"]),
-  c("Cozinha", "geladeira", "Organizadores de geladeira", "organizador de geladeira acrílico", "geladeira", "Abriu a porta, viu tudo. Menos comida esquecida no fundo.",
-    "Cada grupo de alimento ganha a sua caixa transparente. Você puxa pela alça, pega o que precisa e devolve, como se fosse uma gaveta.",
-    ["O que está perto de vencer fica à vista", "Sai inteiro na hora de limpar a prateleira", "Separa frutas, frios e bebidas, cada um no seu lugar"],
-    ["Profundidade da prateleira, com a porta da geladeira fechada", "Altura livre entre uma prateleira e outra", "Alça na frente, para puxar com uma mão", "Indicação de uso em baixa temperatura"], ["potes", "gelo", "etiquetas"]),
-  c("Cozinha", "escorredor", "Escorredores dobráveis", "escorredor de louça dobrável silicone", "pia", "Seca a louça e some da pia quando não está em uso.",
-    "Escorredor fixo vira móvel da bancada. O dobrável faz o serviço e depois cabe na gaveta ou no vão ao lado do fogão.",
-    ["Devolve a bancada livre depois da louça", "Dobrado, cabe em um vão estreito", "Bom para cozinha pequena"],
-    ["Medida aberto e fechado", "Saída de água ou bandeja, para não molhar a bancada", "Apoio para pratos em pé e espaço para talheres", "Peso que aguenta, se você lava panela pesada"], ["torneira", "panelas", "talheres"]),
-  c("Cozinha", "garrafa", "Garrafas térmicas", "garrafa térmica 1 litro inox", "", "Café quente de manhã, água gelada à tarde.",
-    "A parede dupla segura a temperatura por horas. Serve na mesa do café, no trabalho e na viagem.",
-    ["Conserva quente ou gelado por horas, conforme o modelo", "Evita passar café várias vezes ao dia", "Vai da cozinha para o carro com a tampa bem fechada"],
-    ["Capacidade: 500 ml para uma pessoa, 1 litro ou mais para a família", "Tempo de conservação informado pelo fabricante", "Tipo de tampa: rosca, pressão ou gatilho", "Boca larga, que facilita a lavagem"], ["copo", "bolsa", "sanduicheira"]),
-  c("Cozinha", "panelas", "Jogos de panelas", "jogo de panelas antiaderente 5 peças", "", "Um conjunto que combina entre si e com o seu fogão.",
-    "Peças soltas não encaixam umas nas outras. Um jogo do mesmo padrão facilita o dia a dia e ocupa menos armário.",
-    ["Tamanhos certos para arroz, molho e massa", "Peças do mesmo jogo empilham com mais facilidade", "Tampa de vidro deixa ver a comida sem abrir"],
-    ["Compatível com o seu fogão: gás, elétrico ou indução", "Antiaderente pede utensílio de silicone ou madeira", "Cabos e alças que não esquentam", "Espaço para guardar: meça a gaveta ou o armário"], ["tigelas", "escorredor", "airfryer"]),
-  c("Cozinha", "torneira", "Torneiras gourmet flexíveis", "torneira gourmet flexível", "pia", "O jato chega à panela grande e ao canto da cuba.",
-    "A bica flexível leva a água para onde você precisa. Enxaguar assadeira, lavar verdura e limpar a cuba fica mais rápido.",
-    ["Alcança os cantos da cuba e as panelas altas", "Muda a direção do jato com uma mão", "Renova a pia sem trocar a bancada"],
-    ["Instalação: de bancada ou de parede", "Medida da rosca, em geral 1/2 ou 3/4 de polegada", "Altura livre acima da torneira, se houver armário", "Pressão mínima de água pedida pelo fabricante"], ["escorredor", "panelas", "lixeira"]),
-  c("Cozinha", "airfryer", "Air fryers", "air fryer", "", "Batata crocante e jantar pronto com pouco óleo.",
-    "Frita, assa e reaquece com ar quente. Resolve o jantar da semana sem sujar meia cozinha.",
-    ["Usa pouco ou nenhum óleo", "Dispensa ligar o forno para porções pequenas", "Cesto removível, mais fácil de lavar"],
-    ["Capacidade: até 4 litros para 1 ou 2 pessoas, 5 litros ou mais para a família", V, "Espaço na bancada, com folga atrás para o ar sair", "Selo do Inmetro e potência informada"], ["sanduicheira", "liquidificador", "tigelas"]),
-  c("Cozinha", "talheres", "Organizadores de talheres", "organizador de talheres para gaveta", "", "Garfo com garfo, faca com faca, gaveta em ordem.",
-    "Divisórias no tamanho dos talheres acabam com a procura dentro da gaveta e protegem as lâminas.",
-    ["Cada talher no seu compartimento", "A gaveta abre sem tudo correr para o fundo", "Modelos extensíveis se ajustam à largura"],
-    ["Largura, profundidade e altura da gaveta por dentro", "Comprimento da maior peça, como a concha", "Extensível ou de tamanho fixo", "Material e como limpar"], ["divisorias", "escorredor", "etiquetas"]),
-  c("Cozinha", "etiquetas", "Etiquetas para potes", "etiquetas adesivas para potes", "despensa", "O nome na frente, e ninguém abre o pote errado.",
-    "Pote sem nome vira adivinhação. Com etiqueta, a casa inteira acha o que procura e devolve no lugar certo.",
-    ["Todo mundo sabe onde guardar", "Dá para anotar a validade", "Potes diferentes ficam com a mesma cara"],
-    ["Resistência à água, se o pote vai à pia ou à geladeira", "Já impressas ou em branco, para escrever", "Cola que sai sem deixar marca", "Tamanho em relação ao pote"], ["potes", "empilhaveis", "geladeira"]),
-  c("Cozinha", "liquidificador", "Liquidificadores", "liquidificador", "", "Vitamina, molho e massa de panqueca em poucos minutos.",
-    "É o eletro que trabalha do café da manhã ao jantar. Um copo fácil de lavar faz com que ele seja usado todo dia.",
-    ["Serve para sucos, vitaminas, sopas e molhos", "Copo com medidas, para seguir a receita", "Função pulsar tritura gelo nos modelos indicados para isso"],
-    [V, "Potência, se a ideia é triturar gelo ou congelados", "Copo de vidro, acrílico ou plástico, e a capacidade", "Lâminas removíveis, mais fáceis de lavar"], ["airfryer", "gelo", "tigelas"]),
-  c("Cozinha", "sanduicheira", "Sanduicheiras elétricas", "sanduicheira elétrica", "", "Lanche quente e dourado dos dois lados, sem frigideira.",
-    "Fecha, espera e está pronto. Uma solução rápida para o café, o lanche da tarde e aquele jantar sem vontade de cozinhar.",
-    ["Esquenta os dois lados ao mesmo tempo", "Ocupa pouco espaço para guardar", "Modelos com chapa grill também fazem legumes e carnes finas"],
-    [V, "Chapa lisa, ondulada ou com divisória", "Chapa antiaderente e, se possível, removível", "Quantos pães cabem por vez"], ["airfryer", "garrafa", "liquidificador"]),
-  c("Cozinha", "tigelas", "Tigelas de inox com tampa", "tigelas de inox com tampa", "", "Prepara, serve e guarda na mesma tigela.",
-    "A salada sai da bancada para a mesa e da mesa para a geladeira sem trocar de recipiente. E uma tigela guarda dentro da outra.",
-    ["Uma encaixa na outra e ocupa o espaço de uma só", "A tampa dispensa filme plástico", "Inox é leve e não quebra"],
-    ["Medida e volume de cada peça", "Tampa que veda bem, para levar à geladeira", "Base antiderrapante, se você bate massa", "Inox não vai ao micro-ondas"], ["potes", "geladeira", "panelas"]),
-
-  c("Verão", "ventilador", "Ventiladores de mesa", "ventilador de mesa", "verao", "Vento onde você está: no quarto, na sala ou no escritório.",
-    "Liga na tomada e resolve. Perto da janela à noite, ajuda a trocar o ar quente de dentro pelo mais fresco de fora.",
-    ["Funciona sem instalação", "Vai de um cômodo para o outro com facilidade", "Gasta bem menos energia que um ar-condicionado"],
-    [V, "Tamanho da hélice e nível de ruído, para dormir", "Grade que abre, para limpar", "Oscilação e regulagem de altura"], ["copo", "gelo", "bolsa"]),
-  c("Verão", "copo", "Copos térmicos com tampa", "copo térmico com tampa", "verao", "A bebida segue gelada por muito mais tempo.",
-    "A parede dupla segura o gelo e não deixa o copo suar. Bom para a mesa de trabalho, o carro e a beira da piscina.",
-    ["Segura o gelo por mais tempo que um copo comum", "Não molha a mesa por fora", "Tampa e canudo para levar aonde for"],
-    ["Capacidade em ml e se cabe no porta-copos do carro", "Tampa que fecha o furo do canudo, para não derramar", "Interior em inox", "Se pode ir à lava-louças"], ["garrafa", "gelo", "bolsa"]),
-  c("Verão", "gelo", "Formas de gelo com tampa", "forma de gelo com tampa", "verao", "Gelo pronto, sem cheiro de freezer e fácil de soltar.",
-    "A tampa protege do cheiro e deixa empilhar. O silicone solta o cubo com um aperto, sem bater a forma na pia.",
-    ["A tampa evita cheiro e respingo", "Uma forma empilha sobre a outra", "O cubo sai fácil"],
-    ["Tamanho do cubo: o grande derrete mais devagar", "Medida da gaveta do freezer", "Base firme, para não entornar no caminho", "Quantas formas vêm no conjunto"], ["copo", "geladeira", "liquidificador"]),
-  c("Verão", "bolsa", "Bolsas térmicas", "bolsa térmica", "verao", "Bebida e lanche gelados aonde você for.",
-    "Praia, piscina, viagem ou marmita do trabalho. Com gelo ou placa térmica, tudo chega frio.",
-    ["Mantém o frio por horas com gelo ou placa térmica", "Vazia, dobra e quase não ocupa espaço", "Bolsos para talher, guardanapo e chave"],
-    ["Capacidade em litros ou em número de latas", "Forro fácil de limpar e costura que não vaza", "Alça de ombro, se vai carregar cheia", "Se já vem com placas de gelo"], ["copo", "garrafa", "gelo"]),
-
-  c("Guarda-roupa", "cabides", "Cabides de veludo", "kit cabides de veludo", "guarda-roupa", "Mais roupa na mesma arara, e nada escorrega.",
-    "Cabide grosso come espaço. O de veludo é fino, segura alça e tecido liso e deixa o armário inteiro alinhado.",
-    ["Cabem mais peças no mesmo espaço", "O veludo segura alças e tecidos lisos", "Todos iguais, o armário fica alinhado"],
-    ["Quantidade no conjunto: conte quantas peças você pendura", "Largura do ombro, para blazer e camisa", "Barra para calça e ganchinho para alça", "Peso que aguenta, se vai pendurar casaco"], ["vacuo", "caixa", "sapateira"]),
-  c("Guarda-roupa", "colmeia", "Colmeias para gaveta", "colmeia organizadora de gaveta", "gaveta", "Cada par de meias na sua casinha.",
-    "Meia, cueca e lingerie são pequenas, parecidas e ficam soltas. Com um compartimento para cada, a gaveta para de virar bagunça.",
-    ["Nada embola nem se mistura", "Você vê tudo de uma vez ao abrir", "Dobra e guarda se mudar de ideia"],
-    ["Largura, profundidade e altura da gaveta por dentro", "Tamanho das divisórias: sutiã pede espaço maior", "Laterais firmes, com reforço", "Se pode ser lavada"], ["divisorias", "cabides", "caixa"]),
-  c("Guarda-roupa", "vacuo", "Sacos a vácuo", "saco a vácuo para roupas kit", "guarda-roupa", "Edredons e casacos ocupam bem menos armário.",
-    "Você guarda, fecha e tira o ar. O volume baixa e sobra lugar para a roupa da estação.",
-    ["Reduz o volume de edredons, cobertores e casacos", "Protege de poeira enquanto está fechado", "Libera o maleiro na troca de estação"],
-    ["Tamanho do saco: edredom de casal pede o maior", "Válvula para aspirador ou bomba manual inclusa", "Guarde só peça limpa e bem seca", "Evite couro, pele e penas por longos períodos"], ["caixa", "cabides", "lencois"]),
-  c("Guarda-roupa", "caixa", "Caixas dobráveis com visor", "caixa organizadora dobrável com visor", "guarda-roupa", "Roupa de outra estação guardada, sem esquecer o que tem dentro.",
-    "O visor mostra o conteúdo sem abrir a tampa. Em cima do armário ou embaixo da cama, tudo fica protegido e fácil de achar.",
-    ["Você vê o que há dentro sem abrir", "Protege da poeira", "Vazia, dobra e quase não ocupa lugar"],
-    ["Medida do maleiro ou do vão embaixo da cama", "Alças reforçadas, para puxar do alto", "Zíper ou tampa: o zíper fecha melhor", "Estrutura firme, se vai empilhar"], ["vacuo", "empilhaveis", "cabides"]),
-  c("Guarda-roupa", "sapateira", "Sapateiras modulares", "sapateira modular", "guarda-roupa", "Do tamanho da sua parede e dos seus pares.",
-    "Você monta com o número de andares que precisa e aumenta depois. O chão da entrada e do quarto fica livre.",
-    ["Cresce junto com o número de pares", "Tira os calçados do chão", "Muitos modelos montam por encaixe, sem ferramenta"],
-    ["Quantos pares cabem e a altura de cada andar: bota pede mais", "Medida da parede ou do armário", "Ventilação, para não guardar umidade", "Peso por prateleira"], ["portasapatos", "cabides", "caixa"]),
-  c("Guarda-roupa", "divisorias", "Divisórias ajustáveis de gaveta", "divisória ajustável para gaveta", "gaveta", "A gaveta dividida do jeito que você precisa.",
-    "Uma mola ou trava ajusta a peça à largura da gaveta. Serve para camiseta, talher ou material de escritório, e muda de lugar quando você quiser.",
-    ["Fixa por pressão, sem parafuso", "Funciona em qualquer cômodo", "Muda de posição quando a rotina muda"],
-    ["Medida mínima e máxima da divisória e da sua gaveta", "Altura menor que a da gaveta", "Ponta de borracha, para não escorregar nem marcar", "Quantas peças vêm no conjunto"], ["colmeia", "talheres", "cabides"]),
-  c("Guarda-roupa", "empilhaveis", "Caixas empilháveis com tampa", "caixa organizadora empilhável com tampa", "despensa", "Use a altura da prateleira, e não só a largura.",
-    "Boa parte do espaço do armário costuma ser ar. Caixas que empilham firme aproveitam essa altura e mostram o que tem dentro.",
-    ["Empilham firme, uma sobre a outra", "Transparentes, mostram o conteúdo", "A tampa com trava protege da poeira"],
-    ["Altura entre as prateleiras e profundidade do armário", "Quantos litros tem cada caixa", "Peso que a de baixo aguenta", "Travas dos dois lados"], ["etiquetas", "caixa", "potes"]),
-  c("Guarda-roupa", "portasapatos", "Sapateiras de porta", "sapateira de porta", "guarda-roupa", "Seus pares atrás da porta, e o chão livre.",
-    "A parte de trás da porta quase sempre está vazia. Com bolsos pendurados ali, cada par tem o seu lugar e você acha tudo de longe.",
-    ["Usa um espaço que estava vazio", "Cada par no seu bolso, fácil de ver", "Pendura por ganchos, sem furar"],
-    ["Espessura e altura da porta, para os ganchos servirem", "Folga entre a porta e o armário ao fechar", "Tamanho do bolso para o seu número", "Peso total que suporta"], ["sapateira", "cabides", "ganchos"]),
-
-  c("Quarto", "lencois", "Jogos de lençóis", "jogo de lençol casal 4 peças", "", "Cama arrumada depressa, com tudo combinando.",
-    "Lençol e fronhas do mesmo jogo deixam a cama com cara de hotel sem esforço. Dois jogos por cama resolvem a semana.",
-    ["Lençol e fronhas no mesmo padrão", "Um jogo em uso e outro lavando", "Renova o quarto sem trocar móvel"],
-    ["Tamanho da cama e altura do colchão", "Tecido: algodão é mais fresco, microfibra seca rápido", "Quantas peças vêm no jogo", "Elástico em toda a volta, que segura melhor"], ["vacuo", "maquiagem", "cesto"]),
-  c("Quarto", "maquiagem", "Organizadores de maquiagem", "organizador de maquiagem acrílico", "", "Pincéis, batons e cremes à vista e à mão.",
-    "Na nécessaire você procura. No organizador transparente, tudo aparece de uma vez e volta para o mesmo lugar.",
-    ["Mostra tudo de uma vez", "Gavetas separam o que é de uso diário", "Libera a pia ou a penteadeira"],
-    ["Medida do lugar onde vai ficar", "Altura do espaço para pincéis e frascos", "Gavetas que saem inteiras, para lavar", "Acrílico grosso, mais firme"], ["lencois", "mesa", "prateleira"]),
-
-  c("Sala e escritório", "cabos", "Organizadores de cabos", "organizador de cabos adesivo", "", "O carregador sempre no mesmo lugar, e nunca no chão.",
-    "Cada cabo encaixado no seu vão, na beira da mesa ou da cabeceira. Você puxa quando precisa e ele não some atrás do móvel.",
-    ["O cabo não cai atrás da mesa", "Separa carregador, fone e monitor", "Fixa com adesivo, sem furar o móvel"],
-    ["Espessura dos seus cabos", "Quantidade de encaixes", "Superfície lisa e limpa, para o adesivo segurar", "Se sai sem deixar marca"], ["mesa", "etiquetas", "cestoorg"]),
-  c("Sala e escritório", "mesa", "Organizadores de mesa", "organizador de mesa escritório", "", "Canetas, papéis e celular no lugar, e a mesa livre.",
-    "O que não tem lugar fica espalhado. Um organizador com divisões junta tudo em um canto e devolve a área de trabalho.",
-    ["Libera a área de trabalho", "Cada item no seu compartimento", "Deixa à mão o que você usa todo dia"],
-    ["Medida do canto da mesa", "Divisões que servem para o que você tem", "Altura do porta-canetas e espaço para o celular", "Material e peso, para não tombar"], ["cabos", "etiquetas", "cestoorg"]),
-  c("Sala e escritório", "cestoorg", "Cestos organizadores", "cesto organizador", "", "Brinquedos, mantas e controles recolhidos num instante.",
-    "Um cesto bonito pode ficar à mostra. Na hora da visita, é só juntar tudo dentro e a sala está pronta.",
-    ["Arruma a sala em um minuto", "Fica bonito à mostra", "Leve, vai de um cômodo para o outro"],
-    ["Medida da estante ou do canto", "Material: corda, palha, tecido ou plástico", "Alças firmes", "Forro lavável, se for para brinquedos"], ["empilhaveis", "cesto", "mesa"]),
-
-  c("Banheiro e lavanderia", "mop", "Mops giratórios com balde", "mop giratório com balde", "lavanderia", "Chão limpo sem torcer pano nem molhar as mãos.",
-    "O próprio balde torce o mop. A cabeça gira e entra embaixo do sofá e da cama, e o refil sai para lavar.",
-    ["O balde torce por você", "Alcança embaixo dos móveis", "O refil sai para lavar"],
-    ["Refis extras no conjunto", "Tipo de torção: giratória ou por pressão", "Altura do cabo regulável", "Capacidade do balde e se tem ralo"], ["lixeira", "cesto", "ganchos"]),
-  c("Banheiro e lavanderia", "prateleira", "Prateleiras adesivas", "prateleira adesiva banheiro sem furo", "banheiro", "Xampu e sabonete no lugar, sem furar o azulejo.",
-    "Os frascos saem do chão do box e vão para a altura da mão. Como cola no azulejo, é uma boa saída para casa alugada.",
-    ["Instala sem furadeira", "Tira os frascos do chão do box", "Boa para casa alugada"],
-    ["Peso máximo informado pelo fabricante", "Azulejo liso, limpo e seco na hora de colar", "Tempo de espera antes de usar", "Material que resiste à água, como alumínio ou inox"], ["dispenser", "ganchos", "cesto"]),
-  c("Banheiro e lavanderia", "dispenser", "Dispensers de parede", "dispenser triplo de parede banheiro", "banheiro", "Um toque, a dose certa, e nenhum frasco solto no box.",
-    "Xampu, condicionador e sabonete em um só lugar, na parede. A pia e o box ficam livres e muito mais fáceis de limpar.",
-    ["Reúne os frascos do banho", "Permite usar refil de embalagem maior", "Pia e box mais fáceis de limpar"],
-    ["Quantos reservatórios e o volume de cada um", "Fixação: adesivo ou parafuso", "Boca larga, para encher sem derramar", "Visor para ver o nível"], ["prateleira", "ganchos", "lixeira"]),
-  c("Banheiro e lavanderia", "ganchos", "Ganchos adesivos", "gancho adesivo parede sem furo", "banheiro", "Toalha, bolsa e chave penduradas sem furar a parede.",
-    "Atrás da porta, no box ou ao lado do fogão: onde houver uma superfície lisa, cabe um gancho e some uma bagunça.",
-    ["Instala em minutos, sem furadeira", "Serve no banheiro, na cozinha e atrás da porta", "Aproveita canto que estava vazio"],
-    ["Peso máximo por gancho", "Superfície: azulejo, vidro, metal ou madeira lisa", "Tempo de espera antes de pendurar", "Resistência à umidade, se for para o box"], ["prateleira", "mop", "portasapatos"]),
-  c("Banheiro e lavanderia", "lixeira", "Lixeiras com pedal", "lixeira com pedal", "banheiro", "Abre com o pé, e a mão continua limpa.",
-    "Na cozinha ou no banheiro, você joga fora sem encostar na tampa. Fechada, ela esconde o lixo e ajuda a conter o cheiro.",
-    ["Não precisa encostar na tampa", "Fechada, ajuda a conter o cheiro", "Balde interno sai para lavar"],
-    ["Litros: 3 a 5 para banheiro, 12 ou mais para cozinha", "Altura com a tampa aberta, se vai embaixo da bancada", "Fechamento suave, para não bater", "Aro que esconde o saco"], ["mop", "dispenser", "torneira"]),
-  c("Banheiro e lavanderia", "cesto", "Cestos de roupa dobráveis", "cesto de roupa dobrável", "lavanderia", "Junta a roupa suja e some quando está vazio.",
-    "Um lugar certo para a roupa suja acaba com a pilha na cadeira. Com dois cestos, claras e escuras já chegam separadas à máquina.",
-    ["Vazio, dobra e ocupa pouco", "Alças para levar até a máquina", "Um para claras e outro para escuras adianta a lavagem"],
-    ["Quantos litros ou quilos de roupa cabem", "Tecido ventilado, para não guardar umidade", "Estrutura que fica em pé", "Forro que sai para lavar"], ["mop", "ganchos", "cestoorg"]),
-];
-
-// O que aparece em cada foto (leitores de tela e buscadores) e outras palavras que levam ao produto na busca do site.
-const FOTO = {
-  potes: "Cinco potes transparentes com tampa branca, cheios de massa, arroz, feijão, café e aveia, sobre bancada de madeira", temperos: "Porta-temperos giratório de metal com oito frascos de vidro identificados", geladeira: "Duas caixas transparentes na prateleira da geladeira, uma com frutas e outra com latas", escorredor: "Escorredor dobrável com pratos brancos, copos e talheres", garrafa: "Garrafa térmica azul ao lado de um copo de inox com café",
-  panelas: "Jogo de panelas azuis com cabos de madeira e tampas de vidro", torneira: "Torneira gourmet com bica flexível preta e água caindo na cuba", airfryer: "Air fryer azul-escura com a gaveta aberta cheia de batatas fritas", talheres: "Gaveta aberta com bandeja de bambu separando garfos, facas e colheres", etiquetas: "Potes brancos com etiquetas azuis de arroz, café e açúcar", liquidificador: "Liquidificador com vitamina de morango, ao lado de morangos e bananas", sanduicheira: "Sanduicheira aberta com dois lanches dourados", tigelas: "Tigelas de inox com tampas coloridas, uma delas aberta com salada",
-  ventilador: "Ventilador de mesa branco e azul ao lado de um vaso de planta", copo: "Três copos térmicos com tampa, canudo e alça, com limões e gelo", gelo: "Forma de gelo azul cheia, com cubos e um copo de limonada", bolsa: "Bolsa térmica azul aberta, com garrafas, frutas e gelo",
-  cabides: "Arara com camisas em cabides de veludo", colmeia: "Gaveta aberta com colmeia e peças enroladas em cada divisória", vacuo: "Saco a vácuo com edredons dobrados, válvula azul e bomba manual", caixa: "Caixas de tecido com visor transparente e roupas dobradas", sapateira: "Sapateira de quatro andares com pares de tênis e sapatilhas", divisorias: "Gaveta com divisórias de bambu separando camisetas dobradas", empilhaveis: "Três caixas transparentes com tampa, empilhadas e cheias de roupas dobradas", portasapatos: "Sapateira de tecido pendurada na porta, com nove pares",
-  lencois: "Jogo de lençóis dobrado com laço, à frente de dois travesseiros", maquiagem: "Organizador de acrílico com batons, pincéis, esmaltes e gavetas", cabos: "Suporte de mesa com quatro cabos encaixados e um cabo enrolado", mesa: "Organizador de madeira com lápis, celular e cadernos, ao lado de uma caneca", cestoorg: "Cestos de corda com manta e blocos de brinquedo",
-  mop: "Mop giratório ao lado do balde branco", prateleira: "Prateleira preta no azulejo com xampu, condicionador, sabonete e toalha", dispenser: "Dispenser triplo de parede com xampu, condicionador e sabonete", ganchos: "Quatro ganchos na parede com toalha, bolsa, chaves e escova", lixeira: "Lixeira de inox com pedal ao lado de um vaso de planta", cesto: "Cesto de roupa em tecido claro e azul, cheio de roupas",
-};
-const PALAVRAS = {
-  potes: "vasilha mantimento arroz feijao massa tampa", temperos: "condimento especiaria pimenta", geladeira: "refrigerador fruta lata", escorredor: "louca prato pia", garrafa: "cafe cha agua", panelas: "frigideira cacarola fogao", torneira: "pia cozinha agua", airfryer: "fritadeira sem oleo batata eletrica", talheres: "garfo faca colher gaveta", etiquetas: "adesivo rotulo nome", liquidificador: "vitamina suco eletrico", sanduicheira: "grill misto quente lanche", tigelas: "saladeira vasilha bowl",
-  ventilador: "calor vento", copo: "caneca garrafa canudo", gelo: "freezer cubo", bolsa: "cooler praia piscina marmita", cabides: "arara roupa camisa", colmeia: "meia cueca calcinha lingerie gaveta", vacuo: "edredom cobertor casaco inverno", caixa: "maleiro roupa armario", sapateira: "sapato tenis calcado", divisorias: "gaveta camiseta", empilhaveis: "caixa plastica armario", portasapatos: "sapato tenis calcado porta",
-  lencois: "cama fronha travesseiro", maquiagem: "batom pincel penteadeira acrilico", cabos: "fio carregador usb", mesa: "caneta papel escritorio", cestoorg: "brinquedo manta cesta", mop: "esfregao rodo vassoura balde chao limpeza", prateleira: "box xampu shampoo suporte", dispenser: "saboneteira shampoo xampu condicionador", ganchos: "toalha chave pendurar cabideiro", lixeira: "lixo cozinha banheiro", cesto: "roupa suja lavanderia",
-};
-
-const DESTAQUES = ["potes", "cabides", "colmeia", "prateleira", "geladeira", "empilhaveis", "escorredor", "vacuo"];   // "Comece por aqui"
+const DESTAQUES = ["potes", "cabides", "colmeia", "prateleira", "geladeira", "empilhaveis", "escorredor", "vacuo"];   // Seleção de organizadores da página inicial
 const KITS = [
   { nome: "Gaveta em ordem", texto: "Meias, cuecas e lingerie cada uma no seu canto.", itens: ["colmeia", "divisorias", "caixa"], guia: "gaveta" },
   { nome: "Despensa à vista", texto: "Do pacote aberto ao armário em que você acha tudo.", itens: ["potes", "etiquetas", "temperos"], guia: "despensa" },
@@ -208,4 +32,4 @@ const GUIAS = [
 ];
 const PUBLICADO = "2026-12-21", ATUALIZADO = "2026-12-23";
 
-module.exports = { SITE, CONTATO, CATEGORIAS, PRODUTOS, FOTO, PALAVRAS, DESTAQUES, KITS, GUIAS, PUBLICADO, ATUALIZADO };
+module.exports = { LOJA, SITE, CONTATO, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, PRODUTOS, NOVOS, FOTO, DESTAQUES, KITS, GUIAS, PUBLICADO, ATUALIZADO: LOJA.atualizado > ATUALIZADO ? LOJA.atualizado : ATUALIZADO };

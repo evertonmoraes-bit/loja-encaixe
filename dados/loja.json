@@ -1,0 +1,3973 @@
+{
+ "sobre": "Dados da loja: produtos, categorias e links. Editado pelo painel (lojaencaixe.com.br/painel/) ou à mão. As páginas são refeitas a cada publicação.",
+ "versao": 1,
+ "atualizado": "2026-12-23",
+ "listas": {
+  "eletronicos": {
+   "nome": "Eletrônicos",
+   "url": "https://www.amazon.com.br/gp/bestsellers/electronics"
+  },
+  "informatica": {
+   "nome": "Computadores e Informática",
+   "curto": "Informática",
+   "url": "https://www.amazon.com.br/gp/bestsellers/computers"
+  },
+  "cozinha": {
+   "nome": "Cozinha",
+   "url": "https://www.amazon.com.br/gp/bestsellers/kitchen"
+  },
+  "casa": {
+   "nome": "Casa",
+   "url": "https://www.amazon.com.br/gp/bestsellers/home"
+  },
+  "beleza": {
+   "nome": "Beleza",
+   "url": "https://www.amazon.com.br/gp/bestsellers/beauty"
+  },
+  "esporte": {
+   "nome": "Esporte",
+   "url": "https://www.amazon.com.br/gp/bestsellers"
+  },
+  "ferramentas": {
+   "nome": "Ferramentas e Materiais de Construção",
+   "curto": "Ferramentas",
+   "url": "https://www.amazon.com.br/gp/bestsellers"
+  },
+  "moveis": {
+   "nome": "Móveis",
+   "url": "https://www.amazon.com.br/gp/bestsellers"
+  }
+ },
+ "ofertas": [],
+ "departamentos": [
+  {
+   "id": "tecnologia",
+   "nome": "Tecnologia",
+   "curto": "Fones, som e informática",
+   "titulo": "Tecnologia para casa, estudo e trabalho",
+   "seo": "Tecnologia: fones, câmeras e informática",
+   "desc": "Fones, caixa de som, câmera, impressora, mouse e mais, com o que conferir antes de comprar cada um na Amazon.",
+   "abre": "Aparelho bom é o que funciona com o que você já tem. Por isso cada produto vem com a lista do que conferir: entradas, sistema, Wi-Fi e garantia.",
+   "dicas": [
+    "Veja as entradas do aparelho que vai receber o acessório: USB, HDMI ou Bluetooth.",
+    "Câmeras e caixas de som costumam usar Wi-Fi de 2,4 GHz. Confirme no seu roteador.",
+    "Prefira a própria loja ou um vendedor conhecido, com nota fiscal e garantia no Brasil."
+   ],
+   "fotos": [
+    "echo-dot",
+    "jbl-tune-530bt",
+    "mouse-logitech-m170",
+    "camera-tapo-c210"
+   ]
+  },
+  {
+   "id": "casa-e-cozinha",
+   "nome": "Casa e cozinha",
+   "curto": "Eletros, potes e térmicos",
+   "titulo": "Casa e cozinha",
+   "seo": "Casa e cozinha: eletros, potes e térmicos",
+   "desc": "Air fryer, potes, garrafa térmica, ventilador, panela e cafeteira, com voltagem, tamanho e cuidados para conferir antes.",
+   "abre": "O que a casa usa todo dia, de eletros a potes. Antes de escolher, olhe a voltagem, o tamanho e onde a peça vai ficar.",
+   "dicas": [
+    "Compare a voltagem do anúncio, 127 V ou 220 V, com a da sua tomada.",
+    "Meça a bancada ou o armário, contando a porta aberta do aparelho.",
+    "Veja o que pode ir à lava-louças, ao micro-ondas e ao fogão de indução."
+   ],
+   "fotos": [
+    "airfryer-philips-walita",
+    "garrafa-stanley",
+    "potes-electrolux",
+    "ventilador-mondial"
+   ]
+  },
+  {
+   "id": "beleza",
+   "nome": "Beleza",
+   "curto": "Pele, cabelo e protetor solar",
+   "titulo": "Beleza e cuidado diário",
+   "seo": "Beleza: pele, cabelo e protetor solar",
+   "desc": "Protetor solar, hidratantes, óleos e máscaras para o cabelo, com o que ler no rótulo antes de comprar.",
+   "abre": "Rotina simples funciona melhor que prateleira cheia. Veja para que serve cada produto e o que ler no rótulo antes de escolher.",
+   "dicas": [
+    "Confira o volume: a mesma linha costuma ter dois ou três tamanhos.",
+    "Leia os ingredientes se você tem alergia ou pele sensível. Na dúvida, fale com um dermatologista.",
+    "Produto novo na pele: teste antes em uma área pequena.",
+    "Compre de vendedor conhecido e confira lacre e validade quando chegar."
+   ],
+   "fotos": [
+    "nivea-sun-fps70",
+    "cerave-locao",
+    "elseve-oleo-extraordinario",
+    "nivea-labial-amora"
+   ]
+  },
+  {
+   "id": "ferramentas",
+   "nome": "Ferramentas",
+   "curto": "Consertos e instalação",
+   "titulo": "Ferramentas para consertos em casa",
+   "seo": "Ferramentas para casa: parafusadeira, maleta e trena",
+   "desc": "Parafusadeira, maleta, trena, fita dupla face e extensão para os consertos de casa, com o que conferir antes de comprar.",
+   "abre": "Para montar um móvel, pendurar um quadro ou calar a porta que range, o básico certo já resolve.",
+   "dicas": [
+    "Para uso em casa, leveza e bateria contam mais que potência.",
+    "Para furar concreto, a ferramenta precisa ter impacto.",
+    "Antes de furar, descubra por onde passam os canos e os fios.",
+    "Use óculos de proteção ao furar e cortar."
+   ],
+   "fotos": [
+    "parafusadeira-wap-12v",
+    "maleta-sparta-129",
+    "trena-vonder-5m",
+    "fita-scotch-fixa-forte"
+   ]
+  },
+  {
+   "id": "utilidades",
+   "nome": "Utilidades",
+   "curto": "Limpeza, pilhas e lazer",
+   "titulo": "Utilidades para o dia a dia",
+   "seo": "Utilidades domésticas: limpeza, pilhas e lazer",
+   "desc": "Percarbonato, extratora, pilhas, filtro de linha, caixa térmica e cadeira de praia, com o que conferir antes de comprar.",
+   "abre": "O que falta justamente na hora em que você precisa: limpeza pesada, pilha, tomada protegida e o kit do fim de semana.",
+   "dicas": [
+    "Nunca misture produtos de limpeza: a combinação pode soltar gases perigosos.",
+    "Some os aparelhos ligados no mesmo filtro de linha e respeite o limite em amperes.",
+    "Guarde produto químico e pilha longe de crianças e animais."
+   ],
+   "fotos": [
+    "percarbonato-de-sodio",
+    "extratora-wap-spot-cleaner",
+    "caixa-termica-mor-34l",
+    "pilhas-recarregaveis-elgin"
+   ]
+  },
+  {
+   "id": "infantil",
+   "nome": "Infantil",
+   "curto": "Brinquedos e cuidado do bebê",
+   "titulo": "Infantil: brincar e cuidar",
+   "seo": "Infantil: brinquedos e cuidado do bebê",
+   "desc": "Blocos de montar, massinha, jogo de cartas e algodão para o bebê, com idade indicada e cuidados de segurança.",
+   "abre": "Escolhas para pais, mães e quem vai dar presente. Comece pela idade indicada e pelo selo do Inmetro.",
+   "dicas": [
+    "Respeite a idade da embalagem: peça pequena é perigosa para menores de 3 anos.",
+    "Procure o selo do Inmetro no brinquedo.",
+    "Olhe as medidas: a foto do anúncio engana no tamanho."
+   ],
+   "fotos": [
+    "lego-classic-caixa-media",
+    "piramide-de-argolas",
+    "play-doh-fabrica-divertida",
+    "uno-classico"
+   ]
+  },
+  {
+   "id": "automotivos",
+   "nome": "Automotivos",
+   "curto": "Cuidado e ordem no carro",
+   "titulo": "Acessórios automotivos",
+   "seo": "Acessórios automotivos: compressor, aspirador e mais",
+   "desc": "Compressor de ar, aspirador, repelente de chuva e organizador de porta-malas, com o que conferir antes de comprar.",
+   "abre": "Pneu calibrado, boa visão na chuva e porta-malas sem sacola rolando. Pequenas coisas que deixam a viagem mais tranquila.",
+   "dicas": [
+    "A pressão certa do pneu está na etiqueta da porta ou no manual do carro.",
+    "Veja se o aparelho usa a tomada 12 V, bateria própria ou a tomada de casa.",
+    "Meça o porta-malas antes de escolher organizador ou caixa."
+   ],
+   "fotos": [
+    "compressor-de-ar-mibee",
+    "aspirador-wap-car",
+    "glaco-repelente-de-chuva",
+    "organizador-porta-malas"
+   ]
+  }
+ ],
+ "comodos": [
+  {
+   "guias": [
+    "pia",
+    "geladeira",
+    "despensa"
+   ],
+   "tambem": [
+    "empilhaveis",
+    "copo",
+    "gelo"
+   ],
+   "seo": "Organizadores e utilidades para cozinha",
+   "id": "cozinha",
+   "curto": "Potes, panelas, air fryer",
+   "nome": "Cozinha",
+   "foto": "panelas",
+   "larga": "potes",
+   "titulo": "Organização e utilidades para cozinha",
+   "desc": "Potes, organizadores, panelas e eletros para a cozinha render mais espaço. Veja o que conferir antes de comprar cada um.",
+   "abre": "Cozinha boa é a que devolve a bancada. Aqui estão os organizadores que tiram a bagunça da frente e os eletros que resolvem o dia a dia.",
+   "dicas": [
+    "Meça antes: altura entre as prateleiras, profundidade do armário e largura da gaveta.",
+    "Comece pelo que você usa todo dia. Pia, gaveta de talheres e despensa dão o maior alívio.",
+    "Em eletros, confira a voltagem da sua tomada e o espaço na bancada com o aparelho aberto."
+   ]
+  },
+  {
+   "guias": [
+    "verao"
+   ],
+   "tambem": [
+    "garrafa",
+    "geladeira",
+    "liquidificador",
+    "tigelas"
+   ],
+   "seo": "Produtos para o verão: ventilador, copo térmico e gelo",
+   "id": "verao",
+   "curto": "Copos, gelo, ventilador",
+   "nome": "Verão",
+   "foto": "copo",
+   "larga": "copo",
+   "titulo": "Achados para o verão",
+   "desc": "Ventiladores, copos e bolsas térmicas e formas de gelo para os dias quentes, com o que conferir antes de comprar.",
+   "abre": "Gelo pronto, bebida que continua gelada e ar circulando. São coisas simples que mudam um dia de calor, em casa, na praia ou no trabalho.",
+   "dicas": [
+    "Bolsa e copo térmico conservam o frio, mas não gelam: coloque a bebida já gelada.",
+    "Para dormir, prefira ventilador com nível de ruído baixo informado na página do produto.",
+    "Forma de gelo com tampa empilha no freezer e evita cheiro."
+   ]
+  },
+  {
+   "guias": [
+    "guarda-roupa",
+    "gaveta"
+   ],
+   "tambem": [],
+   "seo": "Organizadores de guarda-roupa: cabides, colmeias e caixas",
+   "id": "guarda-roupa",
+   "curto": "Cabides, caixas, sapateiras",
+   "nome": "Guarda-roupa",
+   "foto": "cabides",
+   "larga": "cabides",
+   "titulo": "Organização de guarda-roupa",
+   "desc": "Cabides finos, colmeias, caixas, sapateiras e sacos a vácuo para caber mais no mesmo guarda-roupa.",
+   "abre": "Quase sempre falta aproveitamento, e não espaço. Cabides finos, divisórias na gaveta e a altura do maleiro bem usada fazem caber mais no mesmo armário.",
+   "dicas": [
+    "Tire o que não foi usado no último ano antes de comprar organizador.",
+    "Cabides iguais e finos costumam ser a troca que mais rende espaço na arara.",
+    "Roupa de outra estação vai para o alto, em caixa com visor ou saco a vácuo."
+   ]
+  },
+  {
+   "guias": [
+    "gaveta",
+    "guarda-roupa"
+   ],
+   "tambem": [
+    "vacuo",
+    "caixa",
+    "cabides",
+    "empilhaveis",
+    "divisorias",
+    "ventilador"
+   ],
+   "seo": "Quarto organizado: lençóis e organizador de maquiagem",
+   "id": "quarto",
+   "curto": "Lençóis e maquiagem",
+   "nome": "Quarto",
+   "foto": "lencois",
+   "larga": "lencois",
+   "titulo": "Quarto arrumado",
+   "desc": "Jogos de lençóis e organizadores de maquiagem para um quarto arrumado, com o que conferir antes de comprar.",
+   "abre": "Cama com o jogo combinando e a penteadeira em ordem deixam o quarto inteiro com cara de arrumado.",
+   "dicas": [
+    "Meça a altura do colchão: lençol baixo demais escapa dos cantos.",
+    "Dois jogos por cama bastam: um em uso e outro lavando.",
+    "Na penteadeira, deixe à vista só o que você usa todo dia."
+   ]
+  },
+  {
+   "guias": [],
+   "tambem": [
+    "etiquetas",
+    "divisorias",
+    "empilhaveis",
+    "ventilador",
+    "ganchos"
+   ],
+   "seo": "Organizadores para sala e escritório: cabos, mesa e cestos",
+   "id": "sala-e-escritorio",
+   "curto": "Cabos, mesa e cestos",
+   "nome": "Sala e escritório",
+   "foto": "mesa",
+   "larga": "mesa",
+   "titulo": "Organização para sala e escritório",
+   "desc": "Organizadores de mesa, de cabos e cestos para a sala e o escritório ficarem em ordem em poucos minutos.",
+   "abre": "Fio solto, papel empilhado e brinquedo no chão têm a mesma solução: um lugar fixo, fácil de alcançar e bonito o bastante para ficar à mostra.",
+   "dicas": [
+    "Resolva os cabos primeiro. É o que mais muda a aparência da mesa.",
+    "Um cesto por assunto: brinquedos, mantas, controles.",
+    "Adesivo só segura em superfície lisa, limpa e seca."
+   ]
+  },
+  {
+   "guias": [
+    "banheiro",
+    "lavanderia"
+   ],
+   "tambem": [
+    "empilhaveis",
+    "cestoorg"
+   ],
+   "seo": "Organizadores de banheiro e lavanderia sem furar a parede",
+   "id": "banheiro-e-lavanderia",
+   "curto": "Prateleiras, mops, lixeiras",
+   "nome": "Banheiro e lavanderia",
+   "foto": "prateleira",
+   "larga": "prateleira",
+   "titulo": "Organização de banheiro e lavanderia",
+   "desc": "Prateleiras e ganchos adesivos, dispensers, lixeiras, mops e cestos de roupa para liberar pia, box e área de serviço.",
+   "abre": "Em cômodo pequeno, o espaço que sobra está na parede. Tire os frascos da pia e do chão do box e dê um lugar para cada coisa da limpeza.",
+   "dicas": [
+    "Antes de colar, limpe, seque e respeite o tempo indicado pelo fabricante.",
+    "Confira o peso máximo de prateleiras e ganchos.",
+    "Nunca misture produtos de limpeza nem troque a embalagem original."
+   ]
+  }
+ ],
+ "produtos": [
+  {
+   "id": "echo-dot",
+   "nome": "Echo Dot com Alexa",
+   "dep": "tecnologia",
+   "asin": "B09B8VGCR8",
+   "ml": "",
+   "resumo": "Música, alarme, lista de compras e luz da casa, tudo por voz.",
+   "texto": "Caixa de som pequena, com a Alexa dentro. Você pede uma música, marca um timer com a mão na massa ou apaga a luz sem levantar, se a lâmpada for compatível.",
+   "bom": [
+    "Conecta por Wi-Fi e também por Bluetooth, para tocar o que está no celular",
+    "Tem sensor de temperatura, que pode acionar rotinas da casa",
+    "Compacta: cerca de 10 cm de largura, cabe no criado-mudo"
+   ],
+   "confira": [
+    "Fica ligada na tomada e precisa de Wi-Fi",
+    "Lâmpadas, tomadas e aparelhos precisam ser compatíveis com a Alexa",
+    "Alguns serviços de música pedem assinatura própria",
+    "Cor do anúncio indicado: preto"
+   ],
+   "combina": [
+    "roku-streaming-stick",
+    "camera-tapo-c210",
+    "clamper-energia-5"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "eletronicos",
+    "n": 1,
+    "data": "2026-12-22"
+   },
+   "alt": "Caixa de som redonda e escura com anel de luz azul, ao lado de um vaso de planta e um livro",
+   "palavras": "alexa caixa de som smart speaker assistente voz amazon",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/echo-dot-5a-geraco-alto-falante-preto-amazon-bivolt-preto/p/MLB27190731",
+   "ml_prova": "Mesma marca, linha Echo Dot com Alexa e cor preta.",
+   "ml_nota": ""
+  },
+  {
+   "id": "galaxy-fit3",
+   "nome": "Samsung Galaxy Fit3",
+   "dep": "tecnologia",
+   "asin": "B0CVCLGV1W",
+   "ml": "",
+   "resumo": "Passos, sono e notificações no pulso, com bateria para vários dias.",
+   "texto": "Pulseira fina com tela de 1,6 polegada, para acompanhar o dia sem usar um relógio grande.",
+   "bom": [
+    "Até 13 dias de bateria, segundo a Samsung, com a tela sempre ligada desativada",
+    "Resistência 5ATM e IP68, para suor, chuva e água doce",
+    "Tela de 1,6 polegada, fácil de ler de relance"
+   ],
+   "confira": [
+    "Pede celular com Android 10 ou mais novo. Se você usa iPhone, confirme a compatibilidade antes",
+    "Quais exercícios e sensores ela traz, na página do produto",
+    "Cor do anúncio indicado: grafite"
+   ],
+   "combina": [
+    "jbl-tune-530bt",
+    "garrafa-stanley",
+    "fone-soundcore-p20i"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "eletronicos",
+    "n": 3,
+    "data": "2026-12-22"
+   },
+   "alt": "Pulseira inteligente grafite com a tela acesa, ao lado de um halter",
+   "palavras": "smartwatch relogio pulseira inteligente samsung fit 3",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/samsung-smartwatch-galaxy-fit3-grafite/p/MLB34163245",
+   "ml_prova": "Mesma marca, modelo (Galaxy Fit3) e cor (grafite).",
+   "ml_nota": ""
+  },
+  {
+   "id": "jbl-tune-530bt",
+   "nome": "Fone JBL Tune 530BT",
+   "dep": "tecnologia",
+   "asin": "B0GM1LSHQF",
+   "ml": "",
+   "resumo": "Fone sem fio com bateria que chega a 76 horas.",
+   "texto": "Fone de concha para música, aula e chamada. Dobra a rotina da semana sem pedir carregador todo dia.",
+   "bom": [
+    "Até 76 horas de bateria, segundo a JBL",
+    "Carga rápida, para quando você esqueceu de carregar",
+    "Dois microfones para as ligações"
+   ],
+   "confira": [
+    "Encaixe: há anúncios que descrevem como sobre a orelha e outros como em volta dela. Veja as fotos",
+    "Se você quer cancelamento de ruído, confirme na ficha: o título não cita esse recurso",
+    "Cor do anúncio indicado: preto"
+   ],
+   "combina": [
+    "galaxy-a17",
+    "fone-soundcore-p20i",
+    "echo-dot"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "eletronicos",
+    "n": 8,
+    "data": "2026-12-22"
+   },
+   "alt": "Fone de ouvido preto de concha ao lado de um celular tocando música",
+   "palavras": "headphone bluetooth sem fio jbl",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/fone-de-ouvido-on-ear-sem-fio-jbl-tune-530bt-pure-bass-preto/p/MLB65541449",
+   "ml_prova": "Mesma marca, modelo (Tune 530BT) e cor (preto).",
+   "ml_nota": ""
+  },
+  {
+   "id": "mouse-logitech-m170",
+   "nome": "Mouse sem fio Logitech M170",
+   "dep": "tecnologia",
+   "asin": "B074L9L5KZ",
+   "ml": "",
+   "resumo": "Pequeno, sem fio e com a pilha já na caixa.",
+   "texto": "Espete o receptor no USB e use. O desenho serve para destros e canhotos e cabe na mochila junto com o notebook.",
+   "bom": [
+    "Receptor USB, sem fio na mesa",
+    "Formato ambidestro, para destros e canhotos",
+    "Pilha inclusa"
+   ],
+   "confira": [
+    "Precisa de entrada USB comum. Notebook só com USB-C pede adaptador",
+    "É compacto: quem tem mão grande pode preferir um maior",
+    "Cor do anúncio indicado: preto"
+   ],
+   "combina": [
+    "suporte-notebook-aluminio",
+    "suporte-monitor-elg-f80n",
+    "pilhas-recarregaveis-elgin"
+   ],
+   "vitrines": [
+    "achadinhos",
+    "aulas"
+   ],
+   "posicao": {
+    "lista": "informatica",
+    "n": 2,
+    "data": "2026-12-22"
+   },
+   "alt": "Mouse preto sem fio ao lado de um teclado claro",
+   "palavras": "mouse wireless usb computador notebook logitech",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/mouse-sem-fio-logitech-m170-preto/p/MLB15144095",
+   "ml_prova": "Mesma marca, modelo (M170) e cor (preto).",
+   "ml_nota": ""
+  },
+  {
+   "id": "camera-tapo-c210",
+   "nome": "Câmera Wi-Fi Tapo C210",
+   "dep": "tecnologia",
+   "asin": "B095CLQ1PT",
+   "ml": "",
+   "resumo": "Veja a casa pelo celular, de dia e no escuro.",
+   "texto": "Câmera interna que gira para mostrar o cômodo inteiro. Você vê, escuta e fala pelo aplicativo, de onde estiver.",
+   "bom": [
+    "Imagem 2K (3 MP), com giro de 360°",
+    "Visão noturna de até 9 metros",
+    "Áudio nos dois sentidos: você escuta e responde"
+   ],
+   "confira": [
+    "Usa só Wi-Fi de 2,4 GHz: confira se o seu roteador tem essa rede",
+    "O cartão microSD para gravar (até 512 GB) é vendido à parte",
+    "É para uso interno, longe de chuva",
+    "Avise quem mora ou trabalha na casa que há câmera"
+   ],
+   "combina": [
+    "echo-dot",
+    "clamper-energia-5",
+    "roku-streaming-stick"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "eletronicos",
+    "n": 29,
+    "data": "2026-12-22"
+   },
+   "alt": "Câmera de segurança branca e redonda sobre uma estante, ao lado de um porta-retrato",
+   "palavras": "camera seguranca wifi baba eletronica monitoramento tp-link tapo",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/cmera-de-seguranca-ip-tp-link-tapo-c210-resoluco-3mp-2304-x-1296-definico-2k-alarme-audio-bidirecional-e-viso-noturna-compativel-com-alexa/p/MLB19663400",
+   "ml_prova": "Mesma marca, modelo (Tapo C210) e resolução (2K, 3 MP).",
+   "ml_nota": ""
+  },
+  {
+   "id": "fone-soundcore-p20i",
+   "nome": "Fone Soundcore P20i",
+   "dep": "tecnologia",
+   "asin": "B0BTYDLTM3",
+   "ml": "",
+   "resumo": "Fones sem fio pequenos, com estojo que carrega em qualquer lugar.",
+   "texto": "Para treino, ônibus e ligação. O aplicativo traz 22 equalizações prontas e ajuda a localizar os fones pela casa.",
+   "bom": [
+    "Até 10 horas por carga e 30 horas somando o estojo, em teste da marca",
+    "Dez minutos de carga rendem até 2 horas",
+    "Proteção IPX5, para suor e chuva leve"
+   ],
+   "confira": [
+    "IPX5 não é à prova d'água: nada de piscina ou chuveiro",
+    "Cor: confira a que aparece selecionada no anúncio",
+    "É intra-auricular, com ponteira de borracha, e isso não agrada a todo mundo"
+   ],
+   "combina": [
+    "jbl-tune-530bt",
+    "galaxy-fit3",
+    "galaxy-a17"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "eletronicos",
+    "n": 21,
+    "data": "2026-12-22"
+   },
+   "alt": "Estojo aberto com dois fones sem fio azuis e outros dois ao lado",
+   "palavras": "fone bluetooth intra auricular tws anker sem fio",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/fone-de-ouvido-soundcore-p20i-bluetooth-53-grave-potente-drivers-10mm-30h-bateria-carregamento-rapido-app-personalizacao-de-som-via-app-ipx5-2-mics-ia-para-chamadas-claras-case-compacto-cor-azul/p/MLB38302175",
+   "ml_prova": "Mesma marca e modelo (P20i). Confira a cor selecionada nas duas lojas.",
+   "ml_nota": ""
+  },
+  {
+   "id": "roku-streaming-stick",
+   "nome": "Roku Streaming Stick HD",
+   "dep": "tecnologia",
+   "asin": "B0FH7LY3R4",
+   "ml": "",
+   "resumo": "Leva os aplicativos de streaming para qualquer TV com HDMI.",
+   "texto": "Encaixa atrás da TV, usa o Wi-Fi da casa e vem com controle por voz. Boa saída para a televisão antiga que ainda funciona bem.",
+   "bom": [
+    "Pode ser alimentado pela própria TV, sem ocupar tomada",
+    "Controle por voz, que também liga a TV e muda o volume",
+    "Compatível com Alexa, Siri e Google"
+   ],
+   "confira": [
+    "A imagem vai até Full HD: para 4K, é outro modelo",
+    "A TV precisa de uma entrada HDMI livre",
+    "Os serviços de streaming são assinados à parte"
+   ],
+   "combina": [
+    "echo-dot",
+    "clamper-energia-5",
+    "pilhas-duracell-aa-24"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": {
+    "lista": "eletronicos",
+    "n": 13,
+    "data": "2026-12-22"
+   },
+   "alt": "Televisão com menu colorido de aplicativos, controle remoto e um aparelho pequeno de streaming",
+   "palavras": "tv box streaming netflix hdmi smart tv roku stick",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/roku-streaming-stick-2025-para-tv-hdfhd-controle-por-voz-preto-de-voz-3-geraco-3840br/p/MLB54014512",
+   "ml_prova": "Mesma marca, modelo (Streaming Stick HD 2025) e controle por voz.",
+   "ml_nota": ""
+  },
+  {
+   "id": "epson-ecotank-l3250",
+   "nome": "Impressora Epson EcoTank L3250",
+   "dep": "tecnologia",
+   "asin": "B098YHFT9S",
+   "ml": "",
+   "resumo": "Imprime, copia e digitaliza com garrafas de tinta no lugar do cartucho.",
+   "texto": "Para quem imprime trabalho de escola, etiqueta e documento toda semana. Os tanques ficam à vista, e você completa só a cor que acabou.",
+   "bom": [
+    "Um kit de garrafas rende até 4.500 páginas em preto ou 7.500 em cores, segundo a Epson",
+    "Conecta por Wi-Fi, Wi-Fi Direct ou cabo USB",
+    "Bivolt, e já vem com um kit de tinta nas quatro cores"
+   ],
+   "confira": [
+    "Espaço: aberta, mede 37,5 x 57,8 x 25,3 cm",
+    "Use a tinta indicada para o modelo (T544)",
+    "Se você imprime pouco, lembre que impressora a tinta parada pode entupir"
+   ],
+   "combina": [
+    "mouse-logitech-m170",
+    "clamper-energia-5",
+    "suporte-notebook-aluminio"
+   ],
+   "vitrines": [
+    "aulas"
+   ],
+   "posicao": {
+    "lista": "informatica",
+    "n": 15,
+    "data": "2026-12-22"
+   },
+   "alt": "Impressora preta com quatro tanques de tinta à vista e uma folha com quadrados coloridos",
+   "palavras": "impressora multifuncional tanque de tinta scanner wifi epson",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/impressora-a-cor-multifuncional-epson-ecotank-l3250-com-wifi-preta-100v240v/p/MLB18552821",
+   "ml_prova": "Mesma marca, modelo (EcoTank L3250), cor preta e bivolt.",
+   "ml_nota": ""
+  },
+  {
+   "id": "headset-jbl-quantum-100",
+   "nome": "Headset gamer JBL Quantum 100M2",
+   "dep": "tecnologia",
+   "asin": "B0D6NLHV8N",
+   "ml": "",
+   "resumo": "Fone com fio e microfone na frente da boca, para jogo e reunião.",
+   "texto": "Liga no plugue de 3,5 mm e funciona no computador, no videogame e no celular. O microfone sai quando você só quer ouvir música.",
+   "bom": [
+    "Microfone removível, com opção de mudo",
+    "Almofadas de tecido com espuma de memória",
+    "Funciona com PC, PlayStation, Xbox, Nintendo Switch, celular e Mac, segundo a JBL"
+   ],
+   "confira": [
+    "É com fio: o cabo tem 1,2 m",
+    "Celular sem entrada de 3,5 mm precisa de adaptador",
+    "Computador com entradas separadas de som e microfone também pode precisar"
+   ],
+   "combina": [
+    "mouse-logitech-m170",
+    "suporte-monitor-elg-f80n",
+    "ssd-kingston-nv3-1tb"
+   ],
+   "vitrines": [
+    "aulas"
+   ],
+   "posicao": {
+    "lista": "informatica",
+    "n": 1,
+    "data": "2026-12-22"
+   },
+   "alt": "Fone preto de concha com microfone, na frente de um teclado escuro e de uma caneca verde",
+   "palavras": "headset gamer microfone pc ps5 xbox fone com fio jbl",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/headset-gamer-com-fio-quantum-100m2-jbl-jblqtum100m2blk-com-mic-preto/p/MLB42071368",
+   "ml_prova": "Mesma marca, modelo (Quantum 100M2) e cor (preto).",
+   "ml_nota": ""
+  },
+  {
+   "id": "ssd-kingston-nv3-1tb",
+   "nome": "SSD Kingston NV3 de 1 TB",
+   "dep": "tecnologia",
+   "asin": "B0DBR3DZWG",
+   "ml": "",
+   "resumo": "Mais espaço e um computador mais ágil para quem ainda usa HD.",
+   "texto": "É uma peça interna, fina como um chiclete, que encaixa direto na placa-mãe. Faz diferença para ligar, abrir programa e carregar jogo.",
+   "bom": [
+    "Leitura de até 6.000 MB/s e gravação de até 4.000 MB/s, segundo a Kingston",
+    "Formato M.2 2280, usado em muitos notebooks e PCs",
+    "1 TB para sistema, fotos, programas e jogos"
+   ],
+   "confira": [
+    "O computador precisa de encaixe M.2 para NVMe. Olhe o manual ou a ficha do modelo",
+    "O espaço livre é menor que 1 TB, porque parte é usada na formatação",
+    "Copie seus arquivos antes da troca",
+    "Sem prática para abrir o computador? Leve a um técnico"
+   ],
+   "combina": [
+    "headset-jbl-quantum-100",
+    "mouse-logitech-m170",
+    "suporte-notebook-aluminio"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "informatica",
+    "n": 8,
+    "data": "2026-12-22"
+   },
+   "alt": "Placa fina de memória SSD com contatos dourados sobre uma placa de computador",
+   "palavras": "ssd m2 nvme hd armazenamento notebook pc kingston",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/ssd-m2-2280-nvme-kingston-1tb-nv3-snv3s1000g-pci-e-gen-40-formato-m2-2280-velocidade-de-leitura-ate-6000-mbs-e-gravaco-ate-4000-mbs-cor-azul-escuro/p/MLB39766120",
+   "ml_prova": "Mesma marca, código (SNV3S/1000G) e capacidade (1 TB).",
+   "ml_nota": ""
+  },
+  {
+   "id": "suporte-monitor-elg-f80n",
+   "nome": "Suporte articulado para monitor ELG F80N",
+   "dep": "tecnologia",
+   "asin": "B0765KZ264",
+   "ml": "",
+   "resumo": "Tela na altura dos olhos e mesa livre embaixo.",
+   "texto": "O braço com pistão a gás segura o monitor no ar e muda de posição com a mão, sem ferramenta.",
+   "bom": [
+    "Para um monitor de 17 a 35 polegadas, de 2 a 9 kg",
+    "Libera a mesa: a base original do monitor sai",
+    "Acompanha a morsa para prender na mesa"
+   ],
+   "confira": [
+    "Furação VESA de 75 x 75 ou 100 x 100 mm atrás do monitor",
+    "Peso do monitor sem a base: entre 2 e 9 kg",
+    "Espessura e firmeza do tampo da mesa",
+    "Espaço atrás da mesa para o braço dobrar"
+   ],
+   "combina": [
+    "mouse-logitech-m170",
+    "headset-jbl-quantum-100",
+    "suporte-notebook-aluminio"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "informatica",
+    "n": 17,
+    "data": "2026-12-22"
+   },
+   "alt": "Monitor suspenso por um braço articulado preto, com teclado branco na mesa",
+   "palavras": "suporte de mesa braco articulado pistao a gas vesa monitor",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/suporte-articulado-de-mesa-elg-f80n-para-monitor/p/MLB15200666",
+   "ml_prova": "Mesma marca e código (F80N).",
+   "ml_nota": ""
+  },
+  {
+   "id": "suporte-notebook-aluminio",
+   "nome": "Suporte de alumínio para notebook",
+   "dep": "tecnologia",
+   "asin": "B086CB6BXW",
+   "ml": "",
+   "resumo": "Sobe a tela e deixa o ar circular embaixo.",
+   "texto": "Dobra e vai na mochila. Com a tela mais alta, você para de trabalhar olhando para baixo.",
+   "bom": [
+    "Altura ajustável em 6 níveis, até 15,5 cm",
+    "Para notebooks e MacBooks de 10 a 16 polegadas",
+    "Dobrável, com apoios de silicone"
+   ],
+   "confira": [
+    "Com o notebook no alto, o melhor é usar teclado e mouse separados",
+    "Tamanho do seu notebook: até 16 polegadas",
+    "Espaço da mesa com o suporte aberto"
+   ],
+   "combina": [
+    "mouse-logitech-m170",
+    "suporte-monitor-elg-f80n",
+    "mesa"
+   ],
+   "vitrines": [
+    "achadinhos",
+    "aulas"
+   ],
+   "posicao": {
+    "lista": "informatica",
+    "n": 13,
+    "data": "2026-12-22"
+   },
+   "alt": "Notebook prateado apoiado em um suporte de alumínio, ao lado de uma caneca e de uma planta",
+   "palavras": "suporte notebook macbook aluminio ajustavel dobravel ergonomico",
+   "ml_igual": "nao",
+   "ml_pagina": "",
+   "ml_prova": "",
+   "ml_nota": "A Amazon informa marca WR Acessórios & Cia, fabricante Coytech, peça 817115, com 6 níveis de altura. No ML só apareceram outros modelos; o único da mesma marca (CL-03-C) tem altura fixa."
+  },
+  {
+   "id": "galaxy-a17",
+   "nome": "Celular Samsung Galaxy A17 de 256 GB",
+   "dep": "tecnologia",
+   "asin": "B0FPYYNQ7Y",
+   "ml": "",
+   "resumo": "Tela grande e bastante espaço para fotos e aplicativos.",
+   "texto": "Um intermediário para o dia a dia: tela de 6,7 polegadas, 8 GB de memória e bateria de 5.000 mAh.",
+   "bom": [
+    "256 GB de armazenamento, com espaço para cartão microSD",
+    "Câmera principal de 50 MP",
+    "Proteção IP54 contra poeira e respingos"
+   ],
+   "confira": [
+    "Rede: confirme no anúncio se a versão é 4G ou 5G",
+    "IP54 protege de respingo, não de mergulho",
+    "Conteúdo da caixa, principalmente o carregador",
+    "Vendedor, nota fiscal e garantia no Brasil"
+   ],
+   "combina": [
+    "jbl-tune-530bt",
+    "fone-soundcore-p20i",
+    "galaxy-fit3"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "eletronicos",
+    "n": 9,
+    "data": "2026-12-22"
+   },
+   "alt": "Dois celulares, um de frente com a tela azul e outro de costas com três câmeras",
+   "palavras": "smartphone celular samsung galaxy a17 256gb",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/celular-samsung-galaxy-a17-com-ia-256gb-8gb-ram-cm-de-50mp-tela-de-67-nfc-ip54-cinza/p/MLB54984333",
+   "ml_prova": "Mesma marca, modelo, 256 GB, 8 GB de memória e cor (cinza). Confira se é 4G nos dois anúncios.",
+   "ml_nota": ""
+  },
+  {
+   "id": "airfryer-philips-walita",
+   "nome": "Air fryer Philips Walita 6,2 L",
+   "dep": "casa-e-cozinha",
+   "asin": "B0D98VK8PP",
+   "ml": "",
+   "resumo": "Espaço para a refeição da família, com pouco ou nenhum óleo.",
+   "texto": "Cesto de 6,2 litros e botões simples de girar. Faz batata, frango, legumes e pão de queijo sem ligar o forno.",
+   "bom": [
+    "6,2 litros de capacidade",
+    "Temperatura de 80 a 200 °C e timer de até 60 minutos",
+    "Garantia de 2 anos, segundo a marca"
+   ],
+   "confira": [
+    "Voltagem: este anúncio é 110 V. A de 220 V é outro anúncio",
+    "Potência de 1.700 W: use tomada própria, sem extensão",
+    "Espaço na bancada, com folga atrás para a saída de ar"
+   ],
+   "combina": [
+    "air-fryer-oven-mondial",
+    "bowls-electrolux",
+    "potes-de-vidro-640ml"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "cozinha",
+    "n": 24,
+    "data": "2026-12-22"
+   },
+   "alt": "Fritadeira elétrica preta com cesto aberto cheio de batatas douradas",
+   "palavras": "airfryer fritadeira sem oleo philips walita",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/fritadeira-airfryer-serie-1000-xl-na13000-preto/p/MLB52188249",
+   "ml_prova": "Mesma marca, código (NA130/00), cor preta e voltagem.",
+   "ml_nota": ""
+  },
+  {
+   "id": "garrafa-stanley",
+   "nome": "Garrafa térmica Stanley Quick Flip 710 ml",
+   "dep": "casa-e-cozinha",
+   "asin": "B0HF1LQFDD",
+   "ml": "",
+   "resumo": "Água gelada do trabalho ao treino.",
+   "texto": "Garrafa de aço inox para o dia inteiro. Vai na mochila, no carro e na mesa.",
+   "bom": [
+    "Mantém gelado por até 12 horas, segundo a marca",
+    "Aço inox 18/8, com 710 ml",
+    "Pesa 410 g vazia"
+   ],
+   "confira": [
+    "Mede 10,2 x 28,3 cm: veja se cabe na bolsa ou no suporte do carro",
+    "Confirme na página se ela é indicada para bebida quente",
+    "Versão: existem a Quick Flip original e a 2.0"
+   ],
+   "combina": [
+    "copo-stanley-quencher",
+    "galaxy-fit3",
+    "caixa-termica-mor-34l"
+   ],
+   "vitrines": [
+    "tendencias"
+   ],
+   "posicao": {
+    "lista": "cozinha",
+    "n": 4,
+    "data": "2026-12-22"
+   },
+   "alt": "Garrafa térmica preta com alça, ao lado de uma toalha",
+   "palavras": "garrafa termica squeeze agua academia stanley quick flip",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/garrafa-termica-quick-flip-stanley-preto-710ml/p/MLB47793257",
+   "ml_prova": "Mesma marca, linha (Quick Flip), volume (710 ml) e cor (preto).",
+   "ml_nota": ""
+  },
+  {
+   "id": "potes-electrolux",
+   "nome": "Kit de 12 potes herméticos Electrolux",
+   "dep": "casa-e-cozinha",
+   "asin": "B09XJL4B9H",
+   "ml": "",
+   "resumo": "A despensa inteira padronizada de uma vez.",
+   "texto": "São 12 potes em 5 tamanhos, para tirar arroz, massa, farinha e biscoito do pacote aberto. Com tudo igual, empilha e cabe mais.",
+   "bom": [
+    "12 potes em 5 tamanhos",
+    "Plástico PP, sem BPA",
+    "Fechamento hermético, contra umidade e insetos"
+   ],
+   "confira": [
+    "O volume de cada pote: compare com o que você guarda",
+    "Altura entre as prateleiras do armário",
+    "Se vão ao freezer, ao micro-ondas ou à lava-louças, na página do produto"
+   ],
+   "combina": [
+    "etiquetas",
+    "bowls-electrolux",
+    "potes"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "cozinha",
+    "n": 7,
+    "data": "2026-12-22"
+   },
+   "alt": "Doze potes transparentes com tampa cinza empilhados, cheios de mantimentos",
+   "palavras": "pote hermetico mantimento despensa electrolux kit",
+   "ml_igual": "quase",
+   "ml_pagina": "https://www.mercadolivre.com.br/kit-potes-hermeticos-plasticos-branco-e-cinza-12-unidades-electrolux/p/MLB23191928",
+   "ml_prova": "",
+   "ml_nota": "A cor é descrita como \"branco e cinza\" (na Amazon, cinza) e o resumo da busca atribui a este catálogo o código 41046086, não A23122901. Não apresente como o mesmo modelo antes de conferir."
+  },
+  {
+   "id": "ventilador-mondial",
+   "nome": "Ventilador de mesa Mondial 30 cm",
+   "dep": "casa-e-cozinha",
+   "asin": "B08LBQWQV4",
+   "ml": "",
+   "resumo": "Compacto, com seis pás e três velocidades.",
+   "texto": "Fica na mesa ou vai para a parede, o que ajuda em quarto pequeno. Perto da janela à noite, puxa o ar mais fresco para dentro.",
+   "bom": [
+    "Seis pás e três velocidades",
+    "Uso na mesa ou na parede",
+    "50 W: gasta pouco perto de um ar-condicionado"
+   ],
+   "confira": [
+    "Voltagem: este anúncio é 110 V. A versão de 220 V é outro anúncio",
+    "Hélice de 30 cm: indicada para ambiente pequeno",
+    "Ruído na velocidade máxima, se for para dormir"
+   ],
+   "combina": [
+    "garrafa-stanley",
+    "gelo",
+    "purificador-electrolux"
+   ],
+   "vitrines": [
+    "tendencias"
+   ],
+   "posicao": {
+    "lista": "casa",
+    "n": 13,
+    "data": "2026-12-22"
+   },
+   "alt": "Ventilador de mesa branco com pás azuis ao lado de uma planta",
+   "palavras": "ventilador de mesa parede calor verao mondial",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/ventilador-de-mesa-mondial-v-30-6p-branco-com-6-pas-cor-azul-petroleo-30cm-de-dimetro-110v/p/MLB18991672",
+   "ml_prova": "Mesma marca, código (V-30-6P), 30 cm, cor e voltagem (110 V).",
+   "ml_nota": ""
+  },
+  {
+   "id": "mixer-elgin",
+   "nome": "Mixer Elgin Lunar 3 em 1",
+   "dep": "casa-e-cozinha",
+   "asin": "B0DCKBMVH9",
+   "ml": "",
+   "resumo": "Sopa, vitamina e tempero triturado sem montar o liquidificador.",
+   "texto": "O mesmo corpo vira mixer, miniprocessador e batedor. É rápido de usar e de lavar.",
+   "bom": [
+    "Mixer, miniprocessador de 400 ml e batedor",
+    "Copo de 700 ml para bater e servir",
+    "600 W de potência"
+   ],
+   "confira": [
+    "Voltagem: este anúncio é 110 V. A versão de 220 V é outro anúncio",
+    "Quais peças podem ir à lava-louças, no manual",
+    "Espaço na gaveta para a haste e os acessórios"
+   ],
+   "combina": [
+    "liquidificador-oster-1400",
+    "bowls-electrolux",
+    "airfryer-philips-walita"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": {
+    "lista": "cozinha",
+    "n": 3,
+    "data": "2026-12-22"
+   },
+   "alt": "Mixer de mão escuro com copo, processador pequeno e batedor",
+   "palavras": "mixer de mao triturador processador batedor elgin",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/mixer-power-inox-3-em-1-600w-elgin-lunar-110v/p/MLB40003206",
+   "ml_prova": "Mesma marca, modelo (Lunar 3 em 1), potência (600 W) e voltagem (110 V).",
+   "ml_nota": ""
+  },
+  {
+   "id": "bowls-electrolux",
+   "nome": "Tigelas de inox com tampa Electrolux",
+   "dep": "casa-e-cozinha",
+   "asin": "B0C2ZNDWK6",
+   "ml": "",
+   "resumo": "Prepara, guarda e leva à geladeira na mesma tigela.",
+   "texto": "São três tigelas de inox com tampa. Fecham a salada ou a massa sem filme plástico.",
+   "bom": [
+    "Três tamanhos: 1,4 L, 2 L e 2,6 L",
+    "Inox resistente e fácil de lavar",
+    "Uma tampa para cada tigela"
+   ],
+   "confira": [
+    "Inox não vai ao micro-ondas",
+    "A tampa é de plástico: não leve ao forno",
+    "Diâmetros de 17,5, 19,5 e 22 cm: veja se cabem na sua geladeira"
+   ],
+   "combina": [
+    "mixer-elgin",
+    "potes-de-vidro-640ml",
+    "potes-electrolux"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": {
+    "lista": "cozinha",
+    "n": 5,
+    "data": "2026-12-22"
+   },
+   "alt": "Três tigelas de inox de tamanhos diferentes, com tampas e salada",
+   "palavras": "bowl tigela inox tampa electrolux saladeira",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/conjunto-com-3-bowls-tigelas-inox-e-tampa-plastica-electrolux/p/MLB25125996",
+   "ml_prova": "Mesma marca e mesmo conjunto: três tigelas de inox, de 1,4, 2 e 2,6 litros.",
+   "ml_nota": ""
+  },
+  {
+   "id": "liquidificador-oster-1400",
+   "nome": "Liquidificador Oster 1400 Full",
+   "dep": "casa-e-cozinha",
+   "asin": "B08DFCF9HW",
+   "ml": "",
+   "resumo": "Jarra grande e 15 velocidades, do suco à massa de panqueca.",
+   "texto": "Um liquidificador de 1.400 W para quem usa quase todo dia. A tampa medidora deixa acrescentar ingrediente aos poucos.",
+   "bom": [
+    "1.400 W, 15 velocidades e função Pulsar",
+    "Jarra de 3,2 L (2 L de capacidade útil)",
+    "Garantia de 12 meses, segundo a marca"
+   ],
+   "confira": [
+    "Voltagem: este anúncio é 127 V. A de 220 V é outro modelo",
+    "A jarra é de plástico SAN, não de vidro",
+    "Altura com a jarra, para caber embaixo do armário"
+   ],
+   "combina": [
+    "mixer-elgin",
+    "copo-stanley-quencher",
+    "airfryer-philips-walita"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "cozinha",
+    "n": 12,
+    "data": "2026-12-22"
+   },
+   "alt": "Liquidificador preto com vitamina roxa, morangos, mirtilos e bananas",
+   "palavras": "liquidificador oster vitamina suco jarra",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/liquidificador-oliq610-1400w-full-32l-cor-preto-oster-127v/p/MLB16602518",
+   "ml_prova": "Mesma marca, código (OLIQ610), cor preta e voltagem (127 V).",
+   "ml_nota": ""
+  },
+  {
+   "id": "faqueiro-tramontina-buzios",
+   "nome": "Faqueiro Tramontina Búzios, 24 peças",
+   "dep": "casa-e-cozinha",
+   "asin": "B0789M146B",
+   "ml": "",
+   "resumo": "Mesa completa para seis pessoas, toda em inox.",
+   "texto": "Garfo, faca, colher de mesa e colher de chá para seis. Cada peça é inteira de aço inox.",
+   "bom": [
+    "24 peças: seis de cada tipo",
+    "Inteiro em aço inox",
+    "Pode ir à lava-louças, segundo a Tramontina"
+   ],
+   "confira": [
+    "As facas são do tipo churrasco",
+    "As colheres pequenas são de chá, não de sobremesa",
+    "Meça a gaveta ou o organizador de talheres"
+   ],
+   "combina": [
+    "talheres",
+    "bowls-electrolux",
+    "panela-pressao-tramontina"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "cozinha",
+    "n": 6,
+    "data": "2026-12-22"
+   },
+   "alt": "Vinte e quatro talheres de inox alinhados sobre um jogo americano azul",
+   "palavras": "faqueiro talheres garfo faca colher inox tramontina",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/faqueiro-tramontina-buzios-cem-aco-inox-com-detalhe-24-pecas/p/MLB29913761",
+   "ml_prova": "Mesma marca, linha (Búzios), 24 peças e referência da Tramontina.",
+   "ml_nota": ""
+  },
+  {
+   "id": "panela-pressao-tramontina",
+   "nome": "Panela de pressão Tramontina 4,5 L",
+   "dep": "casa-e-cozinha",
+   "asin": "B0CD4SCM33",
+   "ml": "",
+   "resumo": "Feijão, carne e grão-de-bico prontos em menos tempo.",
+   "texto": "Modelo Vancouver, com antiaderente por dentro e por fora, para a comida não grudar e a panela sair limpa da pia.",
+   "bom": [
+    "Antiaderente Starflon Max por dentro e por fora",
+    "Alumínio com 3,2 mm de espessura",
+    "Certificação do Inmetro"
+   ],
+   "confira": [
+    "Não funciona em fogão de indução",
+    "Encha no máximo até 2/3, somando alimento e líquido",
+    "Não vai à lava-louças, segundo o manual da linha",
+    "Válvulas e borracha limpas antes de cada uso"
+   ],
+   "combina": [
+    "faqueiro-tramontina-buzios",
+    "potes-electrolux",
+    "panelas"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "cozinha",
+    "n": 14,
+    "data": "2026-12-22"
+   },
+   "alt": "Panela de pressão preta ao lado de uma tigela de feijão, alho e folhas de louro",
+   "palavras": "panela de pressao antiaderente feijao tramontina vancouver",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/panela-de-presso-vancouver-effect-em-aluminio-com-revestimento-interno-e-externo-antiaderente-starflon-max-20-cm-45-l-preto-tramontina/p/MLB10892513",
+   "ml_prova": "Mesma marca, linha (Vancouver Effect), 20 cm, 4,5 L e cor preta.",
+   "ml_nota": ""
+  },
+  {
+   "id": "potes-de-vidro-640ml",
+   "nome": "Kit de 10 potes de vidro de 640 ml",
+   "dep": "casa-e-cozinha",
+   "asin": "B0GSH6DCCJ",
+   "ml": "",
+   "resumo": "A marmita da semana pronta e à vista.",
+   "texto": "Vidro não mancha com molho nem guarda cheiro. Com dez iguais, você cozinha no domingo e só aquece nos outros dias.",
+   "bom": [
+    "10 potes de 640 ml, todos iguais",
+    "Vidro borossilicato, indicado para forno e freezer",
+    "Tampa hermética com quatro travas"
+   ],
+   "confira": [
+    "Tire a tampa antes de levar ao forno",
+    "Evite choque térmico: não vá do freezer direto para o forno quente",
+    "Dez potes de vidro pesam e ocupam mais que os de plástico"
+   ],
+   "combina": [
+    "etiquetas",
+    "bowls-electrolux",
+    "geladeira"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "cozinha",
+    "n": 10,
+    "data": "2026-12-22"
+   },
+   "alt": "Potes de vidro com tampa azul empilhados, com arroz, feijão, cenoura, ervilha e salada",
+   "palavras": "marmita pote de vidro hermetico freezer forno borossilicato",
+   "ml_igual": "nao",
+   "ml_pagina": "",
+   "ml_prova": "",
+   "ml_nota": "Existem no Mercado Livre kits com a mesma descrição (10 potes, 640 ml, borossilicato, 4 travas), como MLB55829716 e MLB63904966 (Rishon), mas são de vendedores e marcas diferentes. Só serviriam como \"kit parecido\", nunca como o mesmo produto."
+  },
+  {
+   "id": "copo-stanley-quencher",
+   "nome": "Copo térmico Stanley Quencher 1,18 L",
+   "dep": "casa-e-cozinha",
+   "asin": "B0BTHPZ9J4",
+   "ml": "",
+   "resumo": "Muita água gelada à mão, com alça e canudo.",
+   "texto": "É o copo grande que fica na mesa do trabalho e acompanha o treino. A tampa tem três posições.",
+   "bom": [
+    "Mantém gelado por até 11 horas, segundo a marca",
+    "Inox 18/8 reciclado, com parede dupla e vácuo",
+    "Garantia vitalícia da marca"
+   ],
+   "confira": [
+    "A tampa evita respingos, mas leve o copo em pé, fora da bolsa",
+    "1,18 L é grande: veja se cabe no suporte do carro",
+    "Cor do anúncio indicado: Rose Quartz"
+   ],
+   "combina": [
+    "garrafa-stanley",
+    "copo",
+    "caixa-termica-mor-34l"
+   ],
+   "vitrines": [
+    "tendencias"
+   ],
+   "posicao": {
+    "lista": "cozinha",
+    "n": 9,
+    "data": "2026-12-22"
+   },
+   "alt": "Copo térmico rosa com alça e canudo, ao lado de óculos escuros e livros",
+   "palavras": "copo termico canudo alca agua stanley rosa",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/copo-termico-stanley-the-quencher-h20-flowstate-cor-rose-quartz-118l/p/MLB38611458",
+   "ml_prova": "Mesma marca, linha (Quencher), volume (1,18 L) e cor (Rose Quartz).",
+   "ml_nota": ""
+  },
+  {
+   "id": "air-fryer-oven-mondial",
+   "nome": "Air fryer forno Mondial Oven 12 L",
+   "dep": "casa-e-cozinha",
+   "asin": "B0BZJDLT6Z",
+   "ml": "",
+   "resumo": "Air fryer em formato de forno, com porta de vidro e luz.",
+   "texto": "Dá para olhar o ponto sem abrir. Acompanha assadeiras, luva de silicone e livro de receitas.",
+   "bom": [
+    "12 litros e 10 funções prontas",
+    "Até 200 °C e timer de até 90 minutos",
+    "Visor com luz interna"
+   ],
+   "confira": [
+    "Voltagem: este anúncio é 110 V",
+    "Potência de 2.000 W: use tomada própria, sem extensão",
+    "Espaço na bancada com a porta aberta"
+   ],
+   "combina": [
+    "airfryer-philips-walita",
+    "potes-de-vidro-640ml",
+    "mixer-elgin"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "cozinha",
+    "n": 25,
+    "data": "2026-12-22"
+   },
+   "alt": "Forno elétrico preto e inox com porta de vidro iluminada e um prato de batatas",
+   "palavras": "airfryer oven forno eletrico fritadeira mondial 12 litros",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/mondial-oven-afon-12l-bi-air-fryer-preto-e-inox-110v/p/MLB35830249",
+   "ml_prova": "Mesma marca, código (AFON-12L-BI), 12 litros e voltagem (110 V).",
+   "ml_nota": ""
+  },
+  {
+   "id": "cafeteira-oster-2day",
+   "nome": "Cafeteira Oster 2Day com copo térmico",
+   "dep": "casa-e-cozinha",
+   "asin": "B095YZPJTR",
+   "ml": "",
+   "resumo": "Passa o café direto no copo que vai com você.",
+   "texto": "Uma dose grande, sem jarra para lavar. O filtro é permanente, então não precisa de filtro de papel.",
+   "bom": [
+    "Copo térmico de 400 ml, com parede dupla de inox",
+    "Filtro permanente, que sai para lavar",
+    "Compacta: cerca de 13 cm de largura"
+   ],
+   "confira": [
+    "Voltagem: este anúncio é 110 V. Há versão de 220 V",
+    "Faz um copo por vez: para a casa inteira, prefira uma com jarra",
+    "Não acompanha xícaras"
+   ],
+   "combina": [
+    "liquidificador-oster-1400",
+    "garrafa-stanley",
+    "purificador-electrolux"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": {
+    "lista": "cozinha",
+    "n": 28,
+    "data": "2026-12-22"
+   },
+   "alt": "Cafeteira preta estreita com copo térmico de inox e uma caneca de café",
+   "palavras": "cafeteira individual cafe copo termico oster",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/cafeteira-oster-2-day-ocaf200-automatica-preta-e-inox-de-filtro-127v/p/MLB18029458",
+   "ml_prova": "Mesma marca, código (OCAF200) e voltagem (110/127 V).",
+   "ml_nota": ""
+  },
+  {
+   "id": "purificador-electrolux",
+   "nome": "Purificador de água Electrolux PE12G",
+   "dep": "casa-e-cozinha",
+   "asin": "B08X66RQ48",
+   "ml": "",
+   "resumo": "Água natural, fria ou gelada a um toque.",
+   "texto": "Aposenta o galão e as garrafas na geladeira. O painel é de toque.",
+   "bom": [
+    "Três temperaturas: natural, fria e gelada",
+    "Filtro para 6 meses ou 3.000 litros, o que vier primeiro",
+    "Bivolt, com garantia de 1 ano segundo a marca"
+   ],
+   "confira": [
+    "Precisa de um ponto de água por perto",
+    "O refil do filtro é um gasto que se repete",
+    "O reservatório de água gelada tem 0,8 litro",
+    "Meça a bancada: as medidas variam entre os anúncios"
+   ],
+   "combina": [
+    "copo-stanley-quencher",
+    "garrafa-stanley",
+    "cafeteira-oster-2day"
+   ],
+   "vitrines": [
+    "tendencias"
+   ],
+   "posicao": {
+    "lista": "cozinha",
+    "n": 13,
+    "data": "2026-12-22"
+   },
+   "alt": "Purificador de água cinza-escuro com um copo cheio e limões",
+   "palavras": "purificador agua gelada filtro bebedouro electrolux",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/purificador-de-agua-electrolux-touch-pe12g-grafite-bivolt/p/MLB54741176",
+   "ml_prova": "Mesma marca, código (PE12G), cor grafite e bivolt.",
+   "ml_nota": ""
+  },
+  {
+   "id": "aspirador-electrolux-stk15",
+   "nome": "Aspirador vertical Electrolux STK15",
+   "dep": "casa-e-cozinha",
+   "asin": "B094X2N4HV",
+   "ml": "",
+   "resumo": "Fica em pé no canto e vira aspirador de mão.",
+   "texto": "Para a limpeza do dia a dia em piso, sofá e carro. Como tem fio, não depende de bateria.",
+   "bom": [
+    "Dois em um: vertical e portátil",
+    "Cabo de 6 metros e reservatório de 1,6 L",
+    "Filtro HEPA e bocal para sofá e frestas"
+   ],
+   "confira": [
+    "Voltagem: este anúncio é 127 V",
+    "É com fio: veja onde estão as tomadas da casa",
+    "Tem cerca de 1,09 m de altura"
+   ],
+   "combina": [
+    "mop",
+    "extratora-wap-spot-cleaner",
+    "pano-scott-duramax"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "casa",
+    "n": 18,
+    "data": "2026-12-22"
+   },
+   "alt": "Aspirador vertical azul-escuro sobre um tapete claro, ao lado de uma planta",
+   "palavras": "aspirador de po vertical portatil 2 em 1 electrolux",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/aspirador-po-vertical-com-fio-portatil-de-mo-2-em-1-potente-1450w-cabo-6m-capacidade-16l-filtro-hepa-electrolux-stk15-127v/p/MLB18238728",
+   "ml_prova": "Mesma marca, modelo (STK15), voltagem (127 V) e capacidade (1,6 L).",
+   "ml_nota": ""
+  },
+  {
+   "id": "tapete-diatomita-lyor",
+   "nome": "Tapete de pedra diatomita Lyor",
+   "dep": "casa-e-cozinha",
+   "asin": "B0DNY5FQY3",
+   "ml": "",
+   "resumo": "Absorve a água do pé e seca rápido.",
+   "texto": "No lugar do tapete de pano que fica úmido, uma placa de pedra. Fica bem na saída do box e na frente da pia.",
+   "bom": [
+    "Mede 60 x 39 cm",
+    "Superfície muito absorvente, de secagem rápida",
+    "Serve no banheiro e na cozinha"
+   ],
+   "confira": [
+    "É uma placa rígida: apoie em piso plano e não deixe cair",
+    "Confirme se a base é antiderrapante: as lojas informam coisas diferentes",
+    "Meça o espaço da porta e do box"
+   ],
+   "combina": [
+    "prateleira",
+    "dispenser",
+    "rodo-de-pia-sanremo"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": {
+    "lista": "casa",
+    "n": 28,
+    "data": "2026-12-22"
+   },
+   "alt": "Tapete de pedra cinza com marcas de pés molhados, em piso claro de banheiro",
+   "palavras": "tapete banheiro pedra absorvente super secagem rapida lyor",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/tapete-lyor-de-pedra-diatomita-para-banheiro-cinza-60cm/p/MLB45841579",
+   "ml_prova": "Mesma marca, material (diatomita), cor (cinza) e medida (60 x 39 cm).",
+   "ml_nota": ""
+  },
+  {
+   "id": "nivea-sun-fps70",
+   "nome": "Protetor solar facial Nivea Sun FPS 70",
+   "dep": "beleza",
+   "asin": "B0BD6755LC",
+   "ml": "",
+   "resumo": "Proteção alta com toque seco, para o rosto todo dia.",
+   "texto": "Para quem foge de protetor grudento. Vai bem antes da maquiagem e nos dias de calor.",
+   "bom": [
+    "FPS 70, com proteção UVA e UVB",
+    "Toque seco, que controla o brilho",
+    "40 ml: cabe na bolsa"
+   ],
+   "confira": [
+    "Reaplique ao longo do dia, principalmente depois de suar ou entrar na água",
+    "Passar pouco diminui a proteção",
+    "É para o rosto: para o corpo, escolha um protetor corporal"
+   ],
+   "combina": [
+    "neutrogena-sun-fresh",
+    "copo-stanley-quencher",
+    "cadeira-de-praia-mor"
+   ],
+   "vitrines": [
+    "tendencias"
+   ],
+   "posicao": {
+    "lista": "beleza",
+    "n": 5,
+    "data": "2026-12-22"
+   },
+   "alt": "Bisnaga de protetor solar na areia, com óculos de sol e uma concha",
+   "palavras": "protetor solar rosto facial filtro solar verao praia nivea",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/nivea-sun-protetor-solar-facial-seco-antissinais-fps70-40ml/p/MLB20741622",
+   "ml_prova": "Mesma marca, linha (Toque Seco Antissinais), FPS 70 e volume (40 ml).",
+   "ml_nota": ""
+  },
+  {
+   "id": "elseve-oleo-extraordinario",
+   "nome": "Óleo Elseve Extraordinário 100 ml",
+   "dep": "beleza",
+   "asin": "B07H113TPQ",
+   "ml": "",
+   "resumo": "Algumas gotas no comprimento para segurar o frizz e dar brilho.",
+   "texto": "Finalizador para usar no cabelo úmido, antes do secador, ou seco, para alinhar os fios.",
+   "bom": [
+    "Seis óleos na fórmula",
+    "Proteção térmica até 230 °C, segundo a marca",
+    "Frasco de 100 ml, que rende porque se usa pouco"
+   ],
+   "confira": [
+    "Comece com poucas gotas: em cabelo fino, o excesso pesa",
+    "Evite passar na raiz",
+    "Versão: a linha tem outros óleos com nome parecido"
+   ],
+   "combina": [
+    "lola-morte-subita",
+    "lola-argan-oil",
+    "dove-oleo-de-banho"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "beleza",
+    "n": 1,
+    "data": "2026-12-22"
+   },
+   "alt": "Frasco dourado de óleo capilar com bomba, ao lado de uma escova e de uma toalha",
+   "palavras": "oleo cabelo finalizador frizz loreal elseve",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/elseve-oleo-extraordinario-nutricao-anti-frizz-100ml/p/MLB26080271",
+   "ml_prova": "Mesma marca, linha (Óleo Extraordinário) e volume (100 ml).",
+   "ml_nota": ""
+  },
+  {
+   "id": "dove-oleo-de-banho",
+   "nome": "Óleo de banho Dove 240 ml",
+   "dep": "beleza",
+   "asin": "B0DC74428B",
+   "ml": "",
+   "resumo": "Limpa e deixa a pele macia ainda no banho.",
+   "texto": "Sabonete líquido com textura de óleo, para quem sente a pele repuxar depois do chuveiro.",
+   "bom": [
+    "96% de ingredientes de origem natural, segundo a marca",
+    "Glicerinado, de limpeza delicada",
+    "Frasco de 240 ml"
+   ],
+   "confira": [
+    "O piso do box pode ficar escorregadio: enxágue bem",
+    "Leia a lista de ingredientes se a sua pele é sensível",
+    "Confira o volume no anúncio: 240 ml"
+   ],
+   "combina": [
+    "cerave-locao",
+    "sabonete-dove-6-unidades",
+    "dispenser"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "beleza",
+    "n": 2,
+    "data": "2026-12-22"
+   },
+   "alt": "Frasco de óleo de banho âmbar ao lado de uma bucha e de toalhas",
+   "palavras": "sabonete liquido oleo corporal banho dove",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/dove-oleo-de-banho-sabonete-liquido-glicerinado-240ml/p/MLB47289160",
+   "ml_prova": "Mesma marca, tipo (óleo de banho glicerinado) e volume (240 ml).",
+   "ml_nota": ""
+  },
+  {
+   "id": "cicaplast-baume-b5",
+   "nome": "Cicaplast Baume B5+ La Roche-Posay",
+   "dep": "beleza",
+   "asin": "B072MK7BN2",
+   "ml": "",
+   "resumo": "Creme calmante para áreas ressecadas e irritadas.",
+   "texto": "Textura densa, para passar onde a pele está áspera ou repuxando: mãos, cotovelos, pernas.",
+   "bom": [
+    "Pantenol a 5% e madecassosídeo na fórmula",
+    "Uso indicado duas vezes ao dia, segundo a marca",
+    "Um creme só para vários pontos do corpo"
+   ],
+   "confira": [
+    "Volume do anúncio: a linha tem 20 ml, 40 ml e outros tamanhos",
+    "Evite a área dos olhos",
+    "Ferida, alergia ou irritação que não passa: procure um dermatologista"
+   ],
+   "combina": [
+    "cetaphil-creme-hidratante",
+    "cerave-locao",
+    "nivea-labial-amora"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "beleza",
+    "n": 3,
+    "data": "2026-12-22"
+   },
+   "alt": "Bisnaga branca de creme calmante com uma porção de creme ao lado",
+   "palavras": "pomada creme calmante reparador pele irritada la roche posay",
+   "ml_igual": "quase",
+   "ml_pagina": "https://www.mercadolivre.com.br/creme-multirreparador-calmante-cicaplast-baume-b5-para-todos-os-tipos-de-pele-com-40ml-la-roche-posay/p/MLB24529498",
+   "ml_prova": "",
+   "ml_nota": "O título da Amazon não informa o volume. Esta página é de 40 ml; a de 20 ml é outra (MLB25904875). Se o ASIN for de 40 ml, é igual."
+  },
+  {
+   "id": "cerave-locao",
+   "nome": "Loção hidratante corporal CeraVe",
+   "dep": "beleza",
+   "asin": "B07RK4HST7",
+   "ml": "",
+   "resumo": "Hidratante leve e sem perfume para o corpo inteiro.",
+   "texto": "Textura fluida, que espalha fácil e não deixa a pele grudando.",
+   "bom": [
+    "Três ceramidas e ácido hialurônico na fórmula",
+    "Sem perfume",
+    "Textura leve, para usar todo dia"
+   ],
+   "confira": [
+    "Volume do anúncio: a linha tem 200 ml, 473 ml e refil",
+    "Aplique com a pele ainda úmida do banho, para render mais",
+    "É loção, e não creme: pele muito seca pode preferir o pote"
+   ],
+   "combina": [
+    "cetaphil-creme-hidratante",
+    "dove-oleo-de-banho",
+    "nivea-labial-amora"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "beleza",
+    "n": 10,
+    "data": "2026-12-22"
+   },
+   "alt": "Frasco branco de loção hidratante com bomba, ao lado de toalhas e folhas",
+   "palavras": "hidratante corporal pele seca acido hialuronico cerave locao",
+   "ml_igual": "quase",
+   "ml_pagina": "https://www.mercadolivre.com.br/loco-hidratante-corporal-acido-hialurnico-473ml-cerave/p/MLB21361292",
+   "ml_prova": "",
+   "ml_nota": "O título da Amazon não informa o volume. Se o ASIN for o de 473 ml, vale como \"sim\". Se for o de 200 ml, o catálogo que apareceu é https://www.mercadolivre.com.br/loco-hidratante-corporal-pele-seca-e-extra-seca-200ml-cerave/p/MLB18390876 ; se for o refil de 237 ml, https://www.mercadolivre.com.br/loco-hidratante-para-pele-seca-a-extra-seca-refil-237ml-cerave/p/MLB35505202"
+  },
+  {
+   "id": "lola-argan-oil",
+   "nome": "Argan Óleo Reparador Lola 50 ml",
+   "dep": "beleza",
+   "asin": "B07SBXMSGB",
+   "ml": "",
+   "resumo": "Óleo finalizador para dar brilho e controlar o frizz.",
+   "texto": "Use no cabelo úmido, antes de secar, ou seco, para alinhar as pontas. Um pouco na palma da mão já basta.",
+   "bom": [
+    "Óleo de argan e proteína de arroz na fórmula",
+    "Ajuda na proteção térmica, segundo a marca",
+    "50 ml, fácil de levar na viagem"
+   ],
+   "confira": [
+    "Comece com pouco: o excesso pesa em cabelo fino",
+    "Leia os ingredientes se você tem alergia a castanhas",
+    "A marca aparece como Lola Cosmetics e também como Lola From Rio"
+   ],
+   "combina": [
+    "lola-morte-subita",
+    "elseve-oleo-extraordinario",
+    "sabonete-dove-6-unidades"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "beleza",
+    "n": 6,
+    "data": "2026-12-22"
+   },
+   "alt": "Frasco âmbar de óleo de argan com bomba verde, ao lado de castanhas de argan",
+   "palavras": "oleo de argan cabelo finalizador reparador lola cosmetics",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/argan-oleo-reparador-50ml-lola-from-rio/p/MLB19514465",
+   "ml_prova": "Mesma marca, produto (Argan Óleo Reparador) e volume (50 ml).",
+   "ml_nota": ""
+  },
+  {
+   "id": "cetaphil-creme-hidratante",
+   "nome": "Creme hidratante Cetaphil",
+   "dep": "beleza",
+   "asin": "B079VXJK79",
+   "ml": "",
+   "resumo": "Hidratação encorpada para pele seca e sensível.",
+   "texto": "Creme denso, para passar depois do banho em pernas, braços e mãos. Não tem perfume, o que ajuda quem se incomoda com cheiro.",
+   "bom": [
+    "Sem fragrância",
+    "Niacinamida, pantenol e glicerina na fórmula",
+    "Indicado para pele sensível, de seca a muito seca"
+   ],
+   "confira": [
+    "Peso do anúncio: há potes de 250 g e de 453 g",
+    "É para o corpo: para o rosto, veja a linha facial",
+    "Reaplique sempre que a pele pedir"
+   ],
+   "combina": [
+    "cerave-locao",
+    "cicaplast-baume-b5",
+    "nivea-labial-amora"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "beleza",
+    "n": 7,
+    "data": "2026-12-22"
+   },
+   "alt": "Pote branco aberto de creme hidratante com a tampa azul ao lado",
+   "palavras": "creme hidratante corporal pele sensivel cetaphil",
+   "ml_igual": "quase",
+   "ml_pagina": "https://www.mercadolivre.com.br/cetaphil-creme-hidratante-453g/p/MLB18390579",
+   "ml_prova": "",
+   "ml_nota": "O título da Amazon não informa o peso e esta página é do pote de 453 g. O creme também é vendido em 250 g. Se o ASIN for de 453 g, é igual."
+  },
+  {
+   "id": "neutrogena-sun-fresh",
+   "nome": "Protetor solar Neutrogena Sun Fresh FPS 70",
+   "dep": "beleza",
+   "asin": "B08NVMP2YZ",
+   "ml": "",
+   "resumo": "Para pele oleosa: protege e segura o brilho.",
+   "texto": "Versão sem cor, de efeito matte, para o rosto no dia a dia.",
+   "bom": [
+    "FPS 70, com proteção UVA e UVB",
+    "Controla a oleosidade por até 12 horas, segundo a marca",
+    "Não comedogênico: não obstrui os poros"
+   ],
+   "confira": [
+    "Reaplique a cada 2 horas e depois de suar, nadar ou se secar",
+    "Esta é a versão sem cor: a linha tem outras",
+    "Evite o contato com os olhos"
+   ],
+   "combina": [
+    "nivea-sun-fps70",
+    "garrafa-stanley",
+    "cadeira-de-praia-mor"
+   ],
+   "vitrines": [
+    "tendencias"
+   ],
+   "posicao": {
+    "lista": "beleza",
+    "n": 12,
+    "data": "2026-12-22"
+   },
+   "alt": "Bisnaga branca de protetor solar com fatias de laranja e toalha azul",
+   "palavras": "protetor solar facial pele oleosa matte verao neutrogena",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/protetor-solar-facial-para-pele-oleosa-neutrogena-sun-fresh-derm-care-sem-cor-fps-70-40g/p/MLB17413393",
+   "ml_prova": "Mesma marca, linha (Sun Fresh Derm Care), sem cor, FPS 70 e 40 g.",
+   "ml_nota": ""
+  },
+  {
+   "id": "lola-morte-subita",
+   "nome": "Máscara Lola Morte Súbita 450 g",
+   "dep": "beleza",
+   "asin": "B074LTNQBP",
+   "ml": "",
+   "resumo": "Hidratação intensa para cabelo seco, em 10 minutos.",
+   "texto": "Depois do shampoo, espalhe no comprimento, espere 10 minutos e enxágue.",
+   "bom": [
+    "Pote de 450 g, que rende bem",
+    "Vegana e não testada em animais, segundo a marca",
+    "Aloe vera e aminoácidos na fórmula"
+   ],
+   "confira": [
+    "É a máscara avulsa: há kits com nome parecido",
+    "Contém fragrância, para quem tem sensibilidade",
+    "Evite a raiz se o seu cabelo é oleoso"
+   ],
+   "combina": [
+    "lola-argan-oil",
+    "elseve-oleo-extraordinario",
+    "clear-men-anticaspa"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "beleza",
+    "n": 13,
+    "data": "2026-12-22"
+   },
+   "alt": "Pote roxo de máscara capilar aberto, com um pente de madeira",
+   "palavras": "mascara capilar hidratacao cabelo creme lola cosmetics",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/mascara-de-hidratacao-morte-subita-450g-lola-cosmetics/p/MLB19485497",
+   "ml_prova": "Mesma marca, produto (Morte Súbita), 450 g e uma unidade.",
+   "ml_nota": ""
+  },
+  {
+   "id": "sabonete-dove-6-unidades",
+   "nome": "Sabonete Dove Original, 6 barras",
+   "dep": "beleza",
+   "asin": "B07LFFGZ93",
+   "ml": "",
+   "resumo": "O sabonete do mês em um pacote só.",
+   "texto": "Limpeza diária para o corpo todo, com creme hidratante na fórmula.",
+   "bom": [
+    "6 barras de 90 g",
+    "Um quarto de creme hidratante, segundo a Dove",
+    "pH neutro, para rosto, mãos e corpo"
+   ],
+   "confira": [
+    "Contém fragrância, para quem tem sensibilidade",
+    "Use saboneteira com furos: a barra dura mais quando seca",
+    "Compare o peso da barra: há versões de 90 g e de outros tamanhos"
+   ],
+   "combina": [
+    "dove-oleo-de-banho",
+    "dispenser",
+    "cerave-locao"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "beleza",
+    "n": 4,
+    "data": "2026-12-22"
+   },
+   "alt": "Quatro sabonetes brancos empilhados e uma saboneteira com espuma",
+   "palavras": "sabonete barra kit banho higiene dove",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/dove-original-sabonete-em-barra-90-g-6-unidades/p/MLB34506179",
+   "ml_prova": "Mesma marca, versão (Original), barra de 90 g e 6 unidades.",
+   "ml_nota": ""
+  },
+  {
+   "id": "nivea-labial-amora",
+   "nome": "Hidratante labial Nivea Amora Shine",
+   "dep": "beleza",
+   "asin": "B07LFLRQXP",
+   "ml": "",
+   "resumo": "Lábio hidratado com um toque de cor.",
+   "texto": "Bastão de bolso, com aroma de amora e brilho bordô discreto.",
+   "bom": [
+    "Manteiga de karité e óleos de abacate e jojoba",
+    "Hidratação por 24 horas, segundo a Nivea",
+    "Livre de óleos minerais"
+   ],
+   "confira": [
+    "O anúncio não cita fator de proteção: para o sol, procure um labial com FPS",
+    "A cor é suave, mas aparece: veja as fotos",
+    "Peso do bastão: 4,8 g"
+   ],
+   "combina": [
+    "nivea-sun-fps70",
+    "cicaplast-baume-b5",
+    "maquiagem"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": {
+    "lista": "beleza",
+    "n": 30,
+    "data": "2026-12-22"
+   },
+   "alt": "Bastão de hidratante labial rosa ao lado de amoras",
+   "palavras": "protetor labial batom hidratante boca nivea",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/hidratante-labial-nivea-amora-shine-48g/p/MLB28503857",
+   "ml_prova": "Mesma marca, versão (Amora Shine) e peso (4,8 g).",
+   "ml_nota": ""
+  },
+  {
+   "id": "clear-men-anticaspa",
+   "nome": "Shampoo Clear Men Anticaspa 400 ml",
+   "dep": "beleza",
+   "asin": "B07LFGWRC7",
+   "ml": "",
+   "resumo": "Cuidado diário contra a caspa, com sensação gelada.",
+   "texto": "Shampoo com mentol, feito para o couro cabeludo masculino.",
+   "bom": [
+    "Frasco de 400 ml",
+    "Mentol, que dá sensação de frescor",
+    "Remove o excesso de oleosidade, segundo a marca"
+   ],
+   "confira": [
+    "Evite o contato com os olhos",
+    "Versão: a linha tem vários anticaspa com frasco parecido",
+    "Caspa que não melhora pede consulta com dermatologista"
+   ],
+   "combina": [
+    "sabonete-dove-6-unidades",
+    "lola-morte-subita",
+    "prateleira"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "beleza",
+    "n": 28,
+    "data": "2026-12-22"
+   },
+   "alt": "Frasco azul-escuro de shampoo com cubos de gelo e folhas de hortelã",
+   "palavras": "shampoo masculino caspa mentol clear men",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/clear-men-shampoo-anticaspa-ice-cool-menthol-400-ml/p/MLB19174981",
+   "ml_prova": "Mesma marca, versão (Ice Cool Menthol) e volume (400 ml).",
+   "ml_nota": ""
+  },
+  {
+   "id": "parafusadeira-wap-12v",
+   "nome": "Parafusadeira e furadeira WAP 12 V",
+   "dep": "ferramentas",
+   "asin": "B09V1SM8QB",
+   "ml": "",
+   "resumo": "Monta móvel e fura madeira sem fio no caminho.",
+   "texto": "Vem em maleta com 13 acessórios, pronta para o primeiro conserto. O ajuste de força evita espanar o parafuso.",
+   "bom": [
+    "18 níveis de força, mais a função furar",
+    "Fura até 20 mm em madeira e 6 mm em aço",
+    "Maleta, 13 acessórios e carregador bivolt"
+   ],
+   "confira": [
+    "Para parede de concreto, procure um modelo com impacto",
+    "A recarga leva de 3 a 5 horas: carregue na véspera",
+    "Torque de 17 Nm: indicada para uso em casa"
+   ],
+   "combina": [
+    "maleta-sparta-129",
+    "trena-vonder-5m",
+    "fita-scotch-fixa-forte"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "ferramentas",
+    "n": 5,
+    "data": "2026-12-22"
+   },
+   "alt": "Parafusadeira azul sem fio ao lado de parafusos e tábuas de madeira",
+   "palavras": "furadeira parafusadeira bateria sem fio wap",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/parafusadeira-e-furadeira-a-bateria-sem-fio-wap-bpf-12k3-12v-com-maleta-e-kit-de-13-acessorios-bivolt/p/MLB19141467",
+   "ml_prova": "Mesma marca, código (BPF-12K3), 12 V e 13 acessórios.",
+   "ml_nota": ""
+  },
+  {
+   "id": "maleta-sparta-129",
+   "nome": "Maleta de ferramentas Sparta, 129 peças",
+   "dep": "ferramentas",
+   "asin": "B076N2S8FV",
+   "ml": "",
+   "resumo": "O básico para consertos de casa em uma maleta só.",
+   "texto": "Boa primeira maleta para quem se mudou ou vive pedindo ferramenta emprestada.",
+   "bom": [
+    "129 peças em maleta com lugar marcado",
+    "Para montar móvel, apertar parafuso solto e fazer pequenos reparos",
+    "Tudo junto: fácil de guardar e de achar"
+   ],
+   "confira": [
+    "A lista de peças: veja se traz o que você mais usa, como martelo e alicate",
+    "Quantas peças são pontas e soquetes, que contam no total",
+    "Para uso profissional, prefira ferramentas avulsas"
+   ],
+   "combina": [
+    "parafusadeira-wap-12v",
+    "trena-vonder-5m",
+    "wd-40-300ml"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "ferramentas",
+    "n": 2,
+    "data": "2026-12-22"
+   },
+   "alt": "Maleta de ferramentas aberta com alicate, chaves e soquetes",
+   "palavras": "kit ferramentas jogo chaves maleta sparta",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/kit-jogo-de-ferramentas-completa-com-129-pecas-sparta/p/MLB30244982",
+   "ml_prova": "Mesma marca e kit (129 peças).",
+   "ml_nota": ""
+  },
+  {
+   "id": "fita-scotch-fixa-forte",
+   "nome": "Fita dupla face Scotch Fixa Forte",
+   "dep": "ferramentas",
+   "asin": "B0779BRVVS",
+   "ml": "",
+   "resumo": "Fixa sem prego e sem furadeira.",
+   "texto": "Para colar o que costuma cair com fita comum: porta-chaves, placa, canaleta e régua de tomada.",
+   "bom": [
+    "Segura até 5 kg a cada 20 cm, segundo a marca",
+    "24 mm de largura por 2 m de comprimento",
+    "Sem furo e sem pó na parede"
+   ],
+   "confira": [
+    "A fixação é permanente: pode marcar a pintura na hora de tirar",
+    "Limpe e seque a superfície antes de colar",
+    "Some o peso do objeto e calcule quantos centímetros de fita usar"
+   ],
+   "combina": [
+    "ganchos",
+    "trena-vonder-5m",
+    "cabos"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": {
+    "lista": "ferramentas",
+    "n": 1,
+    "data": "2026-12-22"
+   },
+   "alt": "Rolo de fita dupla face verde ao lado de um quadrinho na parede",
+   "palavras": "fita dupla face forte 3m scotch fixar parede sem furar",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/3m-fita-dupla-face-24mm-x-2m-scotch-5kg-extrema-fixa-forte/p/MLB38483931",
+   "ml_prova": "Mesma marca, linha (Fixa Forte Extrema), 24 mm x 2 m e 5 kg.",
+   "ml_nota": ""
+  },
+  {
+   "id": "extensao-force-line",
+   "nome": "Extensão Force Line slim, 3 m",
+   "dep": "ferramentas",
+   "asin": "B07JN19LDF",
+   "ml": "",
+   "resumo": "Três tomadas a mais, a 3 metros da parede.",
+   "texto": "O formato slim cabe atrás do móvel e em canto apertado.",
+   "bom": [
+    "3 tomadas de 3 pinos e cabo de 3 metros",
+    "Bivolt: funciona em 127 V e 220 V",
+    "Formato slim, na cor branca"
+   ],
+   "confira": [
+    "Capacidade total de 10 A: some os aparelhos ligados",
+    "Não ligue air fryer, aquecedor, ferro nem secador",
+    "Não protege contra surto: para eletrônicos, veja um filtro de linha"
+   ],
+   "combina": [
+    "clamper-energia-5",
+    "cabos",
+    "fita-scotch-fixa-forte"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "ferramentas",
+    "n": 4,
+    "data": "2026-12-22"
+   },
+   "alt": "Extensão elétrica branca com três tomadas e o plugue conectado",
+   "palavras": "extensao eletrica regua tomada cabo force line",
+   "ml_igual": "nao",
+   "ml_pagina": "",
+   "ml_prova": "",
+   "ml_nota": "Candidato recusado: https://www.mercadolivre.com.br/extenso-3-tomadas-tripolar-10a-3m-branco-force-line-bivolt-127220v/p/MLB22763512. O título diz 10A, mas a ficha indica \"20a entrada grossa\", cabo de 2,5 mm² e 4400 W em 220 V. É a versão de 20A, com pino mais grosso, que não entra em tomada comum de 10A."
+  },
+  {
+   "id": "wd-40-300ml",
+   "nome": "WD-40 multiuso 300 ml",
+   "dep": "ferramentas",
+   "asin": "B07CV2JXNH",
+   "ml": "",
+   "resumo": "Solta parafuso travado e cala a dobradiça.",
+   "texto": "Um jato resolve porta que range, cadeado duro e peça enferrujada.",
+   "bom": [
+    "Lubrifica e desemperra dobradiças, porcas e correntes",
+    "Ajuda a prevenir ferrugem em metal",
+    "Elimina umidade de componentes elétricos, segundo a marca"
+   ],
+   "confira": [
+    "Leia o rótulo: é aerossol e pede distância de fogo e calor",
+    "Use em lugar ventilado e longe de crianças",
+    "Limpe o excesso, para não juntar poeira"
+   ],
+   "combina": [
+    "maleta-sparta-129",
+    "parafusadeira-wap-12v",
+    "trena-vonder-5m"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": null,
+   "alt": "Lata de lubrificante em aerossol ao lado de engrenagens e parafusos",
+   "palavras": "desengripante lubrificante spray wd40 ferrugem dobradica",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/wd-40-desengripante-lubrificante-multiuso-spray-300ml/p/MLB34693612",
+   "ml_prova": "Mesma marca, fórmula original e lata de 300 ml.",
+   "ml_nota": ""
+  },
+  {
+   "id": "trena-vonder-5m",
+   "nome": "Trena Vonder de 5 m",
+   "dep": "ferramentas",
+   "asin": "B0778XFVHN",
+   "ml": "",
+   "resumo": "Meça antes de comprar o móvel, o pote ou a cortina.",
+   "texto": "Fita de aço com pintura fosca, que não reflete a luz, e botão para travar na medida certa.",
+   "bom": [
+    "5 metros de fita, com 19 mm de largura",
+    "Graduação em milímetros e polegadas",
+    "Presilha para o cinto e alça"
+   ],
+   "confira": [
+    "Código do modelo: a Vonder tem outro quase igual, só em milímetros",
+    "Para cômodos grandes, há versões mais longas",
+    "O anúncio indicado é o de código 38.68.570.005"
+   ],
+   "combina": [
+    "maleta-sparta-129",
+    "fita-scotch-fixa-forte",
+    "caixa"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": null,
+   "alt": "Trena azul com a fita amarela aberta sobre uma tábua",
+   "palavras": "trena fita metrica medir metro vonder",
+   "ml_igual": "nao",
+   "ml_pagina": "",
+   "ml_prova": "",
+   "ml_nota": "Candidato para conferir à mão: https://www.mercadolivre.com.br/trena-fita-em-aco-5m-x-19mm-vonder/p/MLB23913665 (\"Trena Fita Em Aço 5m X 19mm Vonder\"). Marca e medida batem, mas o código não aparece, e um anúncio Vonder dessa medida, com trava por botão, constava como indisponível. O MLB23898770 é outro modelo (Plus, autotrava)."
+  },
+  {
+   "id": "percarbonato-de-sodio",
+   "nome": "Percarbonato de sódio 1 kg",
+   "dep": "utilidades",
+   "asin": "B0FWCTHSWQ",
+   "ml": "",
+   "resumo": "Tira mancha de roupa branca e colorida, sem cloro.",
+   "texto": "O pó libera oxigênio na água morna. Serve para deixar de molho, reforçar a lavagem e limpar rejunte.",
+   "bom": [
+    "1 kg em pó, para muitas lavagens",
+    "Sem cloro, para branco e colorido, segundo o fabricante",
+    "Vai além da roupa: ajuda em rejunte e pano de prato"
+   ],
+   "confira": [
+    "Não misture com vinagre, água sanitária nem outros produtos",
+    "Teste antes em uma parte escondida do tecido",
+    "Não use em lã, seda nem couro",
+    "Use luvas e guarde longe de crianças"
+   ],
+   "combina": [
+    "cesto",
+    "mop",
+    "lysoform-5-litros"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": {
+    "lista": "casa",
+    "n": 1,
+    "data": "2026-12-22"
+   },
+   "alt": "Embalagem de percarbonato com um medidor cheio de pó branco e uma toalha dobrada",
+   "palavras": "tira manchas alvejante lavar roupa branca limpeza",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/percarbonato-de-sodio-100-puro-tira-manchas-alvejante-1kg-calisul/p/MLB51183406",
+   "ml_prova": "Mesma marca (Calisul), produto e peso (1 kg).",
+   "ml_nota": ""
+  },
+  {
+   "id": "clamper-energia-5",
+   "nome": "Filtro de linha Clamper, 5 tomadas",
+   "dep": "utilidades",
+   "asin": "B0D8V3QLDD",
+   "ml": "",
+   "resumo": "Protege TV, roteador e computador dos surtos da rede.",
+   "texto": "Diferente da extensão comum, tem proteção contra surto elétrico, que pode vir com raio ou com a volta da energia.",
+   "bom": [
+    "5 tomadas de 3 pinos",
+    "Proteção contra surtos elétricos",
+    "Bivolt, com cabo de 1 m"
+   ],
+   "confira": [
+    "Limite de 10 A no total: não é para air fryer, ferro nem aquecedor",
+    "O cabo tem 1 metro: meça a distância até a tomada",
+    "Veja no manual a orientação sobre aterramento"
+   ],
+   "combina": [
+    "extensao-force-line",
+    "roku-streaming-stick",
+    "cabos"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": {
+    "lista": "eletronicos",
+    "n": 7,
+    "data": "2026-12-22"
+   },
+   "alt": "Filtro de linha com cinco tomadas e dois plugues ligados",
+   "palavras": "regua filtro de linha protetor surto raio tomada clamper",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/filtro-de-linha-com-protetor-contra-surtos-dps-127220-volts-10-amperes-5-tomadas-3-pinos-iclamper-energia-5-lcf-transparente/p/MLB38526234",
+   "ml_prova": "Mesma marca, modelo (Energia 5), 5 tomadas e 10 A.",
+   "ml_nota": ""
+  },
+  {
+   "id": "extratora-wap-spot-cleaner",
+   "nome": "Extratora portátil WAP Spot Cleaner W3",
+   "dep": "utilidades",
+   "asin": "B0CH3WBKN6",
+   "ml": "",
+   "resumo": "Lava sofá, colchão e banco do carro, e já puxa a sujeira.",
+   "texto": "Borrifa, esfrega e extrai. Boa para quem tem criança ou animal em casa e não quer chamar uma lavagem a cada mancha.",
+   "bom": [
+    "1.450 W, com mangueira de 1,2 m",
+    "Reservatórios separados para água limpa e suja",
+    "Sistema de autolimpeza"
+   ],
+   "confira": [
+    "Voltagem: este anúncio é 127 V",
+    "Etiqueta do tecido: nem todo estofado pode ser molhado",
+    "Dê tempo para secar, com a janela aberta",
+    "Pesa 4,5 kg"
+   ],
+   "combina": [
+    "aspirador-electrolux-stk15",
+    "percarbonato-de-sodio",
+    "aspirador-wap-car"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": {
+    "lista": "ferramentas",
+    "n": 3,
+    "data": "2026-12-22"
+   },
+   "alt": "Extratora portátil limpando um estofado azul",
+   "palavras": "lavadora estofados sofa tapete extratora wap",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/extratora-de-sujeira-portatil-wap-spot-cleaner-w3-1450w-vacuo-110-mbar-cinza-e-roxo-127v/p/MLB26797988",
+   "ml_prova": "Mesma marca, modelo (Spot Cleaner W3), potência e voltagem (127 V).",
+   "ml_nota": ""
+  },
+  {
+   "id": "caixa-termica-mor-34l",
+   "nome": "Caixa térmica Mor 34 L",
+   "dep": "utilidades",
+   "asin": "B076BCQ58V",
+   "ml": "",
+   "resumo": "Praia, churrasco e mercado com tudo gelado.",
+   "texto": "Cabe garrafa de 2 litros em pé, e a tampa segura três latinhas.",
+   "bom": [
+    "34 litros: até 7 garrafas PET de 2 L",
+    "Alça para carregar",
+    "2,45 kg vazia"
+   ],
+   "confira": [
+    "Mede 47,5 x 31,5 x 41 cm por fora: veja se cabe no porta-malas",
+    "Cheia de bebida e gelo, pesa para uma pessoa só",
+    "Quanto menos você abre, mais tempo fica gelado"
+   ],
+   "combina": [
+    "cadeira-de-praia-mor",
+    "garrafa-stanley",
+    "gelo"
+   ],
+   "vitrines": [
+    "tendencias"
+   ],
+   "posicao": {
+    "lista": "esporte",
+    "n": 4,
+    "data": "2026-12-22"
+   },
+   "alt": "Caixa térmica azul com latas e gelo, na areia",
+   "palavras": "cooler caixa termica praia churrasco isopor mor",
+   "ml_igual": "quase",
+   "ml_pagina": "https://www.mercadolivre.com.br/caixa-termica-34-litros-azul-mor-azul/p/MLB22337320",
+   "ml_prova": "",
+   "ml_nota": "O tom do azul ou da tampa pode ser diferente. O catálogo do Mercado Livre também aparece com a referência 25108247 (Starry Blue), e a ficha da Amazon cita 25108168. A Mor vende esta caixa em azul e em azul com preto."
+  },
+  {
+   "id": "cadeira-de-praia-mor",
+   "nome": "Cadeira de praia Mor alta",
+   "dep": "utilidades",
+   "asin": "B0F8P7V1VB",
+   "ml": "",
+   "resumo": "Assento mais alto, fácil de sentar e de levantar.",
+   "texto": "Dobra, vai no porta-malas e não precisa montar.",
+   "bom": [
+    "Assento a 38 cm do chão",
+    "Estrutura de aço com pintura epóxi",
+    "Pesa cerca de 2,1 kg"
+   ],
+   "confira": [
+    "Peso que suporta: confirme no anúncio, porque a informação varia",
+    "Depois da praia, passe água doce e seque: o sal ataca o aço",
+    "Aberta, mede 53 x 72,5 x 54,5 cm"
+   ],
+   "combina": [
+    "caixa-termica-mor-34l",
+    "nivea-sun-fps70",
+    "garrafa-stanley"
+   ],
+   "vitrines": [
+    "tendencias"
+   ],
+   "posicao": {
+    "lista": "moveis",
+    "n": 3,
+    "data": "2026-12-22"
+   },
+   "alt": "Cadeira de praia escura na areia, com guarda-sol amarelo e bola",
+   "palavras": "cadeira praia piscina dobravel aco mor",
+   "ml_igual": "quase",
+   "ml_pagina": "https://www.mercadolivre.com.br/cadeira-de-praia-mor-dobravel-preta-para-110-kg-com-estrutura-em-aco/p/MLB51044183",
+   "ml_prova": "",
+   "ml_nota": "Cor igual, mas o código não bate: a Amazon e a Mor usam 002059, e a ficha do ML parece citar 2172, com peso de 2,01 kg em vez de 2,13 kg. Conferir antes de apresentar como o mesmo produto. A 'Retrô Preta' (2583) é outro modelo."
+  },
+  {
+   "id": "colchao-inflavel-mor",
+   "nome": "Colchão inflável Mor solteiro",
+   "dep": "utilidades",
+   "asin": "B075XMH39C",
+   "ml": "",
+   "resumo": "Cama extra para a visita e para o acampamento.",
+   "texto": "O fole embutido enche com o pé, sem bomba nem tomada. Vazio, cabe no armário.",
+   "bom": [
+    "Fole embutido no próprio colchão",
+    "Superfície aveludada",
+    "Vem com kit de reparo"
+   ],
+   "confira": [
+    "Suporta até 100 kg",
+    "Cheio, mede cerca de 1,85 m x 76 cm, com 22 cm de altura",
+    "Encha algumas horas antes: material novo cede um pouco",
+    "Forre o chão para não furar"
+   ],
+   "combina": [
+    "lencois",
+    "caixa-termica-mor-34l",
+    "vacuo"
+   ],
+   "vitrines": [
+    "tendencias"
+   ],
+   "posicao": {
+    "lista": "moveis",
+    "n": 4,
+    "data": "2026-12-22"
+   },
+   "alt": "Colchão inflável azul de solteiro com travesseiro, ao lado de um fole de encher",
+   "palavras": "colchao inflavel visita camping solteiro mor",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/mor-colcho-inflavel-solteiro-com-fole-acampamento-multiuso-azul-solteiro/p/MLB22944021",
+   "ml_prova": "Mesma marca, tipo (multiuso solteiro) e fole embutido.",
+   "ml_nota": ""
+  },
+  {
+   "id": "pilhas-duracell-aa-24",
+   "nome": "Pilhas alcalinas Duracell AA, 24 unidades",
+   "dep": "utilidades",
+   "asin": "B0C9RVFRZD",
+   "ml": "",
+   "resumo": "Pilha de sobra para controle, brinquedo e relógio.",
+   "texto": "Com 24 na gaveta, ninguém tira a pilha do controle para pôr no brinquedo.",
+   "bom": [
+    "24 pilhas tamanho AA (pequena)",
+    "Sem uso, guardam a carga por até 10 anos, segundo a marca",
+    "Servem em controles de videogame e brinquedos"
+   ],
+   "confira": [
+    "Tamanho: AA é a pequena, AAA é a palito",
+    "Não são recarregáveis",
+    "Não misture pilha nova com usada",
+    "Descarte em ponto de coleta, nunca no lixo comum"
+   ],
+   "combina": [
+    "pilhas-recarregaveis-elgin",
+    "roku-streaming-stick",
+    "mouse-logitech-m170"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "eletronicos",
+    "n": 5,
+    "data": "2026-12-22"
+   },
+   "alt": "Quinze pilhas azuis com topo dourado em pé, ao lado de um controle remoto",
+   "palavras": "pilha aa pequena alcalina duracell controle",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/pilha-alcalina-aa-pequena-duracell-com-24-unidades/p/MLB26037881",
+   "ml_prova": "Mesma marca, tipo (alcalina AA) e 24 unidades.",
+   "ml_nota": ""
+  },
+  {
+   "id": "pilhas-recarregaveis-elgin",
+   "nome": "Pilhas recarregáveis Elgin AA, 4 unidades",
+   "dep": "utilidades",
+   "asin": "B0754J31B7",
+   "ml": "",
+   "resumo": "Recarregue em vez de comprar de novo.",
+   "texto": "Para controle, lanterna e brinquedo que gastam muito. Faz sentido para quem troca pilha todo mês.",
+   "bom": [
+    "4 pilhas AA de 2.700 mAh",
+    "Menos pilha no lixo",
+    "Tipo NiMH, o mais comum entre as recarregáveis"
+   ],
+   "confira": [
+    "O carregador é vendido à parte",
+    "São de 1,2 V: aparelho mais exigente pode pedir a de 1,5 V",
+    "Carregue antes do primeiro uso"
+   ],
+   "combina": [
+    "pilhas-duracell-aa-24",
+    "mouse-logitech-m170",
+    "roku-streaming-stick"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": {
+    "lista": "eletronicos",
+    "n": 11,
+    "data": "2026-12-22"
+   },
+   "alt": "Quatro pilhas verdes em um carregador branco",
+   "palavras": "pilha recarregavel aa nimh carregador elgin",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/pilha-aa-elgin-recarregavel-82175-cilindrica-kit-de-4-unidades-2700-mah/p/MLB16132420",
+   "ml_prova": "Mesma marca, código (82175), 2.700 mAh e 4 unidades.",
+   "ml_nota": ""
+  },
+  {
+   "id": "rodo-de-pia-sanremo",
+   "nome": "Rodo de pia Sanremo 14 cm",
+   "dep": "utilidades",
+   "asin": "B0C2HZ8FJ2",
+   "ml": "",
+   "resumo": "Seca a bancada em duas passadas.",
+   "texto": "Pequeno, preto e discreto. Fica ao lado da torneira e evita pano encharcado.",
+   "bom": [
+    "14 cm: cabe na cuba e no canto da pia",
+    "Puxa a água sem molhar pano",
+    "Serve também para o vidro do box e o espelho"
+   ],
+   "confira": [
+    "Cor do anúncio indicado: preto",
+    "Onde vai ficar: veja se há como pendurar",
+    "Passe com a pia limpa, para não riscar"
+   ],
+   "combina": [
+    "torneira",
+    "escorredor",
+    "pano-scott-duramax"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": {
+    "lista": "casa",
+    "n": 30,
+    "data": "2026-12-22"
+   },
+   "alt": "Rodinho preto secando uma bancada molhada ao lado da pia",
+   "palavras": "rodinho pia cozinha bancada agua sanremo",
+   "ml_igual": "quase",
+   "ml_pagina": "https://produto.mercadolivre.com.br/MLB-3567180301-rodo-pia-plastico-rodinho-cozinha-com-raspador-14-cm-sanremo-_JM",
+   "ml_prova": "",
+   "ml_nota": "Difere na cor: a ficha do anúncio indica branco e a Amazon vende o preto (linha Casar). O anúncio também cita raspador, que não está no título da Amazon. O preto (SR590/20) aparece em páginas de lista do Mercado Livre, mas sem endereço direto nos resultados. Não há página de catálogo. A busca não mostrou se o anúncio é de produto novo."
+  },
+  {
+   "id": "cif-cremoso",
+   "nome": "Cif Cremoso 450 ml",
+   "dep": "utilidades",
+   "asin": "B07DTNB6SY",
+   "ml": "",
+   "resumo": "Tira gordura e marca de fogão, pia e azulejo.",
+   "texto": "Saponáceo em creme: esfrega sem espalhar pó.",
+   "bom": [
+    "Frasco de 450 ml",
+    "Rende: basta um pouco na esponja ou no pano úmido",
+    "Finaliza só com um pano úmido"
+   ],
+   "confira": [
+    "Tem abrasivo: teste antes em uma área escondida",
+    "Agite o frasco antes de usar",
+    "Não misture com água sanitária nem com outros produtos"
+   ],
+   "combina": [
+    "pano-scott-duramax",
+    "rodo-de-pia-sanremo",
+    "lysoform-5-litros"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "casa",
+    "n": 6,
+    "data": "2026-12-22"
+   },
+   "alt": "Frasco branco de limpador cremoso, esponja com espuma e uma panela de inox",
+   "palavras": "saponaceo cremoso limpeza cozinha gordura cif",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/cif-cremoso-limpeza-milagrosa-450-ml/p/MLB23749886",
+   "ml_prova": "Mesma marca, versão (Original) e volume (450 ml).",
+   "ml_nota": ""
+  },
+  {
+   "id": "finish-tabletes",
+   "nome": "Finish em tabletes para lava-louças, 30 unidades",
+   "dep": "utilidades",
+   "asin": "B07BSRM75G",
+   "ml": "",
+   "resumo": "Um tablete por lavagem, sem medir nada.",
+   "texto": "A dose já vem pronta, e a película se dissolve na água.",
+   "bom": [
+    "30 tabletes, um por lavagem",
+    "Não precisa tirar a película",
+    "Detergente próprio para a máquina"
+   ],
+   "confira": [
+    "Só para lava-louças, nunca para lavar à mão",
+    "Vai no compartimento do detergente, com a mão seca",
+    "Guarde fechado, longe da umidade e das crianças"
+   ],
+   "combina": [
+    "faqueiro-tramontina-buzios",
+    "escorredor",
+    "cif-cremoso"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "casa",
+    "n": 8,
+    "data": "2026-12-22"
+   },
+   "alt": "Pote de vidro com tabletes azuis e brancos, ao lado de pratos no escorredor",
+   "palavras": "detergente lava loucas tablete powerball finish",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/detergente-para-lava-loucas-powerball-em-tabletes-com-30-unidades-finish/p/MLB16155058",
+   "ml_prova": "Mesma marca, linha (Powerball) e 30 tabletes.",
+   "ml_nota": ""
+  },
+  {
+   "id": "lysoform-5-litros",
+   "nome": "Desinfetante Lysoform Original, 5 litros",
+   "dep": "utilidades",
+   "asin": "B07N4FX3TC",
+   "ml": "",
+   "resumo": "Embalagem grande para a limpeza da casa inteira.",
+   "texto": "Puro, desinfeta. Diluído, limpa piso e azulejo sem precisar enxaguar.",
+   "bom": [
+    "5 litros: menos reposição",
+    "Para piso, dilua 25 ml por litro de água",
+    "A versão Original também vai no fim da lavagem de roupa"
+   ],
+   "confira": [
+    "Para desinfetar, aplique puro e espere pelo menos 5 minutos",
+    "Não misture com outros produtos, principalmente com cloro",
+    "Não serve para alimentos",
+    "Use luvas e mantenha crianças e animais longe"
+   ],
+   "combina": [
+    "mop",
+    "percarbonato-de-sodio",
+    "cif-cremoso"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "casa",
+    "n": 9,
+    "data": "2026-12-22"
+   },
+   "alt": "Galão de desinfetante de 5 litros ao lado de um balde verde com espuma",
+   "palavras": "desinfetante limpeza casa galao lysoform",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/desinfetante-5l-lysoform-liquido-original-desinfetante-casa-para-limpeza-pesada/p/MLB23988294",
+   "ml_prova": "Mesma marca, versão (Original) e volume (5 litros).",
+   "ml_nota": ""
+  },
+  {
+   "id": "pano-scott-duramax",
+   "nome": "Pano reutilizável Scott Duramax, 3 rolos",
+   "dep": "utilidades",
+   "asin": "B07V7H5VHK",
+   "ml": "",
+   "resumo": "Mais resistente que papel, mais prático que pano de prato.",
+   "texto": "Destaca, usa, enxágua e usa de novo. Quando não der mais, descarta.",
+   "bom": [
+    "174 panos em 3 rolos",
+    "Aguenta até 5 lavagens, segundo a fabricante",
+    "Pode ser lavado e usado de novo"
+   ],
+   "confira": [
+    "Cada pano mede 20,1 x 21,5 cm",
+    "As versões branca e verde são produtos diferentes: leia a embalagem",
+    "Separe um para a cozinha e outro para o banheiro"
+   ],
+   "combina": [
+    "cif-cremoso",
+    "rodo-de-pia-sanremo",
+    "mop"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": {
+    "lista": "casa",
+    "n": 19,
+    "data": "2026-12-22"
+   },
+   "alt": "Três rolos de pano branco e um borrifador azul",
+   "palavras": "pano multiuso rolo reutilizavel limpeza scott duramax",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/kit-3-pano-reutilizavel-multiuso-scott-duramax-com-174-panos-cor-branco/p/MLB28012638",
+   "ml_prova": "Mesma marca, cor (branco), 3 rolos e 174 panos.",
+   "ml_nota": ""
+  },
+  {
+   "id": "pato-gel-adesivo",
+   "nome": "Pato gel adesivo, 2 refis",
+   "dep": "utilidades",
+   "asin": "B07FPT3MSD",
+   "ml": "",
+   "resumo": "Perfume no vaso a cada descarga, sem cestinha pendurada.",
+   "texto": "O disco de gel gruda na louça e vai se desfazendo com a água.",
+   "bom": [
+    "12 discos no total, 6 por refil",
+    "Fragrância Marine",
+    "Sem suporte dentro do vaso para limpar"
+   ],
+   "confira": [
+    "É refil: confirme se você já tem o aplicador",
+    "Mantenha longe de crianças e animais",
+    "Perfuma, mas não substitui a limpeza"
+   ],
+   "combina": [
+    "lysoform-5-litros",
+    "lixeira",
+    "dispenser"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": {
+    "lista": "casa",
+    "n": 14,
+    "data": "2026-12-22"
+   },
+   "alt": "Vaso sanitário branco com discos de gel azul e uma caixinha ao lado",
+   "palavras": "desodorizador sanitario vaso banheiro perfume pato",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/2-refis-sanitario-em-gel-adesivo-marine-12-discos-pato/p/MLB16929738",
+   "ml_prova": "Mesma marca, fragrância (Marine), 2 refis e 12 discos.",
+   "ml_nota": ""
+  },
+  {
+   "id": "lego-classic-caixa-media",
+   "nome": "LEGO Classic caixa média, 484 peças",
+   "dep": "infantil",
+   "asin": "B00NHQFA1I",
+   "ml": "",
+   "resumo": "Peças soltas para montar o que a criança inventar.",
+   "texto": "Sem modelo único: a mesma caixa vira casa, carro e bicho. Depois, tudo volta para a caixa plástica.",
+   "bom": [
+    "484 peças em 35 cores",
+    "Traz rodas, janela, olhos e uma base verde",
+    "A caixa serve para guardar"
+   ],
+   "confira": [
+    "Indicado a partir de 4 anos",
+    "Tem peças pequenas: não serve para menores de 3 anos",
+    "Uma bandeja ajuda a não perder peças pela casa"
+   ],
+   "combina": [
+    "play-doh-fabrica-divertida",
+    "uno-classico",
+    "cestoorg"
+   ],
+   "vitrines": [],
+   "posicao": null,
+   "alt": "Casinha de blocos de montar coloridos com peças soltas na frente",
+   "palavras": "blocos montar lego brinquedo criativo pecas",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/kit-classic-10696-caixa-media-de-pecas-criativas-lego-quantidade-de-pecas-484/p/MLB18581975",
+   "ml_prova": "Mesma marca, código (10696) e 484 peças.",
+   "ml_nota": ""
+  },
+  {
+   "id": "play-doh-fabrica-divertida",
+   "nome": "Play-Doh Fábrica Divertida",
+   "dep": "infantil",
+   "asin": "B0CQTNQ58F",
+   "ml": "",
+   "resumo": "Massinha com fábrica de formas para brincar na mesa.",
+   "texto": "A criança aperta, corta e começa de novo. Ocupa a tarde de chuva longe da tela.",
+   "bom": [
+    "3 potes de 56 g",
+    "Até 10 formatos diferentes",
+    "Prensa e moldes no próprio kit"
+   ],
+   "confira": [
+    "Indicado a partir de 3 anos",
+    "A massinha contém trigo: atenção a alergias",
+    "Tampe bem os potes: aberta, a massa seca",
+    "Proteja a mesa e o tapete"
+   ],
+   "combina": [
+    "lego-classic-caixa-media",
+    "uno-classico",
+    "cestoorg"
+   ],
+   "vitrines": [],
+   "posicao": null,
+   "alt": "Massinhas coloridas com potes, prensa e formas de estrela",
+   "palavras": "massinha modelar play doh brinquedo crianca hasbro",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/massinha-de-modelar-infantil-kit-inicial-fabrica-divertida-play-doh-conjunto-de-brinquedo-com-acessorios-e-3-potes-a-partir-de-3-anos/p/MLB29693872",
+   "ml_prova": "Mesma marca, kit (Fábrica Divertida) e 3 potes.",
+   "ml_nota": ""
+  },
+  {
+   "id": "uno-classico",
+   "nome": "Jogo de cartas UNO",
+   "dep": "infantil",
+   "asin": "B00CTH0A1Q",
+   "ml": "",
+   "resumo": "Partida rápida para a família toda, de 2 a 10 pessoas.",
+   "texto": "Aprende-se em poucos minutos e cabe na bolsa. Salva dia de chuva, viagem e almoço de domingo.",
+   "bom": [
+    "De 2 a 10 jogadores",
+    "A partir de 7 anos",
+    "Vem com as instruções"
+   ],
+   "confira": [
+    "Versão: existem edições temáticas com regras próprias",
+    "Quantidade de cartas: há edições com 108 e com 112",
+    "Prefira vendedor conhecido"
+   ],
+   "combina": [
+    "lego-classic-caixa-media",
+    "play-doh-fabrica-divertida",
+    "copo"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": null,
+   "alt": "Leque de cartas coloridas numeradas e um monte ao lado",
+   "palavras": "jogo cartas baralho familia mattel uno",
+   "ml_igual": "quase",
+   "ml_pagina": "https://www.mercadolivre.com.br/jogo-de-mesa-uno-mattel-w2085/p/MLB7785338",
+   "ml_prova": "",
+   "ml_nota": "Mesmo código, mas a quantidade não bate com o título: a Amazon diz 108 cartas, e os anúncios W2085 do Mercado Livre em geral dizem 112."
+  },
+  {
+   "id": "piramide-de-argolas",
+   "nome": "Pirâmide de argolas Fisher-Price",
+   "dep": "infantil",
+   "asin": "B07M9233QG",
+   "ml": "",
+   "resumo": "Primeiro brinquedo de empilhar, a partir dos 6 meses.",
+   "texto": "O bebê segura, encaixa, derruba e começa de novo.",
+   "bom": [
+    "Base e 5 argolas coloridas",
+    "Indicada a partir de 6 meses, segundo a marca",
+    "Peças grandes, fáceis de segurar"
+   ],
+   "confira": [
+    "Selo do Inmetro na embalagem",
+    "Versão: há a gigante e edições especiais",
+    "Lave antes do primeiro uso"
+   ],
+   "combina": [
+    "play-doh-fabrica-divertida",
+    "algodao-bellacotton-baby",
+    "cestoorg"
+   ],
+   "vitrines": [],
+   "posicao": null,
+   "alt": "Pirâmide de argolas coloridas de encaixar",
+   "palavras": "brinquedo bebe encaixe argolas educativo fisher price",
+   "ml_igual": "quase",
+   "ml_pagina": "https://www.mercadolivre.com.br/pirmide-de-argolas-beb-fisher-price-cor-colorido/p/MLB24730245",
+   "ml_prova": "",
+   "ml_nota": "Falta conferir na página a base com 5 argolas e a idade a partir de 6 meses. Um anúncio do mesmo brinquedo (código N8248, MLB-3352584281) descreve exatamente isso. Não usar a versão \"Gigante\" nem a edição de 80 anos (JGR50)."
+  },
+  {
+   "id": "algodao-bellacotton-baby",
+   "nome": "Algodão quadrado Bellacotton Baby",
+   "dep": "infantil",
+   "asin": "B0B5YF3HSW",
+   "ml": "",
+   "resumo": "Quadrados macios para a troca de fralda.",
+   "texto": "Úmido com água morna, limpa a pele do bebê sem perfume.",
+   "bom": [
+    "100% algodão",
+    "100 quadrados no pacote",
+    "Serve também para tirar maquiagem"
+   ],
+   "confira": [
+    "Quantas trocas por dia: calcule quantos pacotes leva",
+    "Guarde fechado, longe da umidade do banheiro",
+    "Pele irritada pede orientação do pediatra"
+   ],
+   "combina": [
+    "piramide-de-argolas",
+    "cestoorg",
+    "maquiagem"
+   ],
+   "vitrines": [],
+   "posicao": {
+    "lista": "beleza",
+    "n": 17,
+    "data": "2026-12-22"
+   },
+   "alt": "Pilha de quadrados de algodão ao lado de um patinho de borracha",
+   "palavras": "algodao bebe fralda higiene bellacotton",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/algodao-quadrado-bebe-bellacotton-100un/p/MLB20681928",
+   "ml_prova": "Mesma marca, formato (quadrado) e 100 unidades.",
+   "ml_nota": ""
+  },
+  {
+   "id": "compressor-de-ar-mibee",
+   "nome": "Compressor de ar portátil Mibee",
+   "dep": "automotivos",
+   "asin": "B0B56Q7BT8",
+   "ml": "",
+   "resumo": "Calibra o pneu em casa, sem fio e sem fila no posto.",
+   "texto": "Você escolhe a pressão, liga, e ele para sozinho quando chega. A luz ajuda se acontecer à noite.",
+   "bom": [
+    "Sem fio, com bateria de 4.000 mAh",
+    "Até 150 PSI, com visor digital",
+    "Parada automática e luz de LED"
+   ],
+   "confira": [
+    "A pressão certa do seu pneu está na porta do carro ou no manual",
+    "Recarregue a cada poucos meses, para não falhar na hora",
+    "Bicos: confira se servem para bicicleta e bola",
+    "Não substitui o estepe"
+   ],
+   "combina": [
+    "aspirador-wap-car",
+    "organizador-porta-malas",
+    "glaco-repelente-de-chuva"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": {
+    "lista": "esporte",
+    "n": 2,
+    "data": "2026-12-22"
+   },
+   "alt": "Compressor de ar portátil com visor digital ao lado de um pneu e de uma bola",
+   "palavras": "bomba de ar pneu calibrador carro moto bicicleta mibee",
+   "ml_igual": "nao",
+   "ml_pagina": "",
+   "ml_prova": "",
+   "ml_nota": "A marca MIBEE aparece só dentro de páginas de lista do Mercado Livre (bomba de ar digital, 4000 mAh). Os catálogos com 150 PSI e 4000 mAh que apareceram são de outra marca (B&G, MLB29803698 e MLB54096287) e não servem como o mesmo produto."
+  },
+  {
+   "id": "aspirador-wap-car",
+   "nome": "Aspirador automotivo WAP Car 12 V",
+   "dep": "automotivos",
+   "asin": "B0CLDRS18S",
+   "ml": "",
+   "resumo": "Tira areia e migalha do carro, ligado no próprio veículo.",
+   "texto": "Fica no porta-malas e resolve o dia de praia ou de lanche no banco de trás.",
+   "bom": [
+    "Cabo de 3,7 m, que alcança o porta-malas",
+    "180 W, com filtro HEPA",
+    "Compacto: reservatório de 420 ml"
+   ],
+   "confira": [
+    "Liga na tomada 12 V do carro, não na de casa",
+    "Esvazie o reservatório com frequência, porque é pequeno",
+    "Confira os bicos que acompanham"
+   ],
+   "combina": [
+    "organizador-porta-malas",
+    "compressor-de-ar-mibee",
+    "extratora-wap-spot-cleaner"
+   ],
+   "vitrines": [],
+   "posicao": null,
+   "alt": "Aspirador de mão automotivo sobre um banco de carro",
+   "palavras": "aspirador carro portatil 12v automotivo wap",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/aspirador-automotivo-portatil-wap-car-filtro-hepa-cabo-de-37m-180w-12v2/p/MLB26814317",
+   "ml_prova": "Mesma marca, modelo (Car 12V2) e potência (180 W).",
+   "ml_nota": ""
+  },
+  {
+   "id": "glaco-repelente-de-chuva",
+   "nome": "Glaco repelente de chuva para vidro",
+   "dep": "automotivos",
+   "asin": "B07YCLFHQW",
+   "ml": "",
+   "resumo": "A água escorre e a visão melhora na estrada.",
+   "texto": "Passe no para-brisa limpo e seco. Com o carro andando, o vento empurra as gotas.",
+   "bom": [
+    "Frasco de 120 ml com aplicador",
+    "Funciona melhor acima de 45 km/h, segundo a marca",
+    "Também pode ir nos vidros laterais"
+   ],
+   "confira": [
+    "Limpe e seque bem o vidro antes de aplicar",
+    "Na cidade, em baixa velocidade, o efeito é menor",
+    "Não substitui palheta em bom estado",
+    "Reaplique quando a água parar de escorrer"
+   ],
+   "combina": [
+    "compressor-de-ar-mibee",
+    "aspirador-wap-car",
+    "organizador-porta-malas"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": null,
+   "alt": "Frasco com aplicador diante de um vidro com gotas de água",
+   "palavras": "cristalizador para-brisa chuva vidro carro soft99 glaco",
+   "ml_igual": "sim",
+   "ml_pagina": "https://www.mercadolivre.com.br/glaco-big-120ml-cristalizador-vidros-repele-agua-soft99/p/MLB45755712",
+   "ml_prova": "Mesma marca (Soft99), produto (Glaco Big) e volume (120 ml).",
+   "ml_nota": ""
+  },
+  {
+   "id": "organizador-porta-malas",
+   "nome": "Organizador de porta-malas Honey-Can-Do",
+   "dep": "automotivos",
+   "asin": "B004ZVN78C",
+   "ml": "",
+   "resumo": "Compra do mercado que não rola no caminho de casa.",
+   "texto": "Dois compartimentos e bolsos de tela para separar sacola, produto do carro e kit de emergência. Vazio, dobra.",
+   "bom": [
+    "Dois compartimentos e três bolsos de tela",
+    "Alças para levar até a cozinha",
+    "Dobra quando não está em uso"
+   ],
+   "confira": [
+    "Medidas: variam entre as lojas. Meça o porta-malas antes",
+    "As tiras de velcro firmam em carpete, não em plástico liso",
+    "Vendedor e prazo de entrega, se for importado"
+   ],
+   "combina": [
+    "compressor-de-ar-mibee",
+    "aspirador-wap-car",
+    "bolsa"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "posicao": null,
+   "alt": "Organizador azul dobrável no porta-malas, com cabos, latas e kit de primeiros socorros",
+   "palavras": "organizador carro porta malas dobravel mercado",
+   "ml_igual": "nao",
+   "ml_pagina": "",
+   "ml_prova": "",
+   "ml_nota": "Só apareceram organizadores genéricos de outras marcas."
+  },
+  {
+   "id": "potes",
+   "nome": "Potes herméticos",
+   "comodo": "cozinha",
+   "busca": "kit potes herméticos",
+   "ml": "",
+   "guia": "despensa",
+   "resumo": "Grãos, massas e farinhas à vista e longe da umidade.",
+   "texto": "Pacote aberto preso com pregador derrama, atrai inseto e esconde o que você tem. No pote com vedação, cada alimento fica à mostra, seco e fácil de pegar.",
+   "bom": [
+    "Você vê quanto ainda tem antes de ir ao mercado",
+    "A vedação ajuda a manter umidade e insetos longe",
+    "Modelos iguais empilham e rendem mais prateleira"
+   ],
+   "confira": [
+    "Altura entre as prateleiras e profundidade do seu armário",
+    "Vedação: prefira tampa com anel de silicone e travas",
+    "Formato: quadrado ou retangular aproveita melhor o espaço",
+    "Material livre de BPA e se pode ir à lava-louças"
+   ],
+   "combina": [
+    "etiquetas",
+    "temperos",
+    "empilhaveis"
+   ],
+   "vitrines": [],
+   "alt": "Cinco potes transparentes com tampa branca, cheios de massa, arroz, feijão, café e aveia, sobre bancada de madeira",
+   "palavras": "vasilha mantimento arroz feijao massa tampa"
+  },
+  {
+   "id": "temperos",
+   "nome": "Porta-temperos giratório",
+   "comodo": "cozinha",
+   "busca": "porta temperos giratório",
+   "ml": "",
+   "guia": "despensa",
+   "resumo": "Um giro, e o tempero certo está na sua mão.",
+   "texto": "Frasco no fundo do armário é frasco esquecido. Na base giratória todos ficam na frente, sem tirar nada do lugar.",
+   "bom": [
+    "Todos os frascos ao alcance, sem esvaziar o armário",
+    "Ocupa pouco espaço na bancada ou na prateleira",
+    "Evita comprar de novo o que você já tem"
+   ],
+   "confira": [
+    "Diâmetro da base e o espaço onde ela vai ficar",
+    "Se os frascos já vêm no conjunto e quantos são",
+    "Giro firme e base antiderrapante",
+    "Tampa com furos ou bico, para dosar"
+   ],
+   "combina": [
+    "potes",
+    "etiquetas",
+    "escorredor"
+   ],
+   "vitrines": [],
+   "alt": "Porta-temperos giratório de metal com oito frascos de vidro identificados",
+   "palavras": "condimento especiaria pimenta"
+  },
+  {
+   "id": "geladeira",
+   "nome": "Organizadores de geladeira",
+   "comodo": "cozinha",
+   "busca": "organizador de geladeira acrílico",
+   "ml": "",
+   "guia": "geladeira",
+   "resumo": "Abriu a porta, viu tudo. Menos comida esquecida no fundo.",
+   "texto": "Cada grupo de alimento ganha a sua caixa transparente. Você puxa pela alça, pega o que precisa e devolve, como se fosse uma gaveta.",
+   "bom": [
+    "O que está perto de vencer fica à vista",
+    "Sai inteiro na hora de limpar a prateleira",
+    "Separa frutas, frios e bebidas, cada um no seu lugar"
+   ],
+   "confira": [
+    "Profundidade da prateleira, com a porta da geladeira fechada",
+    "Altura livre entre uma prateleira e outra",
+    "Alça na frente, para puxar com uma mão",
+    "Indicação de uso em baixa temperatura"
+   ],
+   "combina": [
+    "potes",
+    "gelo",
+    "etiquetas"
+   ],
+   "vitrines": [],
+   "alt": "Duas caixas transparentes na prateleira da geladeira, uma com frutas e outra com latas",
+   "palavras": "refrigerador fruta lata"
+  },
+  {
+   "id": "escorredor",
+   "nome": "Escorredores dobráveis",
+   "comodo": "cozinha",
+   "busca": "escorredor de louça dobrável silicone",
+   "ml": "",
+   "guia": "pia",
+   "resumo": "Seca a louça e some da pia quando não está em uso.",
+   "texto": "Escorredor fixo vira móvel da bancada. O dobrável faz o serviço e depois cabe na gaveta ou no vão ao lado do fogão.",
+   "bom": [
+    "Devolve a bancada livre depois da louça",
+    "Dobrado, cabe em um vão estreito",
+    "Bom para cozinha pequena"
+   ],
+   "confira": [
+    "Medida aberto e fechado",
+    "Saída de água ou bandeja, para não molhar a bancada",
+    "Apoio para pratos em pé e espaço para talheres",
+    "Peso que aguenta, se você lava panela pesada"
+   ],
+   "combina": [
+    "torneira",
+    "panelas",
+    "talheres"
+   ],
+   "vitrines": [],
+   "alt": "Escorredor dobrável com pratos brancos, copos e talheres",
+   "palavras": "louca prato pia"
+  },
+  {
+   "id": "garrafa",
+   "nome": "Garrafas térmicas",
+   "comodo": "cozinha",
+   "busca": "garrafa térmica 1 litro inox",
+   "ml": "",
+   "guia": "",
+   "resumo": "Café quente de manhã, água gelada à tarde.",
+   "texto": "A parede dupla segura a temperatura por horas. Serve na mesa do café, no trabalho e na viagem.",
+   "bom": [
+    "Conserva quente ou gelado por horas, conforme o modelo",
+    "Evita passar café várias vezes ao dia",
+    "Vai da cozinha para o carro com a tampa bem fechada"
+   ],
+   "confira": [
+    "Capacidade: 500 ml para uma pessoa, 1 litro ou mais para a família",
+    "Tempo de conservação informado pelo fabricante",
+    "Tipo de tampa: rosca, pressão ou gatilho",
+    "Boca larga, que facilita a lavagem"
+   ],
+   "combina": [
+    "copo",
+    "bolsa",
+    "sanduicheira"
+   ],
+   "vitrines": [],
+   "alt": "Garrafa térmica azul ao lado de um copo de inox com café",
+   "palavras": "cafe cha agua"
+  },
+  {
+   "id": "panelas",
+   "nome": "Jogos de panelas",
+   "comodo": "cozinha",
+   "busca": "jogo de panelas antiaderente 5 peças",
+   "ml": "",
+   "guia": "",
+   "resumo": "Um conjunto que combina entre si e com o seu fogão.",
+   "texto": "Peças soltas não encaixam umas nas outras. Um jogo do mesmo padrão facilita o dia a dia e ocupa menos armário.",
+   "bom": [
+    "Tamanhos certos para arroz, molho e massa",
+    "Peças do mesmo jogo empilham com mais facilidade",
+    "Tampa de vidro deixa ver a comida sem abrir"
+   ],
+   "confira": [
+    "Compatível com o seu fogão: gás, elétrico ou indução",
+    "Antiaderente pede utensílio de silicone ou madeira",
+    "Cabos e alças que não esquentam",
+    "Espaço para guardar: meça a gaveta ou o armário"
+   ],
+   "combina": [
+    "tigelas",
+    "escorredor",
+    "airfryer"
+   ],
+   "vitrines": [],
+   "alt": "Jogo de panelas azuis com cabos de madeira e tampas de vidro",
+   "palavras": "frigideira cacarola fogao"
+  },
+  {
+   "id": "torneira",
+   "nome": "Torneiras gourmet flexíveis",
+   "comodo": "cozinha",
+   "busca": "torneira gourmet flexível",
+   "ml": "",
+   "guia": "pia",
+   "resumo": "O jato chega à panela grande e ao canto da cuba.",
+   "texto": "A bica flexível leva a água para onde você precisa. Enxaguar assadeira, lavar verdura e limpar a cuba fica mais rápido.",
+   "bom": [
+    "Alcança os cantos da cuba e as panelas altas",
+    "Muda a direção do jato com uma mão",
+    "Renova a pia sem trocar a bancada"
+   ],
+   "confira": [
+    "Instalação: de bancada ou de parede",
+    "Medida da rosca, em geral 1/2 ou 3/4 de polegada",
+    "Altura livre acima da torneira, se houver armário",
+    "Pressão mínima de água pedida pelo fabricante"
+   ],
+   "combina": [
+    "escorredor",
+    "panelas",
+    "lixeira"
+   ],
+   "vitrines": [],
+   "alt": "Torneira gourmet com bica flexível preta e água caindo na cuba",
+   "palavras": "pia cozinha agua"
+  },
+  {
+   "id": "airfryer",
+   "nome": "Air fryers",
+   "comodo": "cozinha",
+   "busca": "air fryer",
+   "ml": "",
+   "guia": "",
+   "resumo": "Batata crocante e jantar pronto com pouco óleo.",
+   "texto": "Frita, assa e reaquece com ar quente. Resolve o jantar da semana sem sujar meia cozinha.",
+   "bom": [
+    "Usa pouco ou nenhum óleo",
+    "Dispensa ligar o forno para porções pequenas",
+    "Cesto removível, mais fácil de lavar"
+   ],
+   "confira": [
+    "Capacidade: até 4 litros para 1 ou 2 pessoas, 5 litros ou mais para a família",
+    "Voltagem: 110 V ou 220 V, igual à da sua tomada",
+    "Espaço na bancada, com folga atrás para o ar sair",
+    "Selo do Inmetro e potência informada"
+   ],
+   "combina": [
+    "sanduicheira",
+    "liquidificador",
+    "tigelas"
+   ],
+   "vitrines": [],
+   "alt": "Air fryer azul-escura com a gaveta aberta cheia de batatas fritas",
+   "palavras": "fritadeira sem oleo batata eletrica"
+  },
+  {
+   "id": "talheres",
+   "nome": "Organizadores de talheres",
+   "comodo": "cozinha",
+   "busca": "organizador de talheres para gaveta",
+   "ml": "",
+   "guia": "",
+   "resumo": "Garfo com garfo, faca com faca, gaveta em ordem.",
+   "texto": "Divisórias no tamanho dos talheres acabam com a procura dentro da gaveta e protegem as lâminas.",
+   "bom": [
+    "Cada talher no seu compartimento",
+    "A gaveta abre sem tudo correr para o fundo",
+    "Modelos extensíveis se ajustam à largura"
+   ],
+   "confira": [
+    "Largura, profundidade e altura da gaveta por dentro",
+    "Comprimento da maior peça, como a concha",
+    "Extensível ou de tamanho fixo",
+    "Material e como limpar"
+   ],
+   "combina": [
+    "divisorias",
+    "escorredor",
+    "etiquetas"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "alt": "Gaveta aberta com bandeja de bambu separando garfos, facas e colheres",
+   "palavras": "garfo faca colher gaveta"
+  },
+  {
+   "id": "etiquetas",
+   "nome": "Etiquetas para potes",
+   "comodo": "cozinha",
+   "busca": "etiquetas adesivas para potes",
+   "ml": "",
+   "guia": "despensa",
+   "resumo": "O nome na frente, e ninguém abre o pote errado.",
+   "texto": "Pote sem nome vira adivinhação. Com etiqueta, a casa inteira acha o que procura e devolve no lugar certo.",
+   "bom": [
+    "Todo mundo sabe onde guardar",
+    "Dá para anotar a validade",
+    "Potes diferentes ficam com a mesma cara"
+   ],
+   "confira": [
+    "Resistência à água, se o pote vai à pia ou à geladeira",
+    "Já impressas ou em branco, para escrever",
+    "Cola que sai sem deixar marca",
+    "Tamanho em relação ao pote"
+   ],
+   "combina": [
+    "potes",
+    "empilhaveis",
+    "geladeira"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "alt": "Potes brancos com etiquetas azuis de arroz, café e açúcar",
+   "palavras": "adesivo rotulo nome"
+  },
+  {
+   "id": "liquidificador",
+   "nome": "Liquidificadores",
+   "comodo": "cozinha",
+   "busca": "liquidificador",
+   "ml": "",
+   "guia": "",
+   "resumo": "Vitamina, molho e massa de panqueca em poucos minutos.",
+   "texto": "É o eletro que trabalha do café da manhã ao jantar. Um copo fácil de lavar faz com que ele seja usado todo dia.",
+   "bom": [
+    "Serve para sucos, vitaminas, sopas e molhos",
+    "Copo com medidas, para seguir a receita",
+    "Função pulsar tritura gelo nos modelos indicados para isso"
+   ],
+   "confira": [
+    "Voltagem: 110 V ou 220 V, igual à da sua tomada",
+    "Potência, se a ideia é triturar gelo ou congelados",
+    "Copo de vidro, acrílico ou plástico, e a capacidade",
+    "Lâminas removíveis, mais fáceis de lavar"
+   ],
+   "combina": [
+    "airfryer",
+    "gelo",
+    "tigelas"
+   ],
+   "vitrines": [],
+   "alt": "Liquidificador com vitamina de morango, ao lado de morangos e bananas",
+   "palavras": "vitamina suco eletrico"
+  },
+  {
+   "id": "sanduicheira",
+   "nome": "Sanduicheiras elétricas",
+   "comodo": "cozinha",
+   "busca": "sanduicheira elétrica",
+   "ml": "",
+   "guia": "",
+   "resumo": "Lanche quente e dourado dos dois lados, sem frigideira.",
+   "texto": "Fecha, espera e está pronto. Uma solução rápida para o café, o lanche da tarde e aquele jantar sem vontade de cozinhar.",
+   "bom": [
+    "Esquenta os dois lados ao mesmo tempo",
+    "Ocupa pouco espaço para guardar",
+    "Modelos com chapa grill também fazem legumes e carnes finas"
+   ],
+   "confira": [
+    "Voltagem: 110 V ou 220 V, igual à da sua tomada",
+    "Chapa lisa, ondulada ou com divisória",
+    "Chapa antiaderente e, se possível, removível",
+    "Quantos pães cabem por vez"
+   ],
+   "combina": [
+    "airfryer",
+    "garrafa",
+    "liquidificador"
+   ],
+   "vitrines": [],
+   "alt": "Sanduicheira aberta com dois lanches dourados",
+   "palavras": "grill misto quente lanche"
+  },
+  {
+   "id": "tigelas",
+   "nome": "Tigelas de inox com tampa",
+   "comodo": "cozinha",
+   "busca": "tigelas de inox com tampa",
+   "ml": "",
+   "guia": "",
+   "resumo": "Prepara, serve e guarda na mesma tigela.",
+   "texto": "A salada sai da bancada para a mesa e da mesa para a geladeira sem trocar de recipiente. E uma tigela guarda dentro da outra.",
+   "bom": [
+    "Uma encaixa na outra e ocupa o espaço de uma só",
+    "A tampa dispensa filme plástico",
+    "Inox é leve e não quebra"
+   ],
+   "confira": [
+    "Medida e volume de cada peça",
+    "Tampa que veda bem, para levar à geladeira",
+    "Base antiderrapante, se você bate massa",
+    "Inox não vai ao micro-ondas"
+   ],
+   "combina": [
+    "potes",
+    "geladeira",
+    "panelas"
+   ],
+   "vitrines": [],
+   "alt": "Tigelas de inox com tampas coloridas, uma delas aberta com salada",
+   "palavras": "saladeira vasilha bowl"
+  },
+  {
+   "id": "ventilador",
+   "nome": "Ventiladores de mesa",
+   "comodo": "verao",
+   "busca": "ventilador de mesa",
+   "ml": "",
+   "guia": "verao",
+   "resumo": "Vento onde você está: no quarto, na sala ou no escritório.",
+   "texto": "Liga na tomada e resolve. Perto da janela à noite, ajuda a trocar o ar quente de dentro pelo mais fresco de fora.",
+   "bom": [
+    "Funciona sem instalação",
+    "Vai de um cômodo para o outro com facilidade",
+    "Gasta bem menos energia que um ar-condicionado"
+   ],
+   "confira": [
+    "Voltagem: 110 V ou 220 V, igual à da sua tomada",
+    "Tamanho da hélice e nível de ruído, para dormir",
+    "Grade que abre, para limpar",
+    "Oscilação e regulagem de altura"
+   ],
+   "combina": [
+    "copo",
+    "gelo",
+    "bolsa"
+   ],
+   "vitrines": [
+    "tendencias"
+   ],
+   "alt": "Ventilador de mesa branco e azul ao lado de um vaso de planta",
+   "palavras": "calor vento"
+  },
+  {
+   "id": "copo",
+   "nome": "Copos térmicos com tampa",
+   "comodo": "verao",
+   "busca": "copo térmico com tampa",
+   "ml": "",
+   "guia": "verao",
+   "resumo": "A bebida segue gelada por muito mais tempo.",
+   "texto": "A parede dupla segura o gelo e não deixa o copo suar. Bom para a mesa de trabalho, o carro e a beira da piscina.",
+   "bom": [
+    "Segura o gelo por mais tempo que um copo comum",
+    "Não molha a mesa por fora",
+    "Tampa e canudo para levar aonde for"
+   ],
+   "confira": [
+    "Capacidade em ml e se cabe no porta-copos do carro",
+    "Tampa que fecha o furo do canudo, para não derramar",
+    "Interior em inox",
+    "Se pode ir à lava-louças"
+   ],
+   "combina": [
+    "garrafa",
+    "gelo",
+    "bolsa"
+   ],
+   "vitrines": [
+    "tendencias"
+   ],
+   "alt": "Três copos térmicos com tampa, canudo e alça, com limões e gelo",
+   "palavras": "caneca garrafa canudo"
+  },
+  {
+   "id": "gelo",
+   "nome": "Formas de gelo com tampa",
+   "comodo": "verao",
+   "busca": "forma de gelo com tampa",
+   "ml": "",
+   "guia": "verao",
+   "resumo": "Gelo pronto, sem cheiro de freezer e fácil de soltar.",
+   "texto": "A tampa protege do cheiro e deixa empilhar. O silicone solta o cubo com um aperto, sem bater a forma na pia.",
+   "bom": [
+    "A tampa evita cheiro e respingo",
+    "Uma forma empilha sobre a outra",
+    "O cubo sai fácil"
+   ],
+   "confira": [
+    "Tamanho do cubo: o grande derrete mais devagar",
+    "Medida da gaveta do freezer",
+    "Base firme, para não entornar no caminho",
+    "Quantas formas vêm no conjunto"
+   ],
+   "combina": [
+    "copo",
+    "geladeira",
+    "liquidificador"
+   ],
+   "vitrines": [
+    "tendencias"
+   ],
+   "alt": "Forma de gelo azul cheia, com cubos e um copo de limonada",
+   "palavras": "freezer cubo"
+  },
+  {
+   "id": "bolsa",
+   "nome": "Bolsas térmicas",
+   "comodo": "verao",
+   "busca": "bolsa térmica",
+   "ml": "",
+   "guia": "verao",
+   "resumo": "Bebida e lanche gelados aonde você for.",
+   "texto": "Praia, piscina, viagem ou marmita do trabalho. Com gelo ou placa térmica, tudo chega frio.",
+   "bom": [
+    "Mantém o frio por horas com gelo ou placa térmica",
+    "Vazia, dobra e quase não ocupa espaço",
+    "Bolsos para talher, guardanapo e chave"
+   ],
+   "confira": [
+    "Capacidade em litros ou em número de latas",
+    "Forro fácil de limpar e costura que não vaza",
+    "Alça de ombro, se vai carregar cheia",
+    "Se já vem com placas de gelo"
+   ],
+   "combina": [
+    "copo",
+    "garrafa",
+    "gelo"
+   ],
+   "vitrines": [
+    "tendencias"
+   ],
+   "alt": "Bolsa térmica azul aberta, com garrafas, frutas e gelo",
+   "palavras": "cooler praia piscina marmita"
+  },
+  {
+   "id": "cabides",
+   "nome": "Cabides de veludo",
+   "comodo": "guarda-roupa",
+   "busca": "kit cabides de veludo",
+   "ml": "",
+   "guia": "guarda-roupa",
+   "resumo": "Mais roupa na mesma arara, e nada escorrega.",
+   "texto": "Cabide grosso come espaço. O de veludo é fino, segura alça e tecido liso e deixa o armário inteiro alinhado.",
+   "bom": [
+    "Cabem mais peças no mesmo espaço",
+    "O veludo segura alças e tecidos lisos",
+    "Todos iguais, o armário fica alinhado"
+   ],
+   "confira": [
+    "Quantidade no conjunto: conte quantas peças você pendura",
+    "Largura do ombro, para blazer e camisa",
+    "Barra para calça e ganchinho para alça",
+    "Peso que aguenta, se vai pendurar casaco"
+   ],
+   "combina": [
+    "vacuo",
+    "caixa",
+    "sapateira"
+   ],
+   "vitrines": [],
+   "alt": "Arara com camisas em cabides de veludo",
+   "palavras": "arara roupa camisa"
+  },
+  {
+   "id": "colmeia",
+   "nome": "Colmeias para gaveta",
+   "comodo": "guarda-roupa",
+   "busca": "colmeia organizadora de gaveta",
+   "ml": "",
+   "guia": "gaveta",
+   "resumo": "Cada par de meias na sua casinha.",
+   "texto": "Meia, cueca e lingerie são pequenas, parecidas e ficam soltas. Com um compartimento para cada, a gaveta para de virar bagunça.",
+   "bom": [
+    "Nada embola nem se mistura",
+    "Você vê tudo de uma vez ao abrir",
+    "Dobra e guarda se mudar de ideia"
+   ],
+   "confira": [
+    "Largura, profundidade e altura da gaveta por dentro",
+    "Tamanho das divisórias: sutiã pede espaço maior",
+    "Laterais firmes, com reforço",
+    "Se pode ser lavada"
+   ],
+   "combina": [
+    "divisorias",
+    "cabides",
+    "caixa"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "alt": "Gaveta aberta com colmeia e peças enroladas em cada divisória",
+   "palavras": "meia cueca calcinha lingerie gaveta"
+  },
+  {
+   "id": "vacuo",
+   "nome": "Sacos a vácuo",
+   "comodo": "guarda-roupa",
+   "busca": "saco a vácuo para roupas kit",
+   "ml": "",
+   "guia": "guarda-roupa",
+   "resumo": "Edredons e casacos ocupam bem menos armário.",
+   "texto": "Você guarda, fecha e tira o ar. O volume baixa e sobra lugar para a roupa da estação.",
+   "bom": [
+    "Reduz o volume de edredons, cobertores e casacos",
+    "Protege de poeira enquanto está fechado",
+    "Libera o maleiro na troca de estação"
+   ],
+   "confira": [
+    "Tamanho do saco: edredom de casal pede o maior",
+    "Válvula para aspirador ou bomba manual inclusa",
+    "Guarde só peça limpa e bem seca",
+    "Evite couro, pele e penas por longos períodos"
+   ],
+   "combina": [
+    "caixa",
+    "cabides",
+    "lencois"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "alt": "Saco a vácuo com edredons dobrados, válvula azul e bomba manual",
+   "palavras": "edredom cobertor casaco inverno"
+  },
+  {
+   "id": "caixa",
+   "nome": "Caixas dobráveis com visor",
+   "comodo": "guarda-roupa",
+   "busca": "caixa organizadora dobrável com visor",
+   "ml": "",
+   "guia": "guarda-roupa",
+   "resumo": "Roupa de outra estação guardada, sem esquecer o que tem dentro.",
+   "texto": "O visor mostra o conteúdo sem abrir a tampa. Em cima do armário ou embaixo da cama, tudo fica protegido e fácil de achar.",
+   "bom": [
+    "Você vê o que há dentro sem abrir",
+    "Protege da poeira",
+    "Vazia, dobra e quase não ocupa lugar"
+   ],
+   "confira": [
+    "Medida do maleiro ou do vão embaixo da cama",
+    "Alças reforçadas, para puxar do alto",
+    "Zíper ou tampa: o zíper fecha melhor",
+    "Estrutura firme, se vai empilhar"
+   ],
+   "combina": [
+    "vacuo",
+    "empilhaveis",
+    "cabides"
+   ],
+   "vitrines": [],
+   "alt": "Caixas de tecido com visor transparente e roupas dobradas",
+   "palavras": "maleiro roupa armario"
+  },
+  {
+   "id": "sapateira",
+   "nome": "Sapateiras modulares",
+   "comodo": "guarda-roupa",
+   "busca": "sapateira modular",
+   "ml": "",
+   "guia": "guarda-roupa",
+   "resumo": "Do tamanho da sua parede e dos seus pares.",
+   "texto": "Você monta com o número de andares que precisa e aumenta depois. O chão da entrada e do quarto fica livre.",
+   "bom": [
+    "Cresce junto com o número de pares",
+    "Tira os calçados do chão",
+    "Muitos modelos montam por encaixe, sem ferramenta"
+   ],
+   "confira": [
+    "Quantos pares cabem e a altura de cada andar: bota pede mais",
+    "Medida da parede ou do armário",
+    "Ventilação, para não guardar umidade",
+    "Peso por prateleira"
+   ],
+   "combina": [
+    "portasapatos",
+    "cabides",
+    "caixa"
+   ],
+   "vitrines": [],
+   "alt": "Sapateira de quatro andares com pares de tênis e sapatilhas",
+   "palavras": "sapato tenis calcado"
+  },
+  {
+   "id": "divisorias",
+   "nome": "Divisórias ajustáveis de gaveta",
+   "comodo": "guarda-roupa",
+   "busca": "divisória ajustável para gaveta",
+   "ml": "",
+   "guia": "gaveta",
+   "resumo": "A gaveta dividida do jeito que você precisa.",
+   "texto": "Uma mola ou trava ajusta a peça à largura da gaveta. Serve para camiseta, talher ou material de escritório, e muda de lugar quando você quiser.",
+   "bom": [
+    "Fixa por pressão, sem parafuso",
+    "Funciona em qualquer cômodo",
+    "Muda de posição quando a rotina muda"
+   ],
+   "confira": [
+    "Medida mínima e máxima da divisória e da sua gaveta",
+    "Altura menor que a da gaveta",
+    "Ponta de borracha, para não escorregar nem marcar",
+    "Quantas peças vêm no conjunto"
+   ],
+   "combina": [
+    "colmeia",
+    "talheres",
+    "cabides"
+   ],
+   "vitrines": [],
+   "alt": "Gaveta com divisórias de bambu separando camisetas dobradas",
+   "palavras": "gaveta camiseta"
+  },
+  {
+   "id": "empilhaveis",
+   "nome": "Caixas empilháveis com tampa",
+   "comodo": "guarda-roupa",
+   "busca": "caixa organizadora empilhável com tampa",
+   "ml": "",
+   "guia": "despensa",
+   "resumo": "Use a altura da prateleira, e não só a largura.",
+   "texto": "Boa parte do espaço do armário costuma ser ar. Caixas que empilham firme aproveitam essa altura e mostram o que tem dentro.",
+   "bom": [
+    "Empilham firme, uma sobre a outra",
+    "Transparentes, mostram o conteúdo",
+    "A tampa com trava protege da poeira"
+   ],
+   "confira": [
+    "Altura entre as prateleiras e profundidade do armário",
+    "Quantos litros tem cada caixa",
+    "Peso que a de baixo aguenta",
+    "Travas dos dois lados"
+   ],
+   "combina": [
+    "etiquetas",
+    "caixa",
+    "potes"
+   ],
+   "vitrines": [],
+   "alt": "Três caixas transparentes com tampa, empilhadas e cheias de roupas dobradas",
+   "palavras": "caixa plastica armario"
+  },
+  {
+   "id": "portasapatos",
+   "nome": "Sapateiras de porta",
+   "comodo": "guarda-roupa",
+   "busca": "sapateira de porta",
+   "ml": "",
+   "guia": "guarda-roupa",
+   "resumo": "Seus pares atrás da porta, e o chão livre.",
+   "texto": "A parte de trás da porta quase sempre está vazia. Com bolsos pendurados ali, cada par tem o seu lugar e você acha tudo de longe.",
+   "bom": [
+    "Usa um espaço que estava vazio",
+    "Cada par no seu bolso, fácil de ver",
+    "Pendura por ganchos, sem furar"
+   ],
+   "confira": [
+    "Espessura e altura da porta, para os ganchos servirem",
+    "Folga entre a porta e o armário ao fechar",
+    "Tamanho do bolso para o seu número",
+    "Peso total que suporta"
+   ],
+   "combina": [
+    "sapateira",
+    "cabides",
+    "ganchos"
+   ],
+   "vitrines": [],
+   "alt": "Sapateira de tecido pendurada na porta, com nove pares",
+   "palavras": "sapato tenis calcado porta"
+  },
+  {
+   "id": "lencois",
+   "nome": "Jogos de lençóis",
+   "comodo": "quarto",
+   "busca": "jogo de lençol casal 4 peças",
+   "ml": "",
+   "guia": "",
+   "resumo": "Cama arrumada depressa, com tudo combinando.",
+   "texto": "Lençol e fronhas do mesmo jogo deixam a cama com cara de hotel sem esforço. Dois jogos por cama resolvem a semana.",
+   "bom": [
+    "Lençol e fronhas no mesmo padrão",
+    "Um jogo em uso e outro lavando",
+    "Renova o quarto sem trocar móvel"
+   ],
+   "confira": [
+    "Tamanho da cama e altura do colchão",
+    "Tecido: algodão é mais fresco, microfibra seca rápido",
+    "Quantas peças vêm no jogo",
+    "Elástico em toda a volta, que segura melhor"
+   ],
+   "combina": [
+    "vacuo",
+    "maquiagem",
+    "cesto"
+   ],
+   "vitrines": [],
+   "alt": "Jogo de lençóis dobrado com laço, à frente de dois travesseiros",
+   "palavras": "cama fronha travesseiro"
+  },
+  {
+   "id": "maquiagem",
+   "nome": "Organizadores de maquiagem",
+   "comodo": "quarto",
+   "busca": "organizador de maquiagem acrílico",
+   "ml": "",
+   "guia": "",
+   "resumo": "Pincéis, batons e cremes à vista e à mão.",
+   "texto": "Na nécessaire você procura. No organizador transparente, tudo aparece de uma vez e volta para o mesmo lugar.",
+   "bom": [
+    "Mostra tudo de uma vez",
+    "Gavetas separam o que é de uso diário",
+    "Libera a pia ou a penteadeira"
+   ],
+   "confira": [
+    "Medida do lugar onde vai ficar",
+    "Altura do espaço para pincéis e frascos",
+    "Gavetas que saem inteiras, para lavar",
+    "Acrílico grosso, mais firme"
+   ],
+   "combina": [
+    "lencois",
+    "mesa",
+    "prateleira"
+   ],
+   "vitrines": [],
+   "alt": "Organizador de acrílico com batons, pincéis, esmaltes e gavetas",
+   "palavras": "batom pincel penteadeira acrilico"
+  },
+  {
+   "id": "cabos",
+   "nome": "Organizadores de cabos",
+   "comodo": "sala-e-escritorio",
+   "busca": "organizador de cabos adesivo",
+   "ml": "",
+   "guia": "",
+   "resumo": "O carregador sempre no mesmo lugar, e nunca no chão.",
+   "texto": "Cada cabo encaixado no seu vão, na beira da mesa ou da cabeceira. Você puxa quando precisa e ele não some atrás do móvel.",
+   "bom": [
+    "O cabo não cai atrás da mesa",
+    "Separa carregador, fone e monitor",
+    "Fixa com adesivo, sem furar o móvel"
+   ],
+   "confira": [
+    "Espessura dos seus cabos",
+    "Quantidade de encaixes",
+    "Superfície lisa e limpa, para o adesivo segurar",
+    "Se sai sem deixar marca"
+   ],
+   "combina": [
+    "mesa",
+    "etiquetas",
+    "cestoorg"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "alt": "Suporte de mesa com quatro cabos encaixados e um cabo enrolado",
+   "palavras": "fio carregador usb"
+  },
+  {
+   "id": "mesa",
+   "nome": "Organizadores de mesa",
+   "comodo": "sala-e-escritorio",
+   "busca": "organizador de mesa escritório",
+   "ml": "",
+   "guia": "",
+   "resumo": "Canetas, papéis e celular no lugar, e a mesa livre.",
+   "texto": "O que não tem lugar fica espalhado. Um organizador com divisões junta tudo em um canto e devolve a área de trabalho.",
+   "bom": [
+    "Libera a área de trabalho",
+    "Cada item no seu compartimento",
+    "Deixa à mão o que você usa todo dia"
+   ],
+   "confira": [
+    "Medida do canto da mesa",
+    "Divisões que servem para o que você tem",
+    "Altura do porta-canetas e espaço para o celular",
+    "Material e peso, para não tombar"
+   ],
+   "combina": [
+    "cabos",
+    "etiquetas",
+    "cestoorg"
+   ],
+   "vitrines": [],
+   "alt": "Organizador de madeira com lápis, celular e cadernos, ao lado de uma caneca",
+   "palavras": "caneta papel escritorio"
+  },
+  {
+   "id": "cestoorg",
+   "nome": "Cestos organizadores",
+   "comodo": "sala-e-escritorio",
+   "busca": "cesto organizador",
+   "ml": "",
+   "guia": "",
+   "resumo": "Brinquedos, mantas e controles recolhidos num instante.",
+   "texto": "Um cesto bonito pode ficar à mostra. Na hora da visita, é só juntar tudo dentro e a sala está pronta.",
+   "bom": [
+    "Arruma a sala em um minuto",
+    "Fica bonito à mostra",
+    "Leve, vai de um cômodo para o outro"
+   ],
+   "confira": [
+    "Medida da estante ou do canto",
+    "Material: corda, palha, tecido ou plástico",
+    "Alças firmes",
+    "Forro lavável, se for para brinquedos"
+   ],
+   "combina": [
+    "empilhaveis",
+    "cesto",
+    "mesa"
+   ],
+   "vitrines": [],
+   "alt": "Cestos de corda com manta e blocos de brinquedo",
+   "palavras": "brinquedo manta cesta"
+  },
+  {
+   "id": "mop",
+   "nome": "Mops giratórios com balde",
+   "comodo": "banheiro-e-lavanderia",
+   "busca": "mop giratório com balde",
+   "ml": "",
+   "guia": "lavanderia",
+   "resumo": "Chão limpo sem torcer pano nem molhar as mãos.",
+   "texto": "O próprio balde torce o mop. A cabeça gira e entra embaixo do sofá e da cama, e o refil sai para lavar.",
+   "bom": [
+    "O balde torce por você",
+    "Alcança embaixo dos móveis",
+    "O refil sai para lavar"
+   ],
+   "confira": [
+    "Refis extras no conjunto",
+    "Tipo de torção: giratória ou por pressão",
+    "Altura do cabo regulável",
+    "Capacidade do balde e se tem ralo"
+   ],
+   "combina": [
+    "lixeira",
+    "cesto",
+    "ganchos"
+   ],
+   "vitrines": [],
+   "alt": "Mop giratório ao lado do balde branco",
+   "palavras": "esfregao rodo vassoura balde chao limpeza"
+  },
+  {
+   "id": "prateleira",
+   "nome": "Prateleiras adesivas",
+   "comodo": "banheiro-e-lavanderia",
+   "busca": "prateleira adesiva banheiro sem furo",
+   "ml": "",
+   "guia": "banheiro",
+   "resumo": "Xampu e sabonete no lugar, sem furar o azulejo.",
+   "texto": "Os frascos saem do chão do box e vão para a altura da mão. Como cola no azulejo, é uma boa saída para casa alugada.",
+   "bom": [
+    "Instala sem furadeira",
+    "Tira os frascos do chão do box",
+    "Boa para casa alugada"
+   ],
+   "confira": [
+    "Peso máximo informado pelo fabricante",
+    "Azulejo liso, limpo e seco na hora de colar",
+    "Tempo de espera antes de usar",
+    "Material que resiste à água, como alumínio ou inox"
+   ],
+   "combina": [
+    "dispenser",
+    "ganchos",
+    "cesto"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "alt": "Prateleira preta no azulejo com xampu, condicionador, sabonete e toalha",
+   "palavras": "box xampu shampoo suporte"
+  },
+  {
+   "id": "dispenser",
+   "nome": "Dispensers de parede",
+   "comodo": "banheiro-e-lavanderia",
+   "busca": "dispenser triplo de parede banheiro",
+   "ml": "",
+   "guia": "banheiro",
+   "resumo": "Um toque, a dose certa, e nenhum frasco solto no box.",
+   "texto": "Xampu, condicionador e sabonete em um só lugar, na parede. A pia e o box ficam livres e muito mais fáceis de limpar.",
+   "bom": [
+    "Reúne os frascos do banho",
+    "Permite usar refil de embalagem maior",
+    "Pia e box mais fáceis de limpar"
+   ],
+   "confira": [
+    "Quantos reservatórios e o volume de cada um",
+    "Fixação: adesivo ou parafuso",
+    "Boca larga, para encher sem derramar",
+    "Visor para ver o nível"
+   ],
+   "combina": [
+    "prateleira",
+    "ganchos",
+    "lixeira"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "alt": "Dispenser triplo de parede com xampu, condicionador e sabonete",
+   "palavras": "saboneteira shampoo xampu condicionador"
+  },
+  {
+   "id": "ganchos",
+   "nome": "Ganchos adesivos",
+   "comodo": "banheiro-e-lavanderia",
+   "busca": "gancho adesivo parede sem furo",
+   "ml": "",
+   "guia": "banheiro",
+   "resumo": "Toalha, bolsa e chave penduradas sem furar a parede.",
+   "texto": "Atrás da porta, no box ou ao lado do fogão: onde houver uma superfície lisa, cabe um gancho e some uma bagunça.",
+   "bom": [
+    "Instala em minutos, sem furadeira",
+    "Serve no banheiro, na cozinha e atrás da porta",
+    "Aproveita canto que estava vazio"
+   ],
+   "confira": [
+    "Peso máximo por gancho",
+    "Superfície: azulejo, vidro, metal ou madeira lisa",
+    "Tempo de espera antes de pendurar",
+    "Resistência à umidade, se for para o box"
+   ],
+   "combina": [
+    "prateleira",
+    "mop",
+    "portasapatos"
+   ],
+   "vitrines": [
+    "achadinhos"
+   ],
+   "alt": "Quatro ganchos na parede com toalha, bolsa, chaves e escova",
+   "palavras": "toalha chave pendurar cabideiro"
+  },
+  {
+   "id": "lixeira",
+   "nome": "Lixeiras com pedal",
+   "comodo": "banheiro-e-lavanderia",
+   "busca": "lixeira com pedal",
+   "ml": "",
+   "guia": "banheiro",
+   "resumo": "Abre com o pé, e a mão continua limpa.",
+   "texto": "Na cozinha ou no banheiro, você joga fora sem encostar na tampa. Fechada, ela esconde o lixo e ajuda a conter o cheiro.",
+   "bom": [
+    "Não precisa encostar na tampa",
+    "Fechada, ajuda a conter o cheiro",
+    "Balde interno sai para lavar"
+   ],
+   "confira": [
+    "Litros: 3 a 5 para banheiro, 12 ou mais para cozinha",
+    "Altura com a tampa aberta, se vai embaixo da bancada",
+    "Fechamento suave, para não bater",
+    "Aro que esconde o saco"
+   ],
+   "combina": [
+    "mop",
+    "dispenser",
+    "torneira"
+   ],
+   "vitrines": [],
+   "alt": "Lixeira de inox com pedal ao lado de um vaso de planta",
+   "palavras": "lixo cozinha banheiro"
+  },
+  {
+   "id": "cesto",
+   "nome": "Cestos de roupa dobráveis",
+   "comodo": "banheiro-e-lavanderia",
+   "busca": "cesto de roupa dobrável",
+   "ml": "",
+   "guia": "lavanderia",
+   "resumo": "Junta a roupa suja e some quando está vazio.",
+   "texto": "Um lugar certo para a roupa suja acaba com a pilha na cadeira. Com dois cestos, claras e escuras já chegam separadas à máquina.",
+   "bom": [
+    "Vazio, dobra e ocupa pouco",
+    "Alças para levar até a máquina",
+    "Um para claras e outro para escuras adianta a lavagem"
+   ],
+   "confira": [
+    "Quantos litros ou quilos de roupa cabem",
+    "Tecido ventilado, para não guardar umidade",
+    "Estrutura que fica em pé",
+    "Forro que sai para lavar"
+   ],
+   "combina": [
+    "mop",
+    "ganchos",
+    "cestoorg"
+   ],
+   "vitrines": [],
+   "alt": "Cesto de roupa em tecido claro e azul, cheio de roupas",
+   "palavras": "roupa suja lavanderia"
+  }
+ ]
+}

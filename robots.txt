@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
 Disallow: /tools/
+Disallow: /dados/
 Sitemap: https://lojaencaixe.com.br/sitemap.xml
