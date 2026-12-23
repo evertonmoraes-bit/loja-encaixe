@@ -1,167 +1,100 @@
 // Gera os carrosséis do Instagram (imagens 1080x1350) a partir de tools/posts.js.
-// Uso: node tools/carrossel.js <pasta-das-ilustracoes-3d> <pasta-de-saida> [arq1,arq2]
-// A pasta das ilustrações traz <id>.png em alta resolução (veja "Ilustrações 3D" em tools/LEIA.md).
+// Uso: node tools/carrossel.js [pasta-das-bancadas] [pasta-de-saida] [arq1,arq2]      (padrão: posts/bancadas e posts)
+// A pasta das bancadas traz <guia>.png, feitas por tools/estudio/bancadas.py. A capa e os passos são pedaços vizinhos da mesma
+// cena: ao arrastar, a bancada continua de um slide para o outro. A foto de perfil vem de <pasta-de-saida>/foto-de-perfil.png.
 // Saída: <pasta-de-saida>/carrossel-<arq>/01.jpg, 02.jpg ... na ordem de postagem.
-const { chromium } = require('playwright'); const fs = require('fs'); const path = require('path');
-const { PERFIL, SITE, CARROSSEIS } = require('./posts.js');
-const IMG = path.resolve(process.argv[2] || 'posts/_img'), SAIDA = path.resolve(process.argv[3] || 'posts');
-const SO = process.argv[4] ? process.argv[4].split(',') : null;
-const TMP = path.join(SAIDA, '.tmp'); fs.mkdirSync(TMP, { recursive: true });
+const { chromium } = require('playwright'), fs = require('fs'), path = require('path');
+const { PERFIL, SITE, CARROSSEIS } = require('./posts.js'), { esc, FONTES, logo, seta, xis, preciso, RAIZ } = require('./marca.js');
+const CENAS = path.resolve(process.argv[2] || 'posts/bancadas'), SAIDA = path.resolve(process.argv[3] || 'posts'), SO = process.argv[4] ? process.argv[4].split(',') : null;
+const cena = g => preciso(path.join(CENAS, g + '.png')), foto = id => preciso(path.join(RAIZ, `img/produtos/${id}-640.webp`)), avatar = () => preciso(path.join(SAIDA, 'foto-de-perfil.png'));
 
-const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
-const marca = t => esc(t).replace(/\*(.+?)\*/g, '<em>$1</em>');
-const img = id => { const f = ['png', 'jpg'].map(e => path.join(IMG, `${id}.${e}`)).find(fs.existsSync); if (!f) throw new Error('Falta a ilustração ' + id + ' em ' + IMG); return 'file://' + f };
-const seta = c => `<svg viewBox="0 0 48 48" width="48" height="48" fill="none" stroke="${c}" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M8 24h30M26 11l13 13-13 13"/></svg>`;
-const logo = `<div class="logo"><i></i>encaixe</div>`;
-const rotulo = c => c.dia ? `Desafio 7 cantos · Dia ${c.dia}` : c.rotulo;
-const curto = c => c.dia ? `Dia ${c.dia} · ${c.canto}` : c.canto;
-
-const CSS = `
-*{box-sizing:border-box;margin:0;padding:0}
-html,body{width:1080px;height:1350px}
-body{font-family:"Instrument Sans",Arial,sans-serif;color:#10302C;background:#EDF1EE;overflow:hidden;-webkit-font-smoothing:antialiased;
-  padding:80px 84px;display:flex;flex-direction:column}
-em{font-style:normal;background:#F4C21B;color:#2B2200;padding:0 .12em;border-radius:14px;-webkit-box-decoration-break:clone;box-decoration-break:clone}
-.topo{display:flex;justify-content:space-between;align-items:center;min-height:64px}
-.mono,.tag{font:500 28px/1 "DM Mono",monospace;text-transform:uppercase;letter-spacing:.06em}
-.tag{background:#10302C;color:#F9FBF9;padding:18px 22px;border-radius:8px}
-.logo{display:flex;align-items:center;gap:14px;font:800 50px/1 "Bricolage Grotesque",Arial;letter-spacing:-.045em}
-.logo i{width:42px;height:42px;border:7px solid currentColor;border-radius:11px;position:relative;display:block}
-.logo i::after{content:"";position:absolute;inset:5px;background:#F4C21B;border-radius:2px}
-h1,h2{font-family:"Bricolage Grotesque",Arial;font-weight:800;letter-spacing:-.045em}
-
-/* capa */
-.capa h1{font-size:128px;line-height:1;margin-top:58px}
-.capa h1 span{display:block;white-space:nowrap;width:max-content;position:relative}
-.capa h1 span:first-child{z-index:2} /* as letras da linha de cima ficam sobre o destaque amarelo da linha de baixo */
-.capa .sub{font:500 44px/1.25 "Instrument Sans";color:#33504A;margin-top:30px;max-width:640px;text-wrap:balance}
-.vitrine{flex:1;margin-top:44px;background:#fff;border-radius:44px;position:relative;min-height:0}
-.vitrine img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;border-radius:44px}
-.selo{position:absolute;right:34px;top:-64px;width:204px;height:204px;border-radius:50%;background:#F4C21B;color:#2B2200;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;transform:rotate(-9deg);box-shadow:0 10px 0 rgba(16,48,44,.14)}
-.selo b{font:800 108px/.8 "Bricolage Grotesque";letter-spacing:-.05em}
-.selo span{font:500 26px/1 "DM Mono";text-transform:uppercase;letter-spacing:.08em;margin-top:10px}
-.pe{display:flex;justify-content:space-between;align-items:center;margin-top:34px;min-height:72px}
-.arraste{display:flex;align-items:center;gap:16px;background:#10302C;color:#F9FBF9;font:600 34px/1 "Instrument Sans";padding:16px 22px 16px 30px;border-radius:999px}
-
-/* passo */
-.meio{flex:1;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;gap:38px;padding-bottom:40px}
-.num{font:500 70px/1 "DM Mono",monospace;background:#F4C21B;color:#2B2200;padding:22px 30px;border-radius:14px}
-.passo h2{font-size:118px;line-height:.97;max-width:912px;text-wrap:balance}
-.passo p,.manter p{font:500 53px/1.3 "Instrument Sans";color:#33504A;max-width:890px}
-.trilha{display:flex;gap:12px}
-.trilha i{width:54px;height:54px;border-radius:13px;border:6px solid #10302C;display:block}
-.trilha i.ok{background:#10302C}
-.trilha i.at{background:#F4C21B}
-.redonda{width:76px;height:76px;border-radius:50%;background:#10302C;display:grid;place-items:center}
-
-/* o que ajuda */
-.ajuda h2,.erros h2,.manter h2{font-size:112px;line-height:.98;margin-top:56px}
-.itens{list-style:none;display:flex;flex-direction:column;gap:24px;margin-top:44px;flex:1}
-.itens li{background:#fff;border-radius:34px;display:flex;align-items:center;gap:30px;padding:18px 30px 18px 18px;flex:1;min-height:0}
-.itens .thumb{width:290px;align-self:stretch;position:relative;flex:none}
-.itens .thumb img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
-.itens b{display:block;font:700 47px/1.08 "Instrument Sans";letter-spacing:-.01em}
-.itens span{display:block;font:500 37px/1.28 "Instrument Sans";color:#33504A;margin-top:10px}
-.nota{font:500 30px/1.3 "Instrument Sans";color:#33504A;margin-top:28px}
-
+const CSS = `${FONTES}
+body{width:1080px;height:1350px;background:#F1F5F9}
+.topo{position:absolute;left:84px;right:84px;top:66px;height:100px;display:flex;justify-content:space-between;align-items:center}
+.et{font-weight:600;font-size:30px;line-height:1;background:#fff;padding:18px 26px;border-radius:99px}
+.n{width:100px;height:100px;border-radius:27px;background:#0F172A;color:#fff;font:700 60px/96px B;text-align:center;letter-spacing:-.02em}
+.txt{position:absolute;left:84px;right:84px}
+.pe{position:absolute;left:0;right:0;bottom:0;height:95px;padding:0 84px;display:flex;justify-content:space-between;align-items:center;color:#fff;font-weight:600;font-size:30px}
+.pe.faixa{background:#0B1528}.pe span:last-child{display:flex;align-items:center;gap:16px}
+/* trilha: cada passo é uma peça que se encaixa */
+.trilha{display:flex;gap:12px}.trilha i{width:30px;height:30px;border-radius:9px;border:4px solid rgba(255,255,255,.38)}.trilha i.ok{background:#fff;border-color:#fff}
+/* capa e passos: o texto fica na parede da cena */
+.capa .txt{top:184px}.capa h1{font-size:126px;line-height:.98}.capa h1 span{display:block;white-space:nowrap;width:max-content}.capa p{font-size:42px;line-height:1.28;color:#334155;margin-top:20px;text-wrap:balance}
+.passo .txt{top:200px}.passo h2{font-size:84px;line-height:1.02;max-width:912px}.passo p{font-size:44px;line-height:1.32;color:#334155;margin-top:22px;max-width:900px;text-wrap:pretty}
 /* erros */
-.erros{background:#10302C;color:#F9FBF9}
-.erros .mono{color:#B9CCC6}
-.lista{list-style:none;display:flex;flex-direction:column;justify-content:center;gap:50px;flex:1;margin-top:20px}
-.lista li{display:flex;gap:30px;align-items:flex-start}
-.lista .x{width:80px;height:80px;border-radius:50%;background:#F4C21B;display:grid;place-items:center;flex:none;margin-top:2px}
-.lista b{display:block;font:700 51px/1.1 "Instrument Sans";letter-spacing:-.01em}
-.lista span{display:block;font:500 40px/1.3 "Instrument Sans";color:#B9CCC6;margin-top:12px}
-
+.erros{background:#0F172A;color:#fff}.erros h2{font-size:112px;line-height:1}.erros .txt{top:200px}.erros .et,.fim .et{background:rgba(255,255,255,.12)}
+.erros ul{position:absolute;left:84px;right:84px;top:380px;bottom:130px;display:flex;flex-direction:column;justify-content:space-evenly}.erros li{display:flex;gap:32px}
+.erros .x{width:76px;height:76px;border-radius:21px;border:6px solid #fff;display:grid;place-items:center;flex:none;margin-top:2px}
+.erros b{display:block;font:700 54px/1.06 B;letter-spacing:-.03em;text-wrap:balance}.erros li span{display:block;font-size:38px;line-height:1.34;color:#CBD5E1;margin-top:12px;text-wrap:pretty}
 /* para manter */
-.manter{background:#fff}
-.manter .meio{gap:40px}
-.manter h2{margin-top:0}
-.manter p{font-size:60px;line-height:1.24;color:#10302C;max-width:900px;text-wrap:balance}
-
+.manter .txt{top:200px}.manter h2{font-size:112px;line-height:1}.manter p{font-size:47px;line-height:1.32;margin-top:26px;color:#1E293B;text-wrap:pretty}
+.quadro{position:absolute;left:84px;right:84px;bottom:155px;border-radius:44px;background-repeat:no-repeat}
+/* o que ajuda */
+.ajuda .txt{top:200px}.ajuda h2{font-size:112px;line-height:1}
+.ajuda ul{position:absolute;left:84px;right:84px;top:348px;display:flex;flex-direction:column;gap:22px}.ajuda li{background:#fff;border-radius:40px;height:246px;display:flex;align-items:center;overflow:hidden}
+.ajuda img{width:246px;height:246px;object-fit:cover;flex:none}.ajuda li div{padding:0 40px 4px}.ajuda b{display:block;font:700 47px/1.06 B;letter-spacing:-.03em;text-wrap:balance}.ajuda li span{display:block;font-size:35px;line-height:1.3;color:#475569;margin-top:10px;text-wrap:balance}
+.pub{position:absolute;left:84px;right:84px;bottom:120px;font-size:30px;font-weight:600;color:#475569;text-align:center}
 /* fim */
-.fim{background:#F4C21B;color:#10302C}
-.fim .tag{background:#10302C}
-.fim .logo i::after{background:#F9FBF9}
-.mono u{text-decoration:none;text-transform:none;letter-spacing:.02em}
-.fim h2{font-size:120px;line-height:.95;margin-top:64px}
-.fim .sub{font:500 46px/1.25 "Instrument Sans";margin-top:26px;color:#2B2200}
-.seguir{background:#F9FBF9;border-radius:40px;padding:34px 36px;display:flex;align-items:center;gap:28px;margin-top:54px;box-shadow:0 12px 0 rgba(16,48,44,.16)}
-.avatar{width:132px;height:132px;border-radius:50%;background:#10302C;display:grid;place-items:center;flex:none}
-.avatar i{width:62px;height:62px;border:10px solid #F9FBF9;border-radius:15px;position:relative;display:block}
-.avatar i::after{content:"";position:absolute;inset:7px;background:#F4C21B;border-radius:3px}
-.seguir .quem{flex:1;min-width:0}
-.seguir b{display:block;font:800 60px/1 "Bricolage Grotesque";letter-spacing:-.04em}
-.seguir span{display:block;font:500 34px/1.2 "Instrument Sans";color:#33504A;margin-top:10px}
-.seguir .botao{background:#10302C;color:#F9FBF9;font:600 40px/1 "Instrument Sans";padding:26px 40px;border-radius:999px;margin:0}
-.prox{flex:1;display:flex;flex-direction:column;justify-content:center;gap:18px}
-.prox b{font:800 66px/1.02 "Bricolage Grotesque";letter-spacing:-.04em;max-width:900px;text-wrap:balance}
+.fim{background:#0F172A;color:#fff}.fim .txt{top:200px}.fim h2{font-size:112px;line-height:1}.fim .txt p{font-size:42px;color:#CBD5E1;margin-top:22px}
+.seguir{position:absolute;left:84px;right:84px;top:560px;background:#fff;color:#0F172A;border-radius:48px;padding:34px 38px;display:flex;align-items:center;gap:30px}.seguir img{width:150px;height:150px;border-radius:50%;flex:none}.seguir div{flex:1}
+.seguir b{display:block;font:700 56px/1 B;letter-spacing:-.035em}.seguir span{display:block;font-size:34px;color:#475569;margin-top:12px}.seguir i{font:600 39px/1 I;background:#0F172A;color:#fff;padding:27px 38px;border-radius:99px}
+.prox{position:absolute;left:84px;right:84px;top:820px;height:396px;border-radius:48px;overflow:hidden;background:#fff;color:#0F172A;display:flex}.prox div{flex:1;padding:0 24px 0 42px;align-self:center}.prox s{width:470px;background-repeat:no-repeat}
+.prox small{display:block;font-size:33px;font-weight:600;color:#475569;text-wrap:balance}.prox b{display:block;font:700 54px/1.04 B;letter-spacing:-.035em;margin-top:14px;text-wrap:balance;overflow-wrap:anywhere}.prox b.end{font-size:42px}
 `;
-
-const pagina = (classe, corpo) => `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,800&family=DM+Mono:wght@500&family=Instrument+Sans:wght@500;600;700&display=swap" rel="stylesheet">
-<style>${CSS}</style></head><body class="${classe}">${corpo}</body></html>`;
+const pagina = (classe, corpo, estilo = '') => `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>${CSS}</style></head><body class="${classe}"${estilo ? ` style="${estilo}"` : ''}>${corpo}</body></html>`;
+// pedaço k da bancada, na escala e altura pedidas
+const fundo = (g, k = 0, e = 1, x = 0, y = 0) => `background-image:url(${cena(g)});background-size:auto ${1350 * e}px;background-position:${-k * 1080 * e + x}px ${y}px`;
+const texto = c => c.titulo.join(' ');
 
 function slides(c, todos) {
-  const n = c.passos.length, s = [];
-  // 1. capa
-  s.push(pagina('capa', `<div class="topo"><span class="tag">${esc(rotulo(c))}</span>${logo}</div>
-<h1>${c.titulo.map(l => `<span>${marca(l)}</span>`).join('')}</h1><p class="sub">${esc(c.sub)}</p>
-<div class="vitrine"><img src="${img('capa-' + c.img)}" alt=""><div class="selo"><b>${n}</b><span>${c.dia ? 'passos' : 'ideias'}</span></div></div>
-<div class="pe"><span class="mono">Passo a passo + erros comuns</span><span class="arraste">Arraste ${seta('#F4C21B')}</span></div>`));
-  // 2. passos
-  c.passos.forEach(([t, d], i) => s.push(pagina('passo', `<div class="topo">${logo}<span class="mono">${esc(curto(c))}</span></div>
-<div class="meio"><span class="num">${String(i + 1).padStart(2, '0')}</span><h2>${esc(t)}</h2><p>${esc(d)}</p></div>
-<div class="pe"><div class="trilha">${c.passos.map((_, k) => `<i class="${k < i ? 'ok' : k === i ? 'at' : ''}"></i>`).join('')}</div><span class="redonda">${seta('#F4C21B')}</span></div>`)));
-  // 3. erros comuns
-  s.push(pagina('erros', `<div class="topo">${logo}<span class="mono">${esc(curto(c))}</span></div>
-<h2>3 erros <em>comuns</em></h2>
-<ul class="lista">${c.erros.map(([t, d]) => `<li><span class="x"><svg viewBox="0 0 40 40" width="40" height="40" fill="none" stroke="#2B2200" stroke-width="6" stroke-linecap="round"><path d="M9 9l22 22M31 9L9 31"/></svg></span><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('')}</ul>
-<div class="pe"><span class="mono">Você comete algum?</span><span class="redonda" style="background:#F4C21B">${seta('#10302C')}</span></div>`));
-  // 4. para manter
-  s.push(pagina('manter', `<div class="topo">${logo}<span class="mono">${esc(curto(c))}</span></div>
-<div class="meio"><h2>Para <em>manter</em></h2><p>${esc(c.manter)}</p></div>
-<div class="pe"><span class="mono">O hábito que segura a organização</span><span class="redonda">${seta('#F4C21B')}</span></div>`));
-  // 5. o que ajuda
-  s.push(pagina('ajuda', `<div class="topo">${logo}<span class="mono">${esc(curto(c))}</span></div>
-<h2>O que <em>ajuda</em></h2>
-<ul class="itens">${c.ajuda.map(([id, nome, d]) => `<li><div class="thumb"><img src="${img(id)}" alt=""></div><div><b>${esc(nome)}</b><span>${esc(d)}</span></div></li>`).join('')}</ul>
-<p class="nota">Tipos de produto para procurar. As opções estão no link da bio (link de afiliado da Amazon).</p>`));
-  // 6. fim: salvar, seguir e próximo dia
-  const prox = c.dia ? todos.find(x => x.dia === c.dia + 1) : null;
-  const fecho = prox ? `<span class="mono">Amanhã · Dia ${prox.dia} do desafio</span><b>${esc(prox.titulo.join(' ').replace(/\*/g, ''))}</b>`
-    : c.dia ? `<span class="mono">Desafio 7 cantos completo</span><b>Qual canto deu mais trabalho? Conte nos comentários.</b>`
-      : `<span class="mono">Guia completo no link da bio</span><b>${SITE}</b>`;
-  s.push(pagina('fim', `<div class="topo">${logo}<span class="tag">${c.dia ? `Dia ${c.dia} concluído` : esc(c.rotulo)}</span></div>
-<h2>Salve para fazer com calma.</h2><p class="sub">E mande para quem mora com você.</p>
-<div class="seguir"><div class="avatar"><i></i></div><div class="quem"><b>${PERFIL}</b><span>Organização para casa</span></div><span class="botao">Seguir</span></div>
-<div class="prox">${fecho}</div>
-<div class="pe" style="margin-top:0"><span class="mono">${c.dia ? 'Guia completo: <u>' + SITE + '</u>' : 'Siga para mais dicas de organização'}</span></div>`));
+  const n = c.passos.length, s = [], onde = c.dia ? `Dia ${c.dia} · ${c.canto}` : 'Verão', arraste = `<span>${PERFIL} ${seta()}</span>`;
+  s.push(pagina('capa', `<div class="topo">${logo()}<span class="et">${c.dia ? `Desafio 7 cantos · dia ${c.dia}` : 'Verão'}</span></div>
+<div class="txt"><h1>${c.titulo.map(l => `<span>${esc(l)}</span>`).join('')}</h1><p>${esc(c.sub)}</p></div><div class="pe"><span>${PERFIL}</span><span>Arraste ${seta()}</span></div>`, fundo(c.guia)));
+  c.passos.forEach(([t, d], i) => s.push(pagina('passo', `<div class="topo"><span class="n">${i + 1}</span><span class="et">${esc(onde)}</span></div>
+<div class="txt"><h2>${esc(t)}</h2><p>${esc(d)}</p></div><div class="pe"><span class="trilha">${c.passos.map((_, k) => `<i class="${k <= i ? 'ok' : ''}"></i>`).join('')}</span>${arraste}</div>`, fundo(c.guia, i + 1))));
+  s.push(pagina('erros', `<div class="topo">${logo(1)}<span class="et">${esc(onde)}</span></div><div class="txt"><h2>3 erros comuns</h2></div>
+<ul>${c.erros.map(([t, d]) => `<li><div class="x">${xis()}</div><div><b>${esc(t)}</b><span>${esc(d)}</span></div></li>`).join('')}</ul><div class="pe"><span>Você comete algum?</span>${arraste}</div>`));
+  s.push(pagina('manter', `<div class="topo">${logo()}<span class="et">${esc(onde)}</span></div><div class="txt"><h2>Para manter</h2><p>${esc(c.manter)}</p></div>
+<div class="quadro"></div><div class="pe faixa"><span>O hábito que segura a ordem</span>${arraste}</div>`));
+  s.push(pagina('ajuda', `<div class="topo">${logo()}<span class="et">${esc(onde)}</span></div><div class="txt"><h2>O que ajuda</h2></div>
+<ul>${c.ajuda.map(([id, nome, d]) => `<li><img src="${foto(id)}" alt=""><div><b>${esc(nome)}</b><span>${esc(d)}</span></div></li>`).join('')}</ul>
+<p class="pub">Publicidade · os links da bio são de afiliado</p><div class="pe faixa"><span>Opções no link da bio</span>${arraste}</div>`));
+  const prox = c.dia && todos.find(x => x.dia === c.dia + 1), g = prox ? prox.guia : c.guia;
+  const [cima, baixo] = prox ? [`Amanhã · dia ${prox.dia}`, texto(prox)] : c.dia ? ['Desafio 7 cantos completo', 'Qual canto deu mais trabalho?'] : ['Guia completo no link da bio', SITE];
+  s.push(pagina('fim', `<div class="topo">${logo(1)}<span class="et">${c.dia ? `Dia ${c.dia} concluído` : 'Verão'}</span></div><div class="txt"><h2>Salve para fazer com calma</h2><p>E mande para quem mora com você.</p></div>
+<div class="seguir"><img src="${avatar()}" alt=""><div><b>${PERFIL}</b><span>Organização da casa</span></div><i>Seguir</i></div>
+<div class="prox"><div><small>${esc(cima)}</small><b${c.dia ? '' : ' class="end"'}>${esc(baixo)}</b></div><s style="${fundo(g, 0, .47, -19, -198)}"></s></div>
+<div class="pe"><span>${c.dia ? (prox ? 'Siga para não perder' : 'Conte nos comentários') : 'Siga para mais dicas'}</span><span>${c.dia ? 'Guia completo na bio' : ''}</span></div>`));
   return s;
 }
 
 (async () => {
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 });
+  const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1350 }, deviceScaleFactor: 1 }), TMP = path.join(SAIDA, `.slide-${process.pid}.html`);
   for (const c of CARROSSEIS) {
     if (SO && !SO.includes(c.arq)) continue;
     const dir = path.join(SAIDA, 'carrossel-' + c.arq); fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
     const lista = slides(c, CARROSSEIS);
     for (let i = 0; i < lista.length; i++) {
-      const f = path.join(TMP, 'slide.html'); fs.writeFileSync(f, lista[i]);
-      await p.goto('file://' + f, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
-      // título da capa: se uma linha passar da largura útil, a fonte diminui até caber
-      await p.evaluate(() => { const h = document.querySelector('.capa h1'); if (!h) return;
-        const m = Math.max(...[...h.children].map(e => e.getBoundingClientRect().width)); if (m > 912) h.style.fontSize = Math.floor(128 * 912 / m) + 'px' });
-      const ok = await p.evaluate(() => document.fonts.check('800 100px "Bricolage Grotesque"') && document.fonts.check('500 40px "Instrument Sans"') && [...document.images].every(m => m.complete && m.naturalWidth > 0));
-      if (!ok) throw new Error('Fonte ou imagem não carregou em ' + c.arq + ' slide ' + (i + 1));
-      // nada pode vazar da área do slide
-      const vaza = await p.evaluate(() => document.body.scrollHeight > 1350 || document.body.scrollWidth > 1080 ||
-        [...document.querySelectorAll('h1 span,h2,p,b,.mono,.tag')].some(e => e.getBoundingClientRect().right > 1080 - 80));
-      if (vaza) throw new Error('Conteúdo não coube em ' + c.arq + ' slide ' + (i + 1));
-      await p.screenshot({ path: path.join(dir, String(i + 1).padStart(2, '0') + '.jpg'), type: 'jpeg', quality: 94 });
+      fs.writeFileSync(TMP, lista[i]); await p.goto('file://' + TMP, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
+      const erro = await p.evaluate(({ guia }) => {
+        const q = s => document.querySelector(s), r = e => e.getBoundingClientRect();
+        // título da capa: a fonte diminui até a maior linha caber
+        const h = q('.capa h1'); if (h) { const m = Math.max(...[...h.children].map(e => r(e).width)); if (m > 912) h.style.fontSize = Math.floor(126 * 912 / m) + 'px' }
+        // passo com texto longo: a letra diminui um pouco até ficar acima da cena
+        const pp = q('.passo p'); if (pp) for (let k = 43; k >= 38 && r(q('.txt')).bottom > 608; k--) pp.style.fontSize = k + 'px';
+        // para manter: a foto ocupa o que sobra embaixo do texto
+        const f = q('.quadro'); if (f) { f.style.top = Math.round(r(q('.txt')).bottom + 54) + 'px'; const a = r(f), e = 912 / 1080; f.style.background = `url(${guia}) 0 ${Math.round(a.height - 1262 * e)}px / auto ${1350 * e}px no-repeat`; if (a.height < 380) return 'foto pequena demais' }
+        if (!document.fonts.check('700 100px B') || !document.fonts.check('500 40px I')) return 'fonte não carregou';
+        if ([...document.images].some(m => !m.complete || !m.naturalWidth)) return 'imagem não carregou';
+        const t = q('.txt'), limite = q('.capa') ? 512 : q('.passo') ? 608 : 1230; if (r(t).bottom > limite) return `texto até ${Math.round(r(t).bottom)} (limite ${limite})`;
+        const fora = [...document.querySelectorAll('h1 span,h2,p,b,li,.et,.pe span,.prox div,.seguir')].find(e => r(e).right > 1000 || r(e).left < 80 || r(e).bottom > 1345); if (fora) return 'saiu da margem: ' + fora.textContent.slice(0, 40);
+        const corta = [...document.querySelectorAll('.ajuda li')].find(e => [...e.querySelectorAll('div')].some(d => r(d).height > r(e).height)); if (corta) return 'não coube no cartão: ' + corta.textContent.slice(0, 40);
+        const ul = q('.erros ul'); if (ul && ul.scrollHeight > ul.clientHeight + 1) return 'erros não couberam';
+      }, { guia: cena(c.guia) });
+      if (erro) throw new Error(`${c.arq}, slide ${i + 1}: ${erro}`);
+      await p.waitForTimeout(40); await p.screenshot({ path: path.join(dir, String(i + 1).padStart(2, '0') + '.jpg'), type: 'jpeg', quality: 94 });
     }
     console.log(c.arq, lista.length, 'slides');
   }
-  fs.rmSync(TMP, { recursive: true, force: true }); await b.close();
-})();
+  fs.rmSync(TMP, { force: true }); await b.close();
+})().catch(e => { console.error('ERRO:', e.message); process.exit(1) });
