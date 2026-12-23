@@ -692,6 +692,36 @@
    "ml_nota": ""
   },
   {
+   "id": "fone-bluetooth-concha",
+   "nome": "Fone Bluetooth de concha",
+   "dep": "tecnologia",
+   "busca": "fone de ouvido bluetooth over ear",
+   "ml": "",
+   "resumo": "Cobre a orelha inteira, para ouvir música e estudar com mais conforto.",
+   "texto": "As conchas grandes ficam em volta da orelha, e não em cima dela. O botão abre a busca na Amazon, com vários modelos para você comparar.",
+   "bom": [
+    "Almofadas em volta da orelha",
+    "Sem fio, conecta ao celular e ao notebook por Bluetooth",
+    "Boa escolha para quem não gosta de fone dentro do ouvido"
+   ],
+   "confira": [
+    "Se tem cancelamento de ruído: nem todo modelo tem",
+    "Bateria por carga e tempo para recarregar",
+    "Peso e regulagem do arco, se você usa por muitas horas",
+    "Entrada para cabo, se quiser usar quando a bateria acabar"
+   ],
+   "combina": [
+    "jbl-tune-530bt",
+    "fone-soundcore-p20i",
+    "galaxy-a17",
+    "suporte-notebook-aluminio"
+   ],
+   "vitrines": [],
+   "alt": "Fone de ouvido preto de concha, com almofadas grandes, sobre uma bancada de concreto",
+   "palavras": "headphone headset sem fio over ear circumaural fone grande",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
    "id": "headset-jbl-quantum-100",
    "nome": "Headset gamer JBL Quantum 100M2",
    "dep": "tecnologia",
