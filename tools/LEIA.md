@@ -23,7 +23,7 @@ As cores estão no começo de `site.css`: azul `#0F172A` (topo, rodapé e títul
 
 # Imagens
 
-As imagens da loja são cenas 3D próprias, feitas em `tools/estudio/` com o Blender como módulo do Python (`pip install bpy==5.3.1`, em um ambiente separado). `estudio.py` tem luz, câmera e materiais; `pecas.py`, `pecas2.py` e `pecas3.py`, os objetos; `cenas1.py` a `cenas4.py`, as cenas dos organizadores e o banner; `cenas5.py` a `cenas11.py`, os produtos dos departamentos; `cenas12.py`, os cinco banners das vitrines e a imagem padrão. Os produtos com marca são desenhados sem logotipo e sem o nome da marca.
+As imagens da loja são cenas 3D próprias, feitas em `tools/estudio/` com o Blender como módulo do Python (`pip install bpy==5.3.1`, em um ambiente separado). `estudio.py` tem luz, câmera e materiais; `pecas.py`, `pecas2.py`, `pecas3.py` e `pecas4.py`, os objetos; `cenas1.py` a `cenas4.py`, as cenas dos organizadores e o banner; `cenas5.py` a `cenas11.py`, os produtos dos departamentos; `cenas13.py` a `cenas16.py`, Apple, brinquedos, bebê e a segunda leva de organizadores; `cenas12.py`, os cinco banners das vitrines e a imagem padrão. Os produtos com marca são desenhados sem logotipo e sem o nome da marca.
 
 ```
 tools/estudio/gerar.sh <python-com-bpy> <pasta>                       # tudo, em qualidade final; pula o que já existe na pasta
@@ -72,3 +72,7 @@ node tools/kit.js posts posts/kit
 Precisa de Node com Playwright, `ffmpeg` e ImageMagick, além do Blender como módulo do Python (veja "Imagens"). A pasta `posts/` não entra no repositório. Os geradores param com erro se um texto encostar na cena, não couber no slide ou sair da área segura do Reel.
 
 Para um post novo, acrescente o item em `CARROSSEIS` ou `REELS` e a data em `CALENDARIO`, tudo em `posts.js`, e o cenário em `BANCADAS`, em `estudio/bancadas.py`. As imagens não levam preço nem nome ou marca de loja e fabricante. Cada legenda leva no máximo 5 hashtags e o aviso de afiliado (`AVISO`), que traz a frase exigida pelo programa da Amazon e não deve ser reescrito.
+
+### Departamento dividido em grupos
+
+Quando os produtos de um departamento têm o campo `grupo` em `dados/loja.json`, a página mostra um bloco por grupo, na ordem da lista `grupos` do departamento. Produto criado no painel, sem `grupo`, aparece no bloco "Outros". Comparativos, kits de presente, lista do enxoval e texto de abertura ficam em `tools/site/extras.js`: produto escondido no painel sai deles sozinho.

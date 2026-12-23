@@ -61,6 +61,32 @@
    ]
   },
   {
+   "id": "apple",
+   "nome": "Apple",
+   "curto": "iPhone, Mac, iPad e acessórios",
+   "titulo": "iPhone, Mac, iPad e acessórios",
+   "seo": "Apple na Amazon: iPhone, Mac, iPad e acessórios",
+   "desc": "Compare iPhones e Macs por tela, chip, armazenamento e bateria e veja o que conferir antes de comprar Apple na Amazon.",
+   "abre": "Compare tela, chip, espaço e bateria antes de escolher. A Encaixe é uma loja de indicações, sem vínculo com a Apple.",
+   "dicas": [
+    "Confira quem vende e quem entrega. Em Apple, prefira anúncio vendido e entregue pela Amazon.",
+    "Leia se o aparelho é novo ou recondicionado.",
+    "Some a capinha, a película e o carregador ao orçamento: muitos são vendidos à parte."
+   ],
+   "fotos": [
+    "iphone-17",
+    "macbook-air-13-m5",
+    "ipad-11-a16",
+    "apple-watch-series-12"
+   ],
+   "grupos": [
+    "iPhone",
+    "Mac",
+    "iPad",
+    "Acessórios Apple"
+   ]
+  },
+  {
    "id": "casa-e-cozinha",
    "nome": "Casa e cozinha",
    "curto": "Eletros, potes e térmicos",
@@ -144,12 +170,12 @@
   },
   {
    "id": "infantil",
-   "nome": "Infantil",
-   "curto": "Brinquedos e cuidado do bebê",
-   "titulo": "Infantil: brincar e cuidar",
-   "seo": "Infantil: brinquedos e cuidado do bebê",
-   "desc": "Blocos de montar, massinha, jogo de cartas e algodão para o bebê, com idade indicada e cuidados de segurança.",
-   "abre": "Escolhas para pais, mães e quem vai dar presente. Comece pela idade indicada e pelo selo do Inmetro.",
+   "nome": "Brinquedos",
+   "curto": "Do bebê ao adolescente",
+   "titulo": "Brinquedos por idade",
+   "seo": "Brinquedos por idade: do bebê aos 10 anos ou mais",
+   "desc": "Brinquedos e jogos separados por idade, do mordedor ao xadrez, com o que conferir antes de comprar cada um.",
+   "abre": "Escolhas para pais, mães e quem vai dar presente. Comece pela idade da criança e pelo selo do Inmetro.",
    "dicas": [
     "Respeite a idade da embalagem: peça pequena é perigosa para menores de 3 anos.",
     "Procure o selo do Inmetro no brinquedo.",
@@ -157,9 +183,43 @@
    ],
    "fotos": [
     "lego-classic-caixa-media",
-    "piramide-de-argolas",
-    "play-doh-fabrica-divertida",
-    "uno-classico"
+    "cachorrinho-aprender-brincar",
+    "hot-wheels-carrinhos",
+    "banco-imobiliario"
+   ],
+   "grupos": [
+    "0 a 12 meses",
+    "1 a 3 anos",
+    "3 a 6 anos",
+    "6 a 10 anos",
+    "10 anos ou mais"
+   ]
+  },
+  {
+   "id": "bebe",
+   "nome": "Bebê e higiene",
+   "curto": "Fraldas, banho e segurança",
+   "titulo": "Bebê e higiene",
+   "seo": "Bebê e higiene: fraldas, lenços, banho e enxoval",
+   "desc": "Fraldas, lenços, banho, alimentação e segurança do bebê, com lista do enxoval e o que conferir antes de comprar.",
+   "abre": "Do enxoval aos primeiros passos. Compare fraldas e lenços pelo preço de cada unidade, e não pelo do pacote.",
+   "dicas": [
+    "Fralda e lenço: divida o preço pela quantidade. O pacote maior nem sempre sai melhor.",
+    "Recém-nascido e pele sensível: na dúvida sobre um produto, pergunte ao pediatra.",
+    "Veja se há compra programada no anúncio para o que você repõe todo mês."
+   ],
+   "fotos": [
+    "fralda-pampers-rn",
+    "sabonete-liquido-infantil",
+    "babador-silicone",
+    "bolsa-maternidade-mochila"
+   ],
+   "grupos": [
+    "Fraldas",
+    "Lenços umedecidos",
+    "Higiene",
+    "Alimentação",
+    "Passeio e segurança"
    ]
   },
   {
@@ -2624,7 +2684,8 @@
    "ml_igual": "sim",
    "ml_pagina": "https://www.mercadolivre.com.br/kit-classic-10696-caixa-media-de-pecas-criativas-lego-quantidade-de-pecas-484/p/MLB18581975",
    "ml_prova": "Mesma marca, código (10696) e 484 peças.",
-   "ml_nota": ""
+   "ml_nota": "",
+   "grupo": "3 a 6 anos"
   },
   {
    "id": "play-doh-fabrica-divertida",
@@ -2657,7 +2718,8 @@
    "ml_igual": "sim",
    "ml_pagina": "https://www.mercadolivre.com.br/massinha-de-modelar-infantil-kit-inicial-fabrica-divertida-play-doh-conjunto-de-brinquedo-com-acessorios-e-3-potes-a-partir-de-3-anos/p/MLB29693872",
    "ml_prova": "Mesma marca, kit (Fábrica Divertida) e 3 potes.",
-   "ml_nota": ""
+   "ml_nota": "",
+   "grupo": "3 a 6 anos"
   },
   {
    "id": "uno-classico",
@@ -2691,7 +2753,8 @@
    "ml_igual": "quase",
    "ml_pagina": "https://www.mercadolivre.com.br/jogo-de-mesa-uno-mattel-w2085/p/MLB7785338",
    "ml_prova": "",
-   "ml_nota": "Mesmo código, mas a quantidade não bate com o título: a Amazon diz 108 cartas, e os anúncios W2085 do Mercado Livre em geral dizem 112."
+   "ml_nota": "Mesmo código, mas a quantidade não bate com o título: a Amazon diz 108 cartas, e os anúncios W2085 do Mercado Livre em geral dizem 112.",
+   "grupo": "6 a 10 anos"
   },
   {
    "id": "piramide-de-argolas",
@@ -2723,12 +2786,13 @@
    "ml_igual": "quase",
    "ml_pagina": "https://www.mercadolivre.com.br/pirmide-de-argolas-beb-fisher-price-cor-colorido/p/MLB24730245",
    "ml_prova": "",
-   "ml_nota": "Falta conferir na página a base com 5 argolas e a idade a partir de 6 meses. Um anúncio do mesmo brinquedo (código N8248, MLB-3352584281) descreve exatamente isso. Não usar a versão \"Gigante\" nem a edição de 80 anos (JGR50)."
+   "ml_nota": "Falta conferir na página a base com 5 argolas e a idade a partir de 6 meses. Um anúncio do mesmo brinquedo (código N8248, MLB-3352584281) descreve exatamente isso. Não usar a versão \"Gigante\" nem a edição de 80 anos (JGR50).",
+   "grupo": "0 a 12 meses"
   },
   {
    "id": "algodao-bellacotton-baby",
    "nome": "Algodão quadrado Bellacotton Baby",
-   "dep": "infantil",
+   "dep": "bebe",
    "asin": "B0B5YF3HSW",
    "ml": "",
    "resumo": "Quadrados macios para a troca de fralda.",
@@ -2759,7 +2823,8 @@
    "ml_igual": "sim",
    "ml_pagina": "https://www.mercadolivre.com.br/algodao-quadrado-bebe-bellacotton-100un/p/MLB20681928",
    "ml_prova": "Mesma marca, formato (quadrado) e 100 unidades.",
-   "ml_nota": ""
+   "ml_nota": "",
+   "grupo": "Higiene"
   },
   {
    "id": "compressor-de-ar-mibee",
@@ -3968,6 +4033,2295 @@
    "vitrines": [],
    "alt": "Cesto de roupa em tecido claro e azul, cheio de roupas",
    "palavras": "roupa suja lavanderia"
+  },
+  {
+   "id": "tampas-de-panela",
+   "nome": "Organizadores de tampas de panela",
+   "comodo": "cozinha",
+   "busca": "organizador de tampas de panela",
+   "ml": "",
+   "guia": "pia",
+   "resumo": "As tampas ficam em pé e aparecem de uma vez.",
+   "texto": "Tampa empilhada cai e some no fundo do armário. Em pé, uma ao lado da outra, você puxa só a que precisa.",
+   "bom": [
+    "Libera espaço no armário",
+    "Serve também para pratos e tábuas",
+    "Alguns abrem para caber mais tampas"
+   ],
+   "confira": [
+    "Diâmetro da sua maior tampa",
+    "Altura e profundidade do armário",
+    "Base antiderrapante"
+   ],
+   "combina": [
+    "panelas",
+    "organizador-embaixo-da-pia"
+   ],
+   "vitrines": [],
+   "alt": "Suporte preto com cinco tampas de panela em pé, da maior para a menor",
+   "palavras": "tampa panela suporte armário",
+   "ativo": false
+  },
+  {
+   "id": "organizador-embaixo-da-pia",
+   "nome": "Organizadores para embaixo da pia",
+   "comodo": "cozinha",
+   "busca": "organizador extensível embaixo da pia",
+   "ml": "",
+   "guia": "pia",
+   "resumo": "Duas prateleiras que se ajustam ao espaço do cano.",
+   "texto": "O armário da pia perde altura por causa do cano. Com prateleiras reguláveis, você monta em volta dele e usa o espaço todo.",
+   "bom": [
+    "Largura e altura reguláveis em vários modelos",
+    "Produtos de limpeza à vista",
+    "Monta sem furar"
+   ],
+   "confira": [
+    "Meça largura, altura e a posição do cano",
+    "Peso que cada prateleira aguenta",
+    "Material que resiste à umidade"
+   ],
+   "combina": [
+    "porta-detergente",
+    "tampas-de-panela"
+   ],
+   "vitrines": [],
+   "alt": "Estante baixa de duas prateleiras com produtos de limpeza, bacias e esponjas",
+   "palavras": "pia armário extensível limpeza gabinete",
+   "ativo": false
+  },
+  {
+   "id": "prato-giratorio-organizador",
+   "nome": "Pratos giratórios organizadores",
+   "comodo": "cozinha",
+   "busca": "prato giratório organizador",
+   "ml": "",
+   "guia": "despensa",
+   "resumo": "Gira e traz o que está no fundo para a frente.",
+   "texto": "Bom para temperos, molhos e remédios. Em vez de tirar tudo do armário, você dá uma volta no prato.",
+   "bom": [
+    "Aproveita cantos e prateleiras fundas",
+    "Serve na mesa, na geladeira e no banheiro",
+    "Fácil de limpar"
+   ],
+   "confira": [
+    "Diâmetro, com folga para girar",
+    "Borda alta, para nada cair",
+    "Peso que aguenta"
+   ],
+   "combina": [
+    "temperos",
+    "geladeira"
+   ],
+   "vitrines": [],
+   "alt": "Prato giratório de madeira com azeite, molho e potes de tempero",
+   "palavras": "bandeja giratória tempero armário",
+   "ativo": false
+  },
+  {
+   "id": "varal-de-chao",
+   "nome": "Varais de chão dobráveis",
+   "comodo": "banheiro-e-lavanderia",
+   "busca": "varal de chão dobrável",
+   "ml": "",
+   "guia": "lavanderia",
+   "resumo": "Abre para secar e fecha para guardar atrás da porta.",
+   "texto": "Para apartamento ou dia de chuva. As abas laterais dão mais espaço e baixam quando não são usadas.",
+   "bom": [
+    "Não precisa furar a parede",
+    "Vai para onde bate sol",
+    "Fechado, ocupa pouco"
+   ],
+   "confira": [
+    "Medida aberto e fechado",
+    "Peso que aguenta com roupa molhada",
+    "Material que não enferruja"
+   ],
+   "combina": [
+    "cesto",
+    "mop"
+   ],
+   "vitrines": [],
+   "alt": "Varal branco de chão com abas abertas e panos coloridos pendurados",
+   "palavras": "varal roupa secar dobrável lavanderia",
+   "ativo": false
+  },
+  {
+   "id": "bolsas-organizadoras-de-mala",
+   "nome": "Bolsas organizadoras de mala",
+   "comodo": "guarda-roupa",
+   "busca": "kit bolsas organizadoras de mala",
+   "ml": "",
+   "guia": "guarda-roupa",
+   "resumo": "Cada tipo de roupa em uma bolsa: a mala não vira bagunça.",
+   "texto": "Separe camisetas, roupa íntima e roupa suja. Em casa, as mesmas bolsas organizam gavetas.",
+   "bom": [
+    "Kits com vários tamanhos",
+    "Tela para ver o que tem dentro",
+    "Leves e laváveis"
+   ],
+   "confira": [
+    "Medida de cada bolsa e da sua mala",
+    "Quantas peças vêm no kit",
+    "Zíper e costura, pelos comentários"
+   ],
+   "combina": [
+    "vacuo",
+    "caixa"
+   ],
+   "vitrines": [],
+   "alt": "Bolsas de viagem azuis e laranja empilhadas, com tela na parte de cima",
+   "palavras": "mala viagem bolsa cubo organizador necessaire",
+   "ativo": false
+  },
+  {
+   "id": "porta-detergente",
+   "nome": "Porta-detergentes com esponjeira",
+   "comodo": "cozinha",
+   "busca": "porta detergente com esponjeira",
+   "ml": "",
+   "guia": "pia",
+   "resumo": "Detergente, esponja e escova em um lugar só.",
+   "texto": "A esponja seca melhor fora da cuba, e a bancada fica livre. A bandeja embaixo recolhe a água.",
+   "bom": [
+    "Tudo em um canto da pia",
+    "Esponja seca mais rápido",
+    "Bandeja que recolhe a água"
+   ],
+   "confira": [
+    "Tamanho do seu frasco de detergente",
+    "Material: inox ou plástico",
+    "Se a bandeja sai para lavar"
+   ],
+   "combina": [
+    "escorredor",
+    "torneira"
+   ],
+   "vitrines": [],
+   "alt": "Suporte de metal com detergente verde, esponja e escova, ao lado de um prato",
+   "palavras": "detergente esponja pia suporte dispenser",
+   "ativo": false
+  },
+  {
+   "id": "iphone-18-pro-max",
+   "nome": "iPhone 18 Pro Max",
+   "dep": "apple",
+   "grupo": "iPhone",
+   "busca": "iPhone 18 Pro Max",
+   "ml": "",
+   "resumo": "A maior tela e a maior bateria da linha iPhone.",
+   "texto": "Para quem usa o celular como computador: vídeos, fotos e trabalho em uma tela de 6,9 polegadas. O chip A20 Pro dá conta de jogos pesados e de edição de vídeo.",
+   "bom": [
+    "Tela OLED de 6,9 polegadas",
+    "Chip A20 Pro",
+    "Até 43 horas de reprodução de vídeo, segundo a Apple"
+   ],
+   "confira": [
+    "Tamanho: é o maior da linha, teste na mão se puder",
+    "Capacidade e cor do anúncio, que mudam o preço",
+    "Vendedor: prefira o que é vendido e entregue pela Amazon, com nota fiscal",
+    "Se o aparelho é novo ou recondicionado"
+   ],
+   "combina": [
+    "capinha-magsafe-iphone",
+    "pelicula-iphone",
+    "carregador-magsafe",
+    "airpods-pro-3"
+   ],
+   "vitrines": [],
+   "alt": "Três celulares grandes em pé: um de frente, com a tela acesa, um marrom e um azul-escuro de costas",
+   "palavras": "apple celular smartphone promax tela grande 256gb 512gb 1tb 2tb"
+  },
+  {
+   "id": "iphone-18-pro",
+   "nome": "iPhone 18 Pro",
+   "dep": "apple",
+   "grupo": "iPhone",
+   "busca": "iPhone 18 Pro",
+   "ml": "",
+   "resumo": "O chip mais potente da linha em um tamanho que cabe no bolso.",
+   "texto": "Mesmo chip do Pro Max, em um corpo menor. É a escolha de quem quer desempenho de ponta sem carregar um aparelho grande.",
+   "bom": [
+    "Tela OLED de 6,3 polegadas",
+    "Chip A20 Pro",
+    "Até 34 horas de reprodução de vídeo, segundo a Apple"
+   ],
+   "confira": [
+    "Capacidade e cor do anúncio, que mudam o preço",
+    "Vendedor: prefira o que é vendido e entregue pela Amazon, com nota fiscal",
+    "Se o aparelho é novo ou recondicionado"
+   ],
+   "combina": [
+    "capinha-magsafe-iphone",
+    "pelicula-iphone",
+    "carregador-magsafe",
+    "airpods-pro-3"
+   ],
+   "vitrines": [],
+   "alt": "Celular de frente com a tela acesa ao lado de um azul-escuro de costas e de uma planta",
+   "palavras": "apple celular smartphone pro 256gb 512gb 1tb 2tb"
+  },
+  {
+   "id": "iphone-air",
+   "nome": "iPhone Air",
+   "dep": "apple",
+   "grupo": "iPhone",
+   "busca": "iPhone Air",
+   "ml": "",
+   "resumo": "Fino e leve, com tela grande de 6,5 polegadas.",
+   "texto": "Feito para quem se incomoda com o peso do celular no bolso. A tela é grande, o corpo é bem estreito e o chip A19 Pro acompanha o dia a dia e os jogos.",
+   "bom": [
+    "Tela OLED de 6,5 polegadas",
+    "Chip A19 Pro",
+    "Até 27 horas de reprodução de vídeo, segundo a Apple"
+   ],
+   "confira": [
+    "Bateria: rende menos que a dos modelos Pro",
+    "Capacidade e cor do anúncio, que mudam o preço",
+    "Vendedor: prefira o que é vendido e entregue pela Amazon, com nota fiscal",
+    "Se o aparelho é novo ou recondicionado"
+   ],
+   "combina": [
+    "capinha-magsafe-iphone",
+    "pelicula-iphone",
+    "carregador-magsafe",
+    "airpods-pro-3"
+   ],
+   "vitrines": [],
+   "alt": "Celular de frente, um azul-claro de costas e um terceiro de lado, mostrando que é bem fino",
+   "palavras": "apple celular smartphone fino leve 256gb 512gb 1tb"
+  },
+  {
+   "id": "iphone-17",
+   "nome": "iPhone 17",
+   "dep": "apple",
+   "grupo": "iPhone",
+   "busca": "iPhone 17",
+   "ml": "",
+   "resumo": "O equilíbrio da linha: tela de 6,3 polegadas e 256 GB de base.",
+   "texto": "Atual e completo, sem os recursos profissionais da linha Pro. Começa com 256 GB, espaço de sobra para fotos e aplicativos na maioria dos casos.",
+   "bom": [
+    "Tela OLED de 6,3 polegadas",
+    "Chip A19",
+    "Até 30 horas de reprodução de vídeo, segundo a Apple"
+   ],
+   "confira": [
+    "Capacidade e cor do anúncio, que mudam o preço",
+    "Vendedor: prefira o que é vendido e entregue pela Amazon, com nota fiscal",
+    "Se o aparelho é novo ou recondicionado"
+   ],
+   "combina": [
+    "capinha-magsafe-iphone",
+    "pelicula-iphone",
+    "carregador-magsafe",
+    "airpods-pro-3"
+   ],
+   "vitrines": [],
+   "alt": "Celular de frente com a tela acesa, um verde e um lilás de costas",
+   "palavras": "apple celular smartphone 256gb 512gb"
+  },
+  {
+   "id": "iphone-17e",
+   "nome": "iPhone 17e",
+   "dep": "apple",
+   "grupo": "iPhone",
+   "busca": "iPhone 17e",
+   "ml": "",
+   "resumo": "A porta de entrada da linha atual, com o chip do iPhone 17.",
+   "texto": "Bom para o primeiro iPhone, para presentear ou para quem usa o celular para fotos, mensagens e redes sociais. Já começa com 256 GB.",
+   "bom": [
+    "Tela OLED de 6,1 polegadas",
+    "Chip A19, o mesmo do iPhone 17",
+    "Até 26 horas de reprodução de vídeo, segundo a Apple"
+   ],
+   "confira": [
+    "Capacidade e cor do anúncio, que mudam o preço",
+    "Vendedor: prefira o que é vendido e entregue pela Amazon, com nota fiscal",
+    "Se o aparelho é novo ou recondicionado"
+   ],
+   "combina": [
+    "capinha-magsafe-iphone",
+    "pelicula-iphone",
+    "carregador-magsafe",
+    "airpods-pro-3"
+   ],
+   "vitrines": [],
+   "alt": "Celular de frente com a tela acesa e um preto de costas, ao lado de dois livros",
+   "palavras": "apple celular smartphone entrada primeiro iphone barato 256gb 512gb"
+  },
+  {
+   "id": "iphone-16",
+   "nome": "iPhone 16 de 128 GB",
+   "dep": "apple",
+   "grupo": "iPhone",
+   "busca": "iPhone 16 128GB",
+   "ml": "",
+   "resumo": "Geração anterior, ainda vendida pela Apple no Brasil.",
+   "texto": "Uma alternativa para entrar no iPhone com um modelo recente. Os 128 GB atendem quem guarda as fotos na nuvem e não grava muitos vídeos longos.",
+   "bom": [
+    "Tela OLED de 6,1 polegadas",
+    "Chip A18",
+    "Até 22 horas de reprodução de vídeo, segundo a Apple"
+   ],
+   "confira": [
+    "Espaço: 128 GB enchem rápido para quem grava vídeo",
+    "Vendedor: prefira o que é vendido e entregue pela Amazon, com nota fiscal",
+    "Se o aparelho é novo ou recondicionado"
+   ],
+   "combina": [
+    "capinha-magsafe-iphone",
+    "pelicula-iphone",
+    "carregador-magsafe",
+    "airpods-pro-3"
+   ],
+   "vitrines": [],
+   "alt": "Celular de frente com a tela acesa e um azul de costas, ao lado de uma caneca",
+   "palavras": "apple celular smartphone geração anterior barato 128gb"
+  },
+  {
+   "id": "macbook-air-13-m5",
+   "nome": "MacBook Air de 13 polegadas (M5)",
+   "dep": "apple",
+   "grupo": "Mac",
+   "busca": "MacBook Air 13 M5",
+   "ml": "",
+   "resumo": "O notebook leve da Apple para levar todos os dias.",
+   "texto": "Para estudo, escritório e criação leve. A bateria foi feita para passar o dia longe da tomada, e o corpo fino cabe em qualquer mochila.",
+   "bom": [
+    "Tela Liquid Retina de 13,6 polegadas",
+    "Chip M5 e armazenamento a partir de 512 GB",
+    "Até 18 horas de streaming de vídeo, segundo a Apple"
+   ],
+   "confira": [
+    "Memória e armazenamento exatos do anúncio",
+    "Teclado: padrão brasileiro ou americano",
+    "Vendedor: prefira o que é vendido e entregue pela Amazon, com nota fiscal"
+   ],
+   "combina": [
+    "cabo-usb-c-apple",
+    "airpods-pro-3"
+   ],
+   "vitrines": [],
+   "alt": "Notebook azul-claro aberto, com paisagem na tela, ao lado de uma caneca",
+   "palavras": "apple notebook computador laptop mac"
+  },
+  {
+   "id": "macbook-air-15-m5",
+   "nome": "MacBook Air de 15 polegadas (M5)",
+   "dep": "apple",
+   "grupo": "Mac",
+   "busca": "MacBook Air 15 M5",
+   "ml": "",
+   "resumo": "Tela grande para trabalhar com duas janelas, sem perder a leveza.",
+   "texto": "Planilhas e textos lado a lado ficam mais confortáveis em uma tela maior. O chip e a bateria são os mesmos do modelo de 13 polegadas.",
+   "bom": [
+    "Tela Liquid Retina de 15,3 polegadas",
+    "Chip M5",
+    "Até 18 horas de streaming de vídeo, segundo a Apple"
+   ],
+   "confira": [
+    "Tamanho da mochila: ele é mais largo que o de 13",
+    "Memória e armazenamento exatos do anúncio",
+    "Teclado: padrão brasileiro ou americano",
+    "Vendedor: prefira o que é vendido e entregue pela Amazon, com nota fiscal"
+   ],
+   "combina": [
+    "cabo-usb-c-apple",
+    "airpods-pro-3"
+   ],
+   "vitrines": [],
+   "alt": "Notebook dourado aberto, com um caderno e uma caneta branca ao lado",
+   "palavras": "apple notebook computador laptop mac tela grande"
+  },
+  {
+   "id": "macbook-pro-14-m6",
+   "nome": "MacBook Pro de 14 polegadas (M6)",
+   "dep": "apple",
+   "grupo": "Mac",
+   "busca": "MacBook Pro 14 M6",
+   "ml": "",
+   "resumo": "Para edição de vídeo, foto, música e programação.",
+   "texto": "A tela mostra cores e detalhes com precisão, e o armazenamento já começa em 1 TB. Há versões com M5 Pro e M5 Max para trabalhos ainda mais pesados.",
+   "bom": [
+    "Tela Liquid Retina XDR de 14,2 polegadas",
+    "Chip M6 e armazenamento a partir de 1 TB",
+    "Até 24 horas de streaming de vídeo, segundo a Apple"
+   ],
+   "confira": [
+    "Qual chip está no anúncio: M6, M5 Pro ou M5 Max",
+    "Memória e armazenamento exatos do anúncio",
+    "Teclado: padrão brasileiro ou americano",
+    "Vendedor: prefira o que é vendido e entregue pela Amazon, com nota fiscal"
+   ],
+   "combina": [
+    "cabo-usb-c-apple",
+    "airpods-pro-3"
+   ],
+   "vitrines": [],
+   "alt": "Notebook cinza-escuro aberto, com um fone de ouvido ao lado",
+   "palavras": "apple notebook computador laptop mac profissional edição"
+  },
+  {
+   "id": "imac-24-m6",
+   "nome": "iMac de 24 polegadas (M6)",
+   "dep": "apple",
+   "grupo": "Mac",
+   "busca": "iMac M6",
+   "ml": "",
+   "resumo": "Computador de mesa completo, com poucos fios.",
+   "texto": "Tela, câmera e alto-falantes ficam em uma peça só. Vai bem no escritório em casa ou como computador da família.",
+   "bom": [
+    "Tela Retina 4.5K de 24 polegadas",
+    "Chip M6, em versões de 10 e de 12 núcleos",
+    "Armazenamento de 256 GB a 2 TB"
+   ],
+   "confira": [
+    "Espaço na mesa e tomada por perto",
+    "O que acompanha: teclado, mouse ou trackpad",
+    "Memória e armazenamento exatos do anúncio",
+    "Teclado: padrão brasileiro ou americano"
+   ],
+   "combina": [
+    "cabo-usb-c-apple",
+    "airpods-pro-3"
+   ],
+   "vitrines": [],
+   "alt": "Computador de mesa azul com tela grande, teclado e mouse brancos",
+   "palavras": "apple computador desktop tudo em um mac"
+  },
+  {
+   "id": "mac-mini-m6",
+   "nome": "Mac mini (M6)",
+   "dep": "apple",
+   "grupo": "Mac",
+   "busca": "Mac mini M6",
+   "ml": "",
+   "resumo": "Um Mac compacto para ligar no monitor que você já tem.",
+   "texto": "A caixinha ocupa pouco espaço e usa o seu monitor, teclado e mouse. Também existe versão com o chip M5 Pro.",
+   "bom": [
+    "Chip M6",
+    "Armazenamento de 256 GB a 2 TB",
+    "Cabe em um canto da mesa"
+   ],
+   "confira": [
+    "Monitor, teclado e mouse não acompanham",
+    "Entrada do seu monitor: HDMI ou USB-C",
+    "Memória e armazenamento exatos do anúncio",
+    "Vendedor: prefira o que é vendido e entregue pela Amazon, com nota fiscal"
+   ],
+   "combina": [
+    "cabo-usb-c-apple",
+    "airpods-pro-3"
+   ],
+   "vitrines": [],
+   "alt": "Computador pequeno prateado ao lado de um teclado branco e de um monitor",
+   "palavras": "apple computador desktop compacto mac barato"
+  },
+  {
+   "id": "ipad-11-a16",
+   "nome": "iPad de 11 polegadas (A16)",
+   "dep": "apple",
+   "grupo": "iPad",
+   "busca": "iPad 11 polegadas A16",
+   "ml": "",
+   "resumo": "O iPad de entrada: estudo, leitura, filmes e videochamada.",
+   "texto": "Uma tela confortável para a escola e para o sofá. O chip A16 mantém os aplicativos rápidos no uso comum.",
+   "bom": [
+    "Tela de 11 polegadas",
+    "Versões de 128, 256 e 512 GB",
+    "Até 10 horas de vídeo ou navegação por Wi-Fi, segundo a Apple"
+   ],
+   "confira": [
+    "Capacidade, cor e se é só Wi-Fi ou também rede celular",
+    "Caneta e teclado costumam ser vendidos à parte",
+    "Vendedor: prefira o que é vendido e entregue pela Amazon, com nota fiscal"
+   ],
+   "combina": [
+    "cabo-usb-c-apple",
+    "airpods-pro-3"
+   ],
+   "vitrines": [],
+   "alt": "Tablet em pé em um suporte de madeira, com uma caneta branca na frente",
+   "palavras": "apple tablet estudo escola a16 barato"
+  },
+  {
+   "id": "ipad-air-m4",
+   "nome": "iPad Air (M4)",
+   "dep": "apple",
+   "grupo": "iPad",
+   "busca": "iPad Air M4",
+   "ml": "",
+   "resumo": "Para desenhar, anotar e trabalhar, em 11 ou 13 polegadas.",
+   "texto": "Mais potente que o iPad de entrada. Com teclado e caneta, vendidos à parte, vira uma estação de estudo portátil.",
+   "bom": [
+    "Chip M4",
+    "Tela de 11 ou de 13 polegadas",
+    "Armazenamento de 128 GB a 1 TB"
+   ],
+   "confira": [
+    "Tamanho da tela no anúncio: 11 ou 13",
+    "Capacidade, cor e se é só Wi-Fi ou também rede celular",
+    "Caneta e teclado costumam ser vendidos à parte",
+    "Vendedor: prefira o que é vendido e entregue pela Amazon, com nota fiscal"
+   ],
+   "combina": [
+    "cabo-usb-c-apple",
+    "airpods-pro-3"
+   ],
+   "vitrines": [],
+   "alt": "Dois tablets de tamanhos diferentes em pé, com uma caneta branca ao lado",
+   "palavras": "apple tablet desenho estudo m4"
+  },
+  {
+   "id": "ipad-mini-a20-pro",
+   "nome": "iPad mini (A20 Pro)",
+   "dep": "apple",
+   "grupo": "iPad",
+   "busca": "iPad mini A20 Pro",
+   "ml": "",
+   "resumo": "Um tablet potente que cabe em uma mão.",
+   "texto": "Bom para ler, anotar e viajar. É pequeno o bastante para a bolsa e rápido para jogos e aplicativos pesados.",
+   "bom": [
+    "Tela de 8,5 polegadas",
+    "Chip A20 Pro",
+    "Até 10 horas de vídeo ou navegação por Wi-Fi, segundo a Apple"
+   ],
+   "confira": [
+    "Capacidade, cor e se é só Wi-Fi ou também rede celular",
+    "Caneta e teclado costumam ser vendidos à parte",
+    "Vendedor: prefira o que é vendido e entregue pela Amazon, com nota fiscal"
+   ],
+   "combina": [
+    "cabo-usb-c-apple",
+    "airpods-pro-3"
+   ],
+   "vitrines": [],
+   "alt": "Tablet pequeno em pé, ao lado de dois livros empilhados e de uma caneca",
+   "palavras": "apple tablet pequeno leitura viagem",
+   "ativo": false
+  },
+  {
+   "id": "airpods-pro-3",
+   "nome": "AirPods Pro 3",
+   "dep": "apple",
+   "grupo": "Acessórios Apple",
+   "busca": "AirPods Pro 3",
+   "ml": "",
+   "resumo": "Fone sem fio com cancelamento de ruído, para ônibus e escritório.",
+   "texto": "O cancelamento ativo reduz o barulho de fora, e o modo ambiente deixa ouvir o que acontece ao redor. Conecta rápido com iPhone, iPad e Mac.",
+   "bom": [
+    "Cancelamento ativo de ruído",
+    "Modo ambiente para ouvir ao redor",
+    "Pontas de silicone que ajudam no encaixe"
+   ],
+   "confira": [
+    "Originalidade: desconfie de anúncio sem marca ou sem nota fiscal",
+    "Vendedor: prefira o que é vendido e entregue pela Amazon, com nota fiscal",
+    "Se o seu aparelho está com o sistema atualizado"
+   ],
+   "combina": [
+    "iphone-17",
+    "capinha-magsafe-iphone",
+    "pelicula-iphone",
+    "carregador-magsafe"
+   ],
+   "vitrines": [],
+   "alt": "Estojo branco aberto com dois fones sem fio dentro e outros dois na frente",
+   "palavras": "apple fone de ouvido bluetooth sem fio airpod",
+   "ativo": false
+  },
+  {
+   "id": "apple-watch-series-12",
+   "nome": "Apple Watch Series 12",
+   "dep": "apple",
+   "grupo": "Acessórios Apple",
+   "busca": "Apple Watch Series 12",
+   "ml": "",
+   "resumo": "Treino, sono e avisos do iPhone no pulso.",
+   "texto": "Mostra mensagens e ligações e acompanha a atividade do dia. Para gastar menos, compare com o Apple Watch SE 3, o modelo de entrada.",
+   "bom": [
+    "Acompanha treinos, passos e sono",
+    "Avisos do iPhone sem tirar o celular do bolso",
+    "Pulseiras fáceis de trocar"
+   ],
+   "confira": [
+    "Funciona com iPhone: confira se o seu é compatível",
+    "Tamanho da caixa e da pulseira",
+    "Só GPS ou também com rede celular",
+    "Vendedor: prefira o que é vendido e entregue pela Amazon, com nota fiscal"
+   ],
+   "combina": [
+    "iphone-17",
+    "capinha-magsafe-iphone",
+    "pelicula-iphone",
+    "carregador-magsafe"
+   ],
+   "vitrines": [],
+   "alt": "Dois relógios inteligentes, um de pulseira azul e outro de pulseira clara, com anéis coloridos na tela",
+   "palavras": "apple relógio inteligente smartwatch",
+   "ativo": false
+  },
+  {
+   "id": "carregador-magsafe",
+   "nome": "Carregador MagSafe da Apple",
+   "dep": "apple",
+   "grupo": "Acessórios Apple",
+   "busca": "carregador MagSafe Apple original",
+   "ml": "",
+   "resumo": "Prende no iPhone por ímã e carrega sem fio.",
+   "texto": "Encosta e já está no lugar certo, sem procurar a posição. Prático na cabeceira e na mesa de trabalho.",
+   "bom": [
+    "Encaixe por ímã",
+    "Funciona com capinhas MagSafe",
+    "Pega e devolve o celular com uma mão"
+   ],
+   "confira": [
+    "Se o seu iPhone tem MagSafe",
+    "O adaptador de tomada costuma ser vendido à parte",
+    "Comprimento do cabo",
+    "Vendedor: prefira o que é vendido e entregue pela Amazon, com nota fiscal"
+   ],
+   "combina": [
+    "iphone-17",
+    "capinha-magsafe-iphone",
+    "pelicula-iphone",
+    "airpods-pro-3"
+   ],
+   "vitrines": [],
+   "alt": "Carregador redondo preso nas costas de um celular azul, ligado a um adaptador de tomada",
+   "palavras": "apple magsafe carregador sem fio indução iphone",
+   "ativo": false
+  },
+  {
+   "id": "capinha-magsafe-iphone",
+   "nome": "Capinha com MagSafe para iPhone",
+   "dep": "apple",
+   "grupo": "Acessórios Apple",
+   "busca": "capinha iPhone MagSafe",
+   "ml": "",
+   "resumo": "Protege nas quedas e mantém o encaixe por ímã.",
+   "texto": "O ímã embutido deixa usar carregador, carteira e suporte de carro sem tirar a capa. Bordas mais altas protegem a tela e a câmera.",
+   "bom": [
+    "Ímã compatível com acessórios MagSafe",
+    "Bordas elevadas na tela e na câmera",
+    "Várias cores e acabamentos"
+   ],
+   "confira": [
+    "Modelo exato do seu iPhone",
+    "Fotos e comentários de quem já usa",
+    "Material: silicone, couro sintético ou acrílico"
+   ],
+   "combina": [
+    "iphone-17",
+    "pelicula-iphone",
+    "carregador-magsafe",
+    "airpods-pro-3"
+   ],
+   "vitrines": [],
+   "alt": "Três capinhas em pé, azul, verde e laranja, com o anel do ímã à mostra",
+   "palavras": "apple capa case iphone proteção magsafe",
+   "ativo": false
+  },
+  {
+   "id": "pelicula-iphone",
+   "nome": "Película de vidro para iPhone",
+   "dep": "apple",
+   "grupo": "Acessórios Apple",
+   "busca": "película vidro temperado iPhone",
+   "ml": "",
+   "resumo": "Protege a tela de riscos de chave, moeda e queda.",
+   "texto": "A tela é uma das peças mais caras de consertar. O vidro temperado recebe o impacto antes dela e mantém o toque sensível.",
+   "bom": [
+    "Mantém a imagem nítida",
+    "Muitas vêm com guia de aplicação",
+    "Kits com mais de uma unidade"
+   ],
+   "confira": [
+    "Modelo exato do seu iPhone",
+    "Se combina com a sua capinha, sem levantar nas bordas",
+    "Se o kit traz pano e guia de aplicação"
+   ],
+   "combina": [
+    "iphone-17",
+    "capinha-magsafe-iphone",
+    "carregador-magsafe",
+    "airpods-pro-3"
+   ],
+   "vitrines": [],
+   "alt": "Película transparente em pé na frente de um celular, com panos de limpeza ao lado",
+   "palavras": "apple película vidro temperado iphone proteção tela",
+   "ativo": false
+  },
+  {
+   "id": "cabo-usb-c-apple",
+   "nome": "Cabo USB-C da Apple",
+   "dep": "apple",
+   "grupo": "Acessórios Apple",
+   "busca": "cabo USB-C Apple original",
+   "ml": "",
+   "resumo": "Cabo trançado para iPhone, iPad e Mac com entrada USB-C.",
+   "texto": "Carrega e passa arquivos. Um cabo extra no carro ou na mochila evita ficar sem bateria fora de casa.",
+   "bom": [
+    "Acabamento trançado",
+    "Serve para iPhone, iPad e Mac com USB-C",
+    "Bom como segundo cabo"
+   ],
+   "confira": [
+    "Entrada do seu aparelho: iPhones até o 14 usam Lightning",
+    "Comprimento e potência do cabo",
+    "O adaptador de tomada é vendido à parte",
+    "Vendedor: prefira o que é vendido e entregue pela Amazon, com nota fiscal"
+   ],
+   "combina": [
+    "iphone-17",
+    "capinha-magsafe-iphone",
+    "pelicula-iphone",
+    "carregador-magsafe"
+   ],
+   "vitrines": [],
+   "alt": "Cabo branco enrolado com duas pontas USB-C, ao lado de um adaptador de tomada",
+   "palavras": "apple cabo carregador usb-c iphone ipad mac original",
+   "ativo": false
+  },
+  {
+   "id": "cachorrinho-aprender-brincar",
+   "nome": "Cachorrinho Aprender e Brincar Fisher-Price",
+   "dep": "infantil",
+   "grupo": "0 a 12 meses",
+   "busca": "Cachorrinho Aprender e Brincar Fisher-Price",
+   "ml": "",
+   "resumo": "Pelúcia que responde ao toque com músicas e frases.",
+   "texto": "O bebê aperta a pata, a barriga ou a orelha e o cachorrinho responde. É assim que ele descobre que uma ação provoca outra.",
+   "bom": [
+    "Músicas e frases sobre cores, números e corpo",
+    "Pelúcia macia de abraçar",
+    "Presente clássico dos primeiros meses"
+   ],
+   "confira": [
+    "Idade indicada na embalagem",
+    "Selo do Inmetro na foto da embalagem",
+    "Se as falas são em português",
+    "Tipo de pilha e se ela acompanha"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Cachorro de pelúcia sentado, com um coração no peito e dois cubos coloridos ao lado",
+   "palavras": "pelúcia musical fisher-price bebê presente brinquedo educativo",
+   "ativo": false
+  },
+  {
+   "id": "mordedores-silicone",
+   "nome": "Mordedores de silicone para bebê",
+   "dep": "infantil",
+   "grupo": "0 a 12 meses",
+   "busca": "kit mordedor silicone bebê sem BPA",
+   "ml": "",
+   "resumo": "Alívio para a gengiva na fase dos dentes.",
+   "texto": "As texturas massageiam a gengiva e o formato é fácil de segurar. Lavam com água e sabão e cabem na bolsa.",
+   "bom": [
+    "Texturas que massageiam",
+    "Fáceis de segurar",
+    "Alguns podem ir à geladeira"
+   ],
+   "confira": [
+    "Material livre de BPA",
+    "Prefira peça única, sem partes que soltem",
+    "Selo do Inmetro na foto da embalagem",
+    "Se pode ser gelado: nunca coloque no freezer"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Quatro mordedores coloridos: um aro com bolinhas, uma flor, um bastão e uma argola",
+   "palavras": "mordedor dentição bebê dentes kit bpa",
+   "ativo": false
+  },
+  {
+   "id": "mobile-musical-berco",
+   "nome": "Móbile musical para berço",
+   "dep": "infantil",
+   "grupo": "0 a 12 meses",
+   "busca": "móbile musical para berço",
+   "ml": "",
+   "resumo": "Movimento e música suave para a hora de dormir.",
+   "texto": "O bebê acompanha as peças com os olhos e se acalma com a melodia. Ajuda a criar o ritual do sono.",
+   "bom": [
+    "Gira devagar",
+    "Estimula a visão nos primeiros meses",
+    "Decora o quarto"
+   ],
+   "confira": [
+    "Se o suporte prende firme no seu berço",
+    "Retire quando o bebê começar a se apoiar para sentar",
+    "Selo do Inmetro na foto da embalagem",
+    "Volume e tipo de pilha"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Móbile branco de berço com nuvem, lua, balão e estrela pendurados",
+   "palavras": "mobile berço música quarto bebê enxoval",
+   "ativo": false
+  },
+  {
+   "id": "ginasio-atividades-bebe",
+   "nome": "Ginásio de atividades para bebê",
+   "dep": "infantil",
+   "grupo": "0 a 12 meses",
+   "busca": "ginásio de atividades tapete bebê",
+   "ml": "",
+   "resumo": "Tapete com arco de brinquedos para brincar no chão.",
+   "texto": "Deitado, o bebê tenta alcançar as peças. De bruços, fortalece o pescoço e as costas. Depois, o tapete dobra para guardar.",
+   "bom": [
+    "Ajuda a coordenar olhos e mãos",
+    "Incentiva o tempo de bruços",
+    "Dobra para guardar"
+   ],
+   "confira": [
+    "Medida do tapete aberto",
+    "Se o tecido pode ir à máquina",
+    "Selo do Inmetro na foto da embalagem",
+    "Use sempre com um adulto por perto"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Tapete redondo azul com arcos coloridos e brinquedos pendurados",
+   "palavras": "tapete atividades bebê arco academia fisher-price",
+   "ativo": false
+  },
+  {
+   "id": "chocalhos-sensoriais",
+   "nome": "Chocalhos sensoriais para bebê",
+   "dep": "infantil",
+   "grupo": "0 a 12 meses",
+   "busca": "kit chocalho bebê sensorial",
+   "ml": "",
+   "resumo": "Os primeiros brinquedos de segurar e sacudir.",
+   "texto": "O som mostra ao bebê que o movimento da mão tem resultado. Os kits variam formas, cores e texturas.",
+   "bom": [
+    "Leves para mãos pequenas",
+    "Formas e cores variadas",
+    "Cabem na bolsa do passeio"
+   ],
+   "confira": [
+    "Peças grandes, que não caibam inteiras na boca",
+    "Selo do Inmetro na foto da embalagem",
+    "Idade indicada",
+    "Se não há parte que solte"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Três chocalhos coloridos com ponta de bola, flor e estrela",
+   "palavras": "chocalho bebê sensorial kit brinquedo",
+   "ativo": false
+  },
+  {
+   "id": "brinquedos-de-banho",
+   "nome": "Brinquedos de banho para bebê",
+   "dep": "infantil",
+   "grupo": "0 a 12 meses",
+   "busca": "brinquedo de banho bebê",
+   "ml": "",
+   "resumo": "Boiam, enchem e esvaziam: o banho fica mais tranquilo.",
+   "texto": "Distraem o bebê enquanto você lava e ensinam causa e efeito com a água.",
+   "bom": [
+    "Peças que boiam",
+    "Copinhos de encher e empilhar",
+    "Ajudam quem estranha o banho"
+   ],
+   "confira": [
+    "Prefira peças sem furo, que não juntam água por dentro",
+    "Deixe secar depois do uso",
+    "Selo do Inmetro na foto da embalagem",
+    "Nunca deixe o bebê sozinho na água"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Patinhos amarelos, barco vermelho e copinhos coloridos entre bolhas de espuma",
+   "palavras": "banho bebê patinho banheira brinquedo",
+   "ativo": false
+  },
+  {
+   "id": "mega-bloks-sacola",
+   "nome": "Mega Bloks: sacola de blocos grandes",
+   "dep": "infantil",
+   "grupo": "1 a 3 anos",
+   "busca": "Mega Bloks sacola blocos de montar",
+   "ml": "",
+   "resumo": "Blocos grandes, fáceis de encaixar e soltar.",
+   "texto": "Feitos para mãos pequenas. Montar, derrubar e montar de novo trabalha a coordenação e a imaginação, e a sacola guarda tudo no fim.",
+   "bom": [
+    "Peças grandes e leves",
+    "Encaixe fácil",
+    "Sacola para guardar"
+   ],
+   "confira": [
+    "Quantidade de peças do anúncio",
+    "Idade indicada na embalagem",
+    "Selo do Inmetro na foto da embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Blocos grandes de montar, coloridos, empilhados em forma de parede",
+   "palavras": "blocos montar fisher-price encaixe brinquedo educativo",
+   "ativo": false
+  },
+  {
+   "id": "andador-de-empurrar",
+   "nome": "Andador de empurrar com atividades",
+   "dep": "infantil",
+   "grupo": "1 a 3 anos",
+   "busca": "andador de empurrar com atividades bebê",
+   "ml": "",
+   "resumo": "Apoio para os primeiros passos, com painel de brincar.",
+   "texto": "No começo, a criança brinca sentada com o painel. Depois, apoia na barra e empurra. Não é o andador de sentar com rodinhas, que os pediatras não recomendam.",
+   "bom": [
+    "Acompanha duas fases",
+    "Painel com peças que giram e botões",
+    "A criança controla o próprio passo"
+   ],
+   "confira": [
+    "Se as rodas têm trava ou controle de velocidade",
+    "Use em piso plano e longe de escada",
+    "Selo do Inmetro na foto da embalagem",
+    "Peso e idade indicados"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Carrinho branco de empurrar com painel colorido, alça vermelha e quatro rodas",
+   "palavras": "andador empurrar primeiros passos bebê",
+   "ativo": false
+  },
+  {
+   "id": "livro-de-pano",
+   "nome": "Livro de pano sensorial",
+   "dep": "infantil",
+   "grupo": "1 a 3 anos",
+   "busca": "livro de pano sensorial bebê",
+   "ml": "",
+   "resumo": "Pode amassar, morder e lavar.",
+   "texto": "A criança folheia sozinha, sem medo de rasgar. Texturas e barulhinhos nas páginas criam gosto por livro desde cedo.",
+   "bom": [
+    "Páginas macias com texturas",
+    "Leve para passeios",
+    "Bom para o ritual de dormir"
+   ],
+   "confira": [
+    "Como lavar: à mão ou na máquina",
+    "Se botões e enfeites estão bem presos",
+    "Selo do Inmetro na foto da embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Livro de tecido aberto com sol, estrelas e círculo aplicados",
+   "palavras": "livro pano bebê leitura sensorial",
+   "ativo": false
+  },
+  {
+   "id": "pote-de-formas",
+   "nome": "Pote de formas para encaixar",
+   "dep": "infantil",
+   "grupo": "1 a 3 anos",
+   "busca": "pote de formas encaixar brinquedo bebê",
+   "ml": "",
+   "resumo": "Cada peça só entra no buraco certo.",
+   "texto": "Um dos primeiros desafios de raciocínio. A criança tenta, erra, acerta e recomeça ao abrir a tampa.",
+   "bom": [
+    "Ensina formas e cores",
+    "Treina a paciência",
+    "Ensina a guardar as peças"
+   ],
+   "confira": [
+    "Tamanho das peças e idade indicada",
+    "Selo do Inmetro na foto da embalagem",
+    "Se a tampa abre com facilidade"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Pote azul com tampa amarela de encaixe e peças em cubo, cilindro, estrela e triângulo",
+   "palavras": "encaixe formas geométricas brinquedo educativo bebê",
+   "ativo": false
+  },
+  {
+   "id": "xilofone-infantil",
+   "nome": "Xilofone infantil",
+   "dep": "infantil",
+   "grupo": "1 a 3 anos",
+   "busca": "xilofone infantil de madeira",
+   "ml": "",
+   "resumo": "Primeiro instrumento: cada tecla, um som.",
+   "texto": "A criança descobre que bater em lugares diferentes muda a música. Trabalha ritmo, coordenação e atenção.",
+   "bom": [
+    "Teclas coloridas",
+    "Trabalha ritmo e coordenação",
+    "Diverte também os pais"
+   ],
+   "confira": [
+    "Se as teclas são afinadas ou só coloridas",
+    "Acabamento da madeira, sem farpas",
+    "Selo do Inmetro na foto da embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Xilofone de madeira com oito teclas coloridas e duas baquetas de ponta vermelha",
+   "palavras": "instrumento musical madeira musicalização brinquedo",
+   "ativo": false
+  },
+  {
+   "id": "bolas-sensoriais",
+   "nome": "Bolas sensoriais com texturas",
+   "dep": "infantil",
+   "grupo": "1 a 3 anos",
+   "busca": "bolas sensoriais texturas kit bebê",
+   "ml": "",
+   "resumo": "Macias, coloridas e com relevos para explorar.",
+   "texto": "Rolar, jogar e buscar movimenta o corpo todo. Por serem macias, servem para brincar dentro de casa.",
+   "bom": [
+    "Texturas diferentes em cada bola",
+    "Boas para dentro de casa",
+    "Fáceis de lavar"
+   ],
+   "confira": [
+    "Tamanho das bolas e idade indicada",
+    "Selo do Inmetro na foto da embalagem",
+    "Se vêm cheias ou precisam de bomba"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Cinco bolas coloridas com pontinhos e ranhuras",
+   "palavras": "bola sensorial bebê textura kit",
+   "ativo": false
+  },
+  {
+   "id": "lego-duplo",
+   "nome": "LEGO DUPLO",
+   "dep": "infantil",
+   "grupo": "3 a 6 anos",
+   "busca": "LEGO DUPLO",
+   "ml": "",
+   "resumo": "Peças com o dobro do tamanho, para quem está começando.",
+   "texto": "É o passo antes do LEGO comum. As peças são maiores e os conjuntos trazem bonecos, animais e veículos para inventar histórias.",
+   "bom": [
+    "Peças grandes, fáceis de segurar",
+    "Conjuntos que combinam entre si",
+    "Estimula construir e contar histórias"
+   ],
+   "confira": [
+    "Idade na caixa: há conjuntos a partir de 1 ano e meio",
+    "Número de peças",
+    "Selo do Inmetro na foto da embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Portal de blocos grandes coloridos com uma ovelhinha de brinquedo na frente",
+   "palavras": "lego blocos montar infantil construção",
+   "ativo": false
+  },
+  {
+   "id": "play-doh-potes",
+   "nome": "Play-Doh: kit de potes de massinha",
+   "dep": "infantil",
+   "grupo": "3 a 6 anos",
+   "busca": "Play-Doh kit potes massinha",
+   "ml": "",
+   "resumo": "Várias cores para modelar, sem precisar de mais nada.",
+   "texto": "Amassar e enrolar fortalece os dedos e prepara a mão para a escrita. Os potes com tampa guardam a massa para outro dia.",
+   "bom": [
+    "Várias cores no mesmo kit",
+    "Fortalece as mãos",
+    "Fácil de combinar com outros presentes"
+   ],
+   "confira": [
+    "Número e tamanho dos potes",
+    "Contém trigo: atenção a quem tem alergia",
+    "Selo do Inmetro na foto da embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Sete potes de massinha empilhados, com formas coloridas na frente",
+   "palavras": "massinha modelar hasbro criativo",
+   "ativo": false
+  },
+  {
+   "id": "kit-medico-infantil",
+   "nome": "Kit médico de faz de conta",
+   "dep": "infantil",
+   "grupo": "3 a 6 anos",
+   "busca": "kit médico infantil faz de conta",
+   "ml": "",
+   "resumo": "Brincar de cuidar ajuda a perder o medo da consulta.",
+   "texto": "A criança examina bonecos, pais e irmãos. A brincadeira desenvolve a fala e o cuidado com o outro.",
+   "bom": [
+    "Maleta para guardar as peças",
+    "Desenvolve fala e empatia",
+    "Brinca sozinha ou em grupo"
+   ],
+   "confira": [
+    "Quais acessórios vêm no conjunto",
+    "Peças pequenas e idade indicada",
+    "Selo do Inmetro na foto da embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Maleta azul com cruz verde, seringa de brinquedo e estetoscópio",
+   "palavras": "médico doutor maleta faz de conta profissão",
+   "ativo": false
+  },
+  {
+   "id": "quebra-cabeca-progressivo",
+   "nome": "Quebra-cabeça progressivo infantil",
+   "dep": "infantil",
+   "grupo": "3 a 6 anos",
+   "busca": "quebra-cabeça progressivo Grow infantil",
+   "ml": "",
+   "resumo": "Vários quebra-cabeças na caixa, do mais fácil ao desafio.",
+   "texto": "A criança começa com poucas peças e sobe de nível no próprio ritmo. Marcas como a Grow têm opções nesse formato.",
+   "bom": [
+    "Níveis diferentes na mesma caixa",
+    "Treina atenção e raciocínio",
+    "Dá para montar junto"
+   ],
+   "confira": [
+    "Número de peças de cada quebra-cabeça",
+    "Idade indicada na caixa",
+    "Selo do Inmetro na foto da embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Três quebra-cabeças coloridos de tamanhos diferentes e uma peça solta",
+   "palavras": "quebra cabeça grow raciocínio educativo",
+   "ativo": false
+  },
+  {
+   "id": "pula-macaco",
+   "nome": "Jogo Pula Macaco",
+   "dep": "infantil",
+   "grupo": "3 a 6 anos",
+   "busca": "Jogo Pula Macaco Estrela",
+   "ml": "",
+   "resumo": "Lance os macaquinhos e tente pendurar na palmeira.",
+   "texto": "Um clássico dos jogos infantis brasileiros. As partidas são rápidas e prendem a atenção dos menores.",
+   "bom": [
+    "Regras simples",
+    "Treina mira e coordenação",
+    "Diverte crianças e adultos"
+   ],
+   "confira": [
+    "Idade indicada e peças pequenas",
+    "Quantas pessoas jogam",
+    "Selo do Inmetro na foto da embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Palmeira de brinquedo com macaquinhos coloridos pendurados e em volta",
+   "palavras": "jogo estrela tabuleiro família clássico",
+   "ativo": false
+  },
+  {
+   "id": "hot-wheels-carrinhos",
+   "nome": "Hot Wheels: pacote de carrinhos",
+   "dep": "infantil",
+   "grupo": "3 a 6 anos",
+   "busca": "Hot Wheels pacote carrinhos",
+   "ml": "",
+   "resumo": "Vários carrinhos de uma vez, para brincar e colecionar.",
+   "texto": "Cabem na mão e rendem corrida no chão, na pista ou na cidade de faz de conta. Da Mattel.",
+   "bom": [
+    "Modelos variados",
+    "Pequenos para levar no bolso",
+    "Combinam com as pistas da marca"
+   ],
+   "confira": [
+    "Quantos carrinhos vêm no pacote",
+    "Os modelos costumam ser sortidos",
+    "Peças pequenas: a indicação é a partir de 3 anos",
+    "Selo do Inmetro na foto da embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Quatro carrinhos de metal, azul, amarelo, vermelho e verde",
+   "palavras": "carrinho mattel hotwheels coleção pista",
+   "ativo": false
+  },
+  {
+   "id": "lego-city",
+   "nome": "LEGO City",
+   "dep": "infantil",
+   "grupo": "6 a 10 anos",
+   "busca": "LEGO City",
+   "ml": "",
+   "resumo": "Bombeiros, polícia e construção para montar a cidade.",
+   "texto": "O manual guia passo a passo, e depois a criança inventa as próprias histórias. Os conjuntos combinam entre si e a cidade cresce aos poucos.",
+   "bom": [
+    "Muitos temas e tamanhos",
+    "Treina seguir instruções",
+    "Combina com outros conjuntos LEGO"
+   ],
+   "confira": [
+    "Idade e número de peças na caixa",
+    "Medida do modelo montado",
+    "Selo do Inmetro na foto da embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Posto de bombeiros e caminhão vermelho feitos de blocos de montar",
+   "palavras": "lego blocos montar bombeiros polícia cidade",
+   "ativo": false
+  },
+  {
+   "id": "banco-imobiliario",
+   "nome": "Jogo Banco Imobiliário",
+   "dep": "infantil",
+   "grupo": "6 a 10 anos",
+   "busca": "Banco Imobiliário Estrela",
+   "ml": "",
+   "resumo": "Comprar, construir e cobrar aluguel em família.",
+   "texto": "Um dos jogos de tabuleiro mais conhecidos do Brasil. Ensina a contar dinheiro, planejar e lidar com o azar.",
+   "bom": [
+    "Reúne a família por horas",
+    "Treina contas e planejamento",
+    "Há versões com notas e com cartão"
+   ],
+   "confira": [
+    "Qual versão está no anúncio",
+    "Idade e número de jogadores",
+    "Selo do Inmetro na foto da embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Tabuleiro de propriedades com casinhas, pinos, dados e cédulas de brinquedo",
+   "palavras": "jogo tabuleiro estrela família dinheiro",
+   "ativo": false
+  },
+  {
+   "id": "kit-ciencias",
+   "nome": "Kit de experiências científicas",
+   "dep": "infantil",
+   "grupo": "6 a 10 anos",
+   "busca": "kit experiências científicas infantil",
+   "ml": "",
+   "resumo": "Um pequeno laboratório na mesa da cozinha.",
+   "texto": "Reações que mudam de cor, cristais e vulcão de espuma mostram na prática como a ciência funciona. Bom para férias e fins de semana.",
+   "bom": [
+    "Manual com passo a passo",
+    "Desperta perguntas",
+    "Atividade longe das telas"
+   ],
+   "confira": [
+    "Quantas experiências o kit traz",
+    "O que falta comprar em casa",
+    "Faça com um adulto por perto",
+    "Selo do Inmetro na foto da embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Frasco com líquido azul, tubos de ensaio coloridos, vulcão e lupa",
+   "palavras": "ciência experiências química stem educativo laboratório",
+   "ativo": false
+  },
+  {
+   "id": "kit-robotica-stem",
+   "nome": "Kit de robótica para montar",
+   "dep": "infantil",
+   "grupo": "6 a 10 anos",
+   "busca": "kit robótica infantil STEM",
+   "ml": "",
+   "resumo": "Montar, ligar e ver o projeto funcionar.",
+   "texto": "Junta peças, motor e luz em um projeto de verdade. Errar e consertar faz parte, e é aí que se aprende a lógica.",
+   "bom": [
+    "Ciência e tecnologia na prática",
+    "Treina a persistência",
+    "Muitos kits têm mais de um projeto"
+   ],
+   "confira": [
+    "Idade indicada: alguns pedem ajuda de adulto",
+    "Se o manual é em português",
+    "Pilhas ou bateria incluídas",
+    "Selo do Inmetro na foto da embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Robô de brinquedo com rodas e tela no rosto, ao lado de engrenagens e parafusos",
+   "palavras": "robô robótica stem circuitos educativo montar",
+   "ativo": false
+  },
+  {
+   "id": "detetive-jogo",
+   "nome": "Jogo Detetive",
+   "dep": "infantil",
+   "grupo": "6 a 10 anos",
+   "busca": "Jogo Detetive Estrela",
+   "ml": "",
+   "resumo": "Quem foi, com que arma e em que lugar?",
+   "texto": "A cada rodada, os jogadores eliminam suspeitos até alguém acertar a acusação. Bom para quem já lê e gosta de mistério.",
+   "bom": [
+    "Treina dedução e memória",
+    "Partidas em família",
+    "Clássico dos tabuleiros"
+   ],
+   "confira": [
+    "Qual versão está no anúncio",
+    "Idade e número de jogadores",
+    "Selo do Inmetro na foto da embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Tabuleiro com cômodos coloridos, pinos, lupa, dado e cartas",
+   "palavras": "jogo tabuleiro estrela mistério família",
+   "ativo": false
+  },
+  {
+   "id": "cubo-magico",
+   "nome": "Cubo mágico 3x3",
+   "dep": "infantil",
+   "grupo": "6 a 10 anos",
+   "busca": "cubo mágico 3x3",
+   "ml": "",
+   "resumo": "Desafio de bolso, longe das telas.",
+   "texto": "Com um tutorial simples, muita criança aprende a montar e passa a cronometrar o próprio tempo.",
+   "bom": [
+    "Cabe na mochila",
+    "Treina memória e raciocínio",
+    "Vira desafio entre amigos"
+   ],
+   "confira": [
+    "Se o giro é macio, melhor para iniciantes",
+    "Tamanho do cubo",
+    "Adesivo ou plástico colorido, que não descasca"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Dois cubos mágicos, um embaralhado e um menor quase montado",
+   "palavras": "cubo 3x3 raciocínio passatempo",
+   "ativo": false
+  },
+  {
+   "id": "lego-technic",
+   "nome": "LEGO Technic",
+   "dep": "infantil",
+   "grupo": "10 anos ou mais",
+   "busca": "LEGO Technic",
+   "ml": "",
+   "resumo": "Engrenagens e mecanismos que funcionam de verdade.",
+   "texto": "A linha mais técnica da LEGO recria carros e máquinas. A montagem pode levar horas, e o modelo pronto vira decoração.",
+   "bom": [
+    "Mostra como as máquinas se movem",
+    "Montagem longa e detalhada",
+    "Agrada também adultos"
+   ],
+   "confira": [
+    "Idade e número de peças na caixa",
+    "Se tem motor ou é só mecânico",
+    "Selo do Inmetro na foto da embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Carro de vigas laranja com rodas grandes e engrenagens à mostra",
+   "palavras": "lego engenharia montar carro máquina",
+   "ativo": false
+  },
+  {
+   "id": "drone-iniciante",
+   "nome": "Drone para iniciantes",
+   "dep": "infantil",
+   "grupo": "10 anos ou mais",
+   "busca": "drone infantil iniciante",
+   "ml": "",
+   "resumo": "Para aprender a voar com ajuda do próprio drone.",
+   "texto": "Procure modelos que mantêm a altura sozinhos e pousam com um botão. Voe com um adulto, em área aberta e longe de pessoas.",
+   "bom": [
+    "Funções que facilitam o primeiro voo",
+    "Hélices com proteção em vários modelos",
+    "Treina coordenação"
+   ],
+   "confira": [
+    "Homologação da Anatel",
+    "Tempo de voo por bateria",
+    "Peças de reposição à venda",
+    "Se tem câmera: cuide da privacidade dos vizinhos"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Drone azul com quatro hélices protegidas por aros, sobre um controle branco",
+   "palavras": "drone voar controle remoto quadricóptero",
+   "ativo": false
+  },
+  {
+   "id": "war-jogo",
+   "nome": "Jogo War",
+   "dep": "infantil",
+   "grupo": "10 anos ou mais",
+   "busca": "War Grow jogo de tabuleiro",
+   "ml": "",
+   "resumo": "Conquiste territórios e cumpra o objetivo secreto.",
+   "texto": "Jogo de estratégia da Grow. É preciso planejar, negociar e se adaptar às jogadas dos outros.",
+   "bom": [
+    "Objetivos secretos",
+    "Horas de disputa em grupo",
+    "Desperta interesse por geografia"
+   ],
+   "confira": [
+    "Qual versão está no anúncio",
+    "Idade e número de jogadores",
+    "Tempo: a partida é longa"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Tabuleiro com continentes coloridos, pinos e dados vermelhos e amarelos",
+   "palavras": "jogo tabuleiro grow estratégia guerra",
+   "ativo": false
+  },
+  {
+   "id": "xadrez-jogo",
+   "nome": "Jogo de xadrez",
+   "dep": "infantil",
+   "grupo": "10 anos ou mais",
+   "busca": "tabuleiro de xadrez com peças",
+   "ml": "",
+   "resumo": "Um clássico para a vida toda.",
+   "texto": "Cada partida pede concentração e planejamento. Um tabuleiro físico convida a família para jogar longe das telas.",
+   "bom": [
+    "Treina concentração",
+    "Serve para qualquer idade",
+    "Alguns dobram e guardam as peças"
+   ],
+   "confira": [
+    "Medida do tabuleiro e altura do rei",
+    "Material: madeira, plástico ou magnético",
+    "Se as peças têm feltro embaixo"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Tabuleiro de xadrez de madeira com peças claras e escuras no meio de uma partida",
+   "palavras": "xadrez tabuleiro madeira estratégia",
+   "ativo": false
+  },
+  {
+   "id": "catan-jogo",
+   "nome": "Jogo Catan",
+   "dep": "infantil",
+   "grupo": "10 anos ou mais",
+   "busca": "Catan jogo de tabuleiro",
+   "ml": "",
+   "resumo": "Construir, colher e negociar em um mapa que sempre muda.",
+   "texto": "Boa porta de entrada para os jogos de tabuleiro modernos. O mapa é montado de novo a cada partida.",
+   "bom": [
+    "Nenhuma partida é igual",
+    "Treina negociação",
+    "Todos jogam até o fim"
+   ],
+   "confira": [
+    "Se a edição é em português",
+    "Jogo base ou expansão, que não funciona sozinha",
+    "Número de jogadores"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Mapa de peças hexagonais coloridas com casinhas, dados e cartas",
+   "palavras": "jogo tabuleiro moderno estratégia board game",
+   "ativo": false
+  },
+  {
+   "id": "quebra-cabeca-1000",
+   "nome": "Quebra-cabeça de 1000 peças",
+   "dep": "infantil",
+   "grupo": "10 anos ou mais",
+   "busca": "quebra-cabeça 1000 peças Grow",
+   "ml": "",
+   "resumo": "Um projeto longo e relaxante para a família.",
+   "texto": "Separar as bordas, agrupar as cores e montar aos poucos. No fim, dá para colar e emoldurar.",
+   "bom": [
+    "Bom para férias e fim de semana",
+    "Muitas imagens para escolher",
+    "Pode virar quadro"
+   ],
+   "confira": [
+    "Medida montado: confira se cabe na mesa",
+    "Tamanho das peças",
+    "Se a cola é vendida à parte"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Quebra-cabeça grande de paisagem quase pronto, com peças soltas na mesa",
+   "palavras": "quebra cabeça grow puzzle passatempo adulto",
+   "ativo": false
+  },
+  {
+   "id": "fralda-pampers-rn",
+   "nome": "Fralda Pampers RN",
+   "dep": "bebe",
+   "grupo": "Fraldas",
+   "busca": "fralda Pampers RN recém-nascido",
+   "ml": "",
+   "resumo": "Para os primeiros dias e a mala da maternidade.",
+   "texto": "O bebê cresce rápido e logo passa para o P. Comece com um ou dois pacotes e complete depois do nascimento.",
+   "bom": [
+    "Tamanho para recém-nascidos",
+    "Item da mala da maternidade",
+    "Compre aos poucos"
+   ],
+   "confira": [
+    "Faixa de peso indicada no pacote",
+    "Quantidade: divida o preço pelo número de fraldas",
+    "Se há compra programada (Programe e Poupe) no anúncio"
+   ],
+   "combina": [
+    "lenco-umedecido-combo",
+    "pomada-assaduras"
+   ],
+   "vitrines": [],
+   "alt": "Pacote azul de fraldas RN, pilha de fraldas e patinho amarelo",
+   "palavras": "fralda descartável recém nascido pampers maternidade"
+  },
+  {
+   "id": "fralda-huggies-p",
+   "nome": "Fralda Huggies P",
+   "dep": "bebe",
+   "grupo": "Fraldas",
+   "busca": "fralda Huggies P pacote",
+   "ml": "",
+   "resumo": "Para os primeiros meses, quando se troca mais.",
+   "texto": "A marca tem linhas diferentes, então leia o nome completo antes de fechar. Marca na cintura é sinal de subir de tamanho.",
+   "bom": [
+    "Boa ideia para chá de bebê",
+    "Várias linhas da marca",
+    "Pacotes de tamanhos diferentes"
+   ],
+   "confira": [
+    "Faixa de peso indicada no pacote",
+    "Quantidade: divida o preço pelo número de fraldas",
+    "Se há compra programada (Programe e Poupe) no anúncio"
+   ],
+   "combina": [
+    "lenco-umedecido-combo",
+    "pomada-assaduras"
+   ],
+   "vitrines": [],
+   "alt": "Pacote vermelho de fraldas P, pilha de fraldas e dois cubos com letras",
+   "palavras": "fralda descartável huggies chá de bebê"
+  },
+  {
+   "id": "fralda-pampers-confort-sec-m",
+   "nome": "Fralda Pampers Confort Sec M",
+   "dep": "bebe",
+   "grupo": "Fraldas",
+   "busca": "fralda Pampers Confort Sec M pacote econômico",
+   "ml": "",
+   "resumo": "Tamanho usado por bastante tempo, bom para pacote grande.",
+   "texto": "Antes do pacote econômico, teste um pequeno para ver se veste bem e não vaza à noite.",
+   "bom": [
+    "Linha conhecida da Pampers",
+    "Tamanho que costuma durar meses",
+    "Pacotes grandes disponíveis"
+   ],
+   "confira": [
+    "Faixa de peso indicada no pacote",
+    "Quantidade: divida o preço pelo número de fraldas",
+    "Se há compra programada (Programe e Poupe) no anúncio"
+   ],
+   "combina": [
+    "lenco-umedecido-combo",
+    "pomada-assaduras"
+   ],
+   "vitrines": [],
+   "alt": "Pacote verde de fraldas M com fraldas dobradas na frente",
+   "palavras": "fralda descartável pampers econômico"
+  },
+  {
+   "id": "fralda-huggies-g",
+   "nome": "Fralda Huggies G",
+   "dep": "bebe",
+   "grupo": "Fraldas",
+   "busca": "fralda Huggies G pacote econômico",
+   "ml": "",
+   "resumo": "Para o bebê que rola, engatinha e não para.",
+   "texto": "Nesta fase, o ajuste na cintura e nas pernas é o que evita vazamento. Se a troca virou luta, veja a versão de vestir.",
+   "bom": [
+    "Opções de fita e de vestir",
+    "Pacotes grandes para o mês",
+    "Ajuste para quem se mexe muito"
+   ],
+   "confira": [
+    "Faixa de peso indicada no pacote",
+    "Quantidade: divida o preço pelo número de fraldas",
+    "Se há compra programada (Programe e Poupe) no anúncio"
+   ],
+   "combina": [
+    "lenco-umedecido-combo",
+    "pomada-assaduras"
+   ],
+   "vitrines": [],
+   "alt": "Pacote vermelho de fraldas G ao lado de um urso de pelúcia",
+   "palavras": "fralda descartável huggies econômico"
+  },
+  {
+   "id": "fralda-mamypoko-calca",
+   "nome": "Fralda-calça MamyPoko",
+   "dep": "bebe",
+   "grupo": "Fraldas",
+   "busca": "fralda MamyPoko calça",
+   "ml": "",
+   "resumo": "Veste como calcinha, sem fita.",
+   "texto": "Prática para quem já fica em pé e não quer deitar. Boa para passeio e escolinha.",
+   "bom": [
+    "Veste com a criança em pé",
+    "Rasga na lateral para tirar",
+    "Prática fora de casa"
+   ],
+   "confira": [
+    "Tamanho: a calça veste diferente da fralda de fita",
+    "Faixa de peso indicada no pacote",
+    "Quantidade: divida o preço pelo número de fraldas",
+    "Se há compra programada (Programe e Poupe) no anúncio"
+   ],
+   "combina": [
+    "lenco-umedecido-combo",
+    "pomada-assaduras"
+   ],
+   "vitrines": [],
+   "alt": "Pacote amarelo de fralda-calça e uma fralda de vestir ao lado",
+   "palavras": "fralda pants vestir mamypoko descartável"
+  },
+  {
+   "id": "fralda-turma-da-monica",
+   "nome": "Fralda Turma da Mônica",
+   "dep": "bebe",
+   "grupo": "Fraldas",
+   "busca": "fralda Turma da Mônica",
+   "ml": "",
+   "resumo": "Mais uma marca conhecida para comparar no mês.",
+   "texto": "O corte muda de uma marca para outra. Compre um pacote pequeno, veja o ajuste e depois parta para o maior.",
+   "bom": [
+    "Vários tamanhos",
+    "Personagens que a criança conhece",
+    "Opção para comparar o custo do mês"
+   ],
+   "confira": [
+    "Faixa de peso indicada no pacote",
+    "Quantidade: divida o preço pelo número de fraldas",
+    "Se há compra programada (Programe e Poupe) no anúncio"
+   ],
+   "combina": [
+    "lenco-umedecido-combo",
+    "pomada-assaduras"
+   ],
+   "vitrines": [],
+   "alt": "Pacote verde de fraldas M com bola e argola amarela",
+   "palavras": "fralda descartável turma mônica"
+  },
+  {
+   "id": "fralda-pampers-pants-xg",
+   "nome": "Fralda Pampers Pants XG",
+   "dep": "bebe",
+   "grupo": "Fraldas",
+   "busca": "fralda Pampers Pants XG",
+   "ml": "",
+   "resumo": "De vestir, para quem já anda e corre.",
+   "texto": "Entra pelas pernas e tem elástico na cintura toda. Ajuda a criança a aprender o gesto de baixar e subir.",
+   "bom": [
+    "Elástico em toda a cintura",
+    "Acompanha o movimento",
+    "Ajuda na transição para o desfralde"
+   ],
+   "confira": [
+    "Faixa de peso indicada no pacote",
+    "Quantidade: divida o preço pelo número de fraldas",
+    "Se há compra programada (Programe e Poupe) no anúncio"
+   ],
+   "combina": [
+    "lenco-umedecido-combo",
+    "pomada-assaduras"
+   ],
+   "vitrines": [],
+   "alt": "Pacote azul de fraldas XG, fralda de vestir e carrinho vermelho",
+   "palavras": "fralda pants vestir pampers desfralde"
+  },
+  {
+   "id": "fralda-xxg-noturna",
+   "nome": "Fralda XXG",
+   "dep": "bebe",
+   "grupo": "Fraldas",
+   "busca": "fralda XXG infantil pacote",
+   "ml": "",
+   "resumo": "Para crianças maiores e para a fase da fralda noturna.",
+   "texto": "Muitas crianças usam o banheiro de dia e ainda dormem de fralda. Cada uma tem seu tempo.",
+   "bom": [
+    "Atende crianças maiores",
+    "Útil só para a noite",
+    "Opções de fita e de vestir"
+   ],
+   "confira": [
+    "Procure as indicadas para uso noturno",
+    "Faixa de peso indicada no pacote",
+    "Quantidade: divida o preço pelo número de fraldas",
+    "Se há compra programada (Programe e Poupe) no anúncio"
+   ],
+   "combina": [
+    "lenco-umedecido-combo",
+    "pomada-assaduras"
+   ],
+   "vitrines": [],
+   "alt": "Pacote azul-escuro de fraldas XXG com lua e estrelas ao fundo",
+   "palavras": "fralda noturna descartável xxg desfralde"
+  },
+  {
+   "id": "lenco-umedecido-combo",
+   "nome": "Lenço umedecido Huggies: combo",
+   "dep": "bebe",
+   "grupo": "Lenços umedecidos",
+   "busca": "lenço umedecido Huggies combo",
+   "ml": "",
+   "resumo": "Vários pacotes: um no trocador, outro na bolsa.",
+   "texto": "Serve na troca e também para mãos e rosto depois do lanche. Guarde bem fechado para não secar.",
+   "bom": [
+    "Vários pacotes de uma vez",
+    "Bom para casa e passeio",
+    "Versões com e sem perfume"
+   ],
+   "confira": [
+    "Total de lenços: divida o preço pela quantidade",
+    "Composição no verso do pacote",
+    "Se há compra programada (Programe e Poupe) no anúncio"
+   ],
+   "combina": [
+    "fralda-pampers-confort-sec-m",
+    "pomada-assaduras"
+   ],
+   "vitrines": [],
+   "alt": "Vários pacotes verdes de lenços empilhados, um deles aberto",
+   "palavras": "lenço umedecido huggies combo bebê"
+  },
+  {
+   "id": "lenco-umedecido-pampers",
+   "nome": "Lenço umedecido Pampers",
+   "dep": "bebe",
+   "grupo": "Lenços umedecidos",
+   "busca": "lenço umedecido Pampers pacote",
+   "ml": "",
+   "resumo": "Entra no mesmo pedido das fraldas.",
+   "texto": "A tampa rígida abre com uma mão enquanto a outra segura o bebê. Não jogue no vaso: entope o encanamento.",
+   "bom": [
+    "Tampa rígida em várias versões",
+    "Pacotes menores para a bolsa",
+    "Fácil de repor com as fraldas"
+   ],
+   "confira": [
+    "Total de lenços: divida o preço pela quantidade",
+    "Composição no verso do pacote",
+    "Se há compra programada (Programe e Poupe) no anúncio"
+   ],
+   "combina": [
+    "fralda-pampers-confort-sec-m",
+    "pomada-assaduras"
+   ],
+   "vitrines": [],
+   "alt": "Pacote azul de lenços aberto, um pacote menor e uma fralda",
+   "palavras": "lenço umedecido pampers bebê"
+  },
+  {
+   "id": "lenco-umedecido-sem-perfume",
+   "nome": "Lenço umedecido sem perfume",
+   "dep": "bebe",
+   "grupo": "Lenços umedecidos",
+   "busca": "lenço umedecido sem perfume recém-nascido",
+   "ml": "",
+   "resumo": "Opção para recém-nascido e pele sensível.",
+   "texto": "Procure lista curta de ingredientes, à base de água. Em casa, algodão com água morna também resolve.",
+   "bom": [
+    "Sem perfume",
+    "Prático fora de casa",
+    "Boa escolha para começar"
+   ],
+   "confira": [
+    "Se irritar a pele, pare e fale com o pediatra",
+    "Total de lenços: divida o preço pela quantidade",
+    "Composição no verso do pacote",
+    "Se há compra programada (Programe e Poupe) no anúncio"
+   ],
+   "combina": [
+    "fralda-pampers-confort-sec-m",
+    "pomada-assaduras"
+   ],
+   "vitrines": [],
+   "alt": "Pacote claro de lenços aberto, com copo de água e bolas de algodão",
+   "palavras": "lenço umedecido água recém nascido sensível"
+  },
+  {
+   "id": "lenco-umedecido-caixa",
+   "nome": "Lenço umedecido em caixa fechada",
+   "dep": "bebe",
+   "grupo": "Lenços umedecidos",
+   "busca": "lenço umedecido bebê caixa atacado",
+   "ml": "",
+   "resumo": "Para gêmeos, creche ou quem usa muito.",
+   "texto": "A caixa diminui as idas ao mercado. Teste um pacote avulso antes, para ver se a pele aceita bem.",
+   "bom": [
+    "Muitos pacotes de uma vez",
+    "Boa para dividir com a creche",
+    "Menos idas ao mercado"
+   ],
+   "confira": [
+    "Validade ao receber",
+    "Espaço seco para guardar",
+    "Total de lenços: divida o preço pela quantidade",
+    "Composição no verso do pacote"
+   ],
+   "combina": [
+    "fralda-pampers-confort-sec-m",
+    "pomada-assaduras"
+   ],
+   "vitrines": [],
+   "alt": "Caixa de papelão com pacotes de lenços e um pacote aberto na frente",
+   "palavras": "lenço umedecido caixa atacado bebê"
+  },
+  {
+   "id": "sabonete-liquido-infantil",
+   "nome": "Sabonete líquido infantil",
+   "dep": "bebe",
+   "grupo": "Higiene",
+   "busca": "sabonete líquido bebê Johnson's Granado",
+   "ml": "",
+   "resumo": "Com válvula, para usar com uma mão só.",
+   "texto": "Uma mão segura o bebê, a outra aperta a válvula. Algumas versões servem para corpo e cabelo. Use pouco e com água morna.",
+   "bom": [
+    "Fácil de usar no banho",
+    "Versões para corpo e cabelo",
+    "Marcas conhecidas têm linha infantil"
+   ],
+   "confira": [
+    "Idade indicada: nem todos servem para recém-nascido",
+    "Composição, em caso de pele sensível",
+    "Tamanho do frasco ou refil"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Frasco branco de sabonete infantil com válvula azul, patinho e espuma",
+   "palavras": "sabonete bebê granado johnson banho",
+   "ativo": false
+  },
+  {
+   "id": "shampoo-infantil",
+   "nome": "Shampoo infantil",
+   "dep": "bebe",
+   "grupo": "Higiene",
+   "busca": "shampoo infantil bebê",
+   "ml": "",
+   "resumo": "Para lavar a cabeça com menos choro.",
+   "texto": "Fórmulas infantis costumam arder menos nos olhos. Incline a cabeça para trás e faça barreira com a mão na testa.",
+   "bom": [
+    "Feito para crianças",
+    "Versões para cachos",
+    "Pouca quantidade já basta"
+   ],
+   "confira": [
+    "Idade indicada",
+    "Tipo de cabelo",
+    "Se arder nos olhos, lave com água"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Frasco amarelo de shampoo infantil, toalhas dobradas, pente e espuma",
+   "palavras": "shampoo bebê cabelo cachos banho johnson granado",
+   "ativo": false
+  },
+  {
+   "id": "pomada-assaduras",
+   "nome": "Pomada para assaduras",
+   "dep": "bebe",
+   "grupo": "Higiene",
+   "busca": "pomada para assaduras bebê Bepantol Hipoglós",
+   "ml": "",
+   "resumo": "Uma camada de proteção a cada troca.",
+   "texto": "Limpe, seque bem e passe uma camada fina. Trocar a fralda com frequência ajuda tanto quanto a pomada.",
+   "bom": [
+    "Cria barreira contra a umidade",
+    "Rende muitas trocas",
+    "Marcas conhecidas em farmácia"
+   ],
+   "confira": [
+    "Tamanho da bisnaga",
+    "Bepantol Baby é diferente de Bepantol Derma",
+    "Se não melhorar em poucos dias, procure o pediatra"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Bisnaga branca de pomada, fraldas dobradas e um pouco de creme",
+   "palavras": "pomada assadura bepantol baby hipoglós",
+   "ativo": false
+  },
+  {
+   "id": "haste-flexivel-infantil",
+   "nome": "Haste flexível infantil",
+   "dep": "bebe",
+   "grupo": "Higiene",
+   "busca": "cotonete bebê haste flexível segurança",
+   "ml": "",
+   "resumo": "Ponta larga, só para a parte de fora da orelha.",
+   "texto": "A ponta maior dificulta entrar no ouvido. Serve também para secar dobrinhas depois do banho.",
+   "bom": [
+    "Ponta larga de segurança",
+    "Ajuda a secar dobrinhas",
+    "Uma caixa dura bastante"
+   ],
+   "confira": [
+    "Nunca coloque dentro do ouvido",
+    "Quantidade da caixa",
+    "Guarde longe do alcance da criança"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Pote transparente cheio de hastes flexíveis azuis, com duas na frente",
+   "palavras": "cotonete bebê ouvido higiene",
+   "ativo": false
+  },
+  {
+   "id": "termometro-digital-bebe",
+   "nome": "Termômetro digital",
+   "dep": "bebe",
+   "grupo": "Higiene",
+   "busca": "termômetro digital bebê",
+   "ml": "",
+   "resumo": "Para não procurar farmácia de madrugada.",
+   "texto": "O de ponta flexível mede na axila. O de testa, infravermelho, é mais rápido com a criança dormindo.",
+   "bom": [
+    "Leitura fácil no visor",
+    "Opções de axila e de testa",
+    "Bom ter na farmacinha"
+   ],
+   "confira": [
+    "Registro na Anvisa",
+    "Como medir, segundo o manual",
+    "Febre antes dos 3 meses: procure o médico na hora"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Termômetro digital branco e azul, com urso de pelúcia e paninhos",
+   "palavras": "termômetro febre bebê infravermelho testa",
+   "ativo": false
+  },
+  {
+   "id": "kit-unhas-bebe",
+   "nome": "Kit de unhas para bebê",
+   "dep": "bebe",
+   "grupo": "Higiene",
+   "busca": "kit manicure bebê tesoura lixa",
+   "ml": "",
+   "resumo": "Tesoura de ponta redonda, cortador e lixa.",
+   "texto": "As unhas crescem rápido e arranham o rosto. Nas primeiras semanas, a lixa costuma ser o jeito mais tranquilo.",
+   "bom": [
+    "Peças pequenas e arredondadas",
+    "Tudo no mesmo estojo",
+    "Fácil com o bebê dormindo"
+   ],
+   "confira": [
+    "Quais peças vêm no kit",
+    "Se a tesoura tem ponta arredondada",
+    "Guarde longe do alcance da criança"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Tesoura, cortador e lixa sobre um paninho azul, com um patinho ao lado",
+   "palavras": "manicure bebê tesoura cortador lixa",
+   "ativo": false
+  },
+  {
+   "id": "banheira-bebe",
+   "nome": "Banheira para bebê",
+   "dep": "bebe",
+   "grupo": "Higiene",
+   "busca": "banheira bebê com suporte",
+   "ml": "",
+   "resumo": "Banho na altura certa, sem dor nas costas.",
+   "texto": "Com suporte, o bebê fica na altura dos seus braços. Os modelos dobráveis cabem em banheiro pequeno.",
+   "bom": [
+    "Modelos com suporte",
+    "Opções dobráveis",
+    "Alguns têm saída de água"
+   ],
+   "confira": [
+    "Medidas aberta e fechada",
+    "Peso máximo e idade",
+    "Se o suporte acompanha",
+    "Nunca deixe o bebê sozinho na água"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Banheira azul com borda branca, água, espuma e patinho",
+   "palavras": "banheira dobrável suporte banho enxoval",
+   "ativo": false
+  },
+  {
+   "id": "copo-360-infantil",
+   "nome": "Copo 360 infantil",
+   "dep": "bebe",
+   "grupo": "Alimentação",
+   "busca": "copo de treinamento 360 infantil",
+   "ml": "",
+   "resumo": "Bebe por qualquer lado da borda, sem derramar.",
+   "texto": "Aproxima do copo de adulto e fecha quando a criança para de beber. Desmonte tudo para lavar.",
+   "bom": [
+    "Bebe por toda a borda",
+    "Alças para mãos pequenas",
+    "Menos sujeira no chão"
+   ],
+   "confira": [
+    "Idade indicada",
+    "Material livre de BPA",
+    "Se a válvula desmonta para lavar"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Dois copos infantis com alças, verde e laranja, com morango e laranja na frente",
+   "palavras": "copo treinamento transição antivazamento",
+   "ativo": false
+  },
+  {
+   "id": "babador-silicone",
+   "nome": "Babador de silicone com bolso",
+   "dep": "bebe",
+   "grupo": "Alimentação",
+   "busca": "babador silicone com bolso",
+   "ml": "",
+   "resumo": "O bolso segura o que cai da colher.",
+   "texto": "Não encharca e lava na pia, com água e detergente. Tenha dois: um em uso, outro secando.",
+   "bom": [
+    "Bolso na frente",
+    "Lava na pia",
+    "Enrola para levar"
+   ],
+   "confira": [
+    "Fecho regulável no pescoço",
+    "Peso: os mais finos incomodam menos",
+    "Material próprio para alimento"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Dois babadores de silicone com bolso, verde e laranja",
+   "palavras": "babador silicone introdução alimentar",
+   "ativo": false
+  },
+  {
+   "id": "prato-ventosa-infantil",
+   "nome": "Prato infantil com ventosa",
+   "dep": "bebe",
+   "grupo": "Alimentação",
+   "busca": "kit prato infantil silicone ventosa",
+   "ml": "",
+   "resumo": "Gruda na mesa e separa os alimentos.",
+   "texto": "A ventosa atrapalha a brincadeira de virar o prato. Funciona melhor em mesa lisa e limpa.",
+   "bom": [
+    "Divisórias para os alimentos",
+    "Ventosa na base",
+    "Kits com tigela e colher"
+   ],
+   "confira": [
+    "Se a sua mesa é lisa",
+    "Se vai ao micro-ondas e à lava-louças",
+    "Material próprio para alimento"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Prato azul com três divisórias e legumes, tigela e colher cor de pêssego",
+   "palavras": "prato silicone ventosa introdução alimentar",
+   "ativo": false
+  },
+  {
+   "id": "colheres-silicone-bebe",
+   "nome": "Colheres de silicone para bebê",
+   "dep": "bebe",
+   "grupo": "Alimentação",
+   "busca": "colher silicone bebê introdução alimentar",
+   "ml": "",
+   "resumo": "Ponta macia para as primeiras refeições.",
+   "texto": "Não machuca a gengiva e leva a quantidade certa. Compre em kit: sempre tem uma na pia.",
+   "bom": [
+    "Ponta macia e rasa",
+    "Cabo fácil de segurar",
+    "Kits com várias cores"
+   ],
+   "confira": [
+    "Cabo curto, para a criança, ou longo, para o adulto",
+    "Material livre de BPA",
+    "Troque se rasgar"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Quatro colheres de silicone coloridas e uma tigela de papinha",
+   "palavras": "colher silicone papinha introdução alimentar",
+   "ativo": false
+  },
+  {
+   "id": "paninhos-de-boca",
+   "nome": "Paninhos de boca",
+   "dep": "bebe",
+   "grupo": "Alimentação",
+   "busca": "paninho de boca fralda de pano bebê kit",
+   "ml": "",
+   "resumo": "Ombro, boca, trocador: nunca é demais.",
+   "texto": "Um kit com várias unidades evita lavar todo dia. Presente certeiro para chá de bebê.",
+   "bom": [
+    "Servem para muitas tarefas",
+    "Kits com várias unidades",
+    "Bom presente"
+   ],
+   "confira": [
+    "Algodão e boa absorção",
+    "Medida de cada pano",
+    "Lave antes do primeiro uso, sem amaciante"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Pilha de paninhos dobrados em tons claros, com um patinho na frente",
+   "palavras": "fralda de pano paninho boca enxoval algodão",
+   "ativo": false
+  },
+  {
+   "id": "bolsa-maternidade-mochila",
+   "nome": "Bolsa maternidade tipo mochila",
+   "dep": "bebe",
+   "grupo": "Passeio e segurança",
+   "busca": "bolsa maternidade mochila",
+   "ml": "",
+   "resumo": "Bolsos para tudo e mãos livres no passeio.",
+   "texto": "Procure divisórias, bolso térmico e um lugar separado para o que estiver sujo.",
+   "bom": [
+    "Mãos livres",
+    "Muitos bolsos",
+    "Tecido fácil de limpar em vários modelos"
+   ],
+   "confira": [
+    "Medidas e peso vazia",
+    "Se tem alça para o carrinho",
+    "Não pendure peso demais: o carrinho pode virar"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Mochila cinza com bolsos, urso de pelúcia e uma fralda na frente",
+   "palavras": "bolsa maternidade mochila mala enxoval",
+   "ativo": false
+  },
+  {
+   "id": "baba-eletronica-camera",
+   "nome": "Babá eletrônica com câmera",
+   "dep": "bebe",
+   "grupo": "Passeio e segurança",
+   "busca": "babá eletrônica com câmera",
+   "ml": "",
+   "resumo": "Veja e ouça o quarto do bebê de outro cômodo.",
+   "texto": "Com monitor próprio, não depende de internet. Com aplicativo, usa o Wi-Fi: troque a senha de fábrica.",
+   "bom": [
+    "Visão noturna em muitos modelos",
+    "Áudio de ida e volta em vários",
+    "Monitor próprio ou aplicativo"
+   ],
+   "confira": [
+    "Homologação da Anatel",
+    "Alcance e duração da bateria",
+    "Deixe câmera e fios longe do berço"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Monitor com a imagem de um bebê dormindo, ao lado de uma câmera branca",
+   "palavras": "babá eletrônica câmera monitor wifi",
+   "ativo": false
+  },
+  {
+   "id": "protetor-de-tomada",
+   "nome": "Protetor de tomada",
+   "dep": "bebe",
+   "grupo": "Passeio e segurança",
+   "busca": "protetor de tomada bebê",
+   "ml": "",
+   "resumo": "Tampa os furos quando o bebê começa a engatinhar.",
+   "texto": "As tomadas ficam na altura dos olhos dele. Conte quantas há em casa antes de comprar.",
+   "bom": [
+    "Instala em segundos",
+    "Kits com várias unidades",
+    "Bom também para a casa dos avós"
+   ],
+   "confira": [
+    "Padrão brasileiro de três pinos",
+    "Se fica bem firme: solto, vira peça pequena",
+    "Quantidade do kit"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Duas tomadas na parede, uma delas tampada, e três protetores coloridos",
+   "palavras": "protetor tomada segurança bebê",
+   "ativo": false
+  },
+  {
+   "id": "trava-gaveta-armario",
+   "nome": "Trava para gavetas e armários",
+   "dep": "bebe",
+   "grupo": "Passeio e segurança",
+   "busca": "trava de segurança gaveta armário bebê",
+   "ml": "",
+   "resumo": "Fecha armário e gaveta sem furar o móvel.",
+   "texto": "A trava adesiva ajuda a manter a criança longe de facas e produtos. Remédio e limpeza continuam no alto.",
+   "bom": [
+    "Sem furar",
+    "Serve em gaveta, armário e geladeira",
+    "Kits com várias unidades"
+   ],
+   "confira": [
+    "Tipo de superfície em que cola",
+    "Tempo de espera antes de usar",
+    "Medida da faixa"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Armário branco com duas travas adesivas azuis",
+   "palavras": "trava segurança gaveta armário geladeira bebê",
+   "ativo": false
+  },
+  {
+   "id": "protetor-de-quina",
+   "nome": "Protetor de quina",
+   "dep": "bebe",
+   "grupo": "Passeio e segurança",
+   "busca": "protetor de quina mesa bebê",
+   "ml": "",
+   "resumo": "Cantos macios na altura da cabeça.",
+   "texto": "Mesa de centro e rack têm quinas perigosas para quem está aprendendo a andar. A espuma amortece a batida.",
+   "bom": [
+    "Cantoneiras ou fita para a borda",
+    "Transparentes ou coloridos",
+    "Fácil de instalar"
+   ],
+   "confira": [
+    "Medida da borda do móvel",
+    "Se a cola marca a madeira",
+    "Retire a peça que soltar"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Canto de mesa de madeira com protetor azul macio",
+   "palavras": "quina cantoneira segurança bebê mesa",
+   "ativo": false
+  },
+  {
+   "id": "trocador-portatil",
+   "nome": "Trocador portátil",
+   "dep": "bebe",
+   "grupo": "Passeio e segurança",
+   "busca": "trocador portátil bebê",
+   "ml": "",
+   "resumo": "Forra qualquer superfície e dobra em segundos.",
+   "texto": "Muitos têm bolso para fralda e lenço, e você leva só ele até o banheiro. Em casa, protege a cama.",
+   "bom": [
+    "Impermeável",
+    "Dobra e cabe na bolsa",
+    "Bolsos em vários modelos"
+   ],
+   "confira": [
+    "Medida aberto",
+    "Se limpa com pano ou vai à máquina",
+    "Mantenha sempre uma mão no bebê"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Trocador aberto com apoio para a cabeça, fraldas e pacote de lenços ao lado",
+   "palavras": "trocador portátil troca fralda passeio",
+   "ativo": false
   }
  ]
 }

@@ -1,7 +1,7 @@
 #!/bin/bash
 # Gera as imagens da loja em qualidade final. O que já existe na pasta é pulado: se parar no meio, é só rodar de novo.
 # Uso: tools/estudio/gerar.sh <python-com-bpy> <pasta-de-saida>
-# Leva perto de três horas em 4 núcleos. Para refazer uma imagem, apague o PNG dela e rode de novo.
+# Leva perto de cinco horas em 4 núcleos. Para refazer uma imagem, apague o PNG dela e rode de novo.
 P=${1:?informe o Python que tem o pacote bpy}; S=${2:?informe a pasta de saída}; D=$(cd "$(dirname "$0")" && pwd)
 mkdir -p "$S/produtos" "$S/largas"; S=$(cd "$S" && pwd); FALHAS=0
 
@@ -12,7 +12,7 @@ um() {   # um <subpasta> <módulo> <cena> <amostras> <limiar> [larga]
 }
 
 for i in banner banner_cel; do um produtos cenas4 $i 56 .035; done
-for c in cenas1 cenas2 cenas3 cenas5 cenas6 cenas7 cenas8 cenas9 cenas10 cenas11; do for i in $("$P" "$D/roda.py" $c lista); do um produtos $c "$i" 48 .035; done; done
+for c in cenas1 cenas2 cenas3 cenas5 cenas6 cenas7 cenas8 cenas9 cenas10 cenas11 cenas13 cenas14 cenas15 cenas16; do for i in $("$P" "$D/roda.py" $c lista); do um produtos $c "$i" 48 .035; done; done
 um produtos cenas12 padrao 48 .035
 for i in potes geladeira torneira; do um largas cenas1 $i 40 .04 larga; done
 for i in colmeia cabides copo lencois; do um largas cenas2 $i 40 .04 larga; done

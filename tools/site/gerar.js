@@ -1,6 +1,7 @@
 // Gera todas as páginas da loja a partir de dados/loja.json (produtos, categorias e links), dados.js (guias, contato), conteudo/ (textos) e config.js (IDs de afiliado).
 // Uso: node tools/site/gerar.js        (escreve os arquivos .html, catalogo.js e sitemap.xml na raiz do projeto)
 const { fs, path, RAIZ, OFERTAS, PERFIL_ML, erro, esc, prod, existe, guia, catDe, HOJE, dataBR, gira, lojasDe, amazon, temML, comparavel, fora, posicao, maisVendidos, CONSULTA, I, arqFoto, junto, DEPS, foto, larga, ogDe, botoes, seloPos, grade, prateleira, cartaoGuia, fotosDe, tijolosDep, tijolosComodo, siga, faixaInsta, migalhas, ldMigalhas, ldLista, ORG, atalho, vitrines, capaVitrine, AVISO, pagina, mapa } = require('./base.js');
+const REGRAS = require('../../painel/regras.js');
 const { LOJA, SITE, CONTATO, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, PRODUTOS, NOVOS, DESTAQUES, KITS, GUIAS, PUBLICADO, ATUALIZADO } = require('./dados.js');
 
 /* ---------- dados para a busca do site ---------- */
@@ -210,7 +211,7 @@ ${vitrineML ? `<section class="sec${comparaveis.length ? '' : ' junto'}"><div cl
 pagina({
   arq: 'produtos/index.html', r: '../', og: 'og/inicio.jpg', aba: 'produtos', mudou: ATUALIZADO,
   titulo: 'Todos os produtos da loja | Encaixe',
-  desc: `Os ${TODOS.length} produtos da Encaixe em tecnologia, casa e cozinha, beleza, ferramentas, utilidades, infantil, automotivos e organização, com filtro por loja.`,
+  desc: `Os ${TODOS.length} produtos da Encaixe em tecnologia, Apple, casa, beleza, ferramentas, brinquedos, bebê, automotivos e organização, com filtro por loja.`,
   ld: [ldMigalhas([['Produtos', 'produtos/']])],
   corpo: `<section id="produtos"><div class="wrap">${migalhas('../', [['Produtos']])}
 <div class="cab grande"><div><h1 id="titulo-grade">Todos os produtos</h1><p id="sub-grade">${TODOS.length} produtos para casa, trabalho e dia a dia. As imagens ilustram o produto; preço, cor e entrega você confere na loja.</p></div></div>
@@ -223,7 +224,7 @@ ${vitrineML ? `<template id="sem-ml"><p>Os botões do Mercado Livre estão entra
 <div class="respiro"></div></div></section>`,
 });
 pagina({
-  arq: 'categorias/index.html', r: '../', og: 'og/inicio.jpg', aba: 'categorias', mudou: ATUALIZADO, titulo: 'Categorias da loja | Encaixe', desc: 'Tecnologia, casa e cozinha, beleza, ferramentas, utilidades, infantil, automotivos e organização por cômodo.',
+  arq: 'categorias/index.html', r: '../', og: 'og/inicio.jpg', aba: 'categorias', mudou: ATUALIZADO, titulo: 'Categorias da loja | Encaixe', desc: 'Tecnologia, Apple, casa e cozinha, beleza, ferramentas, brinquedos, bebê e higiene, automotivos e organização por cômodo.',
   ld: [ldMigalhas([['Categorias', 'categorias/']])],
   corpo: `<div class="wrap">${migalhas('../', [['Categorias']])}
 <div class="cab grande"><div><h1>Categorias</h1><p>Escolha por departamento ou pelo cômodo que você quer organizar.</p></div></div>
@@ -232,17 +233,35 @@ pagina({
 <div class="categorias">${tijolosComodo('../')}</div></div></section>`,
 });
 const outros = (d, r) => `<section class="sec cinza"><div class="wrap"><div class="cab"><h2>Outros departamentos</h2><a class="seta" href="${r}categorias/">Ver todas as categorias</a></div><div class="categorias deps">${tijolosDep(r).split('\n  ').filter(x => !x.includes(`departamentos/${d.id}.html`)).join('\n  ')}</div></div></section>`;
+/* blocos extras (extras.js) e separação por grupo ("grupo" do produto, na ordem de "grupos" do departamento) */
+const EXTRAS = require('./extras.js'), secao = (tit, txt, corpo, { id = '', cinza } = {}) => `<section class="sec ${cinza ? 'cinza' : 'junto solta'}"${id ? ` id="${id}"` : ''}><div class="wrap"><div class="cab"><div><h2>${esc(tit)}</h2>${txt ? `<p>${esc(txt)}</p>` : ''}</div></div>\n${corpo}</div></section>`;
+const porGrupo = (d, ps) => { const g = d.grupos || [], de = p => g.includes(p.grupo) ? p.grupo : '', nomes = [...g, ''].filter(n => ps.some(p => de(p) === n)); return nomes.filter(Boolean).length > 1 ? nomes.map(n => ({ id: 'g-' + (REGRAS.slug(n) || 'outros'), nome: n || 'Outros', ps: ps.filter(p => de(p) === n) })) : [] };   // grupo que não é deste departamento conta como "Outros"
+const linhasDe = t => t.linhas.filter(l => existe(l[0])), kitsDe = k => k.lista.filter(x => x.itens.every(existe));
+function extrasDe(id, r) {
+  const x = EXTRAS[id]; if (!x) return { antes: '', depois: '', saltos: [] };
+  const tabs = (x.tabelas || []).filter(t => linhasDe(t).length > 1), dq = x.destaque && x.destaque.itens.filter(existe), ks = x.kits ? kitsDe(x.kits) : [], li = x.lista && x.lista.itens.filter(i => !i[0] || existe(i[0]));
+  const antes = dq && dq.length ? secao(x.destaque.titulo, x.destaque.texto, prateleira(r, dq.map(prod), x.destaque.titulo), { cinza: 1 }) : '';
+  const depois = [
+    ...tabs.map((t, i) => secao(t.titulo, '', `<div class="tab-caixa" tabindex="0" role="region" aria-label="${esc(t.titulo)}"><table class="tab larga"><thead><tr><th scope="col">Modelo</th>${t.colunas.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>\n${linhasDe(t).map(([p, ...v]) => `<tr><th scope="row"><a href="${r}produtos/${p}.html">${junto(prod(p).nome)}</a></th>${v.map((y, k) => `<td data-l="${esc(t.colunas[k])}">${esc(y)}</td>`).join('')}</tr>`).join('\n')}\n</tbody></table></div><p class="nota">${esc(t.nota)}</p>`, { id: t.id, cinza: !(i % 2) })),
+    ks.length ? secao(x.kits.titulo, x.kits.texto, `<div class="kits">${ks.map(k => `<article class="kit"><div class="fotos">${k.itens.map(i => foto(r, i, '(max-width:860px) 31vw, 135px', { alt: '' })).join('')}</div><div class="txt"><h3>${esc(k.nome)}</h3><p>${esc(k.texto)}</p><ul>${k.itens.map(i => `<li><a href="${r}produtos/${i}.html">${esc(prod(i).nome)}${I.seta}</a></li>`).join('')}</ul></div></article>`).join('\n')}</div>`, { id: 'kits', cinza: 1 }) : '',
+    li ? secao(x.lista.titulo, x.lista.texto, `<ol class="lista-pronta">${li.map(([p, nome, q, busca]) => `<li><span>${p ? `<a href="${r}produtos/${p}.html">${esc(nome)}</a>` : `<a href="${amazon({ id: '', busca })}" ${fora}>${esc(nome)}<span class="so-leitor"> (abre em outra aba)</span> ${I.fora}</a>`}<small>${esc(q)}</small></span></li>`).join('')}</ol><p class="nota"><b>Publicidade.</b> Os itens com seta abrem a busca na Amazon, com link de afiliado.</p>`, { id: x.lista.id, cinza: 1 }) : '',
+    x.texto ? `<section class="sec"><div class="wrap dicas"><h2>${esc(x.texto.titulo)}</h2>${x.texto.p.map(t => `<p>${esc(t)}</p>`).join('')}</div></section>` : '',
+  ].join('\n');
+  return { antes, depois, saltos: [...tabs.map(t => [t.id, t.titulo]), ...(ks.length ? [['kits', x.kits.titulo]] : []), ...(li ? [[x.lista.id, x.lista.titulo]] : [])] };
+}
 for (const d of DEPARTAMENTOS) {
-  const ps = NOVOS.filter(p => p.dep === d.id), fs4 = fotosDe(d), url = `departamentos/${d.id}.html`;
+  const ps = NOVOS.filter(p => p.dep === d.id), fs4 = fotosDe(d), url = `departamentos/${d.id}.html`, gs = porGrupo(d, ps), ex = ps.length ? extrasDe(d.id, '../') : { antes: '', depois: '', saltos: [] };
   pagina({
     arq: url, r: '../', og: ogDe('dep-' + d.id), categoria: d.id, mudou: ATUALIZADO, titulo: `${d.seo || d.titulo} | Encaixe`, desc: d.desc, semIndice: !ps.length,
     ld: [ldMigalhas([[d.nome, url]]), ldLista(d.titulo, d.desc, url, ps)],
     corpo: `<div class="wrap">${migalhas('../', [[d.nome]])}
 <div class="capa-cat capa-dep"><div class="txt"><h1>${esc(d.titulo)}</h1><p>${esc(d.abre)}</p></div><div class="mosaico" aria-hidden="true">${fs4.map((id, i) => foto('../', id, '(max-width:860px) 46vw, 330px', { alt: '', ja: i < 2 })).join('')}</div></div></div>
-<section class="sec"><div class="wrap">${ps.length ? grade('../', ps, { h: 'h2' }) : '<p class="vazio">Os produtos deste departamento estão chegando.</p>'}</div></section>
+${gs.length ? `<div class="wrap"><nav class="saltos" aria-label="Nesta página">${[...gs.map(g => [g.id, g.nome]), ...ex.saltos].map(([i, t]) => `<a href="#${i}">${esc(t)}</a>`).join('')}</nav></div>
+${ex.antes}${gs.map(g => `<section class="sec curta" id="${g.id}"><div class="wrap"><div class="cab"><h2>${esc(g.nome)}</h2></div>\n${grade('../', g.ps)}</div></section>`).join('\n')}` : `${ex.antes}<section class="sec"><div class="wrap">${ps.length ? grade('../', ps, { h: 'h2' }) : '<p class="vazio">Os produtos deste departamento estão chegando.</p>'}</div></section>`}
+${ps.length ? ex.depois : ''}
 ${d.id === 'casa-e-cozinha' ? `<section class="sec junto"><div class="wrap"><div class="cab"><div><h2>Organização para a cozinha</h2><p>Potes, etiquetas e organizadores para o que já está em casa.</p></div><a class="seta" href="../categorias/cozinha.html">Ver tudo de cozinha</a></div>
 ${prateleira('../', PRODUTOS.filter(p => p.comodo === 'cozinha').slice(0, 10), 'Organização para a cozinha')}</div></section>` : ''}
-${(d.dicas || []).length ? `<section class="sec ${d.id === 'casa-e-cozinha' ? 'junto' : 'junto'}"><div class="wrap dicas"><h2>Antes de comprar</h2><ol>${d.dicas.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></section>` : ''}
+${(d.dicas || []).length ? `<section class="sec junto solta"><div class="wrap dicas"><h2>Antes de comprar</h2><ol>${d.dicas.map(x => `<li>${esc(x)}</li>`).join('')}</ol></div></section>` : ''}
 ${outros(d, '../')}`,
   });
 }
@@ -263,7 +282,7 @@ ${gs.length ? `<section class="sec"><div class="wrap"><div class="cab"><h2>Guias
 /* ---------- produtos ---------- */
 for (const p of TODOS) {
   const c = catDe(p), g = p.guia && guia(p.guia), url = `produtos/${p.id}.html`, novo = !!p.dep, q = posicao(p), ls = lojasDe(p), nl = ls.length;
-  const mesmos = TODOS.filter(x => novo ? x.dep === p.dep : x.comodo === p.comodo).map(x => x.id);
+  const vizinhos = TODOS.filter(x => novo ? x.dep === p.dep : x.comodo === p.comodo), mesmos = [...(p.grupo ? vizinhos.filter(x => x.grupo === p.grupo) : []), ...vizinhos].map(x => x.id);
   const juntos = [...p.combina, ...mesmos, ...DESTAQUES].filter((x, i, l) => x !== p.id && existe(x) && l.indexOf(x) === i).slice(0, 4).map(prod);
   const desc = novo ? `${p.resumo} Veja os pontos fortes e o que conferir antes de comprar.` : `${p.resumo} Veja o que conferir antes de comprar e compare os preços na loja parceira.`;
   const t1 = `${p.nome}: ${novo ? 'o que conferir' : 'como escolher'} | Encaixe`, destino = ls.map(l => l.id === 'amazon' && !p.asin ? `a busca por “${esc(p.busca)}” na Amazon` : l.id === 'amazon' ? 'a página deste produto na Amazon' : l.id === 'ml' ? 'o anúncio no Mercado Livre' : `a busca ${l.nome}`);
@@ -287,7 +306,7 @@ for (const p of TODOS) {
   </div>
 </div></div>
 ${g ? `<section class="sec junto"><div class="wrap"><div class="faixa"><div class="txt"><h2>${esc(g.h1)}</h2><p>${esc(g.desc)}</p><a class="btn escura" href="../guias/${g.id}.html">Ler o guia</a></div><div class="foto">${larga('../', g.foto, '(max-width:860px) 92vw, 700px', { alt: '' })}</div></div></div></section>` : ''}
-<section class="sec junto"><div class="wrap"><div class="cab"><h2>Combina com</h2><a class="seta" href="../${c.url}">Ver tudo de ${esc(c.nome.toLowerCase())}</a></div>
+<section class="sec junto"><div class="wrap"><div class="cab"><h2>Combina com</h2><a class="seta" href="../${c.url}">Ver tudo de ${esc(c.id === 'apple' ? c.nome : c.nome.toLowerCase())}</a></div>
 ${grade('../', juntos)}</div></section>
 <div class="fixo${nl > 1 ? ' dupla' : ''}" id="fixo">${ls.slice(0, 2).map((l, i) => `<a class="btn ${i ? 'outra' : 'compra'}" href="${esc(l.href)}" ${fora}>${nl > 1 ? `Ver ${l.nome}` : `Ver oferta${l.id === 'ml' || p.asin ? '' : 's'} ${l.nome} ${I.fora}`}<span class="so-leitor"> (abre em outra aba)</span></a>`).join('')}</div>`,
   });
