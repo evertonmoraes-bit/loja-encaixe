@@ -292,9 +292,11 @@ ${grade('../', juntos)}</div></section>
 <div class="fixo${nl > 1 ? ' dupla' : ''}" id="fixo">${ls.slice(0, 2).map((l, i) => `<a class="btn ${i ? 'outra' : 'compra'}" href="${esc(l.href)}" ${fora}>${nl > 1 ? `Ver ${l.nome}` : `Ver oferta${l.id === 'ml' || p.asin ? '' : 's'} ${l.nome} ${I.fora}`}<span class="so-leitor"> (abre em outra aba)</span></a>`).join('')}</div>`,
   });
 }
-// página de produto que saiu da loja não fica para trás
-const vale = new Set([...TODOS.map(p => p.id + '.html'), 'index.html']);
-for (const f of fs.readdirSync(path.join(RAIZ, 'produtos'))) if (f.endsWith('.html') && !vale.has(f)) fs.unlinkSync(path.join(RAIZ, 'produtos', f));
+// página de produto, departamento ou cômodo que saiu da loja não fica para trás
+for (const [dir, lista] of [['produtos', TODOS], ['departamentos', DEPARTAMENTOS], ['categorias', COMODOS]]) {
+  const vale = new Set(['index.html', ...lista.map(x => x.id + '.html')]);
+  for (const f of fs.readdirSync(path.join(RAIZ, dir))) if (f.endsWith('.html') && !vale.has(f)) fs.unlinkSync(path.join(RAIZ, dir, f));
+}
 
 /* ---------- guias ---------- */
 const serie = GUIAS.filter(g => g.dia).sort((a, b) => a.dia - b.dia);
@@ -302,11 +304,11 @@ for (const g of GUIAS) {
   const url = `guias/${g.id}.html`, r = '../';
   // "O que ajuda": cada item da lista vira um cartão com foto, página do produto e link da loja
   const corpo = fs.readFileSync(path.join(__dirname, 'conteudo', 'guias', g.id + '.html'), 'utf8').replace(/<ul class="lista-prod">([\s\S]*?)<\/ul>/, (_, l) => {
-    const itens = [...l.matchAll(/<li><span><strong>(.*?)<\/strong>: (.*?)<\/span><a href="(.*?)"/g)].map(([, nome, texto, href]) => {
-      const p = TUDO.find(x => amazon(x) === href) || erro(`Link do guia ${g.id} sem produto: ${nome} ${href}`);
-      return p.ativo === false ? '' : `<li>${foto(r, p.id, '92px', { alt: '' })}<div><b><a href="${r}produtos/${p.id}.html">${nome}</a></b><p>${texto[0].toUpperCase() + texto.slice(1)}</p></div><a class="btn compra peq" href="${href}" ${fora} aria-label="Ver ofertas na Amazon: ${nome} (abre em outra aba)">Ver ofertas na Amazon ${I.fora}</a></li>`;
+    const itens = [...l.matchAll(/<li data-produto="([\w-]+)"><span><strong>(.*?)<\/strong>: (.*?)<\/span><\/li>/g)].map(([, id, nome, texto]) => {
+      const p = TUDO.find(x => x.id === id) || erro(`Guia ${g.id}: produto não existe: ${id}`);
+      return p.ativo === false ? '' : `<li>${foto(r, p.id, '92px', { alt: '' })}<div><b><a href="${r}produtos/${p.id}.html">${nome}</a></b><p>${texto[0].toUpperCase() + texto.slice(1)}</p></div>${botoes(p, { peq: 1, so: 'amazon' })}</li>`;
     });
-    if (itens.length !== (l.match(/<li>/g) || []).length) erro('Item do guia não reconhecido em ' + g.id);
+    if (itens.length !== (l.match(/<li\b/g) || []).length) erro('Item do guia não reconhecido em ' + g.id);
     return `<ul class="itens">\n${itens.filter(Boolean).join('\n')}\n</ul>`;
   });
   if (/lista-prod/.test(corpo)) erro('Lista de produtos não convertida em ' + g.id);

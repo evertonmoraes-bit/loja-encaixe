@@ -61,7 +61,9 @@ for (const f of paginas) {
   for (const m of t.matchAll(/<meta property="og:image" content="([^"]+)"/g)) if (!existe(m[1].replace(SITE, ''))) erro(f, `imagem de compartilhamento não existe: ${m[1]}`);
   for (const m of t.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)) try { JSON.parse(m[1]) } catch (_) { erro(f, 'dados para buscadores quebrados') }
 }
-for (const m of fs.readFileSync(path.join(RAIZ, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) { let a = m[1].replace(SITE, ''); if (!a || a.endsWith('/')) a += 'index.html'; if (!existe(a)) erro('sitemap.xml', `página que não existe: ${m[1]}`) }
+const noMapa = new Set();
+for (const m of fs.readFileSync(path.join(RAIZ, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) { let a = m[1].replace(SITE, ''); if (!a || a.endsWith('/')) a += 'index.html'; noMapa.add(a); if (!existe(a)) erro('sitemap.xml', `página que não existe: ${m[1]}`) }
+for (const f of paginas) if (!noMapa.has(f) && !/<meta name="robots" content="noindex/.test(fs.readFileSync(path.join(RAIZ, f), 'utf8'))) erro(f, 'página que sobrou: não faz mais parte da loja');
 
 const resumo = `${n.paginas} páginas, ${TODOS.length} produtos, ${n.amazon} links da Amazon com ${TAG_DA_LOJA}, ${n.ml} links do Mercado Livre, ${n.internos} links internos e ${n.imagens} arquivos conferidos`;
 if (erros.length) { console.log(`${resumo}.\n${erros.length} problema(s):\n${erros.slice(0, 60).map(e => ' - ' + e).join('\n')}${erros.length > 60 ? `\n … e mais ${erros.length - 60}` : ''}`); if (require.main === module) process.exit(1) }

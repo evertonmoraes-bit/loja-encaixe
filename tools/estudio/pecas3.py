@@ -140,7 +140,7 @@ def frasco_quadrado(loc=(0,0,0), rz=0, esc=1, cor='#1B2B4D', linhas=('SHAMPOO','
 def pote_creme(loc=(0,0,0), rz=0, esc=1, r=1.0, h=1.05, cor='#F9FBFD', tampa='#1E63B0', linhas=('CREME','HIDRATANTE'), rcor='#1E63B0', tinta='#FFFFFF', aberto=False, creme_='#FBFCFE', tam=.2, arco=1.7):
     with grupo(loc, rz, esc):
         m = liso(cor,.3,coat=.35); torno([(0,0),(r*.93,0),(r,.07),(r,h-.08),(r*.97,h),(0,h)],m); rotulo(r+.003,h*.16,h*.66,linhas[0],tam,rcor,tinta,arco,linhas[1])
-        if aberto: torno([(0,h-.02),(r*.93,h-.02),(r*.95,h),(r*.95,h+.1),(r*.9,h+.1),(r*.88,h+.02)],m); creme((0,0,h-.05),.4,r*1.35,creme_)
+        if aberto: torno([(0,h-.02),(r*.93,h-.02),(r*.95,h),(r*.95,h+.1),(r*.9,h+.1),(r*.88,h+.02)],m); creme_pote((0,0,h-.03),2.2,r*.9,creme_)
         else: torno([(0,h),(r*1.03,h),(r*1.04,h+.04),(r*1.04,h+.4),(r*.99,h+.46),(0,h+.46)],liso(tampa,.3,coat=.35)); [caixa(.022,.02,.28,liso(tampa,.35),(r*1.045*math.cos(a),r*1.045*math.sin(a),h+.08),.006) for a in np.linspace(0,2*PI,61)[:-1]]
 def tampa_pote(loc, rot, r, cor):
     with grupo(loc, rot[2], rx=rot[0], ry=rot[1]): torno([(0,.0),(r*1.0,.0),(r*1.04,.05),(r*1.04,.42),(r*.99,.42),(r*.97,.08),(0,.06)],liso(cor,.3,coat=.35))

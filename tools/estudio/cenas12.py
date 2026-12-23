@@ -26,9 +26,9 @@ def tendencias():
     with grupo((f-3.1,.35,.0),.3): [sup(lambda u,v,k=k: (.62*math.sin(PI*v)*math.cos((k+u)*PI/3),.62*math.sin(PI*v)*math.sin((k+u)*PI/3),.6+.62*math.cos(PI*v)),10,20,liso(('#DC2626','#F8FAFC','#1E63B0','#F8FAFC','#D9A441','#F8FAFC')[k],.35,coat=.4)) for k in range(6)]
 CENAS['b-tendencias'] = CENAS.pop('tendencias')
 
-@cena(None, '#F2B632', dire=(0,-1,.24), quadro=(.65,.2,2.0,6.7), **B)
+@cena(None, '#F2B632', dire=(0,-1,.24), quadro=(.72,.2,2.0,6.9), **B)
 def ofertas():
-    f = 3.0; sacola((f-1.35,.7,0),.18,2.1,1.0,2.75,'#1B2B4D'); sacola((f+1.05,1.15,0),-.14,2.2,1.05,3.2,'#F8FAFC','#1B2B4D'); presente((f+2.45,-.45,0),.35,1.35,1.05,'#FFF7E0','#1B2B4D'); etiqueta((f+.35,-1.0,0),(-.14,0,-.12),.82,'#0F172A'); presente((f-1.75,-1.2,0),-.3,1.0,.72,'#0B9A6D','#F8FAFC')
+    f = 3.0; sacola((f-1.35,.7,0),.18,2.1,1.0,2.75,'#1B2B4D'); sacola((f+1.05,1.15,0),-.14,2.2,1.05,3.2,'#F8FAFC','#1B2B4D'); presente((f+2.12,-.4,0),.35,1.35,1.05,'#FFF7E0','#1B2B4D'); etiqueta((f+.35,-1.0,0),(-.14,0,-.12),.82,'#0F172A'); presente((f-1.75,-1.2,0),-.3,1.0,.72,'#0B9A6D','#F8FAFC')
 CENAS['b-ofertas'] = CENAS.pop('ofertas')
 
 @cena(None, '#DCE7F2', dire=(0,-1,.22), quadro=(.75,.2,2.05,7.0), **B)

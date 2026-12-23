@@ -4,12 +4,14 @@
 node tools/site/gerar.js      # páginas, catalogo.js e sitemap.xml, a partir de dados/loja.json, dados.js e conteudo/
 node tools/site/conferir.js   # confere links de afiliado, avisos, páginas e imagens
 node tools/site/og.js         # imagens de compartilhamento (og/), depois de mudar produto, guia ou imagem
+node tools/site/testar.js     # monta a loja em cada estado que o painel permite (uns 45 segundos), depois de mudar o gerador ou as regras
 ```
 
 Os dois primeiros só precisam do Node e rodam sozinhos no GitHub a cada publicação. O terceiro usa o Playwright e roda à mão; sem ele, a página nova usa a imagem da página inicial. `HOJE=2027-01-10 node tools/site/gerar.js` mostra a loja como ela ficará em outro dia.
 
 - `dados/loja.json`: produtos, departamentos, cômodos, listas oficiais e ofertas. É o arquivo que o painel edita. O `id` é o endereço da página (`produtos/<id>.html`): não troque o de um produto que já está no ar. Para esconder um produto, use `"ativo": false`.
 - `tools/site/dados.js`: contato, combinações, guias e seleção da página inicial.
+- `tools/site/conteudo/`: textos dos guias e das páginas institucionais. Nos guias, cada item da lista aponta para o produto com `data-produto="<id>"`; o link da loja vem do cadastro.
 - `tools/site/base.js`: moldura das páginas, cartões, botões das lojas e vitrines.
 - `tools/site/registrar.js`: anotação diária em `dados/registro.json`.
 - `tools/site/aplicar.js`: grava em `dados/loja.json` o texto do botão "Copiar as mudanças" do painel (`node tools/site/aplicar.js mudancas.json`).

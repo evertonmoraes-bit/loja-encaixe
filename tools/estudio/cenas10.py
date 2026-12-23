@@ -10,7 +10,7 @@ CENAS['lola-argan-oil'] = CENAS.pop('argan_')
 
 @cena('pedra', ocupa=.9)
 def cetaphil():
-    pote_creme((-.55,.35,0),-.12,1.25,1.05,1.15,aberto=True); tampa_pote((1.95,.25,.98),(PI/2-.25,0,-.35),1.05,'#1E63B0'); creme((1.35,-1.05,0),.6,.75); planta((1.95,1.5,0),.42,.75,'#F8FAFC',15,.95)
+    pote_creme((-.55,.35,0),-.12,1.25,1.05,1.15,aberto=True); tampa_pote((1.95,.25,.98),(PI/2-.25,0,-.35),1.05,'#1E63B0'); creme((1.35,-1.0,0),-.3,.95); planta((1.95,1.5,0),.42,.75,'#F8FAFC',15,.95)
 CENAS['cetaphil-creme-hidratante'] = CENAS.pop('cetaphil')
 
 @cena('pedra', ocupa=.9)
@@ -21,7 +21,7 @@ CENAS['neutrogena-sun-fresh'] = CENAS.pop('sunfresh')
 @cena('pedra', ocupa=.9)
 def mascara():
     pote_creme((-.55,.35,0),-.12,1.3,1.1,1.05,'#5B2A6E','#3B1B49',('MÁSCARA','CAPILAR'),'#F3E3F7','#3B1B49',aberto=True,creme_='#F6E8F2'); tampa_pote((2.1,.5,1.05),(PI/2-.25,0,-.4),1.12,'#3B1B49')
-    with grupo((1.25,-1.05,.04),.35): w = madeira('#D6A978','#B07E4C',1.5,'x'); caixa(2.1,.3,.12,w,(0,.3,0),.05); espalha(canudo(8),[Matrix.Translation((x,-.05,.06)) @ Matrix.Rotation(PI/2,4,'X') @ Matrix.Diagonal((.032,.05,.8,1)) for x in np.linspace(-.98,.98,26)],w); caixa(.14,.95,.12,w,(-1.02,.0,0),.05); caixa(.14,.95,.12,w,(1.02,.0,0),.05)
+    with grupo((1.25,-1.05,.04),.35): w = madeira('#D6A978','#B07E4C',1.5,'x'); caixa(2.1,.3,.12,w,(0,.3,0),.05); espalha(canudo(8),[Matrix.Translation((x,-.1,.06)) @ Matrix.Rotation(PI/2,4,'X') @ Matrix.Diagonal((.036,.05,.42,1)) for x in np.linspace(-.86,.86,11)],w); caixa(.14,.95,.12,w,(-1.02,.0,0),.05); caixa(.14,.95,.12,w,(1.02,.0,0),.05)
 CENAS['lola-morte-subita'] = CENAS.pop('mascara')
 
 @cena(ocupa=.9)

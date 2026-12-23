@@ -174,9 +174,18 @@ def bisnaga(loc=(0,0,0), rz=0, esc=1, cor='#F9FBFD', tampa='#1B2B4D', linhas=('B
         y = lambda z: -r*(1-.95*f((z-.44)/L)**.8)-.012; inc = lambda z: math.atan2(y(z+.05)-y(z-.05),.1)
         for t,z,a in ((linhas[0],.44+L*.66,.2),(linhas[1],.44+L*.54,.2 if len(linhas[1])>5 else .34)): texto(t,a,liso(tinta,.6),(0,y(z),z),(PI/2-inc(z),0,0),.002,larg=r*1.55)
         z = .44+L*.4; caixa(r*1.1,.012,.05,liso(faixa,.5),(0,y(z),z),.004,rot=(-inc(z),0,0))
-def creme(loc=(0,0,0), rz=0, esc=1, cor='#FBFCFE'):
-    """porção de creme em espiral"""
-    with grupo(loc, rz, esc): tubo([((.46-.135*t)*math.cos(2*PI*t),(.46-.135*t)*math.sin(2*PI*t),.1+.15*t) for t in np.linspace(0,2.9,120)],.135,liso(cor,.32,coat=.3,sss=.15),res=8); esfera(.13,liso(cor,.32,coat=.3,sss=.15),(.04,0,.6),(1,1,1.5))
+def creme(loc=(0,0,0), rz=0, esc=1, cor='#FBFCFE', L=2.0, W=.46):
+    """creme passado com a espátula: grosso de um lado, afinando do outro, com os sulcos"""
+    def f(u, v):
+        s = 2*v-1; cab = (1-(1-min(1,u/.26))**2)**.5; w = W*cab*(1-.72*_sm(.25,1,u))*(1-max(0,(u-.86)/.14)**2)**.5
+        alto = (.36*cab*(1-.82*_sm(.1,.95,u))+.015)*(1-max(0,(u-.86)/.14)**2)**.5; sulco = 1+.2*math.cos(s*8.5+u*2)*min(1,u*4)
+        return (L*(u-.5), w*s+.2*math.sin(u*3.6-.4), max(0,alto*(1-abs(s)**2.4)*sulco))
+    with grupo(loc, rz, esc): sup(f,96,44,liso(cor,.3,coat=.35,sss=.15),ang=80)
+def creme_pote(loc=(0,0,0), rz=0, r=.86, cor='#FBFCFE', alto=.34):
+    """creme no pote, girado com a colher: um caracol baixo com a pontinha no meio"""
+    def f(u, v):
+        a = 2*PI*u; q = 1-v; z = alto*(q**1.25)*.75+.055*math.cos(2*PI*2.1*v-a)*min(1,v*4)*min(1,(1-v)*5)+.12*math.exp(-(v/.09)**2); return (r*v*math.cos(a)-.05*q**6, r*v*math.sin(a), z)
+    with grupo(loc, rz): sup(f,96,64,liso(cor,.3,coat=.35,sss=.15),fu=True,ang=80)
 def frasco_locao(loc=(0,0,0), rz=0, esc=1):
     with grupo(loc, rz, esc): torno([(0,0),(.7,0),(.76,.05),(.77,.14),(.77,2.1),(.73,2.3),(.55,2.46),(.36,2.5),(.36,2.6),(0,2.6)],liso('#F9FBFD',.3,coat=.35)); rotulo(.775,.5,1.15,'LOÇÃO',.24,'#1B2B4D','#FFFFFF',1.75,'CORPORAL','#7DD3C0'); bomba(.38,2.58,'#1B2B4D')
 def oculos(loc=(0,0,0), rz=0, esc=1, cor='#1B2B4D'):
