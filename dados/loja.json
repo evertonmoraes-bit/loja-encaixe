@@ -3285,8 +3285,69 @@
     "tigelas"
    ],
    "vitrines": [],
-   "alt": "Air fryer azul-escura com a gaveta aberta cheia de batatas fritas",
-   "palavras": "fritadeira sem oleo batata eletrica"
+   "alt": "Air fryer preta com visor de vidro no cesto, mostrando frango assado com legumes",
+   "palavras": "fritadeira sem oleo batata eletrica",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "forno-eletrico",
+   "nome": "Fornos elétricos de bancada",
+   "comodo": "cozinha",
+   "busca": "forno elétrico de bancada",
+   "ml": "",
+   "guia": "",
+   "resumo": "Assa, gratina e aquece sem ligar o forno do fogão.",
+   "texto": "Fica na bancada e atende bem quem cozinha para poucas pessoas. O botão abre a busca na Amazon, com vários tamanhos para comparar.",
+   "bom": [
+    "Ocupa menos espaço que um forno de embutir",
+    "Porta de vidro para acompanhar o ponto",
+    "Prático para porções menores"
+   ],
+   "confira": [
+    "Voltagem: 110 V ou 220 V",
+    "Medidas externas e o espaço livre em volta",
+    "Capacidade em litros, para caber a sua assadeira",
+    "Potência e se a tomada da cozinha aguenta"
+   ],
+   "combina": [
+    "airfryer",
+    "sanduicheira",
+    "tigelas"
+   ],
+   "alt": "Forno elétrico de inox com porta de vidro e luz interna, sobre bancada de pedra",
+   "palavras": "forninho forno bancada assar gratinar inox",
+   "vitrines": [],
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "cafeteira-eletrica",
+   "nome": "Cafeteiras elétricas com jarra",
+   "comodo": "cozinha",
+   "busca": "cafeteira elétrica com jarra de vidro",
+   "ml": "",
+   "guia": "",
+   "resumo": "Café para a casa toda de uma vez.",
+   "texto": "Você põe água e pó, liga e a jarra enche sozinha. Serve bem família e escritório, em vez de passar uma xícara por vez.",
+   "bom": [
+    "Prepara várias xícaras de uma vez",
+    "Jarra de vidro com alça para servir na mesa",
+    "Alguns modelos têm timer para programar"
+   ],
+   "confira": [
+    "Voltagem: 110 V ou 220 V",
+    "Quantas xícaras rende a jarra",
+    "Se usa filtro de papel ou permanente",
+    "Se mantém o café aquecido e se desliga sozinha"
+   ],
+   "combina": [
+    "garrafa",
+    "sanduicheira",
+    "potes"
+   ],
+   "alt": "Cafeteira de inox com jarra de vidro cheia de café, sobre bancada clara",
+   "palavras": "cafe cafeteira jarra filtro programavel inox",
+   "vitrines": [],
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "talheres",
