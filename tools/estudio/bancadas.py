@@ -289,7 +289,7 @@ def mop_(loc, rx=0, ry=0, cor='#F6F8FA', L=4.3, r=1.25):
         espalha(canudo(6),T,tecido(cor,30,.6,.5)); torno([(0,.2),(.75,.2),(.72,.36),(.3,.46),(.2,.6),(0,.6)],az); cil(.14,.5,az,(0,0,.5)); cil(.09,L,a,(0,0,.9)); cil(.14,.9,az,(0,0,.9+L-.75),.05)
 def l_mop():
     with grupo((1.0,.6,0),-.3): balde_mop()
-    mop_((-2.0,-.75,0),-.12,.12)
+    mop_((-2.0,-.75,.25),-.12,.12)   # inclinado: sobe um pouco para as cerdas só encostarem na bancada
 def el_mop():
     with grupo((-.2,.3,0),-.2,1.15): balde_mop('#A9BDAF'); mop_((-.75,0,1.45),-.04,.13,'#B4BBAE',2.9,.95); mofo(((1.05,1.2,.3),(-.2,.6,.24),(1.5,.7,.2)),-1.21)
     poca(1.2,-1.5,1.4,.4,5)

@@ -29,12 +29,13 @@ h2{font-size:104px;line-height:1;margin-top:32px}.dia h2{font-size:122px;margin-
 `;
 
 // ---------- roteiro: paradas da câmera [parada, chega, sai] ----------
+// no desafio, os cômodos ficam a 1110 px um do outro: a divisória de 30 px só aparece com a câmera andando
 const TEMPOS = [[-1, 2.35], [3.15, 5.25], [6.05, 8.15], [8.95, 11.25]], FIM = 11.25;
 function roteiro(r) {
-  const s = (k, html, cls = '') => `<section class="s ${cls}" data-k="${k}" style="left:${k * 1080 + 84}px">${html}</section>`;
+  const passo = r.tipo === 'desafio' ? 1110 : 1080, s = (k, html, cls = '') => `<section class="s ${cls}" data-k="${k}" style="left:${k * passo + 84}px">${html}</section>`;
   if (r.tipo === 'desafio') {
     const inicio = new Date(CALENDARIO.find(([, a]) => a === dias[0].arq)[0] + 'T12:00:00');
-    return { salas: dias.map(c => cena(c.guia)), noite: 0, fim: 10.15, stops: dias.map((c, i) => [i, i ? 4.25 + (i - 1) * .98 + .36 : 3.45, i < 6 ? 4.25 + i * .98 : 10.2]),
+    return { passo, salas: dias.map(c => cena(c.guia)), noite: 0, fim: 10.15, stops: dias.map((c, i) => [i, i ? 4.25 + (i - 1) * .98 + .36 : 3.45, i < 6 ? 4.25 + i * .98 : 10.2]),
       textos: `<section class="s abre" data-k="-1" style="left:84px"><div class="lin"><span class="et">Desafio</span></div><h1><span>7 dias, 7 cantos</span></h1><p>Um canto da casa por dia, com passo a passo.</p></section>` + dias.map((c, i) => s(i, `<div class="lin"><span class="et">Dia ${c.dia}</span></div><h2>${esc(c.canto)}</h2>`, 'dia')).join(''),
       final: ['Começa segunda,<br>' + inicio.getDate() + ' de ' + ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'][inicio.getMonth()], 'Siga para acompanhar o desafio', ''] };
   }
@@ -42,25 +43,25 @@ function roteiro(r) {
   const abre = `<div class="lin"><span class="et">${esc(r.tag)}</span>${erros ? '' : '<span class="pb">Publicidade</span>'}</div><h1><span>${esc(r.t1)}</span><span>${esc(r.t2)}</span></h1><p>${esc(erros ? 'Você comete algum deles?' : r.gancho)}</p>`;
   const itens = erros ? c.erros.map(([t, d], i) => `<div class="lin"><span class="n">${xis(58)}</span><small>Erro ${i + 1} de 3</small></div><h2>${esc(t)}</h2><p>${esc(d)}</p>`)
     : r.itens.map((id, i) => { const p = PRODUTOS.find(x => x.id === id); if (!p) throw new Error('Produto não encontrado: ' + id); return `<div class="lin"><span class="n">${i + 1}</span></div><h2>${esc(p.nome)}</h2><p>${esc(p.resumo)}</p>` });
-  return { cena: cena(r.cena), noite: erros, fim: FIM, stops: P.map((k, i) => [k, ...TEMPOS[i]]), textos: [abre, ...itens].map((h, i) => s(P[i], h)).join('') + (r.vapor ? `<svg class="vapor" data-k="${r.vapor[0]}" style="left:${r.vapor[0] * 1080 + r.vapor[1]}px;top:${r.vapor[2]}px" width="10" height="10">${'<path/>'.repeat(4)}</svg>` : ''),
+  return { passo, cena: cena(r.cena), noite: erros, fim: FIM, stops: P.map((k, i) => [k, ...TEMPOS[i]]), textos: [abre, ...itens].map((h, i) => s(P[i], h)).join('') + (r.vapor ? `<svg class="vapor" data-k="${r.vapor[0]}" style="left:${r.vapor[0] * 1080 + r.vapor[1]}px;top:${r.vapor[2]}px" width="10" height="10">${'<path/>'.repeat(4)}</svg>` : ''),
     final: [erros ? 'Siga para mais dicas' : 'Siga para mais achados', erros ? 'Guia completo no link da bio' : 'Os três estão no link da bio', erros ? '' : 'Publicidade · links de afiliado'] };
 }
 
 // ---------- motor: desenha o instante t ----------
-const MOTOR = async ({ img, salas, stops, fim, FPS }) => {
+const MOTOR = async ({ img, salas, passo, stops, fim, FPS }) => {
   const carrega = u => new Promise((ok, er) => { const i = new Image(); i.onload = () => ok(i); i.onerror = () => er(new Error('imagem ' + u)); i.src = u }), $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
-  const faixa = document.createElement('canvas'), f = faixa.getContext('2d'), I = salas ? await Promise.all(salas.map(carrega)) : [await carrega(img)], W = salas ? salas.length * 1080 : I[0].width;
+  const faixa = document.createElement('canvas'), f = faixa.getContext('2d'), I = salas ? await Promise.all(salas.map(carrega)) : [await carrega(img)], W = salas ? salas.length * passo : I[0].width;
   faixa.width = W; faixa.height = 1920;
   // a cena tem 1350 de altura: em cima, a parede continua espelhada; embaixo, a frente da bancada continua lisa
   const poe = (i, x, w) => { f.save(); f.translate(0, 310); f.scale(1, -1); f.drawImage(i, 0, 0, w, 310, x, 0, w, 310); f.restore(); f.drawImage(i, 0, 0, w, 1350, x, 310, w, 1350); const d = f.createLinearGradient(0, 1580, 0, 1658); d.addColorStop(0, 'rgba(11,21,40,0)'); d.addColorStop(1, '#0B1528'); f.fillStyle = d; f.fillRect(x, 1580, w, 340) };
-  if (salas) { I.forEach((i, k) => poe(i, k * 1080, 1080)); f.fillStyle = '#0B1528'; for (let k = 0; k <= salas.length; k++) f.fillRect(k * 1080 - 15, 0, 30, 1920) } else poe(I[0], 0, W);
+  if (salas) { f.fillStyle = '#0B1528'; f.fillRect(0, 0, W, 1920); I.forEach((i, k) => poe(i, k * passo, 1080)) } else poe(I[0], 0, W);
   const c = $('canvas').getContext('2d'), lim = x => Math.min(1, Math.max(0, x)), io = x => x < .5 ? 8 * x ** 4 : 1 - (-2 * x + 2) ** 4 / 2, eo = x => 1 - (1 - x) ** 3, mix = (a, b, p) => a + (b - a) * p, ANC = 900;
   // posição e aproximação da câmera
-  const cam = t => { let i = stops.findIndex(([, a, z], n) => t < z || n === stops.length - 1); const [k, a, z] = stops[i]; if (i && t < a) { const [k0, , z0] = stops[i - 1]; return mix(k0, k, io(lim((t - z0) / (a - z0)))) * 1080 } return k * 1080 };
+  const cam = t => { let i = stops.findIndex(([, a, z], n) => t < z || n === stops.length - 1); const [k, a, z] = stops[i]; if (i && t < a) { const [k0, , z0] = stops[i - 1]; return mix(k0, k, io(lim((t - z0) / (a - z0)))) * passo } return k * passo };
   const zoom = t => { let m = 1; for (const [, a, z] of stops) m = Math.max(m, 1 + .042 * eo(lim((t - a) / 2.6)) * (1 - io(lim((t - z + .12) / .5))) * (t > a ? 1 : 0)); return m };
   // casa com os sete cômodos (abertura do desafio)
   const casa = salas && [[0, 0, 3], [1, 0, 3], [2, 0, 3], [0, 1, 2], [1, 1, 2], [0, 2, 2], [1, 2, 2]].map(([x, y, n]) => { const w = (912 - 16 * (n - 1)) / n; return [84 + x * (w + 16), [700, 938, 1232][y], w, y ? 278 : 222] });
-  const sala = (k, [x, y, w, h], p, t) => { c.save(); c.translate(240, 0); c.beginPath(); c.roundRect(x, y, w, h, mix(30, 0, p)); c.clip(); const e = mix(Math.max(w / 1010, h / 690) * (1 + .02 * t), 1, p), cy = mix(1164, 960, p); c.drawImage(faixa, k * 1080 + 16 * (1 - p), 0, 1080 - 32 * (1 - p), 1920, x + w / 2 - 540 * e + 16 * (1 - p) * e, y + h / 2 - cy * e, (1080 - 32 * (1 - p)) * e, 1920 * e); c.restore() };
+  const sala = (k, [x, y, w, h], p, t) => { c.save(); c.translate(240, 0); c.beginPath(); c.roundRect(x, y, w, h, mix(30, 0, p)); c.clip(); const e = mix(Math.max(w / 1010, h / 690) * (1 + .02 * t), 1, p), cy = mix(1164, 960, p); c.drawImage(faixa, k * passo, 0, 1080, 1920, x + w / 2 - 540 * e, y + h / 2 - cy * e, 1080 * e, 1920 * e); c.restore() };
   const pinta = (t, dy) => { const x = cam(t), z = zoom(t), w = 1560 / z, h = 1920 / z; c.fillStyle = '#0B1528'; c.fillRect(0, 0, 1560, 1920); if (dy) c.drawImage(faixa, x - 240, 0, 1560, 2, 0, 0, 1560, dy + 1); c.drawImage(faixa, x + (1080 - w) / 2, ANC - ANC / z, w, h, 0, dy, 1560, 1920) };
   const partes = $$('.s').map(s => ({ s, k: +s.dataset.k, el: s.classList.contains('s') && [...s.children] }));
   window.quadro = (t, dy = 0) => {
@@ -101,7 +102,7 @@ const CONFERE = ({ t, fim }) => {
 <div id="gaveta"><img src="${avatar}" alt=""><div class="arroba">${PERFIL}</div><h2>${R.final[0]}</h2><span class="bt">Seguir</span><div class="li">${R.final[1]}</div>${R.final[2] ? `<div class="pu">${R.final[2]}</div>` : ''}</div></body></html>`);
     await p.goto('file://' + TMP, { waitUntil: 'load' }); await p.evaluate(() => document.fonts.ready);
     if (!await p.evaluate(() => document.fonts.check('700 100px B') && document.fonts.check('500 40px I') && [...document.images].every(m => m.naturalWidth))) throw new Error('fonte ou imagem não carregou em ' + r.arq);
-    const chegadas = await p.evaluate(MOTOR, { img: R.cena, salas: R.salas, stops: R.stops, fim: R.fim, FPS });
+    const chegadas = await p.evaluate(MOTOR, { img: R.cena, salas: R.salas, passo: R.passo, stops: R.stops, fim: R.fim, FPS });
     for (const t of [...chegadas.map(a => a + .55), DUR - .2]) { const e = await p.evaluate(CONFERE, { t, fim: R.fim }); if (e.length) throw new Error(`${r.arq} aos ${t.toFixed(2)} s: ${e.join(' | ')}`) }
     const foto = (t, o) => p.evaluate(t => window.quadro(t), t).then(() => p.screenshot({ type: 'jpeg', quality: 95, ...o }));
     // capa: a cena parada, um pouco mais baixa, para a etiqueta não encostar na borda do recorte 3:4 da grade do perfil
