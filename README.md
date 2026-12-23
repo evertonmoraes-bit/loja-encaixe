@@ -12,11 +12,13 @@ O site é estático e publicado pelo GitHub Pages. Tudo o que entra no branch `S
 | Produtos, textos, categorias, destaques, combinações, guias | `tools/site/dados.js` | `node tools/site/gerar.js` |
 | Texto dos guias e das páginas Sobre, Privacidade, Créditos e Como ganhamos dinheiro | `tools/site/conteudo/` | `node tools/site/gerar.js` |
 | Estrutura das páginas | `tools/site/gerar.js` | `node tools/site/gerar.js` |
-| Cores, letras e espaçamento | `site.css` | nada |
-| Busca, filtros e botões das lojas | `site.js` | nada |
+| Cores, letras e espaçamento | `site.css` | `node tools/site/gerar.js` |
+| Busca, filtros e botões das lojas | `site.js` | `node tools/site/gerar.js` |
 | Imagem de um produto | `img/produtos/` | veja "Imagens" em `tools/LEIA.md` |
 
 As páginas `.html`, o `catalogo.js` e o `sitemap.xml` são gerados. Não edite esses arquivos à mão: a próxima geração apaga a mudança.
+
+Ao ligar a Shopee ou o Magalu em `config.js`, os botões aparecem sozinhos. Os textos que citam "Amazon" e "Mercado Livre" (garantias e dúvidas da página inicial, em `tools/site/gerar.js`, e `transparencia.html`) precisam ser atualizados.
 
 ## Regras que o site segue
 

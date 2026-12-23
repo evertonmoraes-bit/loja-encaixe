@@ -90,7 +90,7 @@ def camisa(cor, loc=(0,0,0), rz=0, L=6.4, larg=4.2, mt=None, manga=2.7, gola=Tru
         sup(f, 150, 70, m, esp=.03, fu=True)
         for k in (-1, 1):
             def g(u, v, k=k):
-                a = 2*PI*u; r = .3-.07*v; x = k*(W*.8+.16*math.sin(v*PI*.5)+.12*v); return (x+r*.62*math.cos(a)*(1+.12*math.sin(6*v+a*2)), r*1.05*math.sin(a)+.07*math.sin(4*v+f1), -.3-.22*_sm(0, .2, v)-v*manga+.12*k*math.cos(a)*(1-v))
+                a = 2*PI*u; q = min(1, v/.09); r = (.31-.07*v)*(.04+.96*math.sqrt(max(0, 1-(1-q)**2))); x = k*(W*.8+.16*math.sin(v*PI*.5)+.12*v); return (x+r*.62*math.cos(a)*(1+.12*math.sin(6*v+a*2)*q), r*1.05*math.sin(a)+.07*math.sin(4*v+f1)*q, -.36-.2*_sm(0, .2, v)-v*manga)
             sup(g, 36, 40, m, esp=.03, fu=True)
         if gola: tubo([(.42*math.cos(a), .3*math.sin(a)-.02, -.08+.1*math.sin(a)*-1) for a in np.linspace(0, 2*PI, 25)[:-1]], .07, m, fecha=True)
 def cabide(cor, loc=(0,0,0), rz=0, larg=4.2, mt=None, metal=None):
@@ -98,7 +98,7 @@ def cabide(cor, loc=(0,0,0), rz=0, larg=4.2, mt=None, metal=None):
     m = mt or liso(cor, .95, sheen=1); W = larg/2; g = metal or aco(.2)
     with grupo(loc, rz):
         P = [(-W,0,-.98),(-W*.55,0,-.66),(-.32,0,-.3),(0,0,-.2),(.32,0,-.3),(W*.55,0,-.66),(W,0,-.98)]; o = tubo(P, .06, m, suave=True); o.scale = (1,.75,1)
-        tubo([(-W,0,-.98),(-W+.06,0,-1.07),(W-.06,0,-1.07),(W,0,-.98)], .052, m, canto=.05)
+        tubo([(-W,0,-.98),(-W+.06,0,-1.07),(W-.06,0,-1.07),(W,0,-.98)], .052, m, canto=.05); [esfera(.062, m, (k*W, 0, -.985), (1, .8, 1)) for k in (-1, 1)]
         tubo([(0,0,-.2),(0,0,.12),(.02,0,.26)]+[(.27*math.cos(a)-.0+.0, 0, .5+.27*math.sin(a)) for a in [(-1.35+i*.24) for i in range(17)]], .026, g, suave=True)
 def azulejos(w, h, t, cor, y=0, rej='#F4F6F8', z0=0):
     """parede azulejada, com a face em y"""

@@ -4,12 +4,17 @@ from cenas2 import abre, parede_fina, ROUPA
 
 @cena('pedra')
 def maquiagem():
-    v = vidro('#FAFDFF',0,1.22); o = liso('#D9A441',.22,metal=1); n = liso('#0F172A',.3,coat=.4)
+    v = acrilico(); o = liso('#D9A441',.22,metal=1); n = liso('#0F172A',.3,coat=.4); q = liso('#C3D9EC',.18,coat=.5)
+    def quinas(w,d,z0,z1):   # as bordas da chapa, que são o que se vê do acrílico
+        for z in (z0,z1): tubo([(-w/2,-d/2,z),(w/2,-d/2,z),(w/2,d/2,z),(-w/2,d/2,z)],.02,q,canto=.03,fecha=True)
+        for x in (-w/2,w/2):
+            for y in (-d/2,d/2): tubo([(x,y,z0),(x,y,z1)],.02,q)
     with grupo((0,.2,0),-.34):
         for i in range(2):   # gavetas
-            z=i*.78; parede_fina(caixa(3.7,2.2,.74,v,(0,0,z),.05,4),.05); esfera(.09,o,(-.9,-1.18,z+.37)); esfera(.09,o,(.9,-1.18,z+.37)); caixa(.03,2.1,.62,v,(0,0,z+.05),.01)
+            z=i*.78; quinas(3.68,2.18,z+.03,z+.71); parede_fina(caixa(3.7,2.2,.74,v,(0,0,z),.05,4),.05); esfera(.09,o,(-.9,-1.18,z+.37)); esfera(.09,o,(.9,-1.18,z+.37)); caixa(.03,2.1,.62,v,(0,0,z+.05),.01)
             for k in range(6): 
                 c=['#E9B8A8','#C98A78','#8F4A4A','#D9A441','#F3DAD0','#1E2F52'][k]; cil(.24,.12,n if k%2 else o,(-1.45+k*.58,-.35+.4*(k%2),z+.06)); torno([(0,.185),(.19,.185)],liso(c,.6),(-1.45+k*.58,-.35+.4*(k%2),z))
+        quinas(3.68,2.18,1.59,2.58); [tubo([(x,-1.05,1.62),(x,-1.05,2.55),(x,1.05,2.55)],.016,q,canto=.03) for x in (-.62,.62)]
         parede_fina(abre(caixa(3.7,2.2,1.05,v,(0,0,1.56),.05,4),2.58),.05); [caixa(.04,2.1,.95,v,(x,0,1.6),.01) for x in (-.62,.62)]; caixa(1.2,.04,.8,v,(-1.23,.0,1.6),.01); caixa(1.2,.04,.8,v,(1.23,.0,1.6),.01)
         for i in range(3):   # batons
             for j in range(2):
@@ -83,7 +88,7 @@ def mop():
         espalha(bm,T,tecido('#F6F8FA',30,.6,.5)); torno([(0,.2),(.75,.2),(.72,.36),(.3,.46),(.2,.6),(0,.6)],az); cil(.14,.5,az,(0,0,.5)); cil(.09,9.5,a,(0,0,.9)); cil(.13,.6,az,(0,0,3.6),.04)
 
 def parede_azulejo(cor, w=14, h=14, t=1.55): return azulejos(w,h,t,cor,y=.0,z0=-3)
-@cena(None, quadro=(.05,0,2.55,6.6), dire=(.28,-1,.2))
+@cena(None, quadro=(.05,0,2.55,6.6), dire=(.28,-1,.2), larga=dict(quadro=(.05,-.6,1.95,5.1)))
 def prateleira():
     parede_azulejo('#D5E1EC'); p=liso('#141B2B',.42,metal=.45); W,F,A=2.15,1.5,.55
     with grupo((0,-.04,1.75)):

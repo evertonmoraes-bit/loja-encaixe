@@ -70,6 +70,13 @@ def vidro(cor='#FFFFFF', rug=0, ior=1.45, sombra=.985):
     lp = nt.nodes.new('ShaderNodeLightPath'); t = nt.nodes.new('ShaderNodeBsdfTransparent'); c = lin(cor); t.inputs[0].default_value = (c[0]*sombra, c[1]*sombra, c[2]*sombra, 1); x = nt.nodes.new('ShaderNodeMixShader')
     mx = _no(nt, 'ShaderNodeMath', operation='MAXIMUM'); nt.links.new(lp.outputs['Is Shadow Ray'], mx.inputs[0]); nt.links.new(lp.outputs['Is Diffuse Ray'], mx.inputs[1]); nt.links.new(mx.outputs[0], x.inputs[0]); nt.links.new(p.outputs[0], x.inputs[1]); nt.links.new(t.outputs[0], x.inputs[2]); nt.links.new(x.outputs[0], s.inputs['Surface']); return m
 @_cache
+def acrilico(cor='#FAFCFE', forca=.5):
+    """chapa fina transparente: só reflete, não refrata (o vidro maciço escurece quando há muitas paredes juntas)"""
+    m, nt, p, s = _nos('acrilico'); p.inputs['Metallic'].default_value = 1; p.inputs['Base Color'].default_value = (1, 1, 1, 1); p.inputs['Roughness'].default_value = .02
+    t = nt.nodes.new('ShaderNodeBsdfTransparent'); t.inputs[0].default_value = lin(cor); f = nt.nodes.new('ShaderNodeLayerWeight'); f.inputs['Blend'].default_value = .5; x = nt.nodes.new('ShaderNodeMixShader')
+    k = _no(nt, 'ShaderNodeMath', operation='POWER'); k.inputs[1].default_value = 4; k2 = _no(nt, 'ShaderNodeMath', operation='MULTIPLY_ADD'); k2.inputs[1].default_value = forca; k2.inputs[2].default_value = .025; nt.links.new(f.outputs['Facing'], k.inputs[0]); nt.links.new(k.outputs[0], k2.inputs[0])
+    nt.links.new(k2.outputs[0], x.inputs[0]); nt.links.new(t.outputs[0], x.inputs[1]); nt.links.new(p.outputs[0], x.inputs[2]); nt.links.new(x.outputs[0], s.inputs['Surface']); return m
+@_cache
 def madeira(c1='#E3CDAB', c2='#CFAF85', esc=1.0, eixo='x', rug=.42, bump=.08):
     m, nt, p, _ = _nos('madeira'); e = {'x': (.22*esc, 4*esc, 4*esc), 'y': (4*esc, .22*esc, 4*esc), 'z': (4*esc, 4*esc, .22*esc)}[eixo]; v = _coord(nt, e)
     a = _no(nt, 'ShaderNodeTexNoise', _Scale=1.6, _Detail=9, _Roughness=.66, _Distortion=.8); nt.links.new(v, a.inputs['Vector'])

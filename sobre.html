@@ -1,12 +1,13 @@
 <!DOCTYPE html>
-<html lang="pt-BR">
+<!-- Página gerada por tools/site/gerar.js. Para mudar: links de afiliado em config.js; produtos e textos em tools/site/. -->
+<html lang="pt-BR" data-raiz="">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sobre a Encaixe | Encaixe</title>
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'">
-<meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="description" content="Quem é a Encaixe, como escolhemos o que indicar e como falar com a gente.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="canonical" href="https://lojaencaixe.com.br/sobre.html">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pt_BR">
@@ -14,77 +15,81 @@
 <meta property="og:title" content="Sobre a Encaixe">
 <meta property="og:description" content="Quem é a Encaixe, como escolhemos o que indicar e como falar com a gente.">
 <meta property="og:url" content="https://lojaencaixe.com.br/sobre.html">
-<meta property="og:image" content="https://lojaencaixe.com.br/og.png">
+<meta property="og:image" content="https://lojaencaixe.com.br/og/inicio.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#10302C">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2310302C'/%3E%3Crect x='7' y='7' width='18' height='18' rx='4' fill='none' stroke='%23F9FBF9' stroke-width='3'/%3E%3Crect x='12' y='12' width='8' height='8' rx='1' fill='%23F4C21B'/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Mono:wght@400;500&family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="site.css">
+<meta name="theme-color" content="#0F172A">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="icon" href="icone-48.png" sizes="48x48" type="image/png">
+<link rel="apple-touch-icon" href="icone-180.png">
+<link rel="preload" href="fontes/instrument.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="site.css?v=33a0ceeb">
+<script src="config.js" defer></script>
+<script src="catalogo.js?v=41f9c76e" defer></script>
+<script src="site.js?v=3c4732c5" defer></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://lojaencaixe.com.br/"},{"@type":"ListItem","position":2,"name":"Sobre a Encaixe","item":"https://lojaencaixe.com.br/sobre.html"}]}]}</script>
 </head>
 <body>
-
-<div class="aviso">Os botões levam à Amazon. Como Associado da Amazon, a Encaixe ganha com compras qualificadas.</div>
-
-<header>
-  <div class="wrap bar">
-    <a class="logo" href="index.html"><i></i>encaixe</a>
-    <nav aria-label="Principal">
-      <a href="index.html#produtos">Produtos</a>
-      <a href="guias/index.html">Guias</a>
-      <a href="index.html#como-funciona">Como funciona</a>
-      <a href="index.html#duvidas">Dúvidas</a>
-      <a href="sobre.html">Sobre</a>
-      <a class="ig" href="https://www.instagram.com/loja.encaixe/" target="_blank" rel="noopener" aria-label="Seguir a Encaixe no Instagram"><svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor" stroke="none"/></svg><span>Seguir</span></a>
-    </nav>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+<aside class="aviso" id="topo" aria-label="Aviso de link de afiliado"><div class="wrap"><span class="largo">Os botões de compra levam à loja parceira. </span>Como Associado da Amazon, a Encaixe ganha com compras qualificadas. <a href="transparencia.html">Saiba mais</a></div></aside>
+<header class="topo">
+  <div class="wrap topo-in">
+    <a class="logo" href="./" aria-label="Encaixe, página inicial"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6.5" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="11" y="11" width="10" height="10" rx="1.8" fill="#059669"/></svg>encaixe</a>
+    <form class="busca" role="search" action="produtos/" method="get">
+      <label class="so-leitor" for="busca">Buscar produto</label>
+      <input id="busca" name="busca" type="search" placeholder="Buscar: potes, cabides, air fryer" autocomplete="off" enterkeyhint="search">
+      <button type="submit" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="m20 20-4.2-4.2"/></svg></button>
+      <div class="sugestoes" id="sugestoes" hidden></div>
+      <span class="so-leitor" id="busca-aviso" role="status"></span>
+    </form>
+    <nav class="menu" aria-label="Principal"><a href="produtos/">Produtos</a><a href="guias/">Guias</a><a class="some" href="./#duvidas">Dúvidas</a><a class="some" href="sobre.html" aria-current="page">Sobre</a></nav>
+    <a class="seguir" href="https://www.instagram.com/loja.encaixe/" target="_blank" rel="noopener" aria-label="Seguir a Encaixe no Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" width="19" height="19"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1" fill="currentColor" stroke="none"/></svg><span>Seguir</span></a>
   </div>
 </header>
+<nav class="cats" aria-label="Categorias"><div class="wrap"><a href="categorias/cozinha.html">Cozinha</a><a href="categorias/verao.html">Verão</a><a href="categorias/guarda-roupa.html">Guarda-roupa</a><a href="categorias/quarto.html">Quarto</a><a href="categorias/sala-e-escritorio.html">Sala e escritório</a><a href="categorias/banheiro-e-lavanderia.html">Banheiro e lavanderia</a><a class="of" href="./#ofertas">Ofertas do dia</a></div></nav>
 
-<main class="wrap">
-  <article class="artigo">
-    <a class="migalha" href="index.html">Encaixe</a>
-    <h1>Sobre a Encaixe</h1>
-    <p class="abre">A Encaixe é um site independente de indicações e guias de organização para casa.</p>
-    <h2>O que fazemos</h2>
-    <p>Reunimos os tipos de produto que mais ajudam a organizar cozinha, guarda-roupa, quarto, banheiro e lavanderia, e escrevemos guias práticos de como usar cada um.</p>
-    <p>A Encaixe não vende, não cobra e não entrega produtos. Quando você toca em um botão, é levado à loja parceira, que cuida da venda, do pagamento, da entrega e da devolução.</p>
-    <h2>Como escolhemos o que indicar</h2>
-    <ul>
-      <li>Indicamos tipos de produto que resolvem um problema concreto de organização.</li>
-      <li>Não testamos cada produto individualmente. Por isso não recomendamos uma marca ou um modelo específico: o botão abre as opções na loja, e você compara preços e avaliações de quem comprou.</li>
-      <li>Não publicamos preços, porque eles mudam ao longo do dia. O valor certo é o da loja.</li>
-    </ul>
-    <h2>Como o site se mantém</h2>
-    <p>Por comissões de afiliado. Os detalhes estão em <a href="transparencia.html">Como ganhamos dinheiro</a>.</p>
-    <h2>Fale com a gente</h2>
-    <ul>
-      <li>WhatsApp: (14) 99653-4053</li>
-      <li>E-mail: everton_merchioli@hotmail.com</li>
-      <li>Instagram: <a href="https://www.instagram.com/loja.encaixe/" target="_blank" rel="noopener">@loja.encaixe</a></li>
-    </ul>
-    <p>CNPJ 44.766.480/0001-71</p>
-  </article>
+<main id="conteudo">
+<div class="wrap"><article class="artigo">
+<nav class="migalhas" aria-label="Você está em"><a href="./">Início</a><span aria-hidden="true">/</span><span aria-current="page">Sobre a Encaixe</span></nav>
+<h1>Sobre a Encaixe</h1>
+<p class="abre">A Encaixe é um site independente de indicações e guias de organização para casa.</p>
+<h2>O que fazemos</h2>
+<p>Reunimos os tipos de produto que mais ajudam a organizar cozinha, guarda-roupa, quarto, banheiro e lavanderia, dizemos o que conferir antes de comprar cada um e escrevemos guias práticos de como usar.</p>
+<p>A Encaixe não vende, não cobra e não entrega produtos. Quando você toca em um botão de compra, é levado à loja parceira, que cuida da venda, do pagamento, da entrega e da devolução.</p>
+<h2>Como escolhemos o que indicar</h2>
+<ul>
+  <li>Indicamos tipos de produto que resolvem um problema concreto de organização.</li>
+  <li>Não testamos cada produto individualmente. Por isso não recomendamos uma marca ou um modelo específico: o botão abre as opções na loja, e você compara preços e avaliações de quem comprou.</li>
+  <li>Não publicamos preços, porque eles mudam ao longo do dia. O valor certo é o da loja.</li>
+  <li>As imagens dos produtos são ilustrações feitas pela Encaixe. Elas mostram para que serve cada tipo de item, e não um modelo à venda.</li>
+</ul>
+<h2>Como o site se mantém</h2>
+<p>Por comissões de afiliado. Os detalhes estão em <a href="transparencia.html">Como ganhamos dinheiro</a>.</p>
+<h2>Fale com a gente</h2>
+<ul>
+  <li>WhatsApp: <a href="https://wa.me/5514996534053" target="_blank" rel="noopener">(14) 99653-4053</a></li>
+  <li>E-mail: <a href="mailto:everton_merchioli@hotmail.com">everton_merchioli@hotmail.com</a></li>
+  <li>Instagram: <a href="https://www.instagram.com/loja.encaixe/" target="_blank" rel="noopener">@loja.encaixe</a></li>
+</ul>
+<p>CNPJ 44.766.480/0001-71</p>
+</article></div>
 </main>
 
-<footer>
+<footer class="rodape escuro">
   <div class="wrap cols">
     <div>
-      <a class="logo" href="index.html"><i></i>encaixe</a>
-      <p>Indicações e guias de organização para casa. Como Associado da Amazon, a Encaixe ganha com compras qualificadas.</p>
+      <a class="logo" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6.5" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="11" y="11" width="10" height="10" rx="1.8" fill="#059669"/></svg>encaixe</a>
+      <p>Indicações e guias de organização para casa. A venda, a entrega e a devolução são feitas pela loja parceira.</p>
+      <p>Como Associado da Amazon, a Encaixe ganha com compras qualificadas.</p>
     </div>
-    <div>
-      <p><strong>Guias</strong><br><a href="desafio.html">Desafio 7 cantos</a><br><a href="guias/gaveta.html">Gaveta de meias</a><br><a href="guias/geladeira.html">Geladeira</a><br><a href="guias/despensa.html">Despensa</a><br><a href="guias/guarda-roupa.html">Guarda-roupa</a><br><a href="guias/index.html">Todos os guias</a></p>
-    </div>
-    <div>
-      <p><strong>Atendimento</strong><br>WhatsApp: (14) 99653-4053<br>everton_merchioli@hotmail.com<br><a href="https://www.instagram.com/loja.encaixe/" target="_blank" rel="noopener">Instagram: @loja.encaixe</a></p>
-    </div>
-    <div>
-      <p><strong>Empresa</strong><br>CNPJ 44.766.480/0001-71</p>
-    </div>
+    <div><h2>Categorias</h2><ul><li><a href="categorias/cozinha.html">Cozinha</a></li><li><a href="categorias/verao.html">Verão</a></li><li><a href="categorias/guarda-roupa.html">Guarda-roupa</a></li><li><a href="categorias/quarto.html">Quarto</a></li><li><a href="categorias/sala-e-escritorio.html">Sala e escritório</a></li><li><a href="categorias/banheiro-e-lavanderia.html">Banheiro e lavanderia</a></li><li><a href="produtos/">Todos os produtos</a></li></ul></div>
+    <div><h2>Guias</h2><ul><li><a href="desafio.html">Desafio 7 cantos</a></li><li><a href="guias/gaveta.html">Gaveta de meias</a></li><li><a href="guias/geladeira.html">Geladeira</a></li><li><a href="guias/despensa.html">Despensa</a></li><li><a href="guias/guarda-roupa.html">Guarda-roupa</a></li><li><a href="guias/">Todos os guias</a></li></ul></div>
+    <div><h2>Atendimento</h2><ul><li><a href="https://wa.me/5514996534053" target="_blank" rel="noopener">WhatsApp (14) 99653-4053</a></li><li><a href="mailto:everton_merchioli@hotmail.com">everton_merchioli@hotmail.com</a></li><li><a href="https://www.instagram.com/loja.encaixe/" target="_blank" rel="noopener">Instagram @loja.encaixe</a></li></ul></div>
+    <div><h2>Encaixe</h2><ul><li><a href="sobre.html">Sobre a Encaixe</a></li><li><a href="transparencia.html">Como ganhamos dinheiro</a></li><li><a href="privacidade.html">Privacidade</a></li><li><a href="creditos.html">Créditos das imagens</a></li></ul></div>
   </div>
-  <div class="wrap"><div class="fim"><a href="sobre.html">Sobre a Encaixe</a><a href="transparencia.html">Como ganhamos dinheiro</a><a href="privacidade.html">Privacidade</a><a href="creditos.html">Créditos das fotos</a><span>© 2026 Encaixe</span></div></div>
+  <div class="wrap"><div class="fim"><span>© 2026 Encaixe</span><span>CNPJ 44.766.480/0001-71</span><span>As imagens ilustram o tipo de produto. Preço e modelo são os da loja parceira.</span></div></div>
 </footer>
-
 </body>
 </html>

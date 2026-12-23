@@ -12,6 +12,12 @@ const cat = p => CATEGORIAS.find(c => c.nome === p.cat) || erro('Categoria não 
 const amazon = p => esc(LOJAS.find(l => l.id === 'amazon').url(p.busca, p.id));
 function erro(m) { throw new Error(m) }
 
+/* ---------- dados para a busca do site ---------- */
+fs.writeFileSync(path.join(RAIZ, 'catalogo.js'), `// Gerado por tools/site/gerar.js. Não edite aqui: mude tools/site/dados.js.\nconst CATALOGO = ${JSON.stringify(PRODUTOS.map(p => ({ id: p.id, nome: p.nome, cat: p.cat, resumo: p.resumo, busca: p.busca, palavras: PALAVRAS[p.id], ...(DESTAQUES.includes(p.id) ? { sel: 1 } : {}) }))).replace(/\},\{/g, '},\n{')};\n`);
+// o endereço do estilo e dos scripts muda junto com o arquivo: ninguém vê a página nova com o estilo antigo guardado no navegador
+const versao = f => `${f}?v=${require('crypto').createHash('md5').update(fs.readFileSync(path.join(RAIZ, f))).digest('hex').slice(0, 8)}`;
+const V = { css: versao('site.css'), js: versao('site.js'), catalogo: versao('catalogo.js') };
+
 /* ---------- peças ---------- */
 const svg = (d, extra = '') => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra}>${d}</svg>`;
 const I = {
@@ -29,9 +35,9 @@ const fora = 'target="_blank" rel="noopener sponsored"';
 function cartao(r, p, { extra = '', h = 'h3' } = {}) {
   return `<li class="prod"${extra}>
   <span class="moldura">${foto(r, p.id, G4, { alt: '' })}</span>
-  <span class="cat">${esc(p.cat)}</span>
+  <div class="corpo"><span class="cat">${esc(p.cat)}</span>
   <${h}><a href="${r}produtos/${p.id}.html">${esc(p.nome)}</a></${h}>
-  <p>${esc(p.resumo)}</p>
+  <p>${esc(p.resumo)}</p></div>
   <div class="pe" data-lojas="${p.id}"><a class="btn compra peq" data-loja="amazon" href="${amazon(p)}" ${fora} aria-label="Ver na Amazon: ${esc(p.nome)} (abre em outra aba)">Ver na Amazon ${I.fora}</a></div>
 </li>`;
 }
@@ -75,10 +81,10 @@ ${semIndice ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <link rel="apple-touch-icon" href="${r}icone-180.png">
 <link rel="preload" href="${r}fontes/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${r}fontes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="${r}site.css">
+<link rel="stylesheet" href="${r}${V.css}">
 <script src="${r}config.js" defer></script>
-<script src="${r}catalogo.js" defer></script>
-<script src="${r}site.js" defer></script>${ld ? `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>` : ''}
+<script src="${r}${V.catalogo}" defer></script>
+<script src="${r}${V.js}" defer></script>${ld ? `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body${classe ? ` class="${classe}"` : ''}>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -346,8 +352,7 @@ pagina({
 <div class="respiro"></div><div class="cab"><h2>Comece por aqui</h2></div>${grade('/', sel.slice(0, 4))}<div class="respiro"></div></div>`,
 });
 
-/* ---------- dados para a busca do site e mapa para os buscadores ---------- */
-fs.writeFileSync(path.join(RAIZ, 'catalogo.js'), `// Gerado por tools/site/gerar.js. Não edite aqui: mude tools/site/dados.js.\nconst CATALOGO = ${JSON.stringify(PRODUTOS.map(p => ({ id: p.id, nome: p.nome, cat: p.cat, resumo: p.resumo, busca: p.busca, palavras: PALAVRAS[p.id], ...(DESTAQUES.includes(p.id) ? { sel: 1 } : {}) }))).replace(/\},\{/g, '},\n{')};\n`);
+/* ---------- mapa para os buscadores ---------- */
 fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${mapa.map(u => `  <url><loc>${u}</loc><lastmod>${ATUALIZADO}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 
 /* ---------- conferência ---------- */
