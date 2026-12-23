@@ -12,7 +12,7 @@ module.exports = {
         ['iphone-18-pro-max', '6,9 pol.', 'A20 Pro', '256 GB a 2 TB', 'até 43 h'], ['iphone-18-pro', '6,3 pol.', 'A20 Pro', '256 GB a 2 TB', 'até 34 h'], ['iphone-air', '6,5 pol.', 'A19 Pro', '256 GB a 1 TB', 'até 27 h'],
         ['iphone-17', '6,3 pol.', 'A19', '256 ou 512 GB', 'até 30 h'], ['iphone-17e', '6,1 pol.', 'A19', '256 ou 512 GB', 'até 26 h'], ['iphone-16', '6,1 pol.', 'A18', '128 GB', 'até 22 h']] },
       { id: 'qual-mac', titulo: 'Qual Mac escolher?', nota: FONTE, colunas: ['Tela', 'Chip', 'Armazenamento', 'Bateria (vídeo)'], linhas: [
-        ['macbook-air-13-m5', '13,6 pol.', 'M5', '512 GB a 4 TB', 'até 18 h'], ['macbook-air-15-m5', '15,3 pol.', 'M5', 'até 4 TB', 'até 18 h'], ['macbook-pro-14-m6', '14,2 pol.', 'M6', '1 a 4 TB', 'até 24 h'],
+        ['macbook-neo', '13 pol.', 'A18 Pro', '256 ou 512 GB', 'até 16 h'], ['macbook-air-13-m5', '13,6 pol.', 'M5', '512 GB a 4 TB', 'até 18 h'], ['macbook-air-15-m5', '15,3 pol.', 'M5', 'até 4 TB', 'até 18 h'], ['macbook-pro-14-m6', '14,2 pol.', 'M6', '1 a 4 TB', 'até 24 h'],
         ['imac-24-m6', '24 pol.', 'M6', '256 GB a 2 TB', 'usa tomada'], ['mac-mini-m6', 'sem tela', 'M6', '256 GB a 2 TB', 'usa tomada']] }],
   },
   infantil: {
