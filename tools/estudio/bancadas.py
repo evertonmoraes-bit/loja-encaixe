@@ -277,7 +277,7 @@ def er_pilha():
     dobrada(2.3,1.7,.34,'#C9826B',(3.0,-1.2,0),.5,2)
 def el_mistura():
     frasco_limpeza((-2.45,.45,0),.05,1.1,'#F9FBFD','#1E63B0',('ÁGUA','SANITÁRIA'),'#1E63B0'); frasco_limpeza((2.55,.45,0),-.05,1.1,'#F2C53D','#1B2B4D',('MULTIUSO','CASA'),'#1B2B4D')
-    with grupo((.05,-.1,0),0,1.25): parede_fina(torno([(0,0),(.95,0),(1.0,.05),(1.25,1.75),(1.31,1.78),(1.31,1.85)],liso('#0B9A6D',.4,coat=.2)),.06); torno([(0,1.5),(1.18,1.5)],liso('#CDE9F7',.1,coat=.6)); espuma((0,0,1.5),110,1.05,(.09,.26)); espuma((.15,-.1,1.75),40,.6,(.09,.22))
+    with grupo((.05,-.1,0),0,1.25): parede_fina(torno([(0,0),(.95,0),(1.0,.05),(1.25,1.75),(1.31,1.78),(1.31,1.85)],liso('#0B9A6D',.4,coat=.2)),.06); torno([(0,1.5),(1.18,1.5)],liso('#CDE9F7',.1,coat=.6)); espuma((0,0,1.5),110,.95,(.09,.22)); espuma((.15,-.1,1.75),40,.6,(.09,.22))
 def balde_mop(agua='#BFDDF0'):
     b = liso('#F4F7FA',.35); az = liso('#1B2B4D',.42); parede_fina(abre(caixa(4.0,2.4,2.3,b,(0,0,0),.5,8),2.24),.09); tubo([(-1.9,-1.05,2.28),(1.9,-1.05,2.28),(1.9,1.05,2.28),(-1.9,1.05,2.28)],.09,az,canto=.45,fecha=True); caixa(3.6,2.0,.06,liso(agua,.08,coat=.8),(0,0,1.6),.4)
     with grupo((.95,0,1.75)): pote(.92,.85,.05,aco(.2),b=.15); [caixa(.09,.05,.62,liso('#0F172A',.7),(.9*math.cos(t),.9*math.sin(t),.14),.02,rot=(0,0,t+PI/2)) for t in np.linspace(0,2*PI,19)[:-1]]
@@ -291,7 +291,7 @@ def l_mop():
     with grupo((1.0,.6,0),-.3): balde_mop()
     mop_((-2.0,-.75,.25),-.12,.12)   # inclinado: sobe um pouco para as cerdas só encostarem na bancada
 def el_mop():
-    with grupo((-.2,.3,0),-.2,1.15): balde_mop('#A9BDAF'); mop_((-.75,0,1.45),-.04,.13,'#B4BBAE',2.9,.95); mofo(((1.05,1.2,.3),(-.2,.6,.24),(1.5,.7,.2)),-1.21)
+    with grupo((-.2,.3,0),-.2,1.15): balde_mop('#A9BDAF'); mop_((-.75,0,1.45),-.04,.13,'#B4BBAE',2.9,.78); mofo(((1.05,1.2,.3),(-.2,.6,.24),(1.5,.7,.2)),-1.21)
     poca(1.2,-1.5,1.4,.4,5)
 def el_cesto():
     cesto_roupa('#ECE7DD','#1E2F52',None,'ÚMIDA',(-.1,.25,0),0,1.05,3.6,2.6,3.2)
