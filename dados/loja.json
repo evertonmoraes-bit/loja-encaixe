@@ -4059,8 +4059,7 @@
    ],
    "vitrines": [],
    "alt": "Suporte preto com cinco tampas de panela em pé, da maior para a menor",
-   "palavras": "tampa panela suporte armário",
-   "ativo": false
+   "palavras": "tampa panela suporte armário"
   },
   {
    "id": "organizador-embaixo-da-pia",
@@ -4087,8 +4086,7 @@
    ],
    "vitrines": [],
    "alt": "Estante baixa de duas prateleiras com produtos de limpeza, bacias e esponjas",
-   "palavras": "pia armário extensível limpeza gabinete",
-   "ativo": false
+   "palavras": "pia armário extensível limpeza gabinete"
   },
   {
    "id": "prato-giratorio-organizador",
@@ -4115,8 +4113,7 @@
    ],
    "vitrines": [],
    "alt": "Prato giratório de madeira com azeite, molho e potes de tempero",
-   "palavras": "bandeja giratória tempero armário",
-   "ativo": false
+   "palavras": "bandeja giratória tempero armário"
   },
   {
    "id": "varal-de-chao",
@@ -4143,8 +4140,7 @@
    ],
    "vitrines": [],
    "alt": "Varal branco de chão com abas abertas e panos coloridos pendurados",
-   "palavras": "varal roupa secar dobrável lavanderia",
-   "ativo": false
+   "palavras": "varal roupa secar dobrável lavanderia"
   },
   {
    "id": "bolsas-organizadoras-de-mala",
@@ -4171,8 +4167,7 @@
    ],
    "vitrines": [],
    "alt": "Bolsas de viagem azuis e laranja empilhadas, com tela na parte de cima",
-   "palavras": "mala viagem bolsa cubo organizador necessaire",
-   "ativo": false
+   "palavras": "mala viagem bolsa cubo organizador necessaire"
   },
   {
    "id": "porta-detergente",
@@ -4199,8 +4194,7 @@
    ],
    "vitrines": [],
    "alt": "Suporte de metal com detergente verde, esponja e escova, ao lado de um prato",
-   "palavras": "detergente esponja pia suporte dispenser",
-   "ativo": false
+   "palavras": "detergente esponja pia suporte dispenser"
   },
   {
    "id": "iphone-18-pro-max",
@@ -5141,8 +5135,7 @@
    "combina": [],
    "vitrines": [],
    "alt": "Maleta azul com cruz verde, seringa de brinquedo e estetoscópio",
-   "palavras": "médico doutor maleta faz de conta profissão",
-   "ativo": false
+   "palavras": "médico doutor maleta faz de conta profissão"
   },
   {
    "id": "quebra-cabeca-progressivo",
@@ -5166,8 +5159,7 @@
    "combina": [],
    "vitrines": [],
    "alt": "Três quebra-cabeças coloridos de tamanhos diferentes e uma peça solta",
-   "palavras": "quebra cabeça grow raciocínio educativo",
-   "ativo": false
+   "palavras": "quebra cabeça grow raciocínio educativo"
   },
   {
    "id": "pula-macaco",
@@ -5191,8 +5183,7 @@
    "combina": [],
    "vitrines": [],
    "alt": "Palmeira de brinquedo com macaquinhos coloridos pendurados e em volta",
-   "palavras": "jogo estrela tabuleiro família clássico",
-   "ativo": false
+   "palavras": "jogo estrela tabuleiro família clássico"
   },
   {
    "id": "hot-wheels-carrinhos",
@@ -5217,8 +5208,7 @@
    "combina": [],
    "vitrines": [],
    "alt": "Quatro carrinhos de metal, azul, amarelo, vermelho e verde",
-   "palavras": "carrinho mattel hotwheels coleção pista",
-   "ativo": false
+   "palavras": "carrinho mattel hotwheels coleção pista"
   },
   {
    "id": "lego-city",
@@ -5242,8 +5232,7 @@
    "combina": [],
    "vitrines": [],
    "alt": "Posto de bombeiros e caminhão vermelho feitos de blocos de montar",
-   "palavras": "lego blocos montar bombeiros polícia cidade",
-   "ativo": false
+   "palavras": "lego blocos montar bombeiros polícia cidade"
   },
   {
    "id": "banco-imobiliario",
@@ -5267,8 +5256,7 @@
    "combina": [],
    "vitrines": [],
    "alt": "Tabuleiro de propriedades com casinhas, pinos, dados e cédulas de brinquedo",
-   "palavras": "jogo tabuleiro estrela família dinheiro",
-   "ativo": false
+   "palavras": "jogo tabuleiro estrela família dinheiro"
   },
   {
    "id": "kit-ciencias",
@@ -5293,8 +5281,7 @@
    "combina": [],
    "vitrines": [],
    "alt": "Frasco com líquido azul, tubos de ensaio coloridos, vulcão e lupa",
-   "palavras": "ciência experiências química stem educativo laboratório",
-   "ativo": false
+   "palavras": "ciência experiências química stem educativo laboratório"
   },
   {
    "id": "kit-robotica-stem",
@@ -5319,8 +5306,7 @@
    "combina": [],
    "vitrines": [],
    "alt": "Robô de brinquedo com rodas e tela no rosto, ao lado de engrenagens e parafusos",
-   "palavras": "robô robótica stem circuitos educativo montar",
-   "ativo": false
+   "palavras": "robô robótica stem circuitos educativo montar"
   },
   {
    "id": "detetive-jogo",
@@ -5344,8 +5330,7 @@
    "combina": [],
    "vitrines": [],
    "alt": "Tabuleiro com cômodos coloridos, pinos, lupa, dado e cartas",
-   "palavras": "jogo tabuleiro estrela mistério família",
-   "ativo": false
+   "palavras": "jogo tabuleiro estrela mistério família"
   },
   {
    "id": "cubo-magico",
@@ -5369,8 +5354,7 @@
    "combina": [],
    "vitrines": [],
    "alt": "Dois cubos mágicos, um embaralhado e um menor quase montado",
-   "palavras": "cubo 3x3 raciocínio passatempo",
-   "ativo": false
+   "palavras": "cubo 3x3 raciocínio passatempo"
   },
   {
    "id": "lego-technic",
@@ -5394,8 +5378,7 @@
    "combina": [],
    "vitrines": [],
    "alt": "Carro de vigas laranja com rodas grandes e engrenagens à mostra",
-   "palavras": "lego engenharia montar carro máquina",
-   "ativo": false
+   "palavras": "lego engenharia montar carro máquina"
   },
   {
    "id": "drone-iniciante",
@@ -5420,8 +5403,7 @@
    "combina": [],
    "vitrines": [],
    "alt": "Drone azul com quatro hélices protegidas por aros, sobre um controle branco",
-   "palavras": "drone voar controle remoto quadricóptero",
-   "ativo": false
+   "palavras": "drone voar controle remoto quadricóptero"
   },
   {
    "id": "war-jogo",
@@ -5445,8 +5427,7 @@
    "combina": [],
    "vitrines": [],
    "alt": "Tabuleiro com continentes coloridos, pinos e dados vermelhos e amarelos",
-   "palavras": "jogo tabuleiro grow estratégia guerra",
-   "ativo": false
+   "palavras": "jogo tabuleiro grow estratégia guerra"
   },
   {
    "id": "xadrez-jogo",
@@ -5470,8 +5451,7 @@
    "combina": [],
    "vitrines": [],
    "alt": "Tabuleiro de xadrez de madeira com peças claras e escuras no meio de uma partida",
-   "palavras": "xadrez tabuleiro madeira estratégia",
-   "ativo": false
+   "palavras": "xadrez tabuleiro madeira estratégia"
   },
   {
    "id": "catan-jogo",
@@ -5495,8 +5475,7 @@
    "combina": [],
    "vitrines": [],
    "alt": "Mapa de peças hexagonais coloridas com casinhas, dados e cartas",
-   "palavras": "jogo tabuleiro moderno estratégia board game",
-   "ativo": false
+   "palavras": "jogo tabuleiro moderno estratégia board game"
   },
   {
    "id": "quebra-cabeca-1000",
@@ -5520,8 +5499,7 @@
    "combina": [],
    "vitrines": [],
    "alt": "Quebra-cabeça grande de paisagem quase pronto, com peças soltas na mesa",
-   "palavras": "quebra cabeça grow puzzle passatempo adulto",
-   "ativo": false
+   "palavras": "quebra cabeça grow puzzle passatempo adulto"
   },
   {
    "id": "fralda-pampers-rn",
