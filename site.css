@@ -261,6 +261,14 @@ ul,ol{padding:0}
 .dicas{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.6fr);gap:24px 48px}
 .dicas h2{font-size:clamp(26px,2.6vw,36px)}
 .dicas ol{list-style:none;display:grid;gap:0}
+.dicas p{max-width:66ch;grid-column:2}.dicas p+p{margin-top:-6px}
+.tab.larga tbody th{width:28%}.tab.larga td{width:auto}
+.lista-pronta{counter-reset:n;list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:0 32px}
+.lista-pronta li{counter-increment:n;display:flex;gap:14px;align-items:center;min-height:68px;padding:12px 0;border-top:1px solid var(--linha)}
+.lista-pronta li::before{content:counter(n);flex:none;width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--tinta);color:#fff;font-weight:700;font-size:14px}
+.lista-pronta a{font-weight:600;color:var(--tinta);text-underline-offset:3px}.lista-pronta svg{display:inline;width:15px;height:15px;vertical-align:-2px}
+.lista-pronta small{display:block;color:var(--tinta-2);font-size:14px}
+.lista-pronta+.nota,.tab-caixa+.nota{margin-top:16px}
 .dicas li{padding:16px 0;border-top:1px solid var(--linha);max-width:66ch}
 
 /* textos: guias e páginas da loja */
@@ -359,6 +367,10 @@ ul,ol{padding:0}
 
 /* departamentos */
 .categorias.deps{grid-template-columns:repeat(8,1fr);gap:16px}
+.categorias.deps:has(>:nth-child(9):last-child){grid-template-columns:repeat(9,1fr)}
+.categorias.deps:has(>:nth-child(10):last-child){grid-template-columns:repeat(5,1fr);gap:26px 20px}
+.sec.cinza+.sec.junto.solta{padding-top:clamp(40px,5vw,72px)}
+.wrap:has(>.saltos)+.sec.cinza{margin-top:24px}
 .deps .categoria{font-size:15.5px}
 .deps .categoria small{font-size:13px;line-height:1.35}
 .deps.grandes{grid-template-columns:repeat(4,1fr);gap:28px 22px}
@@ -445,6 +457,7 @@ ul,ol{padding:0}
   html{scroll-padding-top:86px}
   .fotona-caixa{top:86px}
   .categorias.deps,.deps.grandes{grid-template-columns:repeat(4,1fr);gap:22px 16px}
+  .categorias.deps:has(>:nth-child(9):last-child){grid-template-columns:repeat(5,1fr)}
   .lojas.tres{grid-template-columns:minmax(0,1fr)}
   .pares li{grid-template-columns:80px minmax(0,1fr)}
   .pares img{width:80px;height:80px}
@@ -452,6 +465,7 @@ ul,ol{padding:0}
 }
 @media (max-width:860px){
   .categorias{grid-template-columns:repeat(3,1fr);gap:22px 14px}
+  .lista-pronta{grid-template-columns:minmax(0,1fr)}.dicas p{grid-column:1}
   .ofertas,.faixa,.insta,.capa-cat,.dicas{grid-template-columns:minmax(0,1fr)}
   .faixa .foto,.capa-cat .foto{order:-1}
   .faixa img,.capa-cat img{min-height:0;aspect-ratio:16/10}
@@ -508,10 +522,11 @@ ul,ol{padding:0}
   .grade.rola{grid-auto-columns:43.5%;margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px;column-gap:12px}
   .vits{margin-inline:-16px;padding-inline:16px;scroll-padding-inline:16px}
   .categorias.deps{gap:18px 10px}
+  .categorias.deps:has(>:nth-child(9):last-child){grid-template-columns:repeat(3,1fr)}.categorias.deps:has(>:nth-child(10):last-child){grid-template-columns:repeat(4,1fr);gap:18px 10px}
   .deps .categoria{font-size:13.5px;text-align:center}
   .deps .categoria span.nome{margin-top:7px}
   .deps .categoria .moldura{border-radius:14px}
-  .deps.grandes{grid-template-columns:repeat(2,1fr);gap:24px 14px}
+  .categorias.deps.grandes:has(>:nth-child(n)){grid-template-columns:repeat(2,1fr);gap:24px 14px}
   .deps.grandes .categoria{font-size:16.5px;text-align:left}
   .deps.grandes .categoria small{display:block;font-size:13.5px}
   .conta{grid-template-columns:minmax(0,1fr)}
