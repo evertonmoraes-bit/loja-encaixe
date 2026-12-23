@@ -31,13 +31,14 @@ const FAQ = [
 ];
 /* iPhone e Mac em destaque: some da página inicial se a categoria Apple ficar sem um dos dois grupos */
 const TAB = Object.fromEntries((require('./extras.js').apple.tabelas).map(t => [t.id, t.linhas.filter(l => existe(l[0])).length > 1])), temGrupo = g => TODOS.some(p => p.dep === 'apple' && p.grupo === g);
-const cartaoMaca = (cor, t, linha, bt, ancora, tab, perg, id, alt) => `<article class="maca maca-${cor}${cor === 'azul' ? ' escuro' : ''}"><div class="txt"><h3>${t}</h3><p>${linha}</p><div class="acoes"><a class="btn ${cor === 'azul' ? 'claro' : 'escura'}" href="departamentos/apple.html#${ancora}">${bt}</a>${TAB[tab] ? `<a class="seta" href="departamentos/apple.html#${tab}">${perg}</a>` : ''}</div></div><div class="foto">${foto('', id, '(max-width:860px) 92vw, 610px', { alt })}</div></article>`;
+const cartaoMaca = (cor, t, linha, bt, ancora, tab, perg, img) => `<article class="maca maca-${cor}${cor === 'azul' ? ' escuro' : ''}"><div class="txt"><h3>${t}</h3><p>${linha}</p><div class="acoes"><a class="btn ${cor === 'azul' ? 'claro' : 'escura'}" href="departamentos/apple.html#${ancora}">${bt}</a>${TAB[tab] ? `<a class="seta" href="departamentos/apple.html#${tab}">${perg}</a>` : ''}</div></div><div class="foto">${img}</div></article>`;
+const TAM_MACA = '(max-width:860px) 92vw, 610px', GRUPO_MACS = `<img src="img/destaque/macs-800.webp" srcset="img/destaque/macs-800.webp 800w, img/destaque/macs-1600.webp 1600w" sizes="${TAM_MACA}" width="1600" height="1200" alt="" loading="lazy" decoding="async">`;
 const SEIS = ['iphone-17', 'macbook-air-13-m5', 'iphone-17e', 'macbook-pro-14-m6', 'iphone-18-pro', 'mac-mini-m6'].filter(existe).map(prod);
 const fotoMaca = (g, id) => existe(id) ? id : TODOS.find(p => p.dep === 'apple' && p.grupo === g).id;
 const maca = temGrupo('iPhone') && temGrupo('Mac') ? `<section class="sec primeira" id="iphone-e-mac"><div class="wrap">
   <div class="cab"><div><h2>iPhone e Mac</h2><p>Compare tela, chip e bateria antes de comprar.</p></div></div>
-  <div class="macas">${cartaoMaca('azul', 'iPhone', 'Do 17e ao 18 Pro Max', 'Ver iPhones', 'g-iphone', 'qual-iphone', 'Qual iPhone escolher?', fotoMaca('iPhone', 'iphone-17'), '')}
-  ${cartaoMaca('claro', 'Mac', 'Do Mac mini ao MacBook Pro', 'Ver Macs', 'g-mac', 'qual-mac', 'Qual Mac escolher?', fotoMaca('Mac', 'macbook-air-13-m5'), '')}</div>
+  <div class="macas">${cartaoMaca('azul', 'iPhone', 'Do 17e ao 18 Pro Max', 'Ver iPhones', 'g-iphone', 'qual-iphone', 'Qual iPhone escolher?', foto('', fotoMaca('iPhone', 'iphone-17'), TAM_MACA, { alt: '' }))}
+  ${cartaoMaca('claro', 'Mac', 'Do Mac mini ao MacBook Pro', 'Ver Macs', 'g-mac', 'qual-mac', 'Qual Mac escolher?', GRUPO_MACS)}</div>
   ${SEIS.length ? grade('', SEIS, { classe: ' seis' }) : ''}
 </div></section>
 
