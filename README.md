@@ -6,7 +6,7 @@ O site é estático e publicado pelo GitHub Pages. Tudo o que entra no branch `S
 
 ## Painel da loja
 
-https://lojaencaixe.com.br/painel/ cadastra produtos, imagens, links de afiliado das duas lojas, categorias, ofertas e posições dos mais vendidos, sem mexer em arquivo.
+WWW.lojaencaixe.com.br/painel/ cadastra produtos, imagens, links de afiliado das duas lojas, categorias, ofertas e posições dos mais vendidos, sem mexer em arquivo.
 
 - O painel grava em `dados/loja.json` usando uma chave do GitHub que vale só para este repositório (permissão "Contents: Read and write"). A chave fica no aparelho de quem usa e nunca vai para o projeto. O passo a passo está na própria tela "Chave".
 - Sem chave, dá para preparar tudo e usar "Copiar as mudanças".
