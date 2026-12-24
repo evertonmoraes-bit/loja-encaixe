@@ -6945,6 +6945,35 @@
    "palavras": "mochila carrinho rodas infantil menino menina"
   },
   {
+   "id": "mochila-juvenil-de-rodinhas",
+   "nome": "Mochila juvenil de rodinhas",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas infantis e unissex",
+   "busca": "mochila de rodinhas juvenil preta",
+   "ml": "",
+   "resumo": "Rodinhas sem cara de criança.",
+   "texto": "Para quem tem muito livro e já não quer personagem. As alças ajudam na hora da escada.",
+   "bom": [
+    "O peso vai no chão, e não nas costas",
+    "Cor neutra, para qualquer idade",
+    "Bolsos laterais de tela"
+   ],
+   "confira": [
+    "Peso da mochila vazia",
+    "Altura do puxador aberto",
+    "Se as alças de costas ficam guardadas"
+   ],
+   "combina": [
+    "estojo-duplo-juvenil",
+    "caderno-universitario-10-materias",
+    "lancheira-termica-juvenil"
+   ],
+   "vitrines": [],
+   "alt": "Mochila preta de rodinhas com puxador aberto",
+   "palavras": "mochila carrinho rodas adolescente preta unissex",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
    "id": "mochila-escolar-lisa",
    "nome": "Mochila escolar lisa",
    "dep": "volta-as-aulas",
@@ -7489,8 +7518,38 @@
     "caderno-de-discos"
    ],
    "vitrines": [],
-   "alt": "Mochila cinza ao lado de um notebook fechado",
-   "palavras": "mochila faculdade trabalho unissex computador antifurto"
+   "alt": "Mochila cinza mescla com bolsos de zíper, segurada pela alça de cima",
+   "palavras": "mochila faculdade trabalho unissex computador antifurto",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "mochila-com-cadeado-e-usb",
+   "nome": "Mochila com cadeado e USB",
+   "dep": "volta-as-aulas",
+   "grupo": "Para a faculdade",
+   "busca": "mochila antifurto cadeado embutido usb notebook 15.6",
+   "ml": "",
+   "resumo": "Trava com senha para o notebook.",
+   "texto": "O cadeado de números prende os zíperes e dificulta a abertura no ônibus e na biblioteca. Não substitui a atenção com a mochila.",
+   "bom": [
+    "Cadeado de senha embutido",
+    "Saída USB na lateral",
+    "Divisória para notebook"
+   ],
+   "confira": [
+    "Como trocar a senha",
+    "O carregador portátil quase nunca vem junto",
+    "Tamanho do notebook que cabe"
+   ],
+   "combina": [
+    "mouse-logitech-m170",
+    "suporte-notebook-aluminio",
+    "pasta-sanfonada"
+   ],
+   "vitrines": [],
+   "alt": "Mochila azul-marinho com cadeado de números e saída USB na lateral",
+   "palavras": "mochila segurança senha antifurto faculdade trabalho",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "fichario-universitario",
