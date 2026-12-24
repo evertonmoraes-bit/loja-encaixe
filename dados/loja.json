@@ -68,6 +68,7 @@
     "Estojos",
     "Cadernos e agendas",
     "Lápis, canetas e borrachas",
+    "Arte e recorte",
     "Lancheiras e garrafas",
     "Calculadoras",
     "Para a faculdade",
@@ -7516,6 +7517,678 @@
    "vitrines": [],
    "alt": "Caderno lilás de bolinhas, lápis coloridos, marca-textos e um ursinho decorativo",
    "palavras": "papelaria kawaii criativa adesivo presente menina"
+  },
+  {
+   "id": "mochila-masculina-antifurto",
+   "nome": "Mochila masculina antifurto",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas masculinas",
+   "busca": "mochila antifurto masculina notebook usb",
+   "ml": "",
+   "resumo": "Zíper escondido e lugar para o notebook.",
+   "texto": "Para quem vai de ônibus ou metrô. O bolso principal abre pelas costas ou tem o zíper coberto, e o cabo USB liga no carregador portátil que você já tem.",
+   "bom": [
+    "Zíper protegido",
+    "Saída USB em muitos modelos",
+    "Divisória para notebook"
+   ],
+   "confira": [
+    "O carregador portátil quase nunca vem junto",
+    "Tamanho do notebook que cabe",
+    "Resistência à água"
+   ],
+   "combina": [
+    "mochila-universitaria-notebook",
+    "estojo-duplo-juvenil",
+    "garrafa-esportiva-1-litro"
+   ],
+   "vitrines": [],
+   "alt": "Mochila cinza de linhas retas com cabo ligado a um carregador portátil",
+   "palavras": "mochila segurança cadeado menino adolescente"
+  },
+  {
+   "id": "mochila-juvenil-gamer",
+   "nome": "Mochila juvenil gamer",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas masculinas",
+   "busca": "mochila gamer juvenil escolar",
+   "ml": "",
+   "resumo": "Para quem leva o jogo no visual.",
+   "texto": "Cores escuras com detalhe vivo, no tamanho de levar caderno e livro. Combine com um estojo liso para não cansar.",
+   "bom": [
+    "Visual que o adolescente escolhe usar",
+    "Compartimento para cadernos",
+    "Bolsos laterais"
+   ],
+   "confira": [
+    "Se cabe o caderno universitário",
+    "Qualidade da estampa",
+    "Se é produto licenciado, quando tiver personagem"
+   ],
+   "combina": [
+    "estojo-duplo-juvenil",
+    "headset-jbl-quantum-100",
+    "lancheira-termica-juvenil"
+   ],
+   "vitrines": [],
+   "alt": "Mochila escura com botões coloridos e um controle de videogame ao lado",
+   "palavras": "mochila videogame menino adolescente game"
+  },
+  {
+   "id": "mochila-feminina-estampada",
+   "nome": "Mochila feminina estampada",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas femininas",
+   "busca": "mochila feminina estampada floral escolar",
+   "ml": "",
+   "resumo": "Estampa que não some na pilha da sala.",
+   "texto": "Fácil de reconhecer e com espaço para o dia inteiro. Estampa clara mostra mais a sujeira: veja como lavar.",
+   "bom": [
+    "Fácil de achar entre as outras",
+    "Bolso da frente e laterais",
+    "Muitas opções de estampa"
+   ],
+   "confira": [
+    "Como lavar",
+    "Altura em relação às costas",
+    "Se a estampa é impressa ou bordada"
+   ],
+   "combina": [
+    "estojo-escolar-com-ziper",
+    "planner-semanal-de-mesa",
+    "chaveiro-para-mochila"
+   ],
+   "vitrines": [],
+   "alt": "Mochila clara com flores coloridas e dois livros ao lado",
+   "palavras": "mochila flores menina adolescente floral"
+  },
+  {
+   "id": "estojo-duplo-juvenil",
+   "nome": "Estojo duplo juvenil",
+   "dep": "volta-as-aulas",
+   "grupo": "Estojos",
+   "busca": "estojo escolar duplo dois zíperes",
+   "ml": "",
+   "resumo": "Caneta de um lado, lápis de cor do outro.",
+   "texto": "Dois compartimentos separam o que é de escrever do que é de pintar. Cabe mais que o simples e ocupa menos que o box.",
+   "bom": [
+    "Dois compartimentos",
+    "Meio-termo entre o simples e o box",
+    "Fácil de organizar"
+   ],
+   "confira": [
+    "Altura quando está cheio",
+    "Se cabe a régua de 15 cm",
+    "Se os dois zíperes correm bem"
+   ],
+   "combina": [
+    "lapis-de-cor-24-cores",
+    "canetas-esferograficas",
+    "mochila-escolar-masculina"
+   ],
+   "vitrines": [],
+   "alt": "Estojo azul de dois andares com zíperes laranja, lápis e borracha",
+   "palavras": "estojo dois andares menino divisória"
+  },
+  {
+   "id": "caderno-de-desenho",
+   "nome": "Caderno de desenho",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "busca": "caderno de desenho espiral grande escolar",
+   "ml": "",
+   "resumo": "Folha lisa e firme para desenhar.",
+   "texto": "Papel mais grosso aguenta lápis de cor e canetinha sem marcar o outro lado. Costuma aparecer na lista do fundamental.",
+   "bom": [
+    "Folhas sem pauta",
+    "Papel mais firme que o do caderno comum",
+    "Abre por inteiro com a espiral"
+   ],
+   "confira": [
+    "Gramatura do papel",
+    "Formato que a escola pede",
+    "Se tem folha de seda entre as páginas"
+   ],
+   "combina": [
+    "lapis-de-cor-24-cores",
+    "canetinhas-hidrograficas-12-cores",
+    "giz-de-cera"
+   ],
+   "vitrines": [],
+   "alt": "Caderno de desenho com uma casa e montanhas, e três lápis de cor",
+   "palavras": "caderno cartografia folha lisa arte"
+  },
+  {
+   "id": "caderno-brochura",
+   "nome": "Caderno brochura",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "busca": "caderno brochura capa dura 96 folhas kit",
+   "ml": "",
+   "resumo": "Um por matéria, com a folha que não solta.",
+   "texto": "É o que muitas escolas pedem nos primeiros anos. Uma cor para cada matéria ajuda a criança a pegar o caderno certo.",
+   "bom": [
+    "Folhas costuradas, que não caem",
+    "Capa dura",
+    "Vendido em kit de várias cores"
+   ],
+   "confira": [
+    "Tamanho: pequeno ou universitário",
+    "Número de folhas",
+    "Tipo de pauta para quem está aprendendo"
+   ],
+   "combina": [
+    "etiquetas-escolares-com-nome",
+    "lapis-preto-borracha-e-apontador",
+    "estojo-escolar-com-ziper"
+   ],
+   "vitrines": [],
+   "alt": "Três cadernos de capa dura, azul, vermelho e laranja, com etiqueta",
+   "palavras": "caderno costurado alfabetização capa dura"
+  },
+  {
+   "id": "planner-semanal-de-mesa",
+   "nome": "Planner semanal de mesa",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "busca": "planner semanal de mesa bloco",
+   "ml": "",
+   "resumo": "A semana inteira à vista na mesa.",
+   "texto": "Bom para dividir o estudo por dia e ver onde sobra tempo. Sem data impressa, dá para começar em qualquer semana.",
+   "bom": [
+    "Visão da semana em uma folha",
+    "Modelos sem data servem o ano todo",
+    "Destaca e troca a folha"
+   ],
+   "confira": [
+    "Quantas folhas vêm",
+    "Se tem data impressa",
+    "Tamanho, para caber na mesa"
+   ],
+   "combina": [
+    "marca-texto-tons-pastel",
+    "agenda-escolar-2027",
+    "blocos-adesivos"
+   ],
+   "vitrines": [],
+   "alt": "Planner semanal com os dias em cores suaves e caneta na frente",
+   "palavras": "planejador rotina estudo bloco organização"
+  },
+  {
+   "id": "lapiseira-e-grafites",
+   "nome": "Lapiseira e grafites",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "busca": "lapiseira 0.7 com grafite escolar",
+   "ml": "",
+   "resumo": "Ponta sempre fina, sem apontador.",
+   "texto": "A 0,7 aguenta melhor a mão pesada, e a 0,5 faz letra menor. Leve sempre um tubo de grafite no estojo.",
+   "bom": [
+    "Traço igual do começo ao fim",
+    "Não faz sujeira de apontar",
+    "O grafite é trocado, e a lapiseira fica"
+   ],
+   "confira": [
+    "Espessura: grafite e lapiseira precisam ser iguais",
+    "Dureza do grafite: HB ou 2B",
+    "Se a ponta recolhe"
+   ],
+   "combina": [
+    "lapis-preto-borracha-e-apontador",
+    "regua-e-kit-geometrico",
+    "estojo-escolar-com-ziper"
+   ],
+   "vitrines": [],
+   "alt": "Três lapiseiras, borracha e tubo de grafite sobre a mesa",
+   "palavras": "lapiseira mina 0.5 0.7 grafite desenho"
+  },
+  {
+   "id": "regua-e-kit-geometrico",
+   "nome": "Régua e kit geométrico",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "busca": "kit geométrico régua esquadro transferidor",
+   "ml": "",
+   "resumo": "Régua, esquadro e transferidor juntos.",
+   "texto": "A geometria começa no fundamental e volta no ensino médio. Acrílico transparente deixa ver a linha embaixo.",
+   "bom": [
+    "As peças principais em um conjunto",
+    "Transparente, para medir por cima do desenho",
+    "Dura vários anos"
+   ],
+   "confira": [
+    "Se vem compasso",
+    "Tamanho da régua: 20 ou 30 cm",
+    "Se os números não apagam com o uso"
+   ],
+   "combina": [
+    "lapiseira-e-grafites",
+    "calculadora-cientifica",
+    "caderno-universitario-10-materias"
+   ],
+   "vitrines": [],
+   "alt": "Régua azul, esquadro, transferidor amarelo e lápis vermelho",
+   "palavras": "regua 30 cm esquadro transferidor compasso geometria"
+  },
+  {
+   "id": "blocos-adesivos",
+   "nome": "Blocos adesivos",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "busca": "bloco adesivo notas coloridas marcador de página",
+   "ml": "",
+   "resumo": "Recado, resumo e página marcada.",
+   "texto": "Cole no livro emprestado em vez de riscar. Os marcadores estreitos separam os capítulos da prova.",
+   "bom": [
+    "Não estraga o livro",
+    "Cores ajudam a separar assuntos",
+    "Marcadores finos em alguns kits"
+   ],
+   "confira": [
+    "Tamanho das folhas",
+    "Quantidade de blocos",
+    "Se a cola segura em papel liso"
+   ],
+   "combina": [
+    "marca-texto-tons-pastel",
+    "planner-semanal-de-mesa",
+    "canetas-esferograficas"
+   ],
+   "vitrines": [],
+   "alt": "Blocos de recado em quatro cores, marcadores de página e caneta",
+   "palavras": "post notas autoadesivas marcador pagina"
+  },
+  {
+   "id": "canetinhas-hidrograficas-12-cores",
+   "nome": "Canetinhas hidrográficas 12 cores",
+   "dep": "volta-as-aulas",
+   "grupo": "Arte e recorte",
+   "busca": "canetinha hidrográfica 12 cores lavável",
+   "ml": "",
+   "resumo": "Cor forte para cartaz e desenho.",
+   "texto": "A lavável sai da roupa com mais facilidade. Ensine a tampar até o clique, porque é isso que faz durar.",
+   "bom": [
+    "Cores vivas",
+    "Modelos laváveis para os pequenos",
+    "Boa para cartaz e capa de trabalho"
+   ],
+   "confira": [
+    "Se é lavável",
+    "Ponta fina ou grossa",
+    "Selo do Inmetro"
+   ],
+   "combina": [
+    "caderno-de-desenho",
+    "estojo-box-grande",
+    "tesoura-sem-ponta"
+   ],
+   "vitrines": [],
+   "alt": "Caixa azul com doze canetinhas coloridas e duas na frente",
+   "palavras": "canetinha colorir hidrocor pintar"
+  },
+  {
+   "id": "giz-de-cera",
+   "nome": "Giz de cera",
+   "dep": "volta-as-aulas",
+   "grupo": "Arte e recorte",
+   "busca": "giz de cera jumbo 12 cores escolar",
+   "ml": "",
+   "resumo": "Bom de segurar e difícil de quebrar.",
+   "texto": "O jumbo é mais fácil para mãos pequenas. Não seca se ficar aberto, o que ajuda na educação infantil.",
+   "bom": [
+    "Não precisa de ponta",
+    "Não seca",
+    "O jumbo é fácil de segurar"
+   ],
+   "confira": [
+    "Se é jumbo ou fino",
+    "Selo do Inmetro e idade indicada",
+    "Quantidade de cores"
+   ],
+   "combina": [
+    "caderno-de-desenho",
+    "massinha-de-modelar-escolar",
+    "tinta-guache-escolar"
+   ],
+   "vitrines": [],
+   "alt": "Caixa amarela com giz de cera de nove cores e dois na frente",
+   "palavras": "giz cera jumbo creche pintar"
+  },
+  {
+   "id": "tinta-guache-escolar",
+   "nome": "Tinta guache escolar",
+   "dep": "volta-as-aulas",
+   "grupo": "Arte e recorte",
+   "busca": "tinta guache 6 cores escolar lavável",
+   "ml": "",
+   "resumo": "Seis potes que misturam todas as cores.",
+   "texto": "À base de água, sai do pincel na torneira. Proteja a mesa e use uma camiseta velha como avental.",
+   "bom": [
+    "Limpa com água",
+    "As cores se misturam",
+    "Potes com tampa"
+   ],
+   "confira": [
+    "Volume de cada pote",
+    "Se o pincel vem junto",
+    "Selo do Inmetro e validade"
+   ],
+   "combina": [
+    "giz-de-cera",
+    "caderno-de-desenho",
+    "massinha-de-modelar-escolar"
+   ],
+   "vitrines": [],
+   "alt": "Seis potes de tinta com tampa branca e um pincel",
+   "palavras": "tinta guache pincel pintura arte"
+  },
+  {
+   "id": "massinha-de-modelar-escolar",
+   "nome": "Massinha de modelar escolar",
+   "dep": "volta-as-aulas",
+   "grupo": "Arte e recorte",
+   "busca": "massinha de modelar escolar 12 cores",
+   "ml": "",
+   "resumo": "Mão ocupada e coordenação em dia.",
+   "texto": "Amassar e enrolar prepara a mão para escrever. Guarde bem fechada para não endurecer.",
+   "bom": [
+    "Trabalha a força dos dedos",
+    "Cores que podem ser misturadas",
+    "Fácil de guardar"
+   ],
+   "confira": [
+    "Se contém trigo, em caso de alergia ou doença celíaca",
+    "Idade indicada: não é para menores de 3 anos",
+    "Selo do Inmetro"
+   ],
+   "combina": [
+    "giz-de-cera",
+    "tinta-guache-escolar",
+    "mochila-infantil"
+   ],
+   "vitrines": [],
+   "alt": "Bandeja com seis cores de massinha e uma tartaruga modelada",
+   "palavras": "massa modelar criança creche"
+  },
+  {
+   "id": "tesoura-sem-ponta",
+   "nome": "Tesoura sem ponta",
+   "dep": "volta-as-aulas",
+   "grupo": "Arte e recorte",
+   "busca": "tesoura escolar sem ponta",
+   "ml": "",
+   "resumo": "Corta papel com mais segurança.",
+   "texto": "A ponta redonda diminui o risco de machucar, mas a criança pequena ainda precisa de um adulto por perto.",
+   "bom": [
+    "Ponta arredondada",
+    "Cabo de plástico confortável",
+    "Dura mais de um ano letivo"
+   ],
+   "confira": [
+    "Versão para canhoto, se for o caso",
+    "Tamanho para a mão da criança",
+    "Selo do Inmetro"
+   ],
+   "combina": [
+    "cola-em-bastao",
+    "caderno-de-desenho",
+    "etiquetas-escolares-com-nome"
+   ],
+   "vitrines": [],
+   "alt": "Tesoura rosa de ponta redonda aberta entre dois papéis coloridos",
+   "palavras": "tesoura escolar recorte criança canhoto"
+  },
+  {
+   "id": "cola-em-bastao",
+   "nome": "Cola em bastão",
+   "dep": "volta-as-aulas",
+   "grupo": "Arte e recorte",
+   "busca": "cola em bastão escolar 20g kit",
+   "ml": "",
+   "resumo": "Cola sem enrugar a folha.",
+   "texto": "Suja menos que a líquida e seca rápido. Compre mais de uma, porque a tampa some e a cola resseca.",
+   "bom": [
+    "Não molha o papel",
+    "Seca rápido",
+    "Cabe no estojo"
+   ],
+   "confira": [
+    "Peso de cada bastão",
+    "Se é atóxica e lavável",
+    "Quantidade no kit"
+   ],
+   "combina": [
+    "tesoura-sem-ponta",
+    "caderno-de-desenho",
+    "estojo-box-grande"
+   ],
+   "vitrines": [],
+   "alt": "Dois bastões de cola amarelos com tampa vermelha e papéis coloridos",
+   "palavras": "cola bastao papel colagem"
+  },
+  {
+   "id": "estojo-completo-com-material",
+   "nome": "Estojo completo com material",
+   "dep": "volta-as-aulas",
+   "grupo": "Kits escolares",
+   "busca": "estojo escolar completo com lápis canetas",
+   "ml": "",
+   "resumo": "Já vem com quase tudo dentro.",
+   "texto": "Abre e mostra cada peça no lugar. Economiza a montagem, mas confira a qualidade do lápis, que é o que mais se usa.",
+   "bom": [
+    "Lápis de cor, caneta, borracha e apontador",
+    "Cada peça tem lugar marcado",
+    "Bom presente de começo de ano"
+   ],
+   "confira": [
+    "Lista exata do que vem",
+    "Se dá para repor as peças",
+    "Selo do Inmetro"
+   ],
+   "combina": [
+    "etiquetas-escolares-com-nome",
+    "caderno-de-desenho",
+    "mochila-escolar-de-rodinhas"
+   ],
+   "vitrines": [],
+   "alt": "Estojo azul aberto com lápis de cor, canetas, borracha, apontador e régua",
+   "palavras": "estojo com itens lapis caneta kit pronto"
+  },
+  {
+   "id": "lancheira-termica-juvenil",
+   "nome": "Lancheira térmica juvenil",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "busca": "lancheira térmica juvenil masculina preta",
+   "ml": "",
+   "resumo": "Lanche de gente grande, sem personagem.",
+   "texto": "Para quem fica o dia todo e leva almoço. Cor neutra e tamanho para dois potes.",
+   "bom": [
+    "Cabe pote de almoço em muitos modelos",
+    "Cor discreta",
+    "Forro térmico"
+   ],
+   "confira": [
+    "Medida interna com os potes que você usa",
+    "Se o forro é lavável",
+    "Se cabe dentro da mochila"
+   ],
+   "combina": [
+    "garrafa-esportiva-1-litro",
+    "mochila-masculina-antifurto",
+    "marmita-infantil-com-divisorias"
+   ],
+   "vitrines": [],
+   "alt": "Lancheira preta com zíper verde e dois potes ao lado",
+   "palavras": "lancheira bolsa termica adolescente menino marmita"
+  },
+  {
+   "id": "marmita-infantil-com-divisorias",
+   "nome": "Marmita infantil com divisórias",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "busca": "marmita infantil com divisórias escolar",
+   "ml": "",
+   "resumo": "Fruta de um lado, sanduíche do outro.",
+   "texto": "As divisórias evitam que o molhado encoste no seco. Teste em casa se a criança consegue abrir.",
+   "bom": [
+    "Separa os alimentos",
+    "Ajuda a variar o lanche",
+    "Fácil de montar na véspera"
+   ],
+   "confira": [
+    "Se vai ao micro-ondas e à lava-louças",
+    "Se é livre de BPA",
+    "Se cabe na lancheira"
+   ],
+   "combina": [
+    "lancheira-termica-escolar",
+    "garrafa-infantil-com-canudo",
+    "mochila-infantil"
+   ],
+   "vitrines": [],
+   "alt": "Marmita azul com sanduíche, uvas e palitos de cenoura em divisórias",
+   "palavras": "bento lanche pote divisoria criança"
+  },
+  {
+   "id": "garrafa-esportiva-1-litro",
+   "nome": "Garrafa esportiva de 1 litro",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "busca": "garrafa de água 1 litro esportiva alça",
+   "ml": "",
+   "resumo": "Água para a aula e para o treino.",
+   "texto": "As marcas na lateral mostram quanto já foi. Cheia, pesa mais de 1 kg: leve na mão se a mochila já está pesada.",
+   "bom": [
+    "Alça firme",
+    "Marcação de volume em muitos modelos",
+    "Enche menos vezes por dia"
+   ],
+   "confira": [
+    "Peso cheia",
+    "Se cabe no bolso lateral",
+    "Se é livre de BPA"
+   ],
+   "combina": [
+    "mochila-masculina-esportiva",
+    "lancheira-termica-juvenil",
+    "mochila-masculina-antifurto"
+   ],
+   "vitrines": [],
+   "alt": "Garrafa verde com marcas de volume e alça preta, com toalhas ao lado",
+   "palavras": "garrafa galão academia 1l hidratação"
+  },
+  {
+   "id": "pasta-sanfonada",
+   "nome": "Pasta sanfonada",
+   "dep": "volta-as-aulas",
+   "grupo": "Para a faculdade",
+   "busca": "pasta sanfonada a4 12 divisórias",
+   "ml": "",
+   "resumo": "Uma divisória para cada matéria.",
+   "texto": "Guarda prova, apostila e trabalho sem furar a folha. Em janeiro, serve para os documentos da matrícula.",
+   "bom": [
+    "Várias divisórias",
+    "Não precisa furar o papel",
+    "Fecha com elástico ou botão"
+   ],
+   "confira": [
+    "Número de divisórias",
+    "Se é tamanho A4 ou ofício",
+    "Se cabe na mochila"
+   ],
+   "combina": [
+    "fichario-universitario",
+    "blocos-adesivos",
+    "papel-sulfite-a4"
+   ],
+   "vitrines": [],
+   "alt": "Pasta roxa com divisórias coloridas e marca-texto na frente",
+   "palavras": "pasta documentos organizador a4 provas"
+  },
+  {
+   "id": "papel-sulfite-a4",
+   "nome": "Papel sulfite A4",
+   "dep": "volta-as-aulas",
+   "grupo": "Para a faculdade",
+   "busca": "papel sulfite a4 75g 500 folhas",
+   "ml": "",
+   "resumo": "Para trabalho, prova e rascunho.",
+   "texto": "Um pacote de 500 folhas costuma durar o semestre em casa. Use o verso como rascunho.",
+   "bom": [
+    "Serve em jato de tinta e laser",
+    "Usado em casa e na escola",
+    "Bom para rascunho e simulado"
+   ],
+   "confira": [
+    "Gramatura: 75 g/m² é o comum",
+    "Número de folhas no pacote",
+    "Se a escola pediu por engano como material coletivo"
+   ],
+   "combina": [
+    "epson-ecotank-l3250",
+    "pasta-sanfonada",
+    "prancheta-escolar"
+   ],
+   "vitrines": [],
+   "alt": "Pacote de papel A4 com faixa azul e uma folha na frente",
+   "palavras": "folha resma impressora oficio"
+  },
+  {
+   "id": "prancheta-escolar",
+   "nome": "Prancheta escolar",
+   "dep": "volta-as-aulas",
+   "grupo": "Para a faculdade",
+   "busca": "prancheta a4 escolar",
+   "ml": "",
+   "resumo": "Mesa firme em qualquer lugar.",
+   "texto": "Para estágio, aula de campo e simulado no sofá. A de MDF é leve e barulhenta, a de acrílico dura mais.",
+   "bom": [
+    "Apoia a folha para escrever",
+    "Prendedor segura várias folhas",
+    "Leve"
+   ],
+   "confira": [
+    "Tamanho: A4 ou ofício",
+    "Material",
+    "Se os cantos são arredondados"
+   ],
+   "combina": [
+    "papel-sulfite-a4",
+    "canetas-esferograficas",
+    "pasta-sanfonada"
+   ],
+   "vitrines": [],
+   "alt": "Prancheta de madeira com folha de perguntas e caneta ao lado",
+   "palavras": "prancheta mdf estagio simulado"
+  },
+  {
+   "id": "chaveiro-para-mochila",
+   "nome": "Chaveiro para mochila",
+   "dep": "volta-as-aulas",
+   "grupo": "Personalizados e modernos",
+   "busca": "chaveiro pelúcia para mochila",
+   "ml": "",
+   "resumo": "Jeito fácil de achar a mochila certa.",
+   "texto": "Personaliza a mochila lisa e pode ir de um ano para o outro. Prenda no puxador de cima, longe do zíper.",
+   "bom": [
+    "Diferencia a mochila das outras",
+    "Presente pequeno e fácil de levar",
+    "Troca quando quiser"
+   ],
+   "confira": [
+    "Tamanho e peso",
+    "Se o mosquetão é de metal",
+    "Idade indicada, por causa das peças pequenas"
+   ],
+   "combina": [
+    "mochila-feminina-estampada",
+    "etiquetas-escolares-com-nome",
+    "kit-papelaria-fofa"
+   ],
+   "vitrines": [],
+   "alt": "Chaveiro de coelhinho lilás com argola dourada",
+   "palavras": "chaveiro pelucia bichinho enfeite pingente"
   },
   {
    "id": "mochila-tilibra-academie-young-preta",
