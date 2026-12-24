@@ -18,7 +18,7 @@ const paginas = [
   ...GUIAS.map(g => ({ arq: g.id, r: 'Guia de organização', t: g.h1, s: g.curto, imgs: p1(g.foto) })),
   ...COMODOS.map(c => ({ arq: 'categoria-' + c.id, r: 'Compre por cômodo', t: c.titulo, s: c.curto.replace(' e ', ', ') + ' e mais.', imgs: p1(c.foto) })),
   ...DEPARTAMENTOS.filter(d => fotosDe(d).length).map(d => ({ arq: 'dep-' + d.id, r: 'Compre por departamento', t: d.titulo, s: d.curto + '.', imgs: fotosDe(d).length > 3 ? fotosDe(d).flatMap(p1) : p1(fotosDe(d)[0]) })),
-  ...TODOS.map(p => ({ arq: 'produto-' + p.id, r: p.cat, t: (NEUTRO[p.id] || [p.nome])[0], s: (NEUTRO[p.id] || [0, p.resumo])[1], imgs: p1(p.id) })),
+  ...TODOS.map(p => ({ arq: 'produto-' + p.id, r: p.cat, t: (NEUTRO[p.id] || [p.nome])[0], s: (NEUTRO[p.id] || [0, p.resumo])[1], ...(p.foto ? { so: 1 } : { imgs: p1(p.id) }) })),
 ].filter(p => !process.argv[2] || p.arq.includes(process.argv[2]));
 const marca = '<svg viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="6.5" fill="none" stroke="#fff" stroke-width="4.5"/><rect x="11" y="11" width="10" height="10" rx="1.8" fill="#10B981"/></svg>';
 const html = p => `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>
@@ -30,8 +30,8 @@ const html = p => `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"
 h1{font:700 78px/1.02 B;letter-spacing:-.035em;text-wrap:balance}.s{font-size:28px;line-height:1.35;color:#D5DEEB;text-wrap:balance}.u{font-weight:600;font-size:23px}
 .f{height:630px;display:grid}.f img{width:100%;height:100%;object-fit:cover;min-height:0}.f.quatro{grid-template:1fr 1fr/1fr 1fr;gap:6px;background:#17233F}
 .fundo{position:absolute;inset:0;width:1200px;height:630px;object-fit:cover;object-position:100% 40%}
-.claro{color:#0F172A}.claro .s{color:#1E293B}.meia .txt{width:560px}
-</style></head><body class="${p.claro ? 'claro ' : ''}${p.meia ? 'meia' : ''}">${p.fundo ? `<img class="fundo" src="${u(p.fundo)}">` : ''}
+.claro{color:#0F172A}.claro .s{color:#1E293B}.meia .txt{width:560px}.so{grid-template-columns:1fr}
+</style></head><body class="${p.claro ? 'claro ' : ''}${p.meia ? 'meia' : ''}${p.so ? 'so' : ''}">${p.fundo ? `<img class="fundo" src="${u(p.fundo)}">` : ''}
 <div class="txt"><div class="logo">${p.claro ? marca.replace('#fff', '#0F172A').replace('#10B981', '#059669') : marca}encaixe</div><div class="meio">${p.r ? `<div class="r">${esc(p.r)}</div>` : ''}<h1>${esc(p.t)}</h1><p class="s">${esc(p.s)}</p></div><div class="u">lojaencaixe.com.br</div></div>
 ${p.imgs ? `<div class="f${p.imgs.length > 1 ? ' quatro' : ''}">${p.imgs.map(i => `<img src="${u(i)}">`).join('')}</div>` : ''}</body></html>`;
 (async () => {

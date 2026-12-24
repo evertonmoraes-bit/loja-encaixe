@@ -1,0 +1,388 @@
+{
+ "iphone-18-pro-max": {
+  "nome": "iPhone 18 Pro Max",
+  "marca": "Apple",
+  "termos": [
+   "iphone",
+   "18",
+   "pro",
+   "max"
+  ],
+  "cores": [
+   "Preto",
+   "Prateado",
+   "Glacial",
+   "Bordô"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "3D próprio, com medidas e cores da ficha oficial",
+   "sha256": "3cda98be4fe3bf5d621c3fd50566c34f5acd9a4bff07236bdf69539fde49ac59",
+   "cor": "Bordô"
+  }
+ },
+ "iphone-18-pro": {
+  "nome": "iPhone 18 Pro",
+  "marca": "Apple",
+  "termos": [
+   "iphone",
+   "18",
+   "pro"
+  ],
+  "cores": [
+   "Preto",
+   "Prateado",
+   "Glacial",
+   "Bordô"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "3D próprio, com medidas e cores da ficha oficial",
+   "sha256": "476d7637f5cddd7cf9a3778c70d48fe46d366ed46fd7728ddef427fd2039f323",
+   "cor": "Prateado"
+  }
+ },
+ "iphone-air": {
+  "nome": "iPhone Air",
+  "marca": "Apple",
+  "termos": [
+   "iphone",
+   "air"
+  ],
+  "cores": [
+   "Preto-espacial",
+   "Branco-nuvem",
+   "Dourado-claro",
+   "Azul-céu"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "3D próprio, com medidas e cores da ficha oficial",
+   "sha256": "759d75efdfd3b733a19f73a22ef913756cf65556029e334dc8ef0c4c3a4c6946",
+   "cor": "Azul-céu"
+  }
+ },
+ "iphone-17": {
+  "nome": "iPhone 17",
+  "marca": "Apple",
+  "termos": [
+   "iphone",
+   "17"
+  ],
+  "cores": [
+   "Preto",
+   "Branco",
+   "Azul-névoa",
+   "Sálvia",
+   "Lavanda"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "3D próprio, com medidas e cores da ficha oficial",
+   "sha256": "cf71a0ac7c1f9075d39731fa3b564a51c7d202784ce5dcee10ed953342e79e41",
+   "cor": "Lavanda"
+  }
+ },
+ "iphone-17e": {
+  "nome": "iPhone 17e",
+  "marca": "Apple",
+  "termos": [
+   "iphone",
+   "17e"
+  ],
+  "cores": [
+   "Preto",
+   "Branco",
+   "Rosa-pálido"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "3D próprio, com medidas e cores da ficha oficial",
+   "sha256": "bdc70e605fc0f546fd9ae6086ca0df8e58ca2d243ddade5a013a6c747ba88d88",
+   "cor": "Rosa-pálido"
+  }
+ },
+ "iphone-16": {
+  "nome": "iPhone 16 de 128 GB",
+  "marca": "Apple",
+  "termos": [
+   "iphone",
+   "16"
+  ],
+  "cores": [
+   "Preto",
+   "Branco",
+   "Rosa",
+   "Verde-acinzentado",
+   "Ultramarino"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "3D próprio, com medidas e cores da ficha oficial",
+   "sha256": "cc53dc72b3015dbbf497504be0020d88bb6287ec13cab91c9f03df3a11f0e8d0",
+   "cor": "Ultramarino"
+  }
+ },
+ "macbook-neo": {
+  "nome": "MacBook Neo de 13 polegadas",
+  "marca": "Apple",
+  "termos": [
+   "macbook",
+   "neo"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "3D próprio, com medidas e cores da ficha oficial",
+   "sha256": "0b322742d379927c262fd3ec58404490dd47ee12ceea65eba0512615cb6ccca7"
+  }
+ },
+ "macbook-air-13-m5": {
+  "nome": "MacBook Air de 13 polegadas (M5)",
+  "marca": "Apple",
+  "termos": [
+   "macbook",
+   "air",
+   "13",
+   "m5"
+  ],
+  "cores": [
+   "Azul-céu",
+   "Prateado",
+   "Estelar",
+   "Meia-noite"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "3D próprio, com medidas e cores da ficha oficial",
+   "sha256": "458956eb2a3f45dc21e7492edec27a14023612ad7970d59fedab96c8a54e6a50",
+   "cor": "Azul-céu"
+  }
+ },
+ "macbook-air-15-m5": {
+  "nome": "MacBook Air de 15 polegadas (M5)",
+  "marca": "Apple",
+  "termos": [
+   "macbook",
+   "air",
+   "15",
+   "m5"
+  ],
+  "cores": [
+   "Azul-céu",
+   "Prateado",
+   "Estelar",
+   "Meia-noite"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "3D próprio, com medidas e cores da ficha oficial",
+   "sha256": "5e500df3294f876834a4eb7e698a77c53bdd0ae86c3a697a54d11cd16b943769",
+   "cor": "Estelar"
+  }
+ },
+ "macbook-pro-14-m6": {
+  "nome": "MacBook Pro de 14 polegadas (M6)",
+  "marca": "Apple",
+  "termos": [
+   "macbook",
+   "pro",
+   "14",
+   "m6"
+  ],
+  "cores": [
+   "Preto-espacial",
+   "Prateado"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "enviada pelo dono da loja",
+   "sha256": "2b4ebd058f0d35ae873284a983b9b29085189d83c28b1cbf47ff93c3dd2c5939",
+   "cor": "Preto-espacial"
+  }
+ },
+ "imac-24-m6": {
+  "nome": "iMac de 24 polegadas (M6)",
+  "marca": "Apple",
+  "termos": [
+   "imac",
+   "m6"
+  ],
+  "cores": [
+   "Azul",
+   "Roxo",
+   "Rosa",
+   "Laranja",
+   "Amarelo",
+   "Verde",
+   "Prateado"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "3D próprio, com medidas e cores da ficha oficial",
+   "sha256": "45bb5f3e7172b421723689b3204a79c175d11a6d84eb09bc0906266b5a5945df",
+   "cor": "Azul"
+  }
+ },
+ "mac-mini-m6": {
+  "nome": "Mac mini (M6)",
+  "marca": "Apple",
+  "termos": [
+   "mac",
+   "mini",
+   "m6"
+  ],
+  "cores": [
+   "Prateado"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "3D próprio, com medidas e cores da ficha oficial",
+   "sha256": "0e3e19eba0fc848896d9d4318515ce31bd52927d85dafb57015d1b987100cfd7",
+   "cor": "Prateado"
+  }
+ },
+ "ipad-11-a16": {
+  "nome": "iPad de 11 polegadas (A16)",
+  "marca": "Apple",
+  "termos": [
+   "ipad",
+   "11",
+   "a16"
+  ],
+  "cores": [
+   "Prateado",
+   "Azul",
+   "Rosa",
+   "Amarelo"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "3D próprio, com medidas e cores da ficha oficial",
+   "sha256": "2a4ca6d3cad599a31a12f2f0c46372530f8e0cea04701c4c683f43205798d6fb",
+   "cor": "Azul"
+  }
+ },
+ "ipad-air-m4": {
+  "nome": "iPad Air (M4)",
+  "marca": "Apple",
+  "termos": [
+   "ipad",
+   "air",
+   "m4"
+  ],
+  "cores": [
+   "Azul",
+   "Roxo",
+   "Estelar",
+   "Cinza-espacial"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "3D próprio, com medidas e cores da ficha oficial",
+   "sha256": "8c0c8eac1bcb20e3715663ad99967f0b871d3874072523ec61e9d675abffcfc7",
+   "cor": "Roxo"
+  }
+ },
+ "ipad-mini-a20-pro": {
+  "nome": "iPad mini (A20 Pro)",
+  "marca": "Apple",
+  "termos": [
+   "ipad",
+   "mini",
+   "a20"
+  ],
+  "cores": [
+   "Meia-noite",
+   "Estelar"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "3D próprio, com medidas e cores da ficha oficial",
+   "sha256": "3d133c7e0c1c0e657ffa3cbf886fa35ec881cc7a151b9c22d2cf8215965cfd41",
+   "cor": "Estelar"
+  }
+ },
+ "airpods-pro-3": {
+  "nome": "AirPods Pro 3",
+  "marca": "Apple",
+  "termos": [
+   "airpods",
+   "pro",
+   "3"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "enviada pelo dono da loja",
+   "sha256": "abcc17892b71b8d4cba3dc635131b419f36768aa2997b9c3b62696c909a9f6e7"
+  }
+ },
+ "apple-watch-series-12": {
+  "nome": "Apple Watch Series 12",
+  "marca": "Apple",
+  "termos": [
+   "apple",
+   "watch",
+   "12"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "enviada pelo dono da loja",
+   "sha256": "b395169a02a2f494f67a7a08414f02f5f5f2a800e34569b1af78453590df5f5f"
+  }
+ },
+ "carregador-magsafe": {
+  "nome": "Carregador MagSafe da Apple",
+  "marca": "Apple",
+  "termos": [
+   "carregador",
+   "magsafe"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "3D próprio, com medidas e cores da ficha oficial",
+   "sha256": "5e8a51e33ff92876426e54d15225efe5d5dc20e0fe1f10ba7201d1e9c6fa1991"
+  }
+ },
+ "capinha-magsafe-iphone": {
+  "nome": "Capinha com MagSafe para iPhone",
+  "marca": "Diversas",
+  "termos": [
+   "capinha",
+   "iphone",
+   "magsafe"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "3D próprio, com medidas e cores da ficha oficial",
+   "sha256": "7f69bc92dadcd072dfe790f2ac504eedd351031036b0e56d77a8b19cf92a0da5"
+  }
+ },
+ "pelicula-iphone": {
+  "nome": "Película de vidro para iPhone",
+  "marca": "Diversas",
+  "termos": [
+   "pelicula",
+   "iphone"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "3D próprio, com medidas e cores da ficha oficial",
+   "sha256": "c46832445de750602ec62ed5d0f0e006be8ec2a28ed3242f65d0fea6ceef9e68"
+  }
+ },
+ "cabo-usb-c-apple": {
+  "nome": "Cabo USB-C da Apple",
+  "marca": "Apple",
+  "termos": [
+   "cabo",
+   "usb",
+   "c",
+   "apple"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "3D próprio, com medidas e cores da ficha oficial",
+   "sha256": "9a7e45f6f34502b8e789e78dbf313f8bba364ab04fe204133a38f5aa00ddcd73"
+  }
+ }
+}

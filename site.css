@@ -167,11 +167,16 @@ ul,ol{padding:0}
 .maca .acoes{align-items:center;gap:14px 24px}
 .maca-azul .seta:hover{color:#fff;border-color:#fff}
 .maca .foto{margin-top:auto}.maca img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;object-position:50% 48%}
+.grade.tres{grid-template-columns:repeat(3,minmax(0,1fr))}
+.modelos{list-style:none;margin:0;padding:0 clamp(24px,3vw,40px) clamp(24px,3vw,40px);display:grid;grid-template-columns:1fr 1fr;gap:0 24px}
+.modelos a{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px;border-top:1px solid rgba(255,255,255,.2);color:#fff;font-weight:600;font-size:clamp(16px,1.35vw,19px);line-height:1.2;text-decoration:none}
+.modelos a:hover{border-color:#fff}.modelos svg{width:18px;flex:none;color:#A9B8D0}
+.mosaico img:first-child:nth-last-child(3){grid-row:span 2}.mosaico img:only-child{grid-column:1/-1}
 .grade.seis{grid-template-columns:repeat(6,minmax(0,1fr));column-gap:16px}
 .seis .pe .btn{padding-inline:8px;font-size:14px;gap:6px}
 @media (max-width:1080px){.grade.seis{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:860px){.macas{grid-template-columns:minmax(0,1fr);gap:16px}}
-@media (max-width:720px){.grade.seis{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}}
+@media (max-width:720px){.grade.tres,.grade.seis{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}}
 
 /* ofertas: único lugar do dourado */
 .ofertas{background:var(--ouro-claro);border:1px solid var(--ouro-linha);border-radius:22px;padding:clamp(24px,3.4vw,44px);display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:28px 48px;align-items:center}

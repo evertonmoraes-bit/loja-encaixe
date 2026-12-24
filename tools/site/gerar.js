@@ -1,6 +1,6 @@
 // Gera todas as páginas da loja a partir de dados/loja.json (produtos, categorias e links), dados.js (guias, contato), conteudo/ (textos) e config.js (IDs de afiliado).
 // Uso: node tools/site/gerar.js        (escreve os arquivos .html, catalogo.js e sitemap.xml na raiz do projeto)
-const { fs, path, RAIZ, OFERTAS, PERFIL_ML, erro, esc, prod, existe, guia, catDe, HOJE, dataBR, gira, lojasDe, amazon, temML, comparavel, fora, posicao, maisVendidos, CONSULTA, I, arqFoto, junto, DEPS, foto, larga, ogDe, botoes, seloPos, grade, prateleira, cartaoGuia, fotosDe, tijolosDep, tijolosComodo, siga, faixaInsta, migalhas, ldMigalhas, ldLista, ORG, atalho, vitrines, capaVitrine, AVISO, pagina, mapa } = require('./base.js');
+const { fs, path, RAIZ, OFERTAS, PERFIL_ML, erro, esc, prod, existe, guia, catDe, HOJE, dataBR, gira, lojasDe, amazon, temML, comparavel, fora, posicao, maisVendidos, CONSULTA, I, arqFoto, junto, DEPS, foto, larga, ogDe, botoes, seloPos, grade, prateleira, cartaoGuia, temFoto, fotosDe, tijolosDep, tijolosComodo, siga, faixaInsta, migalhas, ldMigalhas, ldLista, ORG, atalho, vitrines, capaVitrine, AVISO, pagina, mapa } = require('./base.js');
 const REGRAS = require('../../painel/regras.js');
 const { LOJA, SITE, CONTATO, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, PRODUTOS, NOVOS, DESTAQUES, KITS, GUIAS, PUBLICADO, ATUALIZADO } = require('./dados.js');
 
@@ -34,12 +34,15 @@ const TAB = Object.fromEntries((require('./extras.js').apple.tabelas).map(t => [
 const cartaoMaca = (cor, t, linha, bt, ancora, tab, perg, img) => `<article class="maca maca-${cor}${cor === 'azul' ? ' escuro' : ''}"><div class="txt"><h3>${t}</h3><p>${linha}</p><div class="acoes"><a class="btn ${cor === 'azul' ? 'claro' : 'escura'}" href="departamentos/apple.html#${ancora}">${bt}</a>${TAB[tab] ? `<a class="seta" href="departamentos/apple.html#${tab}">${perg}</a>` : ''}</div></div><div class="foto">${img}</div></article>`;
 const TAM_MACA = '(max-width:860px) 92vw, 610px', GRUPO_MACS = `<img src="img/destaque/macs-800.webp" srcset="img/destaque/macs-800.webp 800w, img/destaque/macs-1600.webp 1600w" sizes="${TAM_MACA}" width="1600" height="1200" alt="" loading="lazy" decoding="async">`;
 const SEIS = ['iphone-17', 'macbook-air-13-m5', 'iphone-17e', 'macbook-pro-14-m6', 'iphone-18-pro', 'mac-mini-m6'].filter(existe).map(prod);
-const fotoMaca = (g, id) => existe(id) ? id : TODOS.find(p => p.dep === 'apple' && p.grupo === g).id;
+// na vitrine da página inicial só entra produto com imagem certa; os iPhones sem imagem viram uma lista de modelos
+const APPLE_FOTO = [...SEIS, ...TODOS.filter(p => p.dep === 'apple')].filter((p, i, l) => temFoto(p.id) && l.indexOf(p) === i).slice(0, 6), VITRINE = APPLE_FOTO.length > 5 ? APPLE_FOTO : APPLE_FOTO.slice(0, 3);
+const fotoIphone = ['iphone-17', ...TODOS.filter(p => p.dep === 'apple' && p.grupo === 'iPhone').map(p => p.id)].find(temFoto);
+const listaIphone = () => `<ul class="modelos">${TODOS.filter(p => p.dep === 'apple' && p.grupo === 'iPhone').slice(0, 6).map(p => `<li><a href="produtos/${p.id}.html">${esc(p.nome.replace(/ de \d+ GB$/, ''))}${I.seta}</a></li>`).join('')}</ul>`;
 const maca = temGrupo('iPhone') && temGrupo('Mac') ? `<section class="sec primeira" id="iphone-e-mac"><div class="wrap">
   <div class="cab"><div><h2>iPhone e Mac</h2><p>Compare tela, chip e bateria antes de comprar.</p></div></div>
-  <div class="macas">${cartaoMaca('azul', 'iPhone', 'Do 17e ao 18 Pro Max', 'Ver iPhones', 'g-iphone', 'qual-iphone', 'Qual iPhone escolher?', foto('', fotoMaca('iPhone', 'iphone-17'), TAM_MACA, { alt: '' }))}
+  <div class="macas">${cartaoMaca('azul', 'iPhone', 'Do 17e ao 18 Pro Max', 'Ver iPhones', 'g-iphone', 'qual-iphone', 'Qual iPhone escolher?', fotoIphone ? foto('', fotoIphone, TAM_MACA, { alt: '' }) : listaIphone())}
   ${cartaoMaca('claro', 'Mac', 'Do Mac mini ao MacBook Pro', 'Ver Macs', 'g-mac', 'qual-mac', 'Qual Mac escolher?', GRUPO_MACS)}</div>
-  ${SEIS.length ? grade('', SEIS, { classe: ' seis' }) : ''}
+  ${VITRINE.length ? grade('', VITRINE, { classe: VITRINE.length > 3 ? ' seis' : ' tres' }) : ''}
 </div></section>
 
 ` : '';
@@ -264,7 +267,7 @@ function extrasDe(id, r) {
   return { antes, depois, saltos: [...tabs.map(t => [t.id, t.titulo]), ...(ks.length ? [['kits', x.kits.titulo]] : []), ...(li ? [[x.lista.id, x.lista.titulo]] : [])] };
 }
 for (const d of DEPARTAMENTOS) {
-  const ps = NOVOS.filter(p => p.dep === d.id), fs4 = fotosDe(d), url = `departamentos/${d.id}.html`, gs = porGrupo(d, ps), ex = ps.length ? extrasDe(d.id, '../') : { antes: '', depois: '', saltos: [] };
+  const ps = NOVOS.filter(p => p.dep === d.id), fs4 = fotosDe(d).slice(0, (d.fotos || []).length === 3 && d.fotos.every(temFoto) ? 3 : 4), url = `departamentos/${d.id}.html`, gs = porGrupo(d, ps), ex = ps.length ? extrasDe(d.id, '../') : { antes: '', depois: '', saltos: [] };
   pagina({
     arq: url, r: '../', og: ogDe('dep-' + d.id), categoria: d.id, mudou: ATUALIZADO, titulo: `${d.seo || d.titulo} | Encaixe`, desc: d.desc, semIndice: !ps.length,
     ld: [ldMigalhas([[d.nome, url]]), ldLista(d.titulo, d.desc, url, ps)],
@@ -302,7 +305,7 @@ for (const p of TODOS) {
   const t1 = `${p.nome}: ${novo ? 'o que conferir' : 'como escolher'} | Encaixe`, destino = ls.map(l => l.id === 'amazon' && !p.asin ? `a busca por “${esc(p.busca)}” na Amazon` : l.id === 'amazon' ? 'a página deste produto na Amazon' : l.id === 'ml' ? 'o anúncio no Mercado Livre' : `a busca ${l.nome}`);
   pagina({
     arq: url, r: '../', og: ogDe('produto-' + p.id), categoria: c.id, classe: 'com-fixo', mudou: p.mudou || ATUALIZADO, titulo: t1.length > 70 ? `${p.nome} | Encaixe` : t1, desc,
-    ld: [ldMigalhas([[c.nome, c.url], [p.nome, url]]), { '@type': 'WebPage', name: p.nome, description: desc, url: SITE + url, inLanguage: 'pt-BR', primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${arqFoto(p.id, 1000)}`, width: 1000, height: 1000 }, isPartOf: { '@type': 'WebSite', name: 'Encaixe', url: SITE } }],
+    ld: [ldMigalhas([[c.nome, c.url], [p.nome, url]]), { '@type': 'WebPage', name: p.nome, description: desc, url: SITE + url, inLanguage: 'pt-BR', ...(p.foto ? {} : { primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${arqFoto(p.id, 1000)}`, width: 1000, height: 1000 } }), isPartOf: { '@type': 'WebSite', name: 'Encaixe', url: SITE } }],
     corpo: `<div class="wrap">${migalhas('../', [[c.nome, c.url], [p.nome]])}
 <div class="ficha">
   <figure class="fotona-caixa"><div class="fotona">${foto('../', p.id, '(max-width:860px) 92vw, 640px', { ja: 1 })}</div><figcaption>${p.foto ? 'Ainda não temos imagem deste produto. Veja as fotos reais na loja.' : p.origem ? `${esc(p.origem)}. Cor e detalhes podem mudar no anúncio da loja.` : novo ? 'Imagem ilustrativa criada pela Encaixe, sem vínculo com a marca. Veja as fotos reais na loja.' : 'Imagem ilustrativa do tipo de produto, feita pela Encaixe. Marca, cor, medida e quantidade mudam em cada anúncio.'}</figcaption></figure>
