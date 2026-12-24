@@ -7236,6 +7236,64 @@
    "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
+   "id": "caderno-azul-de-folhagens",
+   "nome": "Caderno azul com folhagens",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "busca": "caderno universitário azul floral capa dura 10 matérias",
+   "ml": "",
+   "resumo": "Capa calma, muitas folhas por dentro.",
+   "texto": "Os modelos de 10 matérias são grossos e duram mais no ano. Em troca, pesam: compare o número de folhas antes.",
+   "bom": [
+    "Estampa delicada, sem personagem",
+    "Capa dura",
+    "Abre por inteiro com a espiral"
+   ],
+   "confira": [
+    "Número de folhas e de matérias",
+    "Peso, se vai todo dia na mochila",
+    "Tamanho: universitário ou colegial"
+   ],
+   "combina": [
+    "estojo-box-grande",
+    "mochila-escolar-feminina",
+    "agenda-escolar-2027"
+   ],
+   "vitrines": [],
+   "alt": "Caderno azul-claro com desenhos de folhas na capa e espiral branca",
+   "palavras": "caderno floral folhas azul claro feminino",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "caderno-de-mandala",
+   "nome": "Caderno com capa de mandala",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "busca": "caderno universitário mandala capa dura espiral",
+   "ml": "",
+   "resumo": "Estampa cheia, com cara de caderno artesanal.",
+   "texto": "Capa escura e desenhada disfarça risco e marca de uso. Serve para aula, diário ou anotações de curso.",
+   "bom": [
+    "Capa que disfarça marcas de uso",
+    "Capa dura",
+    "Bom também para presente"
+   ],
+   "confira": [
+    "Número de folhas e de matérias",
+    "Se a folha é pautada ou lisa",
+    "Se a estampa do anúncio é a que vem"
+   ],
+   "combina": [
+    "estojo-escolar-com-ziper",
+    "mochila-universitaria-notebook",
+    "caderno-de-desenho"
+   ],
+   "vitrines": [],
+   "alt": "Caderno azul-marinho com mandalas e folhas em terracota e azul, espiral cor de bronze",
+   "palavras": "caderno boho etnico floral faculdade diario",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
    "id": "agenda-escolar-2027",
    "nome": "Agenda escolar 2027",
    "dep": "volta-as-aulas",
