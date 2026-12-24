@@ -8168,6 +8168,486 @@
    "alt": "Nível a laser verde com tripé",
    "palavras": "nivel laser verde obra prateleira",
    "ativo": false
+  },
+  {
+   "id": "compressor-verunto-ver-b15",
+   "nome": "Compressor de ar portátil Verunto VER-B15",
+   "dep": "automotivos",
+   "busca": "Verunto VER-B15 compressor",
+   "ml": "",
+   "resumo": "Calibra o pneu na garagem.",
+   "texto": "Compressor com tela digital para carro, moto e bicicleta. Bom para viagem e para pneu que perde ar devagar.",
+   "bom": [
+    "Tela digital",
+    "Carro, moto e bicicleta",
+    "Portátil"
+   ],
+   "confira": [
+    "Compatibilidade com o seu veículo",
+    "Bateria do carro: 12 V na maioria",
+    "O que vem na embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Compressor de ar portátil Verunto VER-B15",
+   "palavras": "compressor calibrador pneu portatil",
+   "ativo": false
+  },
+  {
+   "id": "carregador-bateria-12v-6a",
+   "nome": "Carregador inteligente de bateria 12 V 6 A",
+   "dep": "automotivos",
+   "busca": "carregador bateria automotiva 12v 6a inteligente bivolt",
+   "ml": "",
+   "resumo": "Recupera a carga do carro que ficou parado.",
+   "texto": "Carrega bateria de 12 V de carro e moto pela tomada. É bivolt, segundo o anúncio.",
+   "bom": [
+    "Bateria de 12 V",
+    "Bivolt",
+    "Carro e moto"
+   ],
+   "confira": [
+    "Compatibilidade com o seu veículo",
+    "Bateria do carro: 12 V na maioria",
+    "O que vem na embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Carregador inteligente de bateria 12 V 6 A",
+   "palavras": "carregador bateria carro moto 12v",
+   "ativo": false
+  },
+  {
+   "id": "modulo-taramps-ts-400x4",
+   "nome": "Módulo Taramps TS 400x4",
+   "dep": "automotivos",
+   "busca": "Taramps TS 400x4 módulo",
+   "ml": "",
+   "resumo": "Mais som no carro, em quatro canais.",
+   "texto": "Amplificador de 400 W RMS para ligar os alto-falantes das portas. A instalação pede profissional.",
+   "bom": [
+    "Quatro canais",
+    "400 W RMS",
+    "Marca nacional"
+   ],
+   "confira": [
+    "Compatibilidade com o seu veículo",
+    "Bateria do carro: 12 V na maioria",
+    "O que vem na embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Módulo Taramps TS 400x4",
+   "palavras": "modulo amplificador som automotivo taramps",
+   "ativo": false
+  },
+  {
+   "id": "sintra-pro-vonixx",
+   "nome": "Limpador de interior Vonixx Sintra Pro 1,5 L",
+   "dep": "automotivos",
+   "busca": "Vonixx Sintra Pro 1,5L",
+   "ml": "",
+   "resumo": "Banco, teto e carpete do carro limpos.",
+   "texto": "Limpador concentrado para o interior do veículo. Rende mais porque vai diluído.",
+   "bom": [
+    "1,5 litro",
+    "Concentrado, para diluir",
+    "Para o interior do carro"
+   ],
+   "confira": [
+    "Diluição indicada no rótulo",
+    "Superfícies em que pode ser usado",
+    "Luvas e lugar ventilado durante o uso"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Limpador de interior Vonixx Sintra Pro 1,5 L",
+   "palavras": "limpeza interna carro banco vonixx",
+   "ativo": false
+  },
+  {
+   "id": "v-mol-vonixx",
+   "nome": "Shampoo desincrustante Vonixx V-Mol 1,5 L",
+   "dep": "automotivos",
+   "busca": "Vonixx V-Mol 1,5L shampoo automotivo",
+   "ml": "",
+   "resumo": "Tira barro e sujeira pesada da lataria.",
+   "texto": "Shampoo concentrado para carro muito sujo. Para a lavagem de toda semana, use um neutro.",
+   "bom": [
+    "1,5 litro",
+    "Concentrado",
+    "Para sujeira pesada"
+   ],
+   "confira": [
+    "Diluição indicada no rótulo",
+    "Superfícies em que pode ser usado",
+    "Luvas e lugar ventilado durante o uso"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Shampoo desincrustante Vonixx V-Mol 1,5 L",
+   "palavras": "shampoo automotivo lavagem barro vonixx",
+   "ativo": false
+  },
+  {
+   "id": "kit-v-floc-v-mol",
+   "nome": "Kit de lavagem Vonixx V-Floc e V-Mol",
+   "dep": "automotivos",
+   "busca": "kit Vonixx V-Floc V-Mol 500ml",
+   "ml": "",
+   "resumo": "Um para o barro, outro para o brilho do dia a dia.",
+   "texto": "Dois frascos de 500 ml: o V-Mol solta a sujeira pesada e o V-Floc é o shampoo neutro.",
+   "bom": [
+    "Dois shampoos de 500 ml",
+    "Neutro e desincrustante",
+    "Bom para começar"
+   ],
+   "confira": [
+    "Diluição indicada no rótulo",
+    "Superfícies em que pode ser usado",
+    "Luvas e lugar ventilado durante o uso"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Kit de lavagem Vonixx V-Floc e V-Mol",
+   "palavras": "kit shampoo automotivo neutro vonixx",
+   "ativo": false
+  },
+  {
+   "id": "cera-tok-final-vonixx",
+   "nome": "Cera líquida Vonixx Tok Final 500 ml",
+   "dep": "automotivos",
+   "busca": "Vonixx Tok Final 500ml cera",
+   "ml": "",
+   "resumo": "Brilho rápido depois da lavagem.",
+   "texto": "Cera em spray com carnaúba. Passa, espalha com pano de microfibra e pronto.",
+   "bom": [
+    "Aplicação em spray",
+    "Com carnaúba",
+    "500 ml"
+   ],
+   "confira": [
+    "Diluição indicada no rótulo",
+    "Superfícies em que pode ser usado",
+    "Luvas e lugar ventilado durante o uso"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Cera líquida Vonixx Tok Final 500 ml",
+   "palavras": "cera carro brilho carnauba vonixx",
+   "ativo": false
+  },
+  {
+   "id": "cera-triple-paste-wax",
+   "nome": "Cera Autoamerica Triple Paste Wax 300 g",
+   "dep": "automotivos",
+   "busca": "Autoamerica Triple Paste Wax 300g",
+   "ml": "",
+   "resumo": "Cera em pasta para proteger a pintura.",
+   "texto": "Cera de carnaúba de aplicação manual. Dá mais trabalho que o spray e costuma durar mais.",
+   "bom": [
+    "300 g",
+    "Carnaúba em pasta",
+    "Aplicação manual"
+   ],
+   "confira": [
+    "Diluição indicada no rótulo",
+    "Superfícies em que pode ser usado",
+    "Luvas e lugar ventilado durante o uso"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Cera Autoamerica Triple Paste Wax 300 g",
+   "palavras": "cera pasta carnauba carro autoamerica",
+   "ativo": false
+  },
+  {
+   "id": "toalha-secagem-vonixx",
+   "nome": "Toalha de secagem Vonixx 70 × 120 cm",
+   "dep": "automotivos",
+   "busca": "toalha secagem automotiva Vonixx 70x120",
+   "ml": "",
+   "resumo": "Seca o carro inteiro com uma toalha.",
+   "texto": "Toalha grande para secar a lataria e evitar marca de água. Lave separada e sem amaciante.",
+   "bom": [
+    "70 × 120 cm",
+    "Absorve bastante",
+    "Evita manchas de água"
+   ],
+   "confira": [
+    "Medidas, com folga para o caimento",
+    "Composição do tecido",
+    "Como lavar e secar"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Toalha de secagem Vonixx 70 × 120 cm",
+   "palavras": "toalha microfibra secagem carro",
+   "ativo": false
+  },
+  {
+   "id": "scanner-obd2-elm327",
+   "nome": "Scanner automotivo OBD2 ELM 327",
+   "dep": "automotivos",
+   "busca": "scanner automotivo OBD2 bluetooth ELM 327",
+   "ml": "",
+   "resumo": "Lê o código da luz da injeção no celular.",
+   "texto": "Liga na tomada de diagnóstico do carro e conversa com aplicativo por Bluetooth. Ajuda a entender o defeito antes da oficina.",
+   "bom": [
+    "Bluetooth",
+    "Lê códigos de falha",
+    "Pequeno, cabe no porta-luvas"
+   ],
+   "confira": [
+    "Compatibilidade com o seu veículo",
+    "Bateria do carro: 12 V na maioria",
+    "O que vem na embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Scanner automotivo OBD2 ELM 327",
+   "palavras": "scanner obd2 diagnostico injecao carro",
+   "ativo": false
+  },
+  {
+   "id": "escova-secadora-britania-bec07r",
+   "nome": "Escova secadora Britânia Soft BEC07R",
+   "dep": "beleza",
+   "busca": "Britânia BEC07R escova secadora",
+   "ml": "",
+   "resumo": "Seca e modela na mesma passada.",
+   "texto": "Escova 4 em 1 de 1.300 W. É bivolt, então serve para viagem.",
+   "bom": [
+    "Seca e modela",
+    "1.300 W",
+    "Bivolt"
+   ],
+   "confira": [
+    "Voltagem: 127 V, 220 V ou bivolt",
+    "Peso do aparelho para usar no dia a dia",
+    "Bocais e acessórios inclusos"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Escova secadora Britânia Soft BEC07R",
+   "palavras": "escova secadora cabelo alisadora",
+   "ativo": false
+  },
+  {
+   "id": "escova-secadora-britania-bec02pr",
+   "nome": "Escova secadora Britânia BEC02PR",
+   "dep": "beleza",
+   "busca": "Britânia BEC02PR escova secadora",
+   "ml": "",
+   "resumo": "Escova pronta em casa, sem secador na outra mão.",
+   "texto": "Modelo 4 em 1 de 1.300 W, preto e rosa. Funciona melhor no cabelo úmido, não encharcado.",
+   "bom": [
+    "Seca e modela",
+    "1.300 W",
+    "Dispensa segurar escova e secador"
+   ],
+   "confira": [
+    "Voltagem: 127 V, 220 V ou bivolt",
+    "Peso do aparelho para usar no dia a dia",
+    "Bocais e acessórios inclusos"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Escova secadora Britânia BEC02PR",
+   "palavras": "escova secadora cabelo britania",
+   "ativo": false
+  },
+  {
+   "id": "oneblade-philips-qp1425",
+   "nome": "Aparador Philips OneBlade QP1425",
+   "dep": "beleza",
+   "busca": "Philips OneBlade QP1425/10",
+   "ml": "",
+   "resumo": "Apara, contorna e raspa com a mesma lâmina.",
+   "texto": "Aparelho sem fio que pode ser usado seco ou no banho. Vem com pente ajustável.",
+   "bom": [
+    "Pente ajustável 5 em 1",
+    "Uso seco e molhado",
+    "Bivolt e sem fio"
+   ],
+   "confira": [
+    "Voltagem: 127 V, 220 V ou bivolt",
+    "Peso do aparelho para usar no dia a dia",
+    "Bocais e acessórios inclusos"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Aparador Philips OneBlade QP1425",
+   "palavras": "barbeador aparador barba philips oneblade",
+   "ativo": false
+  },
+  {
+   "id": "oneblade-intimate-philips",
+   "nome": "Aparador Philips OneBlade Intimate QP1924",
+   "dep": "beleza",
+   "busca": "Philips OneBlade Intimate QP1924/10",
+   "ml": "",
+   "resumo": "Feito para o corpo e áreas sensíveis.",
+   "texto": "Aparador e raspador da linha OneBlade para o corpo. Separe um aparelho para o rosto e outro para o corpo.",
+   "bom": [
+    "Para o corpo",
+    "Apara e raspa",
+    "Sem fio"
+   ],
+   "confira": [
+    "Voltagem: 127 V, 220 V ou bivolt",
+    "Peso do aparelho para usar no dia a dia",
+    "Bocais e acessórios inclusos"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Aparador Philips OneBlade Intimate QP1924",
+   "palavras": "aparador corporal depilador philips",
+   "ativo": false
+  },
+  {
+   "id": "aparador-mondial-bg-03",
+   "nome": "Aparador de pelos Mondial Super Groom BG-03",
+   "dep": "beleza",
+   "busca": "Mondial Super Groom 10 BG-03",
+   "ml": "",
+   "resumo": "Barba, cabelo e corpo em um aparelho só.",
+   "texto": "Kit com acessórios para usos diferentes. É bivolt e recarregável.",
+   "bom": [
+    "Kit com vários acessórios",
+    "Bivolt",
+    "Barba, cabelo e corpo"
+   ],
+   "confira": [
+    "Voltagem: 127 V, 220 V ou bivolt",
+    "Peso do aparelho para usar no dia a dia",
+    "Bocais e acessórios inclusos"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Aparador de pelos Mondial Super Groom BG-03",
+   "palavras": "maquina cortar cabelo barba mondial",
+   "ativo": false
+  },
+  {
+   "id": "secador-taiff-style-2000w",
+   "nome": "Secador Taiff Style 2.000 W",
+   "dep": "beleza",
+   "busca": "Taiff Style 2000W secador",
+   "ml": "",
+   "resumo": "Motor de salão para secar mais rápido.",
+   "texto": "Tem 2.000 W e motor AC, usado em aparelhos profissionais. Mais pesado que os de viagem.",
+   "bom": [
+    "2.000 W",
+    "Motor AC",
+    "Marca de linha profissional"
+   ],
+   "confira": [
+    "Voltagem: 127 V, 220 V ou bivolt",
+    "Peso do aparelho para usar no dia a dia",
+    "Bocais e acessórios inclusos"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Secador Taiff Style 2.000 W",
+   "palavras": "secador cabelo profissional taiff",
+   "ativo": false
+  },
+  {
+   "id": "kit-principia-pele-sensivel",
+   "nome": "Kit Principia para pele sensível com FPS 60",
+   "dep": "beleza",
+   "busca": "kit Principia rotina skincare pele sensível",
+   "ml": "",
+   "resumo": "Rotina de rosto montada em um kit.",
+   "texto": "Reúne limpeza, hidratação e protetor solar FPS 60. Bom para começar sem escolher item por item.",
+   "bom": [
+    "Rotina completa",
+    "Protetor FPS 60 no kit",
+    "Indicado para pele sensível"
+   ],
+   "confira": [
+    "Seu tipo de pele, no rótulo",
+    "Lista de ingredientes, se você tem alergia",
+    "Validade e lacre ao receber"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Kit Principia para pele sensível com FPS 60",
+   "palavras": "skincare rotina limpeza hidratante protetor",
+   "ativo": false
+  },
+  {
+   "id": "protetor-isdin-fusion-water",
+   "nome": "Protetor solar Isdin Fusion Water FPS 60",
+   "dep": "beleza",
+   "busca": "Isdin Fusion Water 5 Stars FPS 60 50ml",
+   "ml": "",
+   "resumo": "Protetor de rosto leve, sem cor.",
+   "texto": "Textura aquosa em frasco de 50 ml. Passe antes de sair e reaplique ao longo do dia.",
+   "bom": [
+    "FPS 60",
+    "Sem cor",
+    "50 ml"
+   ],
+   "confira": [
+    "Seu tipo de pele, no rótulo",
+    "Lista de ingredientes, se você tem alergia",
+    "Validade e lacre ao receber"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Protetor solar Isdin Fusion Water FPS 60",
+   "palavras": "protetor solar facial isdin",
+   "ativo": false
+  },
+  {
+   "id": "protetor-anthelios-airlicium",
+   "nome": "Protetor solar Anthelios Airlicium FPS 80",
+   "dep": "beleza",
+   "busca": "La Roche-Posay Anthelios Airlicium FPS 80 40g",
+   "ml": "",
+   "resumo": "Toque seco para pele oleosa.",
+   "texto": "Protetor facial sem cor com efeito matte, da La Roche-Posay. Embalagem de 40 g.",
+   "bom": [
+    "FPS 80",
+    "Efeito matte",
+    "Indicado para pele oleosa"
+   ],
+   "confira": [
+    "Seu tipo de pele, no rótulo",
+    "Lista de ingredientes, se você tem alergia",
+    "Validade e lacre ao receber"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Protetor solar Anthelios Airlicium FPS 80",
+   "palavras": "protetor solar facial oleosa la roche",
+   "ativo": false
+  },
+  {
+   "id": "mascara-amend-acidificante",
+   "nome": "Máscara acidificante Amend Essencial",
+   "dep": "beleza",
+   "busca": "Amend Essencial máscara acidificante ph",
+   "ml": "",
+   "resumo": "Ajuda a alinhar os fios depois da química.",
+   "texto": "Máscara para equilibrar o pH do cabelo. Use na frequência do rótulo, não em toda lavagem.",
+   "bom": [
+    "Equilibra o pH",
+    "Para cabelo com química",
+    "Uso em casa"
+   ],
+   "confira": [
+    "Indicação para o seu tipo de cabelo",
+    "Lista de ingredientes, se você tem alergia",
+    "Validade e lacre ao receber"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Máscara acidificante Amend Essencial",
+   "palavras": "mascara cabelo acidificante amend",
+   "ativo": false
   }
  ]
 }
