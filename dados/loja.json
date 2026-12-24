@@ -7320,8 +7320,67 @@
    "vitrines": [
     "aulas"
    ],
-   "alt": "Agenda vermelha com 2027 na capa e caneta dourada ao lado",
-   "palavras": "agenda planner diária planejamento 2027"
+   "alt": "Agenda verde-clara em pé, com 2027 em relevo na capa e espiral branca",
+   "palavras": "agenda planner diária planejamento 2027",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "agenda-2027-preta",
+   "nome": "Agenda 2027 preta",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "busca": "agenda 2027 preta espiral capa dura",
+   "ml": "",
+   "resumo": "Discreta na aula e na reunião.",
+   "texto": "Capa lisa, com o ano em relevo. Veja se é uma página por dia ou a semana em duas: muda o espaço para escrever.",
+   "bom": [
+    "Capa neutra",
+    "Espiral, que abre por inteiro",
+    "Serve para estudo e trabalho"
+   ],
+   "confira": [
+    "Se é diária ou semanal",
+    "Tamanho, para caber na bolsa",
+    "Se sábado e domingo têm espaço próprio"
+   ],
+   "combina": [
+    "caderno-preto-capa-dura",
+    "estojo-box-universitario",
+    "mochila-discreta-para-notebook"
+   ],
+   "vitrines": [],
+   "alt": "Agenda preta com 2027 em relevo na capa e espiral preta",
+   "palavras": "agenda executiva diaria masculina trabalho faculdade",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "agenda-2027-rosa",
+   "nome": "Agenda 2027 rosa",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "busca": "agenda 2027 rosa espiral",
+   "ml": "",
+   "resumo": "O ano inteiro em um rosa suave.",
+   "texto": "Boa para provas, prazos e compromissos pessoais. Formato menor cabe na bolsa; o maior deixa escrever mais.",
+   "bom": [
+    "Capa sem estampa",
+    "Espiral, que abre por inteiro",
+    "Fácil de combinar com o resto do material"
+   ],
+   "confira": [
+    "Se é diária ou semanal",
+    "Tamanho, para caber na bolsa",
+    "Se tem páginas de planejamento mensal"
+   ],
+   "combina": [
+    "caderno-lilas-capa-dura",
+    "estojo-escolar-com-ziper",
+    "mochila-escolar-feminina"
+   ],
+   "vitrines": [],
+   "alt": "Agenda rosa com 2027 em relevo na capa e espiral branca",
+   "palavras": "agenda feminina diaria menina faculdade",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "caderno-de-discos",
@@ -8390,6 +8449,35 @@
    "vitrines": [],
    "alt": "Três cadernos de capa dura, azul, vermelho e laranja, com etiqueta",
    "palavras": "caderno costurado alfabetização capa dura"
+  },
+  {
+   "id": "kit-5-cadernos-brochura",
+   "nome": "Kit com 5 cadernos brochura",
+   "dep": "volta-as-aulas",
+   "grupo": "Kits escolares",
+   "busca": "kit 5 cadernos brochura capa dura preto",
+   "ml": "",
+   "resumo": "Um caderno por matéria, em uma compra só.",
+   "texto": "Capas iguais pedem etiqueta com o nome da matéria. Confira na lista da escola o número de folhas pedido.",
+   "bom": [
+    "Cinco cadernos do mesmo tamanho",
+    "Folhas costuradas, que não soltam",
+    "Capa dura"
+   ],
+   "confira": [
+    "Número de folhas de cada caderno",
+    "Tamanho: grande ou pequeno",
+    "Se a escola pede cor específica por matéria"
+   ],
+   "combina": [
+    "etiquetas-escolares-com-nome",
+    "estojo-escolar-com-ziper",
+    "caderno-de-desenho"
+   ],
+   "vitrines": [],
+   "alt": "Cinco cadernos pretos de capa dura empilhados e amarrados com barbante",
+   "palavras": "kit cadernos costurado preto brochurao",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "planner-semanal-de-mesa",
