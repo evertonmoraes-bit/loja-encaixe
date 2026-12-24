@@ -7688,6 +7688,486 @@
    "alt": "Coador de café de inox Tragaluz 103",
    "palavras": "coador cafe inox filtro reutilizavel",
    "ativo": false
+  },
+  {
+   "id": "porta-talheres-inox-pia",
+   "nome": "Porta-talheres de inox para a pia",
+   "dep": "casa-e-cozinha",
+   "busca": "porta talheres inox 4 divisões escorredor",
+   "ml": "",
+   "resumo": "Talher lavado escorre em pé e separado.",
+   "texto": "Copo de inox com quatro divisões para deixar ao lado da cuba. A água sai por baixo.",
+   "bom": [
+    "Quatro divisões",
+    "Aço inox",
+    "Fundo vazado para escorrer"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Material e como lavar",
+    "Se as pilhas ou peças vêm junto"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Porta-talheres de inox para a pia",
+   "palavras": "escorredor talher pia inox",
+   "ativo": false
+  },
+  {
+   "id": "espremedor-mondial-e-23",
+   "nome": "Espremedor de frutas Mondial Premium E-23",
+   "dep": "casa-e-cozinha",
+   "busca": "espremedor Mondial Premium E-23",
+   "ml": "",
+   "resumo": "Suco de laranja sem força no braço.",
+   "texto": "Espremedor elétrico de 30 W. Aperta a fruta e ele gira sozinho.",
+   "bom": [
+    "Liga quando você aperta a fruta",
+    "Desmonta para lavar",
+    "Pequeno na bancada"
+   ],
+   "confira": [
+    "Voltagem: 127 V ou 220 V",
+    "Espaço na bancada e altura do armário",
+    "Capacidade para o tamanho da sua família"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Espremedor de frutas Mondial Premium E-23",
+   "palavras": "espremedor laranja suco eletrico",
+   "ativo": false
+  },
+  {
+   "id": "liquidificador-mondial-l-99",
+   "nome": "Liquidificador Mondial Turbo Power L-99",
+   "dep": "casa-e-cozinha",
+   "busca": "liquidificador Mondial L-99 FB 550W",
+   "ml": "",
+   "resumo": "Liquidificador básico para vitamina e massa.",
+   "texto": "Modelo de 550 W para o uso de todo dia. Para gelo e receitas pesadas, prefira um mais potente.",
+   "bom": [
+    "550 W",
+    "Marca com peças fáceis de achar",
+    "Bom para uso diário"
+   ],
+   "confira": [
+    "Voltagem: 127 V ou 220 V",
+    "Espaço na bancada e altura do armário",
+    "Capacidade para o tamanho da sua família"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Liquidificador Mondial Turbo Power L-99",
+   "palavras": "liquidificador mondial vitamina",
+   "ativo": false
+  },
+  {
+   "id": "liquidificador-philco-ph900",
+   "nome": "Liquidificador Philco PH900 de 3 litros",
+   "dep": "casa-e-cozinha",
+   "busca": "liquidificador Philco PH900 1200W",
+   "ml": "",
+   "resumo": "Copo grande para a família.",
+   "texto": "Tem 1.200 W e copo de 3 litros. Serve para quem bate receita inteira de uma vez.",
+   "bom": [
+    "1.200 W",
+    "Copo de 3 litros",
+    "Bom para quantidades maiores"
+   ],
+   "confira": [
+    "Voltagem: 127 V ou 220 V",
+    "Espaço na bancada e altura do armário",
+    "Capacidade para o tamanho da sua família"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Liquidificador Philco PH900 de 3 litros",
+   "palavras": "liquidificador philco potente",
+   "ativo": false
+  },
+  {
+   "id": "air-fryer-elgin-quad-fry",
+   "nome": "Air fryer Elgin Quad Fry 4,2 L",
+   "dep": "casa-e-cozinha",
+   "busca": "air fryer Elgin Quad Fry 4,2L",
+   "ml": "",
+   "resumo": "Cesto quadrado, que aproveita melhor o espaço.",
+   "texto": "Tem 4,2 litros e 1.400 W, tamanho para duas a três pessoas. O cesto quadrado encaixa mais comida em uma camada.",
+   "bom": [
+    "4,2 litros",
+    "1.400 W",
+    "Cesto quadrado"
+   ],
+   "confira": [
+    "Voltagem: 127 V ou 220 V",
+    "Espaço na bancada e altura do armário",
+    "Capacidade para o tamanho da sua família"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Air fryer Elgin Quad Fry 4,2 L",
+   "palavras": "air fryer fritadeira elgin",
+   "ativo": false
+  },
+  {
+   "id": "air-fryer-oven-britania-11l",
+   "nome": "Air fryer forno Britânia BAF11A 11 L",
+   "dep": "casa-e-cozinha",
+   "busca": "air fryer oven Britânia 11L BAF11A",
+   "ml": "",
+   "resumo": "Frita e assa em prateleiras.",
+   "texto": "Formato de forno, com porta na frente e 11 litros. Dá para assar em mais de um andar.",
+   "bom": [
+    "11 litros",
+    "Porta frontal",
+    "Mais de um andar"
+   ],
+   "confira": [
+    "Voltagem: 127 V ou 220 V",
+    "Espaço na bancada e altura do armário",
+    "Capacidade para o tamanho da sua família"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Air fryer forno Britânia BAF11A 11 L",
+   "palavras": "air fryer forno oven britania",
+   "ativo": false
+  },
+  {
+   "id": "aspirador-wap-gtw-10",
+   "nome": "Aspirador de pó e água WAP GTW 10",
+   "dep": "casa-e-cozinha",
+   "busca": "aspirador WAP GTW 10 1400W",
+   "ml": "",
+   "resumo": "Aspira sujeira seca e molhada.",
+   "texto": "Serve para casa, carro e quintal. Tem 1.400 W e reservatório para água.",
+   "bom": [
+    "Pó e água",
+    "1.400 W",
+    "Casa e carro"
+   ],
+   "confira": [
+    "Voltagem: 127 V ou 220 V",
+    "Capacidade do reservatório",
+    "Comprimento do fio e bocais inclusos"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Aspirador de pó e água WAP GTW 10",
+   "palavras": "aspirador agua po wap carro",
+   "ativo": false
+  },
+  {
+   "id": "aspirador-wap-high-speed-plus",
+   "nome": "Aspirador vertical WAP High Speed Plus",
+   "dep": "casa-e-cozinha",
+   "busca": "WAP High Speed Plus aspirador vertical 1350W",
+   "ml": "",
+   "resumo": "Vertical para o chão, portátil para o sofá.",
+   "texto": "Aspirador 3 em 1 com 1.350 W. Fica em pé e guarda em canto estreito.",
+   "bom": [
+    "Vira portátil",
+    "1.350 W",
+    "Guarda em pé"
+   ],
+   "confira": [
+    "Voltagem: 127 V ou 220 V",
+    "Capacidade do reservatório",
+    "Comprimento do fio e bocais inclusos"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Aspirador vertical WAP High Speed Plus",
+   "palavras": "aspirador vertical portatil wap",
+   "ativo": false
+  },
+  {
+   "id": "aspirador-britania-bas1295p",
+   "nome": "Aspirador vertical Britânia BAS1295P",
+   "dep": "casa-e-cozinha",
+   "busca": "Britânia BAS1295P aspirador vertical 1250W",
+   "ml": "",
+   "resumo": "Leve para a limpeza rápida.",
+   "texto": "Aspirador vertical de 1.250 W, também procurado para limpar o carro. Funciona ligado na tomada.",
+   "bom": [
+    "1.250 W",
+    "Formato vertical",
+    "Serve para casa e carro"
+   ],
+   "confira": [
+    "Voltagem: 127 V ou 220 V",
+    "Capacidade do reservatório",
+    "Comprimento do fio e bocais inclusos"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Aspirador vertical Britânia BAS1295P",
+   "palavras": "aspirador vertical britania",
+   "ativo": false
+  },
+  {
+   "id": "refil-acqua-pure-electrolux",
+   "nome": "Kit 2 refis Acqua Pure para purificador Electrolux",
+   "dep": "casa-e-cozinha",
+   "busca": "kit 2 refil Acqua Pure Electrolux",
+   "ml": "",
+   "resumo": "Troca do filtro garantida por mais tempo.",
+   "texto": "Kit com dois refis para purificadores Electrolux compatíveis. Veja o modelo do seu aparelho antes de pedir.",
+   "bom": [
+    "Dois refis no kit",
+    "Troca simples",
+    "Compra que se repete todo ano"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Material e como lavar",
+    "Se as pilhas ou peças vêm junto"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Kit 2 refis Acqua Pure para purificador Electrolux",
+   "palavras": "refil filtro purificador agua electrolux",
+   "ativo": false
+  },
+  {
+   "id": "kit-ferramentas-black-tools-122",
+   "nome": "Maleta de ferramentas The Black Tools, 122 peças",
+   "dep": "ferramentas",
+   "busca": "The Black Tools TBNT13 122 peças",
+   "ml": "",
+   "resumo": "Uma maleta que resolve quase tudo em casa.",
+   "texto": "Traz soquetes, chaves, martelo, trena, alicate e bits em maleta. Cada peça tem seu lugar.",
+   "bom": [
+    "122 peças",
+    "Maleta organizada",
+    "Do martelo aos soquetes"
+   ],
+   "confira": [
+    "Peças inclusas, na lista do anúncio",
+    "Voltagem ou tipo de bateria",
+    "Garantia do fabricante e assistência"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Maleta de ferramentas The Black Tools, 122 peças",
+   "palavras": "maleta ferramentas jogo completo soquetes",
+   "ativo": false
+  },
+  {
+   "id": "parafusadeira-black-tools-tb-21px",
+   "nome": "Parafusadeira de impacto The Black Tools TB-21PX",
+   "dep": "ferramentas",
+   "busca": "The Black Tools TB-21PX parafusadeira",
+   "ml": "",
+   "resumo": "Fura e parafusa com duas baterias.",
+   "texto": "Parafusadeira e furadeira de impacto sem fio. Com duas baterias, uma carrega enquanto a outra trabalha.",
+   "bom": [
+    "Função impacto",
+    "Duas baterias, segundo o anúncio",
+    "Sem fio"
+   ],
+   "confira": [
+    "Peças inclusas, na lista do anúncio",
+    "Voltagem ou tipo de bateria",
+    "Garantia do fabricante e assistência"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Parafusadeira de impacto The Black Tools TB-21PX",
+   "palavras": "furadeira parafusadeira impacto bateria",
+   "ativo": false
+  },
+  {
+   "id": "jogo-chaves-combinadas-tkch12",
+   "nome": "Jogo de chaves combinadas TKCH12, 12 peças",
+   "dep": "ferramentas",
+   "busca": "The Black Tools TKCH12 chave combinada",
+   "ml": "",
+   "resumo": "Boca de um lado, anel fechado do outro.",
+   "texto": "Doze chaves de 6 a 22 mm, em aço cromado. Boas para carro, moto e bicicleta.",
+   "bom": [
+    "12 medidas, de 6 a 22 mm",
+    "Aço cromado",
+    "Boca e anel na mesma chave"
+   ],
+   "confira": [
+    "Medidas que você mais usa",
+    "Material e acabamento das peças",
+    "Se vem com estojo ou suporte"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Jogo de chaves combinadas TKCH12, 12 peças",
+   "palavras": "chave boca estrela combinada mecanico",
+   "ativo": false
+  },
+  {
+   "id": "lavadora-wap-wl-1800",
+   "nome": "Lavadora de alta pressão WAP WL 1800",
+   "dep": "ferramentas",
+   "busca": "WAP WL 1800 lavadora alta pressão",
+   "ml": "",
+   "resumo": "Quintal e carro limpos com menos água parada.",
+   "texto": "Modelo compacto de 1.400 W para uso em casa. Boa para calçada, carro e móveis de jardim.",
+   "bom": [
+    "1.400 W",
+    "Compacta",
+    "Uso doméstico"
+   ],
+   "confira": [
+    "Peças inclusas, na lista do anúncio",
+    "Voltagem ou tipo de bateria",
+    "Garantia do fabricante e assistência"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Lavadora de alta pressão WAP WL 1800",
+   "palavras": "lavadora alta pressao wap quintal carro",
+   "ativo": false
+  },
+  {
+   "id": "lavadora-karcher-compacta",
+   "nome": "Lavadora de alta pressão Kärcher compacta",
+   "dep": "ferramentas",
+   "busca": "Kärcher lavadora compacta 1500 PSI",
+   "ml": "",
+   "resumo": "A opção da Kärcher para uso em casa.",
+   "texto": "Tem 1.500 PSI e 1.400 W, segundo o anúncio. Compacta para guardar na área de serviço.",
+   "bom": [
+    "1.500 PSI, segundo o anúncio",
+    "1.400 W",
+    "Marca com assistência no país"
+   ],
+   "confira": [
+    "Peças inclusas, na lista do anúncio",
+    "Voltagem ou tipo de bateria",
+    "Garantia do fabricante e assistência"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Lavadora de alta pressão Kärcher compacta",
+   "palavras": "lavadora alta pressao karcher",
+   "ativo": false
+  },
+  {
+   "id": "jogo-allen-gedore-9",
+   "nome": "Jogo de chaves Allen longas Gedore, 9 peças",
+   "dep": "ferramentas",
+   "busca": "Gedore jogo chave allen longa 9 peças",
+   "ml": "",
+   "resumo": "Alcança o parafuso que a chave curta não pega.",
+   "texto": "Nove chaves de 1,5 a 10 mm, no formato longo. Úteis para móvel, bicicleta e máquina.",
+   "bom": [
+    "9 medidas, de 1,5 a 10 mm",
+    "Formato longo",
+    "Marca Gedore"
+   ],
+   "confira": [
+    "Medidas que você mais usa",
+    "Material e acabamento das peças",
+    "Se vem com estojo ou suporte"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Jogo de chaves Allen longas Gedore, 9 peças",
+   "palavras": "chave allen hexagonal gedore",
+   "ativo": false
+  },
+  {
+   "id": "trena-laser-bosch-glm-50",
+   "nome": "Trena a laser Bosch GLM 50-12",
+   "dep": "ferramentas",
+   "busca": "Bosch GLM 50-12 trena laser",
+   "ml": "",
+   "resumo": "Mede o cômodo sozinho, em um toque.",
+   "texto": "Alcance de até 50 metros. Dispensa alguém segurando a outra ponta da trena.",
+   "bom": [
+    "Até 50 metros",
+    "Leitura no visor",
+    "Marca Bosch"
+   ],
+   "confira": [
+    "Medidas que você mais usa",
+    "Material e acabamento das peças",
+    "Se vem com estojo ou suporte"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Trena a laser Bosch GLM 50-12",
+   "palavras": "trena laser medidor distancia bosch",
+   "ativo": false
+  },
+  {
+   "id": "chaves-isoladas-eletricista-6",
+   "nome": "Chaves isoladas para eletricista, 6 peças",
+   "dep": "ferramentas",
+   "busca": "jogo chaves fenda philips isoladas eletricista 6 peças",
+   "ml": "",
+   "resumo": "Fenda e Phillips com cabo isolado.",
+   "texto": "Seis chaves com ponta imantada para serviço elétrico leve. Mesmo com chave isolada, desligue o disjuntor.",
+   "bom": [
+    "Cabo isolado",
+    "Ponta imantada",
+    "Fenda e Phillips"
+   ],
+   "confira": [
+    "Medidas que você mais usa",
+    "Material e acabamento das peças",
+    "Se vem com estojo ou suporte"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Chaves isoladas para eletricista, 6 peças",
+   "palavras": "chave fenda phillips isolada eletricista",
+   "ativo": false
+  },
+  {
+   "id": "chave-teste-caneta-detectora",
+   "nome": "Kit chave teste digital e caneta detectora",
+   "dep": "ferramentas",
+   "busca": "kit chave teste digital caneta detectora tensão",
+   "ml": "",
+   "resumo": "Confere se há energia antes de mexer.",
+   "texto": "A caneta detecta tensão por aproximação, e a chave mostra o valor. Teste em um ponto energizado antes de confiar.",
+   "bom": [
+    "Dois testadores no kit",
+    "Detecta por aproximação",
+    "Cabe no bolso"
+   ],
+   "confira": [
+    "Medidas que você mais usa",
+    "Material e acabamento das peças",
+    "Se vem com estojo ou suporte"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Kit chave teste digital e caneta detectora",
+   "palavras": "teste tensao eletrica caneta detectora",
+   "ativo": false
+  },
+  {
+   "id": "nivel-laser-verde-tripe",
+   "nome": "Nível a laser verde com tripé",
+   "dep": "ferramentas",
+   "busca": "nível a laser verde 2 linhas com tripé",
+   "ml": "",
+   "resumo": "Prateleira e azulejo no prumo.",
+   "texto": "Projeta duas linhas na parede e se nivela sozinho. A linha verde aparece melhor que a vermelha em lugar claro.",
+   "bom": [
+    "Duas linhas",
+    "Autonivelante",
+    "Tripé incluso"
+   ],
+   "confira": [
+    "Medidas que você mais usa",
+    "Material e acabamento das peças",
+    "Se vem com estojo ou suporte"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Nível a laser verde com tripé",
+   "palavras": "nivel laser verde obra prateleira",
+   "ativo": false
   }
  ]
 }
