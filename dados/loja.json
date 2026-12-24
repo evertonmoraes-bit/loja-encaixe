@@ -3392,6 +3392,125 @@
    "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
+   "id": "garrafa-termica-de-mesa",
+   "nome": "Garrafas térmicas de mesa",
+   "comodo": "cozinha",
+   "busca": "garrafa térmica de mesa inox",
+   "ml": "",
+   "guia": "",
+   "resumo": "O café fica quente na mesa, do café da manhã ao lanche.",
+   "texto": "É a garrafa que fica na mesa ou na bancada. Tem alça e bico para servir, e a parede dupla segura a temperatura por horas. Boa para quem passa o café uma vez e toma ao longo do dia.",
+   "bom": [
+    "Alça e bico para servir sem derramar",
+    "Segura quente ou frio por horas, conforme o modelo",
+    "Por fora de inox, fácil de limpar"
+   ],
+   "confira": [
+    "Capacidade: 1 litro para o dia a dia, 1,5 a 2 litros para receber gente",
+    "Ampola de vidro ou de inox: a de vidro pede mais cuidado com quedas",
+    "Tampa de rosca ou de gatilho, que serve sem abrir",
+    "Tempo de conservação informado pelo fabricante"
+   ],
+   "combina": [
+    "cafeteira-eletrica",
+    "xicaras-de-cafe",
+    "garrafa"
+   ],
+   "alt": "Garrafa térmica de mesa em inox, com tampa e alça pretas, sobre uma base cinza",
+   "palavras": "bule termico cafe cha jarra mesa inox",
+   "vitrines": [],
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "xicaras-de-cafe",
+   "nome": "Jogos de xícaras de café",
+   "comodo": "cozinha",
+   "busca": "jogo de xícaras de café com pires",
+   "ml": "",
+   "guia": "",
+   "resumo": "Xícaras iguais, com pires, para servir o café na mesa.",
+   "texto": "Um jogo padroniza a mesa e empilha melhor no armário do que xícaras avulsas de tamanhos diferentes. As de café são pequenas; as de chá, maiores.",
+   "bom": [
+    "Xícaras e pires do mesmo padrão",
+    "Peças iguais empilham e ocupam menos armário",
+    "Há jogos para café curto, café com leite e chá"
+   ],
+   "confira": [
+    "Capacidade em ml: as de café curto ficam perto de 80 ml; as de chá, perto de 200 ml",
+    "Quantas xícaras vêm no jogo e se os pires estão incluídos",
+    "Material: porcelana, cerâmica ou vidro",
+    "Se podem ir ao micro-ondas e à lava-louças"
+   ],
+   "combina": [
+    "cafeteira-eletrica",
+    "garrafa-termica-de-mesa"
+   ],
+   "alt": "Quatro xícaras de café bege com pires, enfileiradas sobre uma mesa clara",
+   "palavras": "xicara cafe cha expresso pires porcelana ceramica cafezinho",
+   "vitrines": [],
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "escorredor-de-inox",
+   "nome": "Escorredores de inox de dois andares",
+   "comodo": "cozinha",
+   "busca": "escorredor de louça inox 2 andares",
+   "ml": "",
+   "guia": "",
+   "resumo": "Dois andares de louça secando no espaço de um.",
+   "texto": "Pratos em pé em cima, copos e tigelas embaixo, e a bandeja recolhe a água. Ele fica fixo na bancada: vale para quem lava muita louça. Em cozinha pequena, o dobrável libera mais espaço.",
+   "bom": [
+    "Rende mais louça na mesma área de bancada",
+    "Bandeja que recolhe a água",
+    "Porta-talheres separado dos pratos"
+   ],
+   "confira": [
+    "Largura, profundidade e altura, com folga para a torneira e o armário de cima",
+    "Material: inox resiste melhor à ferrugem do que aço cromado ou pintado",
+    "Se a bandeja sai para lavar e para onde a água escorre",
+    "Quantos pratos cabem em pé"
+   ],
+   "combina": [
+    "escorredor",
+    "porta-detergente",
+    "torneira"
+   ],
+   "alt": "Escorredor de inox de dois andares com pratos, copos, canecas e porta-talheres, sobre bancada cinza",
+   "palavras": "escorredor louca prato pia secador inox dois andares duplo",
+   "vitrines": [],
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "potes-de-vidro-com-tampa-de-bambu",
+   "nome": "Potes de vidro com tampa de bambu",
+   "comodo": "cozinha",
+   "busca": "pote de vidro com tampa de bambu",
+   "ml": "",
+   "guia": "despensa",
+   "resumo": "Mantimento à vista, bonito para ficar na bancada.",
+   "texto": "O vidro mostra o que tem dentro e não guarda cheiro nem cor. Nos modelos com anel de silicone, a tampa de bambu veda bem. O pote fica à mostra na bancada ou na prateleira.",
+   "bom": [
+    "Vidro não mancha nem guarda cheiro",
+    "Você vê quanto ainda tem sem abrir",
+    "Fica bem à mostra na bancada ou na prateleira"
+   ],
+   "confira": [
+    "Capacidade em ml e altura, para caber na prateleira",
+    "Anel de silicone na tampa: é ele que veda",
+    "A tampa de bambu não deve ficar de molho nem ir à lava-louças",
+    "Vidro borossilicato aguenta melhor a mudança de temperatura"
+   ],
+   "combina": [
+    "potes",
+    "etiquetas",
+    "temperos"
+   ],
+   "alt": "Pote de vidro com tampa de bambu cheio de granola, sobre uma base de concreto",
+   "palavras": "pote vidro bambu hermetico mantimento granola cafe acucar despensa",
+   "vitrines": [],
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
    "id": "talheres",
    "nome": "Organizadores de talheres",
    "comodo": "cozinha",
@@ -3420,7 +3539,8 @@
     "achadinhos"
    ],
    "alt": "Gaveta aberta com bandeja de bambu separando garfos, facas e colheres",
-   "palavras": "garfo faca colher gaveta"
+   "palavras": "garfo faca colher gaveta",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "etiquetas",
@@ -3479,8 +3599,9 @@
     "tigelas"
    ],
    "vitrines": [],
-   "alt": "Liquidificador com vitamina de morango, ao lado de morangos e bananas",
-   "palavras": "vitamina suco eletrico"
+   "alt": "Liquidificador azul com vitamina de morango, ao lado de morangos e uma banana",
+   "palavras": "vitamina suco eletrico",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "sanduicheira",
@@ -3509,7 +3630,8 @@
    ],
    "vitrines": [],
    "alt": "Sanduicheira aberta com dois lanches dourados",
-   "palavras": "grill misto quente lanche"
+   "palavras": "grill misto quente lanche",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "tigelas",
@@ -3538,7 +3660,8 @@
    ],
    "vitrines": [],
    "alt": "Tigelas de inox com tampas coloridas, uma delas aberta com salada",
-   "palavras": "saladeira vasilha bowl"
+   "palavras": "saladeira vasilha bowl",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "ventilador",
@@ -4324,7 +4447,8 @@
    ],
    "vitrines": [],
    "alt": "Cesto de roupa em tecido claro e azul, cheio de roupas",
-   "palavras": "roupa suja lavanderia"
+   "palavras": "roupa suja lavanderia",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "tampas-de-panela",
@@ -4351,7 +4475,8 @@
    ],
    "vitrines": [],
    "alt": "Suporte preto com cinco tampas de panela em pé, da maior para a menor",
-   "palavras": "tampa panela suporte armário"
+   "palavras": "tampa panela suporte armário",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "organizador-embaixo-da-pia",
@@ -4431,8 +4556,9 @@
     "mop"
    ],
    "vitrines": [],
-   "alt": "Varal branco de chão com abas abertas e panos coloridos pendurados",
-   "palavras": "varal roupa secar dobrável lavanderia"
+   "alt": "Varal branco de chão com abas abertas e toalhas coloridas penduradas",
+   "palavras": "varal roupa secar dobrável lavanderia",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "bolsas-organizadoras-de-mala",
