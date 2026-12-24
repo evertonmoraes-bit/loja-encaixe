@@ -6974,6 +6974,35 @@
    "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
+   "id": "mochila-escolar-com-estojo",
+   "nome": "Mochila escolar com estojo",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas infantis e unissex",
+   "busca": "mochila escolar grande com estojo",
+   "ml": "",
+   "resumo": "Mochila e estojo na mesma cor, em uma compra.",
+   "texto": "Resolve dois itens da lista de uma vez. Veja no anúncio se o estojo vem junto ou se é vendido à parte.",
+   "bom": [
+    "As duas peças combinam",
+    "Bolsos laterais de tela",
+    "Bolso da frente com zíper"
+   ],
+   "confira": [
+    "Se o estojo está incluído",
+    "Altura: a mochila não deve passar da linha da cintura",
+    "Se cabe o caderno universitário"
+   ],
+   "combina": [
+    "lapis-de-cor-24-cores",
+    "canetas-esferograficas",
+    "garrafa-de-agua-escolar"
+   ],
+   "vitrines": [],
+   "alt": "Mochila azul com estojo da mesma cor ao lado",
+   "palavras": "mochila kit estojo azul unissex conjunto",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
    "id": "estojo-box-grande",
    "nome": "Estojo box grande",
    "dep": "volta-as-aulas",
@@ -7574,8 +7603,38 @@
     "garrafa-esportiva-1-litro"
    ],
    "vitrines": [],
-   "alt": "Mochila cinza de linhas retas com cabo ligado a um carregador portátil",
-   "palavras": "mochila segurança cadeado menino adolescente"
+   "alt": "Mochila azul-marinho de linhas retas com zíper escondido na lateral",
+   "palavras": "mochila segurança cadeado menino adolescente",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "mochila-masculina-grande",
+   "nome": "Mochila masculina grande",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas masculinas",
+   "busca": "mochila masculina grande 40 litros escolar notebook",
+   "ml": "",
+   "resumo": "Para o dia que tem aula, treino e trabalho.",
+   "texto": "Vários compartimentos separam livro, roupa e eletrônico. Grande demais para criança: é para o ensino médio, a faculdade e o trabalho.",
+   "bom": [
+    "Vários compartimentos com zíper",
+    "Bolsos laterais de tela",
+    "Fivela lateral que ajusta o volume"
+   ],
+   "confira": [
+    "Capacidade em litros e medidas",
+    "Tamanho do notebook que cabe",
+    "Peso da mochila vazia"
+   ],
+   "combina": [
+    "garrafa-esportiva-1-litro",
+    "lancheira-termica-juvenil",
+    "estojo-duplo-juvenil"
+   ],
+   "vitrines": [],
+   "alt": "Mochila preta grande com vários zíperes e bolso lateral de tela",
+   "palavras": "mochila 40 litros preta faculdade trabalho viagem notebook",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "mochila-juvenil-estampada",
