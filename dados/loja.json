@@ -7090,6 +7090,35 @@
    "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
+   "id": "estojo-box-roxo",
+   "nome": "Estojo box roxo",
+   "dep": "volta-as-aulas",
+   "grupo": "Estojos",
+   "busca": "estojo box roxo 100 lápis",
+   "ml": "",
+   "resumo": "A caixa organizada, na cor favorita.",
+   "texto": "Cor viva é fácil de achar na mochila e na sala. Lisa, sem estampa, continua servindo quando a fase muda.",
+   "bom": [
+    "Fácil de achar na mochila",
+    "Sem estampa, dura mais de um ano",
+    "Alça lateral para carregar"
+   ],
+   "confira": [
+    "Medida, para caber na mochila",
+    "Se tem elásticos por dentro",
+    "Se o tom do anúncio é o que você quer"
+   ],
+   "combina": [
+    "lapis-de-cor-24-cores",
+    "mochila-escolar-feminina",
+    "caderno-lilas-capa-dura"
+   ],
+   "vitrines": [],
+   "alt": "Estojo roxo em formato de caixa, com zíper em volta e alça lateral",
+   "palavras": "estojo grande lilas violeta menina",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
    "id": "estojo-escolar-com-ziper",
    "nome": "Estojo escolar com zíper",
    "dep": "volta-as-aulas",
@@ -7144,8 +7173,67 @@
    "vitrines": [
     "aulas"
    ],
-   "alt": "Caderno espiral verde-azulado com faixas coloridas, caneta e borracha",
-   "palavras": "caderno grande capa dura espiral matérias folhas"
+   "alt": "Caderno espiral com capa geométrica azul e coral e divisórias coloridas na lateral",
+   "palavras": "caderno grande capa dura espiral matérias folhas",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "caderno-preto-capa-dura",
+   "nome": "Caderno preto capa dura",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "busca": "caderno universitário preto capa dura espiral",
+   "ml": "",
+   "resumo": "Capa lisa, para aula ou reunião.",
+   "texto": "Sem estampa, serve para a faculdade, o curso e o trabalho. Veja se vem com divisórias, se a ideia é usar em várias matérias.",
+   "bom": [
+    "Capa que combina com tudo",
+    "Capa dura, para escrever sem mesa",
+    "Abre por inteiro com a espiral"
+   ],
+   "confira": [
+    "Número de folhas e de matérias",
+    "Tamanho: universitário ou colegial",
+    "Se as folhas são destacáveis"
+   ],
+   "combina": [
+    "estojo-box-universitario",
+    "mochila-discreta-para-notebook",
+    "agenda-escolar-2027"
+   ],
+   "vitrines": [],
+   "alt": "Caderno preto de capa dura com espiral preta",
+   "palavras": "caderno liso masculino faculdade trabalho 10 materias",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "caderno-lilas-capa-dura",
+   "nome": "Caderno lilás capa dura",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "busca": "caderno universitário lilás capa dura espiral",
+   "ml": "",
+   "resumo": "Tom pastel com detalhe prateado.",
+   "texto": "Cor suave para combinar com estojo e mochila. Capa clara marca mais: na mochila, deixe longe de caneta aberta.",
+   "bom": [
+    "Fácil de combinar com o resto do material",
+    "Capa dura",
+    "Abre por inteiro com a espiral"
+   ],
+   "confira": [
+    "Número de folhas e de matérias",
+    "Tamanho: universitário ou colegial",
+    "Se vem com adesivos ou bolso"
+   ],
+   "combina": [
+    "estojo-box-roxo",
+    "mochila-escolar-feminina",
+    "agenda-escolar-2027"
+   ],
+   "vitrines": [],
+   "alt": "Caderno lilás de capa dura com desenhos geométricos prateados e espiral branca",
+   "palavras": "caderno pastel feminino menina 10 materias",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "agenda-escolar-2027",
@@ -8185,8 +8273,9 @@
     "mochila-escolar-masculina"
    ],
    "vitrines": [],
-   "alt": "Estojo azul de dois andares com zíperes laranja, lápis e borracha",
-   "palavras": "estojo dois andares menino divisória"
+   "alt": "Estojo preto de dois andares, cada um com seu zíper, segurado pela alça",
+   "palavras": "estojo dois andares menino divisória",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "caderno-de-desenho",
