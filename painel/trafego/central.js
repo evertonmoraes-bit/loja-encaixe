@@ -12,7 +12,7 @@
   let git = le(K_GIT), cofre = le(K_COFRE), E = null, fila = [], parada = null, ocupado = false, tempo;
   const recado = t => { const r = $("recado"); r.textContent = t; r.hidden = false; clearTimeout(tempo); tempo = setTimeout(() => r.hidden = true, 7000) };
   async function api(c, corpo, metodo) {
-    let r; try { r = await fetch(c.startsWith("http") ? c : `${API}/${c}`, { method: metodo || (corpo ? "POST" : "GET"), cache: "no-store", headers: { Accept: "application/vnd.github+json", ...(git ? { Authorization: "Bearer " + git } : {}) }, body: corpo ? JSON.stringify(corpo) : undefined }) } catch (_) { throw new Error("Sem conexão com o GitHub. Tente de novo.") }
+    let r; try { r = await fetch(c.startsWith("http") ? c : c ? `${API}/${c}` : API, { method: metodo || (corpo ? "POST" : "GET"), cache: "no-store", headers: { Accept: "application/vnd.github+json", ...(git ? { Authorization: "Bearer " + git } : {}) }, body: corpo ? JSON.stringify(corpo) : undefined }) } catch (_) { throw new Error("Sem conexão com o GitHub. Tente de novo.") }
     if (!r.ok) { const e = new Error(r.status === 401 ? "A chave do GitHub não vale mais. Conecte de novo no painel da loja." : r.status === 403 ? "O GitHub recusou: falta permissão na chave ou houve pedidos demais." : `O GitHub respondeu ${r.status}.`); e.status = r.status; throw e } return r.status === 204 ? null : r.json();
   }
   // arquivo de um branch, na versão exata do último commit; null se o branch ou o arquivo ainda não existe
@@ -27,7 +27,8 @@
   }
   // grava as ordens num só commit; se outro aparelho gravou antes, lê de novo e junta
   async function mandar(novos, novaParada) {
-    if (!git) throw new Error("Conecte a chave do GitHub no painel da loja antes de mandar ordens.");
+    git = git || le(K_GIT);
+    if (!git) throw new Error("Sua ordem não saiu: falta conectar o GitHub, no quadro do começo da tela.");
     const cs = novos.map(([tipo, dados]) => ({ id: crypto.randomUUID(), quando: new Date().toISOString(), tipo, dados: dados || {} }));
     for (let vez = 0; ; vez++) {
       const a = await arquivos(RC, ["comandos.enc.json", "parada.json"]), velhos = a["comandos.enc.json"] ? (await COFRE.abrir(a["comandos.enc.json"], cofre, "comandos")).lista : [], lista = [...velhos.filter(c => !E || !E.aplicados.includes(c.id)), ...cs];
@@ -57,6 +58,20 @@
         h("li", {}, h("b", {}, "Guardar a chave do cofre"), h("p", {}, "O projeto é público, então seus números ficam cifrados. Guarde esta chave também no seu gerenciador de senhas: sem ela, ninguém abre os dados, nem você."), h("div", { class: "r-copia" }, nova), h("div", { class: "p-acoes" }, copiar(nova, "Copiar a chave"), h("a", { class: "btn linha", href: SEGREDO, target: "_blank", rel: "noopener" }, "Abrir o GitHub")), h("p", {}, "No GitHub, em Name escreva TRAFEGO_CHAVE. Em Secret, cole a chave. Depois toque em Add secret.")),
         h("li", {}, h("b", {}, "Primeira rodada"), h("p", {}, "Só depois de salvar a chave no GitHub."), h("div", { class: "p-acoes" }, botao("Já salvei, ligar os robôs", () => entrar(nova, true), "btn escura")))),
       h("section", { class: "r-cart" }, h("h2", {}, "Já liguei em outro aparelho"), h("div", { class: "campo" }, h("label", { for: "c-cofre" }, "Chave do cofre"), campo), msg, h("div", { class: "p-acoes" }, botao("Entrar", () => entrar(campo.value.trim()), "btn linha")))];
+  }
+
+  /* ---- conexão com o GitHub, aqui mesmo: a do painel da loja pode valer só para a aba em que foi feita ---- */
+  function conexao() {
+    git = git || le(K_GIT); if (git) return null;
+    const campo = h("input", { type: "password", id: "g-chave", autocomplete: "off", spellcheck: "false", placeholder: "github_pat_…" }), msg = h("p", { class: "p-erro", role: "status", hidden: true });
+    const ligarGit = async ev => {
+      const t = campo.value.trim(), b = ev.currentTarget, diz = x => { msg.textContent = x; msg.hidden = false; b.disabled = false; b.textContent = "Conectar" };
+      if (!/^(github_pat_|ghp_)[A-Za-z0-9_]{20,}$/.test(t)) return diz("Isso não parece a chave do GitHub. Ela começa com github_pat_. A chave do cofre é outra.");
+      b.disabled = true; b.textContent = "Conferindo…"; msg.hidden = true; git = t;
+      try { await api(""); await api("git/blobs", { content: "teste do painel", encoding: "utf-8" }); poe(K_GIT, t); recado("Conectado. Agora você pode aprovar e pausar."); abrir() }
+      catch (x) { git = ""; diz(x.status === 401 ? "O GitHub não aceitou esta chave. Ela pode ter sido apagada ou copiada pela metade." : x.status === 404 ? "Esta chave não enxerga a loja. Ao criar, escolha loja-encaixe em Repository access." : x.status === 403 ? "Esta chave não pode gravar na loja. Crie outra com Contents em Read and write." : x.message) }
+    };
+    return h("section", { class: "r-cart" }, h("h2", {}, "Falta conectar o GitHub"), h("p", {}, "Sem isso você vê tudo, mas suas ordens não saem. Crie a chave no ", h("a", { href: "../#chave", target: "_blank", rel: "noopener" }, "painel da loja"), " e cole aqui. Ela fica guardada só neste aparelho."), h("div", { class: "campo" }, h("label", { for: "g-chave" }, "Chave do GitHub"), campo), msg, h("div", { class: "p-acoes" }, botao("Conectar", ligarGit, "btn escura")));
   }
 
   /* ---- telas ---- */
@@ -133,7 +148,7 @@
     const b = $("parar"); b.hidden = !on; b.textContent = par ? "Liberar" : "Parar tudo"; b.classList.toggle("solta", par);
     b.onclick = () => par ? confirm("Liberar os robôs? As campanhas que você já aprovou podem voltar a gastar.") && ordem([["liberar"]], "Liberado.", false) : confirm("Parar todas as campanhas da conta? O script do Google cumpre em até 1 hora. Para parar na hora, pause também no aplicativo do Google Ads.") && ordem([["parada"]], "Parada de emergência ligada.", true);
     const semE = !E && cofre ? [cab("Esperando a primeira rodada"), h("p", {}, "Os robôs ainda não gravaram a memória. Costuma levar 1 a 2 minutos depois de ligar. Se passar disso, confira se a chave TRAFEGO_CHAVE foi salva no GitHub."), h("div", { class: "p-acoes" }, botao("Conferir de novo", iniciar, "btn escura"), botao("Voltar aos passos", () => { cofre = ""; poe(K_COFRE, ""); abrir() }, "btn linha"))] : null;
-    tela.replaceChildren(...[on ? T[v]() : semE || ligar()].flat(9).filter(Boolean)); if (foco) { scrollTo(0, 0); const t = tela.querySelector("h1"); t && t.focus({ preventScroll: true }) }
+    tela.replaceChildren(...[on ? [conexao(), T[v]()] : semE || ligar()].flat(9).filter(Boolean)); if (foco) { scrollTo(0, 0); const t = tela.querySelector("h1"); t && t.focus({ preventScroll: true }) }
   }
   async function iniciar() { if (cofre) try { await carregar() } catch (e) { if (/chave do cofre/.test(e.message)) { cofre = ""; poe(K_COFRE, "") } recado(e.message) } abrir() }
   addEventListener("hashchange", () => abrir(true)); iniciar();
