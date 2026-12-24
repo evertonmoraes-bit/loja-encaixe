@@ -1,0 +1,52 @@
+# Encaixe AI Traffic 5.0: acorda os cinco robôs de hora em hora. Não publica a loja e não mexe no branch Save.
+# A memória fica cifrada em dois branches à parte: trafego-estado (só os robôs gravam) e trafego-comandos (só o painel grava).
+# Sem o segredo TRAFEGO_CHAVE, a rodada termina sem fazer nada.
+name: Robôs de tráfego
+on:
+  schedule:
+    - cron: "17 * * * *"
+  repository_dispatch:
+    types: [numeros-google, acordar]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: trafego
+  cancel-in-progress: false
+jobs:
+  rodada:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: Save
+      - name: Abrir a memória
+        run: |
+          mkdir -p "$RUNNER_TEMP/memoria"
+          puxa() {   # branch arquivo: ausência é normal na primeira vez; falha de rede para a rodada, para não começar do zero por engano
+            r=0; git ls-remote --exit-code --heads origin "$1" > /dev/null || r=$?
+            if [ "$r" = 2 ]; then return 0; elif [ "$r" != 0 ]; then echo "Não consegui consultar $1"; exit 1; fi
+            git fetch -q --depth 1 origin "$1"
+            if git cat-file -e "FETCH_HEAD:$2" 2> /dev/null; then git show "FETCH_HEAD:$2" > "$RUNNER_TEMP/memoria/$2"; fi
+          }
+          puxa trafego-estado estado.enc.json
+          puxa trafego-comandos comandos.enc.json
+          puxa trafego-comandos parada.json
+      - name: Rodar os robôs
+        env:
+          TRAFEGO_CHAVE: ${{ secrets.TRAFEGO_CHAVE }}
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: node tools/trafego/motor.js "$RUNNER_TEMP/memoria"
+      - name: Guardar a memória
+        run: |
+          cd "$RUNNER_TEMP/memoria"
+          test -f sinal.json || exit 0
+          mkdir ../saida && cp estado.enc.json sinal.json ../saida/ && cd ../saida
+          git init -q -b trafego-estado
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add . && git commit -q -m "Memória dos robôs"
+          git -c http.https://github.com/.extraheader="AUTHORIZATION: basic $(printf 'x-access-token:%s' "$TOKEN" | base64 -w0)" push -q -f "https://github.com/$GITHUB_REPOSITORY.git" trafego-estado
+        env:
+          TOKEN: ${{ github.token }}
