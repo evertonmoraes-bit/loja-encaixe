@@ -67,7 +67,8 @@ const grade = (r, ps, { classe = '', id = '', dados, selo, ...o } = {}) => `<ul 
 const prateleira = (r, ps, nome, o) => `<div class="rola-caixa">${grade(r, ps, { ...o, classe: ' rola', id: `data-rola="${esc(nome)}"` })}</div>`;
 const cartaoGuia = (r, g, rotulo, h = 'h3') => `<a class="guia" href="${r}guias/${g.id}.html"><span class="moldura">${larga(r, g.foto, '(max-width:640px) 92vw, (max-width:1080px) 46vw, 290px', { alt: '' })}</span><small>${esc(rotulo || g.cat)}</small><${h}>${esc(rotulo ? g.canto : g.h1)}</${h}><p>${esc(g.curto)}</p></a>`;
 const tijolo = (r, c, url, img) => `<a class="categoria" href="${r}${url}"><span class="moldura">${foto(r, img, '(max-width:860px) 30vw, 190px', { alt: '' })}</span><span class="nome">${esc(c.nome)}</span><small>${esc(c.curto)}</small></a>`;
-const fotosDe = d => [...(d.fotos || []), ...TODOS.filter(p => p.dep === d.id).map(p => p.id)].filter((x, i, l) => existe(x) && l.indexOf(x) === i).slice(0, 4);
+const temFoto = id => existe(id) && !prod(id).foto;   // produto com imagem própria; os outros mostram o aviso "Imagem indisponível"
+const fotosDe = d => { const l = [...(d.fotos || []), ...TODOS.filter(p => p.dep === d.id).map(p => p.id)].filter((x, i, l) => existe(x) && l.indexOf(x) === i), c = l.filter(temFoto); return (c.length ? c : l.slice(0, 1)).slice(0, 4) };
 const DEPS = DEPARTAMENTOS.filter(d => TODOS.some(p => p.dep === d.id));   // departamento sem produto não aparece no menu
 const tijolosDep = r => [...DEPS.map(d => tijolo(r, d, `departamentos/${d.id}.html`, fotosDe(d)[0])), tijolo(r, { nome: 'Organização', curto: 'Potes, cabides e caixas' }, 'categorias/#organizacao', 'potes')].join('\n  ');
 const tijolosComodo = r => COMODOS.map(c => tijolo(r, c, `categorias/${c.id}.html`, c.foto)).join('\n  ');
@@ -176,4 +177,4 @@ ${/com-fixo/.test(classe) ? '' : `<nav class="abas" aria-label="Atalhos">${abas.
   if (!semIndice) mapa.push([url, mudou]);
 }
 
-module.exports = { fs, path, RAIZ, LOJAS, OFERTAS, PERFIL_ML, erro, esc, prod, existe, guia, catDe, HOJE, NDIA, VALE, soma, dataBR, gira, lojasDe, amazon, temML, comparavel, acao, fora, posicao, maisVendidos, CONSULTA, svg, I, marca, arqFoto, junto, DEPS, foto, larga, ogDe, botoes, cartao, seloPos, grade, prateleira, cartaoGuia, tijolo, fotosDe, tijolosDep, tijolosComodo, siga, mural, faixaInsta, migalhas, ldMigalhas, ldLista, ORG, atalho, VITRINES, vitrines, capaVitrine, AVISO, pagina, mapa };
+module.exports = { fs, path, RAIZ, LOJAS, OFERTAS, PERFIL_ML, erro, esc, prod, existe, guia, catDe, HOJE, NDIA, VALE, soma, dataBR, gira, lojasDe, amazon, temML, comparavel, acao, fora, posicao, maisVendidos, CONSULTA, svg, I, marca, arqFoto, junto, DEPS, foto, larga, ogDe, botoes, cartao, seloPos, grade, prateleira, cartaoGuia, tijolo, temFoto, fotosDe, tijolosDep, tijolosComodo, siga, mural, faixaInsta, migalhas, ldMigalhas, ldLista, ORG, atalho, VITRINES, vitrines, capaVitrine, AVISO, pagina, mapa };

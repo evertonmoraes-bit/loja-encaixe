@@ -17,6 +17,26 @@ for (const p of LOJA.produtos) {
 for (const o of LOJA.ofertas || []) for (const e of R.oferta(o, TAG)) erro(`oferta ${o.titulo || o.id}`, e.msg);
 for (const p of TODOS) for (const t of [320, 640, 1000]) if (!fs.existsSync(path.join(RAIZ, arqFoto(p.id, t)))) erro(`produto ${p.id}`, `falta a imagem ${arqFoto(p.id, t)}`);
 
+/* ---------- imagens da Apple: cada uma tem de ser do modelo anunciado ---------- */
+// dados/imagens-apple.json guarda, por produto: nome, marca, palavras do modelo e da geração, cores oficiais e a imagem aprovada (sha256 do arquivo de 1000 px).
+// Imagem repetida ou sem origem para a publicação. Diferença de cadastro só gera aviso, para o painel nunca travar.
+const FICHAS = JSON.parse(fs.readFileSync(path.join(RAIZ, 'dados', 'imagens-apple.json'), 'utf8')), avisos = [], usada = new Map(), crypto = require('crypto');
+const limpo = t => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), partes = t => limpo(t).split(/[^a-z0-9]+/);
+for (const p of TODOS.filter(p => p.dep === 'apple' || FICHAS[p.id])) {
+  const f = FICHAS[p.id], av = m => avisos.push(`${p.id}: ${m}`);
+  if (!f) { av('produto novo na Apple sem ficha em dados/imagens-apple.json'); if (!p.foto && !p.origem) erro(`produto ${p.id}`, 'imagem sem origem: use a imagem certa do modelo ou "foto": "indisponivel"'); continue }
+  if (p.nome !== f.nome) av(`o nome mudou de "${f.nome}" para "${p.nome}"`);
+  const falta = f.termos.filter(x => !partes(p.nome).includes(x)); if (falta.length) av(`o nome não cita ${falta.join(', ')}`);
+  if (p.asin) { if (p.asin !== f.asin) av(`ASIN ${p.asin} ainda não conferido com o modelo`) } else { const b = f.termos.filter(x => !partes(p.busca).includes(x)); if (b.length) av(`a busca do botão não cita ${b.join(', ')}`) }
+  if (p.foto) { if (p.foto !== 'indisponivel') erro(`produto ${p.id}`, `usa a imagem de outro produto (${p.foto})`); continue }
+  if (!p.origem) { erro(`produto ${p.id}`, 'imagem sem origem: use a imagem certa do modelo ou "foto": "indisponivel"'); continue }
+  const arq = path.join(RAIZ, arqFoto(p.id, 1000)); if (!fs.existsSync(arq)) continue;
+  const h = crypto.createHash('sha256').update(fs.readFileSync(arq)).digest('hex');
+  if (usada.has(h)) erro(`produto ${p.id}`, `mesma imagem de ${usada.get(h)}`); usada.set(h, p.id);
+  if (!f.foto || f.foto.sha256 !== h) av('imagem trocada e ainda não conferida com o modelo');
+  if (f.foto && f.foto.cor && f.cores && !f.cores.includes(f.foto.cor)) erro(`produto ${p.id}`, `a cor da imagem (${f.foto.cor}) não existe neste modelo`);
+}
+
 /* ---------- páginas ---------- */
 const FORA = new Set(['.git', '.github', 'tools', 'node_modules', 'dados', 'fotos', 'fontes', 'img', 'og', 'posts']);
 const paginas = []; (function anda(d) { for (const e of fs.readdirSync(path.join(RAIZ, d), { withFileTypes: true })) { const f = path.posix.join(d, e.name); if (e.isDirectory()) { if (!FORA.has(e.name)) anda(f) } else if (e.name.endsWith('.html')) paginas.push(f) } })('');
@@ -66,6 +86,7 @@ for (const m of fs.readFileSync(path.join(RAIZ, 'sitemap.xml'), 'utf8').matchAll
 for (const f of paginas) if (!noMapa.has(f) && !/<meta name="robots" content="noindex/.test(fs.readFileSync(path.join(RAIZ, f), 'utf8'))) erro(f, 'página que sobrou: não faz mais parte da loja');
 
 const resumo = `${n.paginas} páginas, ${TODOS.length} produtos, ${n.amazon} links da Amazon com ${TAG_DA_LOJA}, ${n.ml} links do Mercado Livre, ${n.internos} links internos e ${n.imagens} arquivos conferidos`;
+if (avisos.length && require.main === module) console.log(`Apple, ${avisos.length} para revisar (não impede a publicação):\n${avisos.map(a => ' - ' + a).join('\n')}`);
 if (erros.length) { console.log(`${resumo}.\n${erros.length} problema(s):\n${erros.slice(0, 60).map(e => ' - ' + e).join('\n')}${erros.length > 60 ? `\n … e mais ${erros.length - 60}` : ''}`); if (require.main === module) process.exit(1) }
 else console.log(`${resumo}: tudo certo.`);
 module.exports = { erros, n, resumo, HOJE };

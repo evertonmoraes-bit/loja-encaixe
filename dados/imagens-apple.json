@@ -1,0 +1,303 @@
+{
+ "iphone-18-pro-max": {
+  "nome": "iPhone 18 Pro Max",
+  "marca": "Apple",
+  "termos": [
+   "iphone",
+   "18",
+   "pro",
+   "max"
+  ],
+  "cores": [
+   "Preto",
+   "Prateado",
+   "Glacial",
+   "Bordô"
+  ],
+  "foto": null
+ },
+ "iphone-18-pro": {
+  "nome": "iPhone 18 Pro",
+  "marca": "Apple",
+  "termos": [
+   "iphone",
+   "18",
+   "pro"
+  ],
+  "cores": [
+   "Preto",
+   "Prateado",
+   "Glacial",
+   "Bordô"
+  ],
+  "foto": null
+ },
+ "iphone-air": {
+  "nome": "iPhone Air",
+  "marca": "Apple",
+  "termos": [
+   "iphone",
+   "air"
+  ],
+  "cores": [
+   "Preto-espacial",
+   "Branco-nuvem",
+   "Dourado-claro",
+   "Azul-céu"
+  ],
+  "foto": null
+ },
+ "iphone-17": {
+  "nome": "iPhone 17",
+  "marca": "Apple",
+  "termos": [
+   "iphone",
+   "17"
+  ],
+  "cores": [
+   "Preto",
+   "Branco",
+   "Azul-névoa",
+   "Sálvia",
+   "Lavanda"
+  ],
+  "foto": null
+ },
+ "iphone-17e": {
+  "nome": "iPhone 17e",
+  "marca": "Apple",
+  "termos": [
+   "iphone",
+   "17e"
+  ],
+  "cores": [
+   "Preto",
+   "Branco",
+   "Rosa-pálido"
+  ],
+  "foto": null
+ },
+ "iphone-16": {
+  "nome": "iPhone 16 de 128 GB",
+  "marca": "Apple",
+  "termos": [
+   "iphone",
+   "16"
+  ],
+  "cores": [
+   "Preto",
+   "Branco",
+   "Rosa",
+   "Verde-acinzentado",
+   "Ultramarino"
+  ],
+  "foto": null
+ },
+ "macbook-neo": {
+  "nome": "MacBook Neo de 13 polegadas",
+  "marca": "Apple",
+  "termos": [
+   "macbook",
+   "neo"
+  ],
+  "foto": null
+ },
+ "macbook-air-13-m5": {
+  "nome": "MacBook Air de 13 polegadas (M5)",
+  "marca": "Apple",
+  "termos": [
+   "macbook",
+   "air",
+   "13",
+   "m5"
+  ],
+  "cores": [
+   "Azul-céu",
+   "Prateado",
+   "Estelar",
+   "Meia-noite"
+  ],
+  "foto": null
+ },
+ "macbook-air-15-m5": {
+  "nome": "MacBook Air de 15 polegadas (M5)",
+  "marca": "Apple",
+  "termos": [
+   "macbook",
+   "air",
+   "15",
+   "m5"
+  ],
+  "cores": [
+   "Azul-céu",
+   "Prateado",
+   "Estelar",
+   "Meia-noite"
+  ],
+  "foto": null
+ },
+ "macbook-pro-14-m6": {
+  "nome": "MacBook Pro de 14 polegadas (M6)",
+  "marca": "Apple",
+  "termos": [
+   "macbook",
+   "pro",
+   "14",
+   "m6"
+  ],
+  "cores": [
+   "Preto-espacial",
+   "Prateado"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "enviada pelo dono da loja",
+   "sha256": "2b4ebd058f0d35ae873284a983b9b29085189d83c28b1cbf47ff93c3dd2c5939",
+   "cor": "Preto-espacial"
+  }
+ },
+ "imac-24-m6": {
+  "nome": "iMac de 24 polegadas (M6)",
+  "marca": "Apple",
+  "termos": [
+   "imac",
+   "m6"
+  ],
+  "cores": [
+   "Azul",
+   "Roxo",
+   "Rosa",
+   "Laranja",
+   "Amarelo",
+   "Verde",
+   "Prateado"
+  ],
+  "foto": null
+ },
+ "mac-mini-m6": {
+  "nome": "Mac mini (M6)",
+  "marca": "Apple",
+  "termos": [
+   "mac",
+   "mini",
+   "m6"
+  ],
+  "cores": [
+   "Prateado"
+  ],
+  "foto": null
+ },
+ "ipad-11-a16": {
+  "nome": "iPad de 11 polegadas (A16)",
+  "marca": "Apple",
+  "termos": [
+   "ipad",
+   "11",
+   "a16"
+  ],
+  "cores": [
+   "Prateado",
+   "Azul",
+   "Rosa",
+   "Amarelo"
+  ],
+  "foto": null
+ },
+ "ipad-air-m4": {
+  "nome": "iPad Air (M4)",
+  "marca": "Apple",
+  "termos": [
+   "ipad",
+   "air",
+   "m4"
+  ],
+  "cores": [
+   "Azul",
+   "Roxo",
+   "Estelar",
+   "Cinza-espacial"
+  ],
+  "foto": null
+ },
+ "ipad-mini-a20-pro": {
+  "nome": "iPad mini (A20 Pro)",
+  "marca": "Apple",
+  "termos": [
+   "ipad",
+   "mini",
+   "a20"
+  ],
+  "cores": [
+   "Meia-noite",
+   "Estelar"
+  ],
+  "foto": null
+ },
+ "airpods-pro-3": {
+  "nome": "AirPods Pro 3",
+  "marca": "Apple",
+  "termos": [
+   "airpods",
+   "pro",
+   "3"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "enviada pelo dono da loja",
+   "sha256": "abcc17892b71b8d4cba3dc635131b419f36768aa2997b9c3b62696c909a9f6e7"
+  }
+ },
+ "apple-watch-series-12": {
+  "nome": "Apple Watch Series 12",
+  "marca": "Apple",
+  "termos": [
+   "apple",
+   "watch",
+   "12"
+  ],
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "enviada pelo dono da loja",
+   "sha256": "b395169a02a2f494f67a7a08414f02f5f5f2a800e34569b1af78453590df5f5f"
+  }
+ },
+ "carregador-magsafe": {
+  "nome": "Carregador MagSafe da Apple",
+  "marca": "Apple",
+  "termos": [
+   "carregador",
+   "magsafe"
+  ],
+  "foto": null
+ },
+ "capinha-magsafe-iphone": {
+  "nome": "Capinha com MagSafe para iPhone",
+  "marca": "Diversas",
+  "termos": [
+   "capinha",
+   "iphone",
+   "magsafe"
+  ],
+  "foto": null
+ },
+ "pelicula-iphone": {
+  "nome": "Película de vidro para iPhone",
+  "marca": "Diversas",
+  "termos": [
+   "pelicula",
+   "iphone"
+  ],
+  "foto": null
+ },
+ "cabo-usb-c-apple": {
+  "nome": "Cabo USB-C da Apple",
+  "marca": "Apple",
+  "termos": [
+   "cabo",
+   "usb",
+   "c",
+   "apple"
+  ],
+  "foto": null
+ }
+}
