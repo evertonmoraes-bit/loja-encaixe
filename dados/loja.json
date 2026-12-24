@@ -7376,8 +7376,9 @@
    "vitrines": [
     "aulas"
    ],
-   "alt": "Lancheira verde com bolso amarelo, pote de lanche e maçã",
-   "palavras": "lancheira bolsa termica lanche recreio merenda"
+   "alt": "Lancheira verde-água com rosto e orelhas de gato, segurada pela alça",
+   "palavras": "lancheira bolsa termica lanche recreio merenda",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "lancheira-infantil-de-bichinho",
@@ -7406,6 +7407,151 @@
    "vitrines": [],
    "alt": "Lancheira bege com rosto de ouriço em tecido e detalhes azuis",
    "palavras": "lancheira ourico porco espinho animal creche menino menina",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "lancheira-de-dinossauro",
+   "nome": "Lancheira de dinossauro",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "busca": "lancheira térmica infantil dinossauro",
+   "ml": "",
+   "resumo": "Para quem sabe o nome de todos os dinos.",
+   "texto": "Tema que agrada por anos, não só na creche. Veja a medida: há modelos bem pequenos, só para um lanche.",
+   "bom": [
+    "Tema que dura mais de um ano",
+    "Bolso da frente com zíper",
+    "Alça de mão"
+   ],
+   "confira": [
+    "Se é térmica",
+    "Medida interna com o pote que você usa",
+    "Como lavar os detalhes de tecido"
+   ],
+   "combina": [
+    "mochila-infantil",
+    "marmita-infantil-com-divisorias",
+    "garrafa-infantil-com-canudo"
+   ],
+   "vitrines": [],
+   "alt": "Lancheira verde com rosto de dinossauro e espinhos de tecido azuis e verdes",
+   "palavras": "lancheira dino menino menina creche",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "lancheira-de-unicornio",
+   "nome": "Lancheira de unicórnio",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "busca": "lancheira térmica infantil unicórnio",
+   "ml": "",
+   "resumo": "Com chifre, crina e orelhas de verdade.",
+   "texto": "Os detalhes saltam da bolsa e encantam os pequenos. Na mochila cheia, eles amassam: melhor levar na mão.",
+   "bom": [
+    "Detalhes em relevo",
+    "Bolso da frente com zíper",
+    "Alça de mão"
+   ],
+   "confira": [
+    "Se é térmica",
+    "Medida interna com o pote que você usa",
+    "Como lavar os detalhes de tecido"
+   ],
+   "combina": [
+    "mochila-infantil",
+    "marmita-infantil-com-potinho",
+    "etiquetas-escolares-com-nome"
+   ],
+   "vitrines": [],
+   "alt": "Lancheira rosa com rosto de unicórnio, chifre dourado e crina de tecido",
+   "palavras": "lancheira unicornio menina creche",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "lancheira-de-gatinho",
+   "nome": "Lancheira de gatinho",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "busca": "lancheira térmica infantil gatinho",
+   "ml": "",
+   "resumo": "Orelhinhas em cima, lanche dentro.",
+   "texto": "Rosto bordado e formato quadrado, que acomoda melhor o pote. Boa para quem está começando a levar lanche.",
+   "bom": [
+    "Formato quadrado",
+    "Bolso da frente com zíper",
+    "Alça de mão macia"
+   ],
+   "confira": [
+    "Se é térmica",
+    "Medida interna com o pote que você usa",
+    "Se o zíper abre fácil para a criança"
+   ],
+   "combina": [
+    "mochila-infantil",
+    "marmita-infantil-com-divisorias",
+    "garrafa-infantil-com-canudo"
+   ],
+   "vitrines": [],
+   "alt": "Lancheira rosa com rosto de gato bordado e orelhas de tecido",
+   "palavras": "lancheira gato gata menina creche",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "lancheira-de-coala",
+   "nome": "Lancheira de coala",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "busca": "lancheira térmica infantil coala",
+   "ml": "",
+   "resumo": "Mais alta que larga, cabe garrafa em pé.",
+   "texto": "O formato vertical ocupa pouco espaço e costuma acomodar a garrafinha ao lado do pote. Confira a altura no anúncio.",
+   "bom": [
+    "Formato vertical",
+    "Alça com fivela, que prende na mochila",
+    "Bolso da frente com zíper"
+   ],
+   "confira": [
+    "Se é térmica",
+    "Altura interna com a garrafa que você usa",
+    "Como lavar os detalhes de tecido"
+   ],
+   "combina": [
+    "garrafa-infantil-com-canudo",
+    "mochila-infantil",
+    "etiquetas-escolares-com-nome"
+   ],
+   "vitrines": [],
+   "alt": "Lancheira rosa e cinza com rosto e orelhas de coala",
+   "palavras": "lancheira coala menina menino creche vertical",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "lancheira-infantil-estampada",
+   "nome": "Lancheira infantil estampada",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "busca": "lancheira térmica infantil estampada",
+   "ml": "",
+   "resumo": "A estampa favorita, sem peça que solta.",
+   "texto": "A estampa é impressa no tecido, então a limpeza é mais simples do que nas lancheiras com orelhas e relevos.",
+   "bom": [
+    "Superfície lisa, fácil de limpar",
+    "Zíper com dois puxadores",
+    "Muitas estampas para escolher"
+   ],
+   "confira": [
+    "Se é térmica",
+    "Medida interna com o pote que você usa",
+    "Se a estampa do anúncio é a que vem"
+   ],
+   "combina": [
+    "mochila-infantil",
+    "marmita-infantil-com-divisorias",
+    "garrafa-infantil-com-canudo"
+   ],
+   "vitrines": [],
+   "alt": "Lancheira roxa com estampa de unicórnio e nuvens e zíper azul",
+   "palavras": "lancheira estampa desenho unicornio menina menino",
    "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
@@ -8312,8 +8458,38 @@
     "mochila-infantil"
    ],
    "vitrines": [],
-   "alt": "Marmita azul com sanduíche, uvas e palitos de cenoura em divisórias",
-   "palavras": "bento lanche pote divisoria criança"
+   "alt": "Marmita rosa com divisórias, tampa com desenho de narval e um potinho ao lado",
+   "palavras": "bento lanche pote divisoria criança",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "marmita-infantil-com-potinho",
+   "nome": "Marmita infantil com potinho",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "busca": "marmita infantil com potinho extra bento",
+   "ml": "",
+   "resumo": "O molho e a fruta viajam separados.",
+   "texto": "Além da marmita com divisórias, vem um pote menor com tampa. Ele evita que o iogurte ou o molho vaze no resto.",
+   "bom": [
+    "Pote menor com tampa própria",
+    "Divisórias internas",
+    "Travas nas laterais"
+   ],
+   "confira": [
+    "Se é livre de BPA",
+    "Se vai ao micro-ondas e à lava-louças",
+    "Se os dois potes cabem na lancheira"
+   ],
+   "combina": [
+    "lancheira-termica-escolar",
+    "lancheira-de-unicornio",
+    "garrafa-infantil-com-canudo"
+   ],
+   "vitrines": [],
+   "alt": "Marmita lilás com unicórnio na tampa e um potinho branco e lilás ao lado",
+   "palavras": "bento lanche pote divisoria criança unicornio",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "garrafa-esportiva-1-litro",
