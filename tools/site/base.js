@@ -53,16 +53,23 @@ const ogDe = arq => fs.existsSync(path.join(RAIZ, 'og', arq + '.jpg')) ? `og/${a
 // botões das lojas: o primeiro é o verde; os outros, contornados
 const botoes = (p, { peq, so } = {}) => lojasDe(p).filter(l => !so || l.id === so).map((l, i) => `<a class="btn ${i ? 'outra' : 'compra'}${peq ? ' peq' : ''}" data-loja="${l.id}" href="${esc(l.href)}" ${fora}${peq ? ` aria-label="${acao(l, p)}: ${esc(p.nome)} (abre em outra aba)"` : ''}>${peq ? acaoCurta(l, p) : acao(l, p)} ${I.fora}${peq ? '' : '<span class="so-leitor"> (abre em outra aba)</span>'}</a>`).join('');
 
+// marca: só a que está escrita no nome do produto. Acessório "para iPhone" não é da Apple, então fica sem marca.
+const MARCAS = ['Samsung', 'JBL', 'Logitech', 'Tapo', 'Soundcore', 'Roku', 'Epson', 'Kingston', 'ELG', 'Philips Walita', 'Stanley', 'Electrolux', 'Mondial', 'Elgin', 'Oster', 'Tramontina', 'Lyor', 'Nivea', 'Elseve', 'Dove', 'La Roche-Posay', 'CeraVe', 'Lola', 'Cetaphil', 'Neutrogena', 'Clear Men', 'WAP', 'Sparta', 'Scotch', 'Force Line', 'WD-40', 'Vonder', 'Clamper', 'Mor', 'Duracell', 'Sanremo', 'Cif', 'Finish', 'Lysoform', 'Scott', 'Pato', 'LEGO', 'Play-Doh', 'UNO', 'Fisher-Price', 'Bellacotton', 'Mibee', 'Glaco', 'Honey-Can-Do', 'Mega Bloks', 'Hot Wheels', 'Pampers', 'Huggies', 'MamyPoko', 'Turma da Mônica'];
+const marcaDe = p => { const n = ` ${p.nome.replace(/[:,]/g, ' ')} `; return /^Echo /.test(p.nome) ? 'Amazon' : p.dep === 'apple' ? (/ para iPhone /.test(n) ? '' : 'Apple') : MARCAS.find(m => n.includes(` ${m} `)) || '' };
+const tipoLink = p => p.asin ? 'Modelo exato' : 'Várias ofertas';   // com ASIN o botão abre a página do produto; sem ele, uma busca
+// ordem da vitrine: primeiro quem abre o modelo exato; depois, as fotos realistas antes dos desenhos 3D. Fraldas ficam na ordem de tamanho.
+const vitrineDe = ps => ps.some(p => p.grupo === 'Fraldas') ? ps : ps.map((p, i) => [(p.asin ? 0 : /inteligência artificial/.test(p.origem || '') || p.dep === 'apple' ? 1 : 2), i, p]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
+
 function cartao(r, p, { extra = '', h = 'h3', selo = '', so } = {}) {
   return `<li class="prod"${extra}>
   <span class="moldura">${foto(r, p.id, G4, { alt: '' })}</span>
-  <div class="corpo">${selo || `<span class="cat">${esc(p.cat)}</span>`}
+  <div class="corpo">${selo || `<span class="cat">${esc(marcaDe(p) || p.grupo || p.cat)}</span>`}
   <${h}><a href="${r}produtos/${p.id}.html">${junto(p.nome)}</a></${h}>
   <p>${esc(p.resumo)}</p></div>
-  <div class="pe">${botoes(p, { peq: 1, so })}</div>
+  <div class="pe"><span class="tipo${p.asin ? ' exato' : ''}">${tipoLink(p)}</span>${botoes(p, { peq: 1, so })}</div>
 </li>`;
 }
-const seloPos = p => { const q = posicao(p); return q ? `<span class="pos" data-ate="${q.ate}">Nº ${q.n} em ${esc(q.curto)}</span>` : `<span class="cat">${esc(p.cat)}</span>` };
+const seloPos = p => { const q = posicao(p); return q ? `<span class="pos" data-ate="${q.ate}">Nº ${q.n} em ${esc(q.curto)}</span>` : `<span class="cat">${esc(marcaDe(p) || p.cat)}</span>` };
 const grade = (r, ps, { classe = '', id = '', dados, selo, ...o } = {}) => `<ul class="grade${classe}"${id ? ` ${id}` : ''}>\n${ps.map(p => cartao(r, p, { ...o, selo: selo ? selo(p) : '', extra: dados ? dados(p) : '' })).join('\n')}\n</ul>`;
 const prateleira = (r, ps, nome, o) => `<div class="rola-caixa">${grade(r, ps, { ...o, classe: ' rola', id: `data-rola="${esc(nome)}"` })}</div>`;
 const cartaoGuia = (r, g, rotulo, h = 'h3') => `<a class="guia" href="${r}guias/${g.id}.html"><span class="moldura">${larga(r, g.foto, '(max-width:640px) 92vw, (max-width:1080px) 46vw, 290px', { alt: '' })}</span><small>${esc(rotulo || g.cat)}</small><${h}>${esc(rotulo ? g.canto : g.h1)}</${h}><p>${esc(g.curto)}</p></a>`;
@@ -177,4 +184,4 @@ ${/com-fixo/.test(classe) ? '' : `<nav class="abas" aria-label="Atalhos">${abas.
   if (!semIndice) mapa.push([url, mudou]);
 }
 
-module.exports = { fs, path, RAIZ, LOJAS, OFERTAS, PERFIL_ML, erro, esc, prod, existe, guia, catDe, HOJE, NDIA, VALE, soma, dataBR, gira, lojasDe, amazon, temML, comparavel, acao, fora, posicao, maisVendidos, CONSULTA, svg, I, marca, arqFoto, junto, DEPS, foto, larga, ogDe, botoes, cartao, seloPos, grade, prateleira, cartaoGuia, tijolo, temFoto, fotosDe, tijolosDep, tijolosComodo, siga, mural, faixaInsta, migalhas, ldMigalhas, ldLista, ORG, atalho, VITRINES, vitrines, capaVitrine, AVISO, pagina, mapa };
+module.exports = { fs, path, RAIZ, LOJAS, OFERTAS, PERFIL_ML, erro, esc, prod, existe, guia, catDe, HOJE, NDIA, VALE, soma, dataBR, gira, lojasDe, amazon, temML, comparavel, acao, fora, posicao, maisVendidos, CONSULTA, svg, I, marca, arqFoto, junto, DEPS, foto, larga, ogDe, botoes, marcaDe, tipoLink, vitrineDe, cartao, seloPos, grade, prateleira, cartaoGuia, tijolo, temFoto, fotosDe, tijolosDep, tijolosComodo, siga, mural, faixaInsta, migalhas, ldMigalhas, ldLista, ORG, atalho, VITRINES, vitrines, capaVitrine, AVISO, pagina, mapa };

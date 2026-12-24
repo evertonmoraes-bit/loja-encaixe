@@ -1,6 +1,6 @@
 // Gera todas as páginas da loja a partir de dados/loja.json (produtos, categorias e links), dados.js (guias, contato), conteudo/ (textos) e config.js (IDs de afiliado).
 // Uso: node tools/site/gerar.js        (escreve os arquivos .html, catalogo.js e sitemap.xml na raiz do projeto)
-const { fs, path, RAIZ, OFERTAS, PERFIL_ML, erro, esc, prod, existe, guia, catDe, HOJE, dataBR, gira, lojasDe, amazon, temML, comparavel, fora, posicao, maisVendidos, CONSULTA, I, arqFoto, junto, DEPS, foto, larga, ogDe, botoes, seloPos, grade, prateleira, cartaoGuia, temFoto, fotosDe, tijolosDep, tijolosComodo, siga, faixaInsta, migalhas, ldMigalhas, ldLista, ORG, atalho, vitrines, capaVitrine, AVISO, pagina, mapa } = require('./base.js');
+const { fs, path, RAIZ, OFERTAS, PERFIL_ML, erro, esc, prod, existe, guia, catDe, HOJE, dataBR, gira, lojasDe, amazon, temML, comparavel, fora, posicao, maisVendidos, CONSULTA, I, arqFoto, junto, DEPS, foto, larga, ogDe, botoes, marcaDe, tipoLink, vitrineDe, seloPos, grade, prateleira, cartaoGuia, temFoto, fotosDe, tijolosDep, tijolosComodo, siga, faixaInsta, migalhas, ldMigalhas, ldLista, ORG, atalho, vitrines, capaVitrine, AVISO, pagina, mapa } = require('./base.js');
 const REGRAS = require('../../painel/regras.js');
 const { LOJA, SITE, CONTATO, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, PRODUTOS, NOVOS, DESTAQUES, KITS, GUIAS, PUBLICADO, ATUALIZADO } = require('./dados.js');
 
@@ -48,6 +48,7 @@ const maca = temGrupo('iPhone') && temGrupo('Mac') ? `<section class="sec primei
 </div></section>
 
 ` : '';
+const premium = ['iphone-18-pro-max', 'macbook-pro-14-m6', 'forno-eletrico', 'airpods-pro-3', 'cafeteira-eletrica', 'apple-watch-series-12', 'panelas', 'imac-24-m6', 'escorredor-de-inox', 'ipad-air-m4', 'garrafa-termica-de-mesa', 'potes-de-vidro-com-tampa-de-bambu'].filter(existe).map(prod);   // escolha da loja, sem promessa de preço nem de posição
 pagina({
   arq: 'index.html', og: 'og/inicio.jpg', aba: 'inicio', mudou: HOJE,
   titulo: 'Encaixe | Mais vendidos, achadinhos e organização para casa',
@@ -79,7 +80,12 @@ ${maisVendidos.length ? `<section class="sec junto" id="mais-vendidos"><div clas
   ${prateleira('', maisVendidos.slice(0, 14), 'Mais vendidos', { selo: seloPos, so: 'amazon' })}
 </div></section>` : ''}
 
-<section class="sec junto" id="achadinhos"><div class="wrap">
+${premium.length > 5 ? `<section class="sec junto" id="premium"><div class="wrap">
+  <div class="cab junto"><div><h2>Seleção premium</h2><p>Os modelos mais completos da Apple e peças de cozinha com acabamento caprichado, na nossa escolha.</p></div><a class="seta" href="departamentos/apple.html">Ver Apple</a></div>
+  ${prateleira('', premium, 'Seleção premium')}
+</div></section>
+
+` : ''}<section class="sec junto" id="achadinhos"><div class="wrap">
   <div class="cab junto"><div><h2>Achadinhos</h2><p>Coisas pequenas que resolvem um incômodo de todo dia.</p></div><a class="seta" href="achadinhos/">Ver todos</a></div>
   ${prateleira('', gira(achadinhos, 5).slice(0, 14), 'Achadinhos')}
 </div></section>
@@ -259,7 +265,7 @@ pagina({
 const outros = (d, r) => `<section class="sec cinza"><div class="wrap"><div class="cab"><h2>Outros departamentos</h2><a class="seta" href="${r}categorias/">Ver todas as categorias</a></div><div class="categorias deps">${tijolosDep(r).split('\n  ').filter(x => !x.includes(`departamentos/${d.id}.html`)).join('\n  ')}</div></div></section>`;
 /* blocos extras (extras.js) e separação por grupo ("grupo" do produto, na ordem de "grupos" do departamento) */
 const EXTRAS = require('./extras.js'), secao = (tit, txt, corpo, { id = '', cinza } = {}) => `<section class="sec ${cinza ? 'cinza' : 'junto solta'}"${id ? ` id="${id}"` : ''}><div class="wrap"><div class="cab"><div><h2>${esc(tit)}</h2>${txt ? `<p>${esc(txt)}</p>` : ''}</div></div>\n${corpo}</div></section>`;
-const porGrupo = (d, ps) => { const g = d.grupos || [], de = p => g.includes(p.grupo) ? p.grupo : '', nomes = [...g, ''].filter(n => ps.some(p => de(p) === n)); return nomes.filter(Boolean).length > 1 ? nomes.map(n => ({ id: 'g-' + (REGRAS.slug(n) || 'outros'), nome: n || 'Outros', ps: ps.filter(p => de(p) === n) })) : [] };   // grupo que não é deste departamento conta como "Outros"
+const porGrupo = (d, ps) => { const g = d.grupos || [], de = p => g.includes(p.grupo) ? p.grupo : '', nomes = [...g, ''].filter(n => ps.some(p => de(p) === n)); return nomes.filter(Boolean).length > 1 ? nomes.map(n => ({ id: 'g-' + (REGRAS.slug(n) || 'outros'), nome: n || 'Outros', ps: vitrineDe(ps.filter(p => de(p) === n)) })) : [] };   // grupo que não é deste departamento conta como "Outros"
 const linhasDe = t => t.linhas.filter(l => existe(l[0])), kitsDe = k => k.lista.filter(x => x.itens.every(existe));
 function extrasDe(id, r) {
   const x = EXTRAS[id]; if (!x) return { antes: '', depois: '', saltos: [] };
@@ -281,7 +287,7 @@ for (const d of DEPARTAMENTOS) {
     corpo: `<div class="wrap">${migalhas('../', [[d.nome]])}
 <div class="capa-cat${d.larga ? '' : ' capa-dep'}"><div class="txt"><h1>${esc(d.titulo)}</h1><p>${esc(d.abre)}</p></div>${d.larga ? `<div class="foto">${larga('../', d.larga, '(max-width:860px) 92vw, 680px', { ja: 1, alt: d.larga_alt || '' })}</div>` : `<div class="mosaico" aria-hidden="true">${fs4.map((id, i) => foto('../', id, '(max-width:860px) 46vw, 330px', { alt: '', ja: i < 2 })).join('')}</div>`}</div></div>
 ${gs.length ? `<div class="wrap"><nav class="saltos" aria-label="Nesta página">${[...gs.map(g => [g.id, g.nome]), ...ex.saltos].map(([i, t]) => `<a href="#${i}">${esc(t)}</a>`).join('')}</nav></div>
-${ex.antes}${gs.map(g => `<section class="sec curta" id="${g.id}"><div class="wrap"><div class="cab"><h2>${esc(g.nome)}</h2></div>\n${grade('../', g.ps)}</div></section>`).join('\n')}` : `${ex.antes}<section class="sec"><div class="wrap">${ps.length ? grade('../', ps, { h: 'h2' }) : '<p class="vazio">Os produtos deste departamento estão chegando.</p>'}</div></section>`}
+${ex.antes}${gs.map(g => `<section class="sec curta" id="${g.id}"><div class="wrap"><div class="cab"><h2>${esc(g.nome)}</h2></div>\n${grade('../', g.ps)}</div></section>`).join('\n')}` : `${ex.antes}<section class="sec"><div class="wrap">${ps.length ? grade('../', vitrineDe(ps), { h: 'h2' }) : '<p class="vazio">Os produtos deste departamento estão chegando.</p>'}</div></section>`}
 ${ps.length ? ex.depois : ''}
 ${d.id === 'casa-e-cozinha' ? `<section class="sec junto"><div class="wrap"><div class="cab"><div><h2>Organização para a cozinha</h2><p>Potes, etiquetas e organizadores para o que já está em casa.</p></div><a class="seta" href="../categorias/cozinha.html">Ver tudo de cozinha</a></div>
 ${prateleira('../', PRODUTOS.filter(p => p.comodo === 'cozinha').slice(0, 10), 'Organização para a cozinha')}</div></section>` : ''}
@@ -297,7 +303,7 @@ for (const c of COMODOS) {
     corpo: `<div class="wrap">${migalhas('../', [['Categorias', 'categorias/'], [c.nome]])}
 <div class="capa-cat"><div class="txt"><h1>${esc(c.titulo)}</h1><p>${esc(c.abre)}</p></div><div class="foto">${larga('../', c.larga, '(max-width:860px) 92vw, 680px', { ja: 1 })}</div></div></div>
 <section class="sec"><div class="wrap"><div class="cab"><div><h2>Produtos para ${esc({ 'cozinha': 'a cozinha', 'verao': 'o verão', 'guarda-roupa': 'o guarda-roupa', 'quarto': 'o quarto', 'sala-e-escritorio': 'a sala e o escritório', 'banheiro-e-lavanderia': 'o banheiro e a lavanderia' }[c.id] || c.nome.toLowerCase())}</h2><p>As imagens ilustram o tipo de produto. Modelo, preço e entrega você confere na loja.</p></div></div>
-${grade('../', ps)}</div></section>
+${grade('../', vitrineDe(ps))}</div></section>
 <section class="sec cinza"><div class="wrap dicas"><h2>Antes de comprar</h2><ol>${c.dicas.map(d => `<li>${esc(d)}</li>`).join('')}</ol></div></section>
 ${gs.length ? `<section class="sec"><div class="wrap"><div class="cab"><h2>Guias para ${gs.length > 1 ? 'estes cantos' : 'este canto'}</h2><a class="seta" href="../guias/">Ver todos os guias</a></div><div class="guias">${gs.map(g => cartaoGuia('../', g)).join('\n')}</div></div></section>` : `<section class="sec"><div class="wrap"><div class="cab"><div><h2>Organize a casa em 7 dias</h2><p>Um canto por dia, com passo a passo e erros comuns.</p></div><a class="seta" href="../desafio.html">Fazer o Desafio 7 cantos</a></div><div class="guias">${['gaveta', 'pia', 'geladeira', 'despensa'].map(g => cartaoGuia('../', guia(g))).join('\n')}</div></div></section>`}`,
   });
@@ -319,6 +325,7 @@ for (const p of TODOS) {
   <div>
     <a class="cat" href="../${c.url}">${esc(c.nome)}</a>
     <h1>${junto(p.nome)}</h1>
+    <ul class="dados">${marcaDe(p) ? `<li>Marca: <b>${esc(marcaDe(p))}</b></li>` : ''}<li>Onde comprar: <b>${ls.map(l => l.id === 'ml' ? 'Mercado Livre' : 'Amazon').join(' e ')}</b></li><li><b>${tipoLink(p)}</b></li></ul>
     <p class="resumo">${esc(p.resumo)}</p>
     <p class="texto">${esc(p.texto)}</p>
     <ul class="bons">${p.bom.map(b => `<li>${I.certo}<span>${esc(b)}</span></li>`).join('')}</ul>
