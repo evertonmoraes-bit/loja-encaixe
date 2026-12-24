@@ -7380,6 +7380,35 @@
    "palavras": "lancheira bolsa termica lanche recreio merenda"
   },
   {
+   "id": "lancheira-infantil-de-bichinho",
+   "nome": "Lancheira infantil de bichinho",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "busca": "lancheira térmica infantil bichinho",
+   "ml": "",
+   "resumo": "A criança acha a dela na hora.",
+   "texto": "Para a creche e a pré-escola. O bichinho ajuda quem ainda não lê o nome na etiqueta.",
+   "bom": [
+    "Fácil de reconhecer",
+    "Alça de mão no tamanho da criança",
+    "Bolso da frente para guardanapo e talher"
+   ],
+   "confira": [
+    "Se é térmica",
+    "Medida interna com o pote que você usa",
+    "Como lavar o forro e os detalhes de tecido"
+   ],
+   "combina": [
+    "mochila-infantil",
+    "garrafa-infantil-com-canudo",
+    "marmita-infantil-com-divisorias"
+   ],
+   "vitrines": [],
+   "alt": "Lancheira bege com rosto de ouriço em tecido e detalhes azuis",
+   "palavras": "lancheira ourico porco espinho animal creche menino menina",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
    "id": "garrafa-infantil-com-canudo",
    "nome": "Garrafa infantil com canudo",
    "dep": "volta-as-aulas",
@@ -7520,6 +7549,64 @@
    "vitrines": [],
    "alt": "Mochila cinza mescla com bolsos de zíper, segurada pela alça de cima",
    "palavras": "mochila faculdade trabalho unissex computador antifurto",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "mochila-discreta-para-notebook",
+   "nome": "Mochila discreta para notebook",
+   "dep": "volta-as-aulas",
+   "grupo": "Para a faculdade",
+   "busca": "mochila notebook preta discreta zíper frontal",
+   "ml": "",
+   "resumo": "Preta, sem enfeite, da aula ao estágio.",
+   "texto": "O zíper vertical da frente dá acesso rápido a caderno e carregador. Combina com roupa social e com moletom.",
+   "bom": [
+    "Acesso rápido pelo zíper da frente",
+    "Visual neutro",
+    "Alças largas"
+   ],
+   "confira": [
+    "Tamanho do notebook que cabe",
+    "Se o fundo é acolchoado",
+    "Resistência à água"
+   ],
+   "combina": [
+    "mouse-logitech-m170",
+    "suporte-notebook-aluminio",
+    "fichario-universitario"
+   ],
+   "vitrines": [],
+   "alt": "Mochila preta lisa com zíper vertical na frente",
+   "palavras": "mochila executiva preta estagio trabalho unissex",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "mochila-que-vira-maleta",
+   "nome": "Mochila que vira maleta",
+   "dep": "volta-as-aulas",
+   "grupo": "Para a faculdade",
+   "busca": "mochila conversível maleta notebook 15.6",
+   "ml": "",
+   "resumo": "Nas costas no ônibus, na mão na reunião.",
+   "texto": "Tem uma segunda alça na lateral para levar deitada, como pasta. Em alguns modelos, as alças de costas se guardam em um bolso.",
+   "bom": [
+    "Duas formas de carregar",
+    "Formato reto, que não amassa papel",
+    "Compartimento para notebook"
+   ],
+   "confira": [
+    "Se as alças de costas se guardam",
+    "Tamanho do notebook que cabe",
+    "Peso da mochila vazia"
+   ],
+   "combina": [
+    "pasta-sanfonada",
+    "mouse-logitech-m170",
+    "agenda-escolar-2027"
+   ],
+   "vitrines": [],
+   "alt": "Mochila preta reta segurada pela alça lateral, como uma maleta",
+   "palavras": "mochila conversivel pasta executiva trabalho faculdade",
    "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
