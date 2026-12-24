@@ -7411,6 +7411,35 @@
    "palavras": "caderno inteligente argolado refil folhas removíveis"
   },
   {
+   "id": "refil-para-caderno-de-discos",
+   "nome": "Refil para caderno de discos",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "busca": "refil caderno de discos pautado",
+   "ml": "",
+   "resumo": "Acabou a folha, não o caderno.",
+   "texto": "As folhas encaixam nos discos do caderno que você já tem. O tamanho e o número de furos precisam bater com o seu.",
+   "bom": [
+    "Aproveita o mesmo caderno por mais tempo",
+    "Folhas pautadas, que entram em qualquer ordem",
+    "Dá para separar um bloco por matéria"
+   ],
+   "confira": [
+    "Tamanho: grande, médio ou pequeno",
+    "Número de discos do seu caderno",
+    "Gramatura, se você usa caneta gel ou marca-texto"
+   ],
+   "combina": [
+    "caderno-de-discos",
+    "caneta-gel-azul",
+    "marca-texto-tons-pastel"
+   ],
+   "vitrines": [],
+   "alt": "Bloco de folhas pautadas com recortes na lateral para encaixar em discos",
+   "palavras": "refil folhas pautadas disco inteligente fichario",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
    "id": "lapis-de-cor-24-cores",
    "nome": "Lápis de cor 24 cores",
    "dep": "volta-as-aulas",
@@ -7435,8 +7464,67 @@
     "kit-material-escolar-completo"
    ],
    "vitrines": [],
-   "alt": "Caixa laranja com 24 lápis de cor em ordem de arco-íris",
-   "palavras": "lapis colorido desenho pintar arte"
+   "alt": "Vinte e quatro lápis de cor alinhados, do preto ao rosa",
+   "palavras": "lapis colorido desenho pintar arte",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "lapis-de-cor-jumbo",
+   "nome": "Lápis de cor jumbo",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "busca": "lápis de cor jumbo escolar",
+   "ml": "",
+   "resumo": "Grosso, para mão pequena.",
+   "texto": "O corpo largo ajuda quem ainda está aprendendo a segurar. Precisa de apontador com furo maior.",
+   "bom": [
+    "Fácil de segurar",
+    "Mina grossa, que resiste mais à força",
+    "Cobre área grande mais rápido"
+   ],
+   "confira": [
+    "Quantidade de cores na caixa",
+    "Se vem com apontador próprio",
+    "Se cabe no estojo"
+   ],
+   "combina": [
+    "apontador-com-deposito",
+    "caderno-de-desenho",
+    "estojo-box-grande"
+   ],
+   "vitrines": [],
+   "alt": "Caixa branca com lápis de cor grossos em duas fileiras",
+   "palavras": "lapis grosso educacao infantil creche pre escola",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "lapis-de-cor-bicolor",
+   "nome": "Lápis de cor bicolor",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "busca": "lápis de cor bicolor escolar",
+   "ml": "",
+   "resumo": "Uma cor em cada ponta.",
+   "texto": "Com metade dos lápis, a mesma variedade de cores. Ocupa menos espaço no estojo, mas cada cor dura menos.",
+   "bom": [
+    "Dobra as cores no mesmo espaço",
+    "Estojo mais leve",
+    "Bom para mapa e resumo"
+   ],
+   "confira": [
+    "Quantas cores vêm no total",
+    "Se o corpo é triangular ou redondo",
+    "Se as duas pontas já vêm apontadas"
+   ],
+   "combina": [
+    "apontador-com-deposito",
+    "caderno-de-desenho",
+    "estojo-escolar-com-ziper"
+   ],
+   "vitrines": [],
+   "alt": "Lápis de duas pontas, metade vermelho e metade azul",
+   "palavras": "lapis duas cores 24 lapis 48 cores vermelho azul",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "canetas-esferograficas",
@@ -7465,8 +7553,38 @@
    "vitrines": [
     "aulas"
    ],
-   "alt": "Porta-canetas branco com canetas azuis, preta, vermelha e verde",
-   "palavras": "caneta azul preta vermelha caixa escrever"
+   "alt": "Nove canetas transparentes com tampa azul, abertas em leque",
+   "palavras": "caneta azul preta vermelha caixa escrever",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "caneta-gel-azul",
+   "nome": "Caneta gel azul",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "busca": "caneta gel azul 0.7",
+   "ml": "",
+   "resumo": "Desliza mais e pede menos força.",
+   "texto": "Boa para quem escreve muito. A tinta gel pode levar um instante para secar: canhoto deve preferir a de secagem rápida.",
+   "bom": [
+    "Escrita macia",
+    "Apoio emborrachado para os dedos",
+    "Cor viva no papel"
+   ],
+   "confira": [
+    "Espessura: 0,5 faz letra mais fina",
+    "Se é de secagem rápida",
+    "Se aceita refil"
+   ],
+   "combina": [
+    "caderno-universitario-10-materias",
+    "refil-para-caderno-de-discos",
+    "marca-texto-tons-pastel"
+   ],
+   "vitrines": [],
+   "alt": "Caneta azul transparente com apoio emborrachado para os dedos",
+   "palavras": "caneta gel tinta azul faculdade concurso",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "marca-texto-tons-pastel",
@@ -7493,8 +7611,9 @@
     "fichario-universitario"
    ],
    "vitrines": [],
-   "alt": "Seis marca-textos em tons pastel e uma folha com três traços coloridos",
-   "palavras": "marca texto pastel resumo lettering estudo"
+   "alt": "Seis marca-textos lado a lado: lilás, rosa, pêssego, amarelo, verde e azul",
+   "palavras": "marca texto pastel resumo lettering estudo",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "lapis-preto-borracha-e-apontador",
@@ -7521,8 +7640,67 @@
     "lapis-de-cor-24-cores"
    ],
    "vitrines": [],
-   "alt": "Lápis pretos em uma caixa azul, com borracha e apontador na frente",
-   "palavras": "lapis grafite hb borracha branca apontador deposito"
+   "alt": "Cinco lápis pretos com borracha na ponta, um apontador preto e uma borracha branca",
+   "palavras": "lapis grafite hb borracha branca apontador deposito",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "apontador-com-deposito",
+   "nome": "Apontador com depósito",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "busca": "apontador com depósito escolar",
+   "ml": "",
+   "resumo": "A raspa fica dentro, não na carteira.",
+   "texto": "O depósito transparente mostra quando está cheio. Dá para apontar na carteira, sem ir até o lixo a cada ponta.",
+   "bom": [
+    "Guarda a raspa do lápis",
+    "Transparente, mostra quando esvaziar",
+    "Fácil de limpar"
+   ],
+   "confira": [
+    "Se tem furo para lápis jumbo",
+    "Se a tampa fecha firme",
+    "Se a lâmina pode ser trocada"
+   ],
+   "combina": [
+    "lapis-de-cor-24-cores",
+    "lapis-de-cor-jumbo",
+    "estojo-box-grande"
+   ],
+   "vitrines": [],
+   "alt": "Apontador azul com depósito transparente e lâmina de metal",
+   "palavras": "apontador reservatorio lixeira azul",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "apontador-e-borracha-neon",
+   "nome": "Apontador e borracha neon",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "busca": "kit apontador e borracha neon",
+   "ml": "",
+   "resumo": "Cor forte, que não some no estojo.",
+   "texto": "A dupla do dia a dia em cores vivas. Bom para quem perde borracha toda semana: a cor aparece no chão da sala.",
+   "bom": [
+    "Fáceis de achar",
+    "Pequenos, cabem em qualquer estojo",
+    "Bons para lembrancinha de turma"
+   ],
+   "confira": [
+    "Se vem um de cada ou um kit",
+    "Se a borracha mancha o papel",
+    "Se o apontador tem depósito"
+   ],
+   "combina": [
+    "lapis-preto-borracha-e-apontador",
+    "estojo-escolar-com-ziper",
+    "estojo-box-roxo"
+   ],
+   "vitrines": [],
+   "alt": "Apontador verde-limão ao lado de uma borracha rosa",
+   "palavras": "neon colorido apontador borracha menina menino",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "kit-material-escolar-completo",
@@ -7989,8 +8167,9 @@
    "vitrines": [
     "aulas"
    ],
-   "alt": "Calculadora científica preta com papel pautado e lápis",
-   "palavras": "calculadora seno raiz engenharia ensino medio"
+   "alt": "Calculadora científica preta com teclas de funções e direcional no centro",
+   "palavras": "calculadora seno raiz engenharia ensino medio",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "calculadora-basica",
@@ -8017,8 +8196,38 @@
     "kit-material-escolar-completo"
    ],
    "vitrines": [],
-   "alt": "Calculadora básica clara com teclas rosa, lápis e borracha",
-   "palavras": "calculadora simples mesa bolso"
+   "alt": "Calculadora branca com teclas grandes e visor largo",
+   "palavras": "calculadora simples mesa bolso",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "calculadora-de-mesa",
+   "nome": "Calculadora de mesa",
+   "dep": "volta-as-aulas",
+   "grupo": "Calculadoras",
+   "busca": "calculadora de mesa 12 dígitos",
+   "ml": "",
+   "resumo": "Visor grande para conta comprida.",
+   "texto": "Fica firme na mesa e tem teclas largas. Boa para curso técnico, contabilidade e as contas de casa.",
+   "bom": [
+    "Teclas largas",
+    "Visor grande",
+    "Teclas de memória e porcentagem"
+   ],
+   "confira": [
+    "Número de dígitos no visor",
+    "Se funciona com luz, pilha ou os dois",
+    "Tamanho, se a ideia é levar na mochila"
+   ],
+   "combina": [
+    "calculadora-cientifica",
+    "planner-semanal-de-mesa",
+    "caderno-preto-capa-dura"
+   ],
+   "vitrines": [],
+   "alt": "Calculadora prateada de mesa com teclas pretas e cinza e o número zero no visor",
+   "palavras": "calculadora 12 digitos escritorio contabilidade prata",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "mochila-universitaria-notebook",
@@ -8564,6 +8773,35 @@
    "palavras": "regua 30 cm esquadro transferidor compasso geometria"
   },
   {
+   "id": "kit-compasso-escolar",
+   "nome": "Kit compasso escolar",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "busca": "kit compasso escolar metal",
+   "ml": "",
+   "resumo": "Círculo certo, sem escorregar.",
+   "texto": "O de metal segura melhor a abertura do que o de plástico. A ponta fura: guarde sempre no estojo próprio.",
+   "bom": [
+    "Vem em estojo rígido",
+    "Grafite de reposição em muitos kits",
+    "Haste de metal, mais firme"
+   ],
+   "confira": [
+    "Se a ponta tem protetor",
+    "Se traz adaptador para lápis ou caneta",
+    "Quais peças vêm no kit"
+   ],
+   "combina": [
+    "regua-e-kit-geometrico",
+    "lapiseira-e-grafites",
+    "calculadora-cientifica"
+   ],
+   "vitrines": [],
+   "alt": "Compasso de metal e azul em estojo transparente, com adaptador, grafites e borracha",
+   "palavras": "compasso geometria matematica desenho tecnico",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
    "id": "blocos-adesivos",
    "nome": "Blocos adesivos",
    "dep": "volta-as-aulas",
@@ -8786,6 +9024,35 @@
    "vitrines": [],
    "alt": "Estojo azul aberto com lápis de cor, canetas, borracha, apontador e régua",
    "palavras": "estojo com itens lapis caneta kit pronto"
+  },
+  {
+   "id": "estojo-de-bichinho-com-material",
+   "nome": "Estojo de bichinho com material",
+   "dep": "volta-as-aulas",
+   "grupo": "Kits escolares",
+   "busca": "estojo escolar pelúcia bichinho com material",
+   "ml": "",
+   "resumo": "Pelúcia por fora, material por dentro.",
+   "texto": "Presente que a criança usa todo dia. Pelúcia suja: veja se dá para lavar antes de escolher cor clara.",
+   "bom": [
+    "Já vem com parte do material",
+    "Macio e fácil de reconhecer",
+    "Bom presente de começo de ano"
+   ],
+   "confira": [
+    "Quais peças vêm dentro",
+    "Se o estojo pode ser lavado",
+    "Idade indicada pela marca"
+   ],
+   "combina": [
+    "garrafa-termica-de-coelhinho",
+    "mochila-infantil",
+    "lancheira-infantil-de-bichinho"
+   ],
+   "vitrines": [],
+   "alt": "Estojo rosa de pelúcia em forma de coelho, aberto, com lápis de cor, borracha e régua",
+   "palavras": "estojo coelho pelucia kit menina presente",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "lancheira-termica-juvenil",
