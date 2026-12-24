@@ -312,8 +312,8 @@
   ],
   "foto": {
    "tipo": "ilustracao",
-   "fonte": "3D próprio, com base no modelo real",
-   "sha256": "7897ec3cf1f524adbab3d7a17a96555fedc3ed1e7c2345de268d99a9f442585e"
+   "fonte": "enviada pelo dono da loja",
+   "sha256": "abcc17892b71b8d4cba3dc635131b419f36768aa2997b9c3b62696c909a9f6e7"
   }
  },
  "apple-watch-series-12": {
@@ -326,8 +326,8 @@
   ],
   "foto": {
    "tipo": "ilustracao",
-   "fonte": "3D próprio, com base no modelo real",
-   "sha256": "a31aa3bd7c639d98ca53294dfc7a772c3d82bb45c7e89e9aeb9192c35bb6ac9b"
+   "fonte": "enviada pelo dono da loja",
+   "sha256": "b395169a02a2f494f67a7a08414f02f5f5f2a800e34569b1af78453590df5f5f"
   }
  },
  "carregador-magsafe": {
