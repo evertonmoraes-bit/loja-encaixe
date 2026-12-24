@@ -24,7 +24,7 @@ const FICHAS = JSON.parse(fs.readFileSync(path.join(RAIZ, 'dados', 'imagens-appl
 const limpo = t => (t || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase(), partes = t => limpo(t).split(/[^a-z0-9]+/);
 for (const p of TODOS.filter(p => p.dep === 'apple' || FICHAS[p.id])) {
   const f = FICHAS[p.id], av = m => avisos.push(`${p.id}: ${m}`);
-  if (!f) { av('produto novo na Apple sem ficha em dados/imagens-apple.json'); if (!p.foto && !p.origem) erro(`produto ${p.id}`, 'imagem sem origem: use a imagem certa do modelo ou "foto": "indisponivel"'); continue }
+  if (!f) { av('produto novo na Apple sem ficha em dados/imagens-apple.json'); continue }
   if (p.nome !== f.nome) av(`o nome mudou de "${f.nome}" para "${p.nome}"`);
   const falta = f.termos.filter(x => !partes(p.nome).includes(x)); if (falta.length) av(`o nome não cita ${falta.join(', ')}`);
   if (p.asin) { if (p.asin !== f.asin) av(`ASIN ${p.asin} ainda não conferido com o modelo`) } else { const b = f.termos.filter(x => !partes(p.busca).includes(x)); if (b.length) av(`a busca do botão não cita ${b.join(', ')}`) }

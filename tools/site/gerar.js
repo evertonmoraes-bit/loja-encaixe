@@ -267,7 +267,7 @@ function extrasDe(id, r) {
   return { antes, depois, saltos: [...tabs.map(t => [t.id, t.titulo]), ...(ks.length ? [['kits', x.kits.titulo]] : []), ...(li ? [[x.lista.id, x.lista.titulo]] : [])] };
 }
 for (const d of DEPARTAMENTOS) {
-  const ps = NOVOS.filter(p => p.dep === d.id), fs4 = fotosDe(d), url = `departamentos/${d.id}.html`, gs = porGrupo(d, ps), ex = ps.length ? extrasDe(d.id, '../') : { antes: '', depois: '', saltos: [] };
+  const ps = NOVOS.filter(p => p.dep === d.id), fs4 = fotosDe(d).slice(0, (d.fotos || []).length === 3 && d.fotos.every(temFoto) ? 3 : 4), url = `departamentos/${d.id}.html`, gs = porGrupo(d, ps), ex = ps.length ? extrasDe(d.id, '../') : { antes: '', depois: '', saltos: [] };
   pagina({
     arq: url, r: '../', og: ogDe('dep-' + d.id), categoria: d.id, mudou: ATUALIZADO, titulo: `${d.seo || d.titulo} | Encaixe`, desc: d.desc, semIndice: !ps.length,
     ld: [ldMigalhas([[d.nome, url]]), ldLista(d.titulo, d.desc, url, ps)],
