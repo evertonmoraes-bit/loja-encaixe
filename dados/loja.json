@@ -969,6 +969,36 @@
    "ml_nota": ""
   },
   {
+   "id": "celulares-android",
+   "nome": "Celulares Android",
+   "dep": "tecnologia",
+   "busca": "celular android desbloqueado",
+   "ml": "",
+   "resumo": "Compare marcas, memória e câmera antes de escolher.",
+   "texto": "Tem modelo para usar só mensagens e modelo para foto e jogo. O botão abre a busca na Amazon, com várias marcas lado a lado.",
+   "bom": [
+    "Muitas marcas e faixas de aparelho",
+    "Vários modelos aceitam dois chips",
+    "Dá para escolher pelo que você mais usa: foto, bateria ou espaço"
+   ],
+   "confira": [
+    "Memória e armazenamento: aplicativos e fotos enchem rápido",
+    "Se é 4G ou 5G",
+    "Selo da Anatel, nota fiscal e garantia no Brasil",
+    "Até quando a marca promete atualizações",
+    "Se o carregador vem na caixa"
+   ],
+   "combina": [
+    "galaxy-a17",
+    "fone-soundcore-p20i",
+    "galaxy-fit3"
+   ],
+   "alt": "Celular preto de costas com três câmeras alinhadas, em fundo escuro",
+   "palavras": "smartphone celular telefone android desbloqueado 5g",
+   "vitrines": [],
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
    "id": "airfryer-philips-walita",
    "nome": "Air fryer Philips Walita 6,2 L",
    "dep": "casa-e-cozinha",
