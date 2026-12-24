@@ -2,7 +2,7 @@
 (() => {
   "use strict";
   const API = "https://api.github.com/repos/evertonmoraes-bit/loja-encaixe", SEGREDO = "https://github.com/evertonmoraes-bit/loja-encaixe/settings/secrets/actions/new";
-  const K_GIT = "encaixe-painel-chave", K_COFRE = "encaixe-trafego-cofre", RE = "trafego-estado", RC = "trafego-comandos";
+  const K_GIT = "encaixe-painel-chave", K_COFRE = "encaixe-trafego-cofre", K_NOVA = "encaixe-trafego-cofre-nova", RE = "trafego-estado", RC = "trafego-comandos";
   const $ = id => document.getElementById(id), tela = $("tela");
   const le = k => { try { return sessionStorage.getItem(k) || localStorage.getItem(k) || "" } catch (_) { return "" } }, poe = (k, v) => { try { v ? localStorage.setItem(k, v) : (localStorage.removeItem(k), sessionStorage.removeItem(k)) } catch (_) {} };
   const h = (t, a = {}, ...f) => { const e = document.createElement(t); for (const [k, v] of Object.entries(a)) if (v == null || v === false) continue; else if (k.startsWith("on")) e.addEventListener(k.slice(2), v); else if (k === "class") e.className = v; else if (k in e && typeof v !== "string") e[k] = v; else e.setAttribute(k, v === true ? "" : v); e.append(...f.flat(9).filter(x => x != null && x !== false)); return e };
@@ -23,7 +23,7 @@
   async function carregar() {
     const [a, b] = await Promise.all([arquivos(RE, ["estado.enc.json"]), arquivos(RC, ["comandos.enc.json", "parada.json"])]);
     parada = b["parada.json"] ? JSON.parse(b["parada.json"]) : null; E = a["estado.enc.json"] ? await COFRE.abrir(a["estado.enc.json"], cofre, "estado") : null;
-    const l = b["comandos.enc.json"] ? (await COFRE.abrir(b["comandos.enc.json"], cofre, "comandos")).lista : []; fila = l.filter(c => !E || !E.aplicados.includes(c.id));
+    const l = b["comandos.enc.json"] ? (await COFRE.abrir(b["comandos.enc.json"], cofre, "comandos")).lista : []; if (E) poe(K_NOVA, ""); fila = l.filter(c => !E || !E.aplicados.includes(c.id));
   }
   // grava as ordens num só commit; se outro aparelho gravou antes, lê de novo e junta
   async function mandar(novos, novaParada) {
@@ -47,7 +47,9 @@
 
   /* ---- ligar pela primeira vez ---- */
   function ligar() {
-    const nova = COFRE.criar(), campo = h("input", { type: "password", id: "c-cofre", autocomplete: "off", spellcheck: "false", placeholder: "Cole aqui a chave do cofre" }), msg = h("p", { class: "p-erro", hidden: true });
+    // a chave nova fica guardada neste aparelho até a primeira rodada: ir ao GitHub e voltar não pode trocar a chave
+    const nova = COFRE.valida(le(K_NOVA)) ? le(K_NOVA) : COFRE.criar(); poe(K_NOVA, nova);
+    const campo = h("input", { type: "password", id: "c-cofre", autocomplete: "off", spellcheck: "false", placeholder: "Cole aqui a chave do cofre" }), msg = h("p", { class: "p-erro", hidden: true });
     const entrar = async (k, iniciar) => { msg.hidden = true; if (!COFRE.valida(k)) { msg.textContent = "Esta chave não tem o formato certo. São 43 letras e números."; msg.hidden = false; return } cofre = k; try { await carregar(); poe(K_COFRE, k); if (!E && iniciar) await ordem([], "Pronto."); abrir() } catch (e) { cofre = ""; msg.textContent = e.message; msg.hidden = false } };
     return [cab("Ligar os robôs", "Três passos, uma vez só. Nada aqui gasta dinheiro."),
       h("ol", { class: "p-passos" },
