@@ -1,0 +1,226 @@
+{
+ "consulta": "2026-12-24",
+ "nota": "Avaliação e faixa de vendas como aparecem nas listagens; posição conforme ranking lido em 02/12/2026 (Emori) ou dezembro de 2026. Reconfira ao publicar.",
+ "produtos": [
+  {
+   "id": "combo-logitech-mk235",
+   "lote": 1,
+   "avaliacao": 4.8,
+   "vendas_ou_posicao": "+100mil",
+   "fonte": "https://lista.mercadolivre.com.br/informatica/perifericos-pc/mouses-teclados/kits-teclado-mouse/",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  },
+  {
+   "id": "combo-logitech-mk345",
+   "lote": 1,
+   "avaliacao": 4.8,
+   "vendas_ou_posicao": "+50mil",
+   "fonte": "https://lista.mercadolivre.com.br/informatica/perifericos-pc/mouses-teclados/kits-teclado-mouse/",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  },
+  {
+   "id": "teclado-logitech-k250",
+   "lote": 1,
+   "avaliacao": 4.9,
+   "vendas_ou_posicao": "+10mil",
+   "fonte": "https://lista.mercadolivre.com.br/informatica/perifericos-pc/mouses-teclados/teclados/teclados-fisicos/",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  },
+  {
+   "id": "teclado-akko-fun60-pro",
+   "lote": 1,
+   "avaliacao": 4.9,
+   "vendas_ou_posicao": "+10mil",
+   "fonte": "https://lista.mercadolivre.com.br/informatica/perifericos-pc/mouses-teclados/teclados/teclados-fisicos/",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  },
+  {
+   "id": "teclado-gamer-gurumania",
+   "lote": 1,
+   "avaliacao": 4.8,
+   "vendas_ou_posicao": "+10mil",
+   "fonte": "https://lista.mercadolivre.com.br/informatica/perifericos-pc/mouses-teclados/teclados/teclados-fisicos/",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  },
+  {
+   "id": "webcam-logitech-brio-100",
+   "lote": 1,
+   "avaliacao": 4.8,
+   "vendas_ou_posicao": "+10mil",
+   "fonte": "https://lista.mercadolivre.com.br/informatica/perifericos-pc/webcams/",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  },
+  {
+   "id": "fone-redmi-buds-6-play",
+   "lote": 1,
+   "avaliacao": 4.8,
+   "vendas_ou_posicao": "+100mil",
+   "fonte": "https://lista.mercadolivre.com.br/informatica/acessorios-pc-gaming/fones/",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  },
+  {
+   "id": "galaxy-buds-core",
+   "lote": 1,
+   "avaliacao": 4.9,
+   "vendas_ou_posicao": "+10mil",
+   "fonte": "https://lista.mercadolivre.com.br/informatica/acessorios-pc-gaming/fones/",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  },
+  {
+   "id": "fone-soundcore-p30i",
+   "lote": 1,
+   "avaliacao": null,
+   "vendas_ou_posicao": "6º em Eletrônicos",
+   "fonte": "https://emori.com.br/mais-vendidos-mercado-livre",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  },
+  {
+   "id": "fone-dapon-h02d",
+   "lote": 1,
+   "avaliacao": null,
+   "vendas_ou_posicao": "10º em Eletrônicos",
+   "fonte": "https://emori.com.br/mais-vendidos-mercado-livre",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  },
+  {
+   "id": "headset-redragon-zeus-lite",
+   "lote": 1,
+   "avaliacao": null,
+   "vendas_ou_posicao": "9º em Games",
+   "fonte": "https://emori.com.br/mais-vendidos-mercado-livre",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  },
+  {
+   "id": "caixa-aiwa-boombox-plus",
+   "lote": 1,
+   "avaliacao": 4.8,
+   "vendas_ou_posicao": "+10mil",
+   "fonte": "https://lista.mercadolivre.com.br/caixa-de-som-bluetooth",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  },
+  {
+   "id": "caixa-aiwa-sp-01",
+   "lote": 1,
+   "avaliacao": 4.8,
+   "vendas_ou_posicao": "+10mil",
+   "fonte": "https://lista.mercadolivre.com.br/eletronicos-audio-video/audio/caixas-acusticas/",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  },
+  {
+   "id": "caixa-jbl-boombox-4",
+   "lote": 1,
+   "avaliacao": 4.9,
+   "vendas_ou_posicao": "+10mil",
+   "fonte": "https://lista.mercadolivre.com.br/caixa-de-som",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  },
+  {
+   "id": "camera-intelbras-im5-sc",
+   "lote": 1,
+   "avaliacao": 4.9,
+   "vendas_ou_posicao": "+50mil",
+   "fonte": "https://lista.mercadolivre.com.br/casa-moveis-decoracao/seguranca-casa/sistemas-monitoramento/cameras-seguranca/",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  },
+  {
+   "id": "camera-intelbras-im3-c",
+   "lote": 1,
+   "avaliacao": 4.9,
+   "vendas_ou_posicao": "+50mil",
+   "fonte": "https://lista.mercadolivre.com.br/camera-com-audio",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  },
+  {
+   "id": "camera-casenn-a28",
+   "lote": 1,
+   "avaliacao": 4.8,
+   "vendas_ou_posicao": "+50mil",
+   "fonte": "https://lista.mercadolivre.com.br/kit-camera-seguranca",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  },
+  {
+   "id": "echo-pop",
+   "lote": 1,
+   "avaliacao": 4.8,
+   "vendas_ou_posicao": "+10mil",
+   "fonte": "https://lista.mercadolivre.com.br/esquemas-de-caixa-de-som-caixas-bluetooth",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  },
+  {
+   "id": "tv-box-aquario-stv-3000",
+   "lote": 1,
+   "avaliacao": 4.7,
+   "vendas_ou_posicao": "+100mil",
+   "fonte": "https://lista.mercadolivre.com.br/eletronicos-audio-video/media-streaming/",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  },
+  {
+   "id": "smart-tv-philco-32",
+   "lote": 1,
+   "avaliacao": 4.9,
+   "vendas_ou_posicao": "+50mil",
+   "fonte": "https://lista.mercadolivre.com.br/eletronicos-audio-video/televisores/",
+   "falta": [
+    "link de afiliado do Mercado Livre",
+    "imagem autorizada"
+   ]
+  }
+ ]
+}

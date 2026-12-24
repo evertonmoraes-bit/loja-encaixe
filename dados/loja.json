@@ -6728,6 +6728,486 @@
    "vitrines": [],
    "alt": "Trocador aberto com apoio para a cabeça, fraldas e pacote de lenços ao lado",
    "palavras": "trocador portátil troca fralda passeio"
+  },
+  {
+   "id": "combo-logitech-mk235",
+   "nome": "Teclado e mouse sem fio Logitech MK235",
+   "dep": "tecnologia",
+   "busca": "Logitech MK235 teclado e mouse",
+   "ml": "",
+   "resumo": "Mesa sem fio com um receptor só.",
+   "texto": "Kit para trabalho e estudo, com teclado no layout brasileiro e mouse. Você liga o receptor na porta USB e começa a usar.",
+   "bom": [
+    "Teclado ABNT2, com ç",
+    "Teclado e mouse no mesmo kit",
+    "Menos fios na mesa"
+   ],
+   "confira": [
+    "Layout das teclas: ABNT2 tem o ç",
+    "Conexão: receptor USB, Bluetooth ou cabo",
+    "Compatibilidade com o seu sistema"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Teclado e mouse sem fio Logitech MK235",
+   "palavras": "teclado mouse sem fio escritorio abnt2",
+   "ativo": false
+  },
+  {
+   "id": "combo-logitech-mk345",
+   "nome": "Teclado e mouse sem fio Logitech MK345",
+   "dep": "tecnologia",
+   "busca": "Logitech MK345 teclado e mouse",
+   "ml": "",
+   "resumo": "Kit sem fio para quem digita o dia inteiro.",
+   "texto": "Opção da Logitech acima do MK235, com teclado maior. Boa para mesa fixa de escritório ou home office.",
+   "bom": [
+    "Teclado ABNT2, com ç",
+    "Teclado e mouse no mesmo kit",
+    "Conexão sem fio"
+   ],
+   "confira": [
+    "Layout das teclas: ABNT2 tem o ç",
+    "Conexão: receptor USB, Bluetooth ou cabo",
+    "Compatibilidade com o seu sistema"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Teclado e mouse sem fio Logitech MK345",
+   "palavras": "teclado mouse sem fio home office abnt2",
+   "ativo": false
+  },
+  {
+   "id": "teclado-logitech-k250",
+   "nome": "Teclado Bluetooth Logitech K250",
+   "dep": "tecnologia",
+   "busca": "Logitech K250 teclado bluetooth",
+   "ml": "",
+   "resumo": "Teclado compacto que conecta por Bluetooth.",
+   "texto": "Serve para notebook sem porta USB livre. O layout é brasileiro e a cor do anúncio é grafite.",
+   "bom": [
+    "Conecta por Bluetooth",
+    "Layout ABNT2, com ç",
+    "Dispensa receptor USB"
+   ],
+   "confira": [
+    "Layout das teclas: ABNT2 tem o ç",
+    "Conexão: receptor USB, Bluetooth ou cabo",
+    "Compatibilidade com o seu sistema"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Teclado Bluetooth Logitech K250",
+   "palavras": "teclado bluetooth sem fio notebook",
+   "ativo": false
+  },
+  {
+   "id": "teclado-akko-fun60-pro",
+   "nome": "Teclado magnético MonsGeek Akko Fun60 Pro",
+   "dep": "tecnologia",
+   "busca": "MonsGeek Akko Fun60 Pro teclado magnético",
+   "ml": "",
+   "resumo": "Teclado pequeno de teclas magnéticas para jogos.",
+   "texto": "Formato 60%: sem teclado numérico nem fileira de funções, o que abre espaço para o mouse. Tem iluminação RGB.",
+   "bom": [
+    "Teclas magnéticas",
+    "Formato 60%, bem compacto",
+    "Iluminação RGB"
+   ],
+   "confira": [
+    "Layout das teclas: ABNT2 tem o ç",
+    "Conexão: receptor USB, Bluetooth ou cabo",
+    "Compatibilidade com o seu sistema"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Teclado magnético MonsGeek Akko Fun60 Pro",
+   "palavras": "teclado gamer magnetico rgb 60",
+   "ativo": false
+  },
+  {
+   "id": "teclado-gamer-gurumania",
+   "nome": "Teclado gamer semimecânico Gurumania RGB",
+   "dep": "tecnologia",
+   "busca": "teclado gamer Gurumania semi mecânico RGB",
+   "ml": "",
+   "resumo": "Teclado iluminado para começar a jogar.",
+   "texto": "Teclado com fio USB e luz RGB. O anúncio informa uso em computador, Xbox, PS4 e PS5.",
+   "bom": [
+    "Luz RGB",
+    "Recurso anti-ghosting, para teclas ao mesmo tempo",
+    "Conexão USB com fio"
+   ],
+   "confira": [
+    "Layout das teclas: ABNT2 tem o ç",
+    "Conexão: receptor USB, Bluetooth ou cabo",
+    "Compatibilidade com o seu sistema"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Teclado gamer semimecânico Gurumania RGB",
+   "palavras": "teclado gamer semi mecanico led usb",
+   "ativo": false
+  },
+  {
+   "id": "webcam-logitech-brio-100",
+   "nome": "Webcam Logitech Brio 100 Full HD",
+   "dep": "tecnologia",
+   "busca": "Logitech Brio 100 webcam",
+   "ml": "",
+   "resumo": "Reunião por vídeo com imagem Full HD.",
+   "texto": "Fica presa em cima do monitor e melhora a imagem em relação à câmera de muitos notebooks. Boa para aula e reunião.",
+   "bom": [
+    "Imagem Full HD 1080p",
+    "Fica fixa no monitor",
+    "Marca conhecida em periféricos"
+   ],
+   "confira": [
+    "Layout das teclas: ABNT2 tem o ç",
+    "Conexão: receptor USB, Bluetooth ou cabo",
+    "Compatibilidade com o seu sistema"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Webcam Logitech Brio 100 Full HD",
+   "palavras": "webcam camera reuniao aula full hd",
+   "ativo": false
+  },
+  {
+   "id": "fone-redmi-buds-6-play",
+   "nome": "Fone Xiaomi Redmi Buds 6 Play",
+   "dep": "tecnologia",
+   "busca": "Xiaomi Redmi Buds 6 Play",
+   "ml": "",
+   "resumo": "Fone sem fio pequeno para o dia a dia.",
+   "texto": "Fone de encaixe no ouvido com estojo que carrega. Serve para música, ligação e transporte.",
+   "bom": [
+    "Sem fio, com estojo de carga",
+    "Cabe no bolso",
+    "Funciona com celular Android e iPhone"
+   ],
+   "confira": [
+    "Se o seu aparelho tem Bluetooth compatível",
+    "Autonomia informada pelo fabricante",
+    "Garantia e procedência do vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Fone Xiaomi Redmi Buds 6 Play",
+   "palavras": "fone bluetooth sem fio xiaomi",
+   "ativo": false
+  },
+  {
+   "id": "galaxy-buds-core",
+   "nome": "Fone Samsung Galaxy Buds Core",
+   "dep": "tecnologia",
+   "busca": "Samsung Galaxy Buds Core",
+   "ml": "",
+   "resumo": "Fone sem fio da Samsung para quem usa Galaxy.",
+   "texto": "Fone de encaixe no ouvido, com estojo. Faz mais sentido para quem já tem celular Samsung.",
+   "bom": [
+    "Sem fio, com estojo de carga",
+    "Feito para a linha Galaxy",
+    "Cor branca no anúncio"
+   ],
+   "confira": [
+    "Se o seu aparelho tem Bluetooth compatível",
+    "Autonomia informada pelo fabricante",
+    "Garantia e procedência do vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Fone Samsung Galaxy Buds Core",
+   "palavras": "fone bluetooth samsung galaxy buds",
+   "ativo": false
+  },
+  {
+   "id": "fone-soundcore-p30i",
+   "nome": "Fone Soundcore P30i",
+   "dep": "tecnologia",
+   "busca": "Soundcore P30i Anker",
+   "ml": "",
+   "resumo": "Fone sem fio com Bluetooth 5.4.",
+   "texto": "Modelo da Soundcore, marca da Anker, acima do P20i. O estojo recarrega os fones entre um uso e outro.",
+   "bom": [
+    "Bluetooth 5.4",
+    "Marca Soundcore, da Anker",
+    "Estojo que recarrega"
+   ],
+   "confira": [
+    "Se o seu aparelho tem Bluetooth compatível",
+    "Autonomia informada pelo fabricante",
+    "Garantia e procedência do vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Fone Soundcore P30i",
+   "palavras": "fone bluetooth soundcore anker",
+   "ativo": false
+  },
+  {
+   "id": "fone-dapon-h02d",
+   "nome": "Fone de concha Dapon H02D",
+   "dep": "tecnologia",
+   "busca": "fone Dapon H02D bluetooth",
+   "ml": "",
+   "resumo": "Fone dobrável que funciona com e sem fio.",
+   "texto": "Tem Bluetooth e também entrada P2, para usar com cabo. Dobra para guardar e carrega por USB-C.",
+   "bom": [
+    "Com fio ou sem fio",
+    "Dobra para guardar",
+    "Carrega por USB-C"
+   ],
+   "confira": [
+    "Se o seu aparelho tem Bluetooth compatível",
+    "Autonomia informada pelo fabricante",
+    "Garantia e procedência do vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Fone de concha Dapon H02D",
+   "palavras": "fone headphone dobravel bluetooth p2",
+   "ativo": false
+  },
+  {
+   "id": "headset-redragon-zeus-lite",
+   "nome": "Headset gamer Redragon Zeus Lite",
+   "dep": "tecnologia",
+   "busca": "Redragon Zeus Lite headset",
+   "ml": "",
+   "resumo": "Headset com microfone para jogar e conversar.",
+   "texto": "Fone de concha com microfone, para jogo online e chamada. Confira a conexão antes de comprar.",
+   "bom": [
+    "Microfone para conversar no jogo",
+    "Fone de concha",
+    "Marca de periféricos para jogos"
+   ],
+   "confira": [
+    "Se o seu aparelho tem Bluetooth compatível",
+    "Autonomia informada pelo fabricante",
+    "Garantia e procedência do vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Headset gamer Redragon Zeus Lite",
+   "palavras": "headset gamer microfone redragon",
+   "ativo": false
+  },
+  {
+   "id": "caixa-aiwa-boombox-plus",
+   "nome": "Caixa de som Aiwa Boombox Plus 200 W",
+   "dep": "tecnologia",
+   "busca": "Aiwa Boombox Plus BBS-01",
+   "ml": "",
+   "resumo": "Som forte para churrasco e área externa.",
+   "texto": "Caixa Bluetooth grande, com 200 W e até 30 horas de bateria, segundo o anúncio. A proteção IP66 ajuda perto da piscina.",
+   "bom": [
+    "200 W de potência informada",
+    "Até 30 horas de bateria, segundo o anúncio",
+    "Proteção IP66 contra água e poeira"
+   ],
+   "confira": [
+    "Tamanho e peso, se vai carregar",
+    "Entradas: Bluetooth, USB ou cabo",
+    "Voltagem do carregador e tipo de conector"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caixa de som Aiwa Boombox Plus 200 W",
+   "palavras": "caixa som bluetooth boombox festa piscina",
+   "ativo": false
+  },
+  {
+   "id": "caixa-aiwa-sp-01",
+   "nome": "Caixa de som portátil Aiwa SP-01",
+   "dep": "tecnologia",
+   "busca": "Aiwa SP-01 caixa de som",
+   "ml": "",
+   "resumo": "Caixinha Bluetooth de 20 W para levar.",
+   "texto": "Tamanho de mochila, com luz RGB. Duas unidades iguais podem tocar juntas pelo recurso TWS.",
+   "bom": [
+    "20 W de potência informada",
+    "Até 15 horas de bateria, segundo o anúncio",
+    "Proteção IP65"
+   ],
+   "confira": [
+    "Tamanho e peso, se vai carregar",
+    "Entradas: Bluetooth, USB ou cabo",
+    "Voltagem do carregador e tipo de conector"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caixa de som portátil Aiwa SP-01",
+   "palavras": "caixa som bluetooth portatil pequena",
+   "ativo": false
+  },
+  {
+   "id": "caixa-jbl-boombox-4",
+   "nome": "Caixa de som JBL Boombox 4",
+   "dep": "tecnologia",
+   "busca": "JBL Boombox 4",
+   "ml": "",
+   "resumo": "A caixa grande da JBL, com alça e bateria longa.",
+   "texto": "Para quem quer volume e grave fora de casa. O anúncio informa 210 W e até 34 horas de bateria.",
+   "bom": [
+    "210 W de potência informada",
+    "Até 34 horas de bateria, segundo o anúncio",
+    "Proteção IP68"
+   ],
+   "confira": [
+    "Tamanho e peso, se vai carregar",
+    "Entradas: Bluetooth, USB ou cabo",
+    "Voltagem do carregador e tipo de conector"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caixa de som JBL Boombox 4",
+   "palavras": "caixa som jbl boombox bluetooth",
+   "ativo": false
+  },
+  {
+   "id": "camera-intelbras-im5-sc",
+   "nome": "Câmera externa Intelbras iM5 SC",
+   "dep": "tecnologia",
+   "busca": "Intelbras iM5 SC câmera",
+   "ml": "",
+   "resumo": "Câmera Wi-Fi para vigiar a casa pelo celular.",
+   "texto": "Imagem Full HD e acesso pelo aplicativo. O anúncio pesquisado inclui cartão de 32 GB para gravar.",
+   "bom": [
+    "Imagem Full HD",
+    "Cartão de 32 GB no anúncio pesquisado",
+    "Marca nacional com assistência"
+   ],
+   "confira": [
+    "Se a sua rede é de 2,4 GHz",
+    "Se o cartão de memória vem junto",
+    "Ponto de tomada perto do lugar de instalar"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Câmera externa Intelbras iM5 SC",
+   "palavras": "camera seguranca wifi intelbras externa",
+   "ativo": false
+  },
+  {
+   "id": "camera-intelbras-im3-c",
+   "nome": "Câmera interna Intelbras IM3 C",
+   "dep": "tecnologia",
+   "busca": "Intelbras IM3 C câmera",
+   "ml": "",
+   "resumo": "Para ver a sala, o bebê ou o pet de longe.",
+   "texto": "Câmera Wi-Fi para dentro de casa, com acesso pelo celular. O anúncio pesquisado inclui cartão de 32 GB.",
+   "bom": [
+    "Acesso pelo celular",
+    "Cartão de 32 GB no anúncio pesquisado",
+    "Pequena, fica na estante"
+   ],
+   "confira": [
+    "Se a sua rede é de 2,4 GHz",
+    "Se o cartão de memória vem junto",
+    "Ponto de tomada perto do lugar de instalar"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Câmera interna Intelbras IM3 C",
+   "palavras": "camera wifi interna bebe pet intelbras",
+   "ativo": false
+  },
+  {
+   "id": "camera-casenn-a28",
+   "nome": "Câmera externa Casenn A28 com duas lentes",
+   "dep": "tecnologia",
+   "busca": "Casenn A28 câmera wifi externa",
+   "ml": "",
+   "resumo": "Duas lentes para cobrir mais área do quintal.",
+   "texto": "Câmera Wi-Fi para área externa, com proteção IP66 e visão noturna. Funciona pelo aplicativo iCSee.",
+   "bom": [
+    "Duas lentes no mesmo aparelho",
+    "Proteção IP66",
+    "Visão noturna"
+   ],
+   "confira": [
+    "Se a sua rede é de 2,4 GHz",
+    "Se o cartão de memória vem junto",
+    "Ponto de tomada perto do lugar de instalar"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Câmera externa Casenn A28 com duas lentes",
+   "palavras": "camera seguranca externa wifi icsee",
+   "ativo": false
+  },
+  {
+   "id": "echo-pop",
+   "nome": "Echo Pop com Alexa",
+   "dep": "tecnologia",
+   "busca": "Echo Pop Alexa",
+   "ml": "",
+   "resumo": "A caixa com Alexa mais compacta.",
+   "texto": "Toca música, responde perguntas e controla lâmpadas e tomadas compatíveis por voz. Cabe em mesa de cabeceira.",
+   "bom": [
+    "Controle por voz",
+    "Tamanho compacto",
+    "Funciona com itens de casa inteligente compatíveis"
+   ],
+   "confira": [
+    "Tamanho e peso, se vai carregar",
+    "Entradas: Bluetooth, USB ou cabo",
+    "Voltagem do carregador e tipo de conector"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Echo Pop com Alexa",
+   "palavras": "alexa echo caixa inteligente voz",
+   "ativo": false
+  },
+  {
+   "id": "tv-box-aquario-stv-3000",
+   "nome": "Smart TV Box Aquário STV-3000 Plus",
+   "dep": "tecnologia",
+   "busca": "Aquário STV-3000 Plus",
+   "ml": "",
+   "resumo": "Aplicativos na TV antiga pela entrada HDMI.",
+   "texto": "Transforma TV com HDMI em TV com aplicativos. Usa sistema Android TV e tem 16 GB de memória.",
+   "bom": [
+    "Sistema Android TV",
+    "Reprodução em 4K, em TV compatível",
+    "16 GB de memória"
+   ],
+   "confira": [
+    "Medida do móvel ou da parede",
+    "Entradas HDMI disponíveis",
+    "Se os aplicativos que você usa funcionam nele"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Smart TV Box Aquário STV-3000 Plus",
+   "palavras": "tv box android smart streaming hdmi",
+   "ativo": false
+  },
+  {
+   "id": "smart-tv-philco-32",
+   "nome": "Smart TV Philco 32 polegadas com Roku",
+   "dep": "tecnologia",
+   "busca": "Smart TV Philco 32 Roku P32CRB",
+   "ml": "",
+   "resumo": "TV para quarto ou cozinha, já com aplicativos.",
+   "texto": "Tamanho para ambiente pequeno, com sistema Roku. Boa como segunda TV da casa.",
+   "bom": [
+    "32 polegadas",
+    "Sistema Roku de aplicativos",
+    "Som Dolby Audio, segundo o anúncio"
+   ],
+   "confira": [
+    "Medida do móvel ou da parede",
+    "Entradas HDMI disponíveis",
+    "Se os aplicativos que você usa funcionam nele"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Smart TV Philco 32 polegadas com Roku",
+   "palavras": "televisao tv 32 smart roku quarto",
+   "ativo": false
   }
  ]
 }
