@@ -1,0 +1,1606 @@
+{
+ "consulta": "2026-12-24",
+ "nota": "Dados vistos nas páginas da Amazon Brasil pelo buscador. Avaliação e preço mudam: confira antes de publicar. Vazio = não apareceu.",
+ "produtos": [
+  {
+   "id": "mochila-tilibra-academie-young-preta",
+   "asin": "B0B52FVBQ1",
+   "nome": "Mochila Tilibra Académie Young preta",
+   "grupo": "Mochilas masculinas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Básico",
+   "avaliacao": "4,4",
+   "avaliacoes": "36",
+   "preco_visto": "172,16",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "mochila-tilibra-academie-splashes-preta",
+   "asin": "B0B52HK14D",
+   "nome": "Mochila Tilibra Académie Splashes preta",
+   "grupo": "Mochilas masculinas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "4,8",
+   "avaliacoes": "34",
+   "preco_visto": "134,95",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "mochila-tilibra-academie-sunshine",
+   "asin": "B0B52GMSX4",
+   "nome": "Mochila Tilibra Académie Sunshine",
+   "grupo": "Mochilas femininas",
+   "publico": "Feminino",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "200,99",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "mochila-tilibra-happy-336491",
+   "asin": "B0B52KD84Y",
+   "nome": "Mochila Tilibra Happy 336491",
+   "grupo": "Mochilas femininas",
+   "publico": "Feminino",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "4,5",
+   "avaliacoes": "37",
+   "preco_visto": "220,00",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "mochila-escolar-grande-com-estojo-azul",
+   "asin": "B0FZM613WX",
+   "nome": "Mochila escolar grande com estojo azul",
+   "grupo": "Mochilas infantis e unissex",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "Nº 18 em mochilas para notebook (modelo da família)",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "mochila-humita-juvenil-antifurto",
+   "asin": "B0C1S8HBG6",
+   "nome": "Mochila Humita juvenil antifurto",
+   "grupo": "Mochilas masculinas",
+   "publico": "Masculino",
+   "idade": "11 anos ou mais",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "mochila-masculina-basica-40-litros-preta",
+   "asin": "B0GF3DJH2V",
+   "nome": "Mochila masculina básica 40 litros preta",
+   "grupo": "Mochilas masculinas",
+   "publico": "Masculino",
+   "idade": "11 anos ou mais",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "kit-mochila-de-rodinha-super-mario-luxcel",
+   "asin": "B0BQX11VMB",
+   "nome": "Kit mochila de rodinha Super Mario Luxcel",
+   "grupo": "Kits escolares",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Personagem",
+   "avaliacao": "5,0",
+   "avaliacoes": "2",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "mochila-de-rodinha-stitch-azul-luxcel-g",
+   "asin": "B0FPMKGGTD",
+   "nome": "Mochila de rodinha Stitch azul Luxcel G",
+   "grupo": "Mochilas infantis e unissex",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Personagem",
+   "avaliacao": "5,0",
+   "avaliacoes": "1",
+   "preco_visto": "326,90",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "mochila-de-rodinha-up4you-crinkle-preta",
+   "asin": "B0CP868PJP",
+   "nome": "Mochila de rodinha Up4You Crinkle preta",
+   "grupo": "Mochilas infantis e unissex",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "4,5",
+   "avaliacoes": "20",
+   "preco_visto": "304,20",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "mochila-targus-geolite-essentials-15-6",
+   "asin": "B091V2PSFC",
+   "nome": "Mochila Targus Geolite Essentials 15,6",
+   "grupo": "Para a faculdade",
+   "publico": "Unissex",
+   "idade": "Faculdade",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "mochila-antifurto-com-cadeado-e-usb-15-6",
+   "asin": "B0FPDQ1282",
+   "nome": "Mochila antifurto com cadeado e USB 15,6",
+   "grupo": "Para a faculdade",
+   "publico": "Unissex",
+   "idade": "Faculdade",
+   "estilo": "Executivo",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "mochila-tokshop-para-notebook-40-litros",
+   "asin": "B0BZQFJWKP",
+   "nome": "Mochila Tokshop para notebook 40 litros",
+   "grupo": "Para a faculdade",
+   "publico": "Unissex",
+   "idade": "Faculdade",
+   "estilo": "Executivo",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "mochila-conversivel-targus-tbb595gl",
+   "asin": "B08C7ZYV71",
+   "nome": "Mochila conversível Targus TBB595GL",
+   "grupo": "Para a faculdade",
+   "publico": "Unissex",
+   "idade": "Faculdade",
+   "estilo": "Executivo",
+   "avaliacao": "4,4",
+   "avaliacoes": "31",
+   "preco_visto": "457,25",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "mochila-targus-safire-plus-tbb581",
+   "asin": "B0855BCT6X",
+   "nome": "Mochila Targus Safire Plus TBB581",
+   "grupo": "Para a faculdade",
+   "publico": "Unissex",
+   "idade": "Faculdade",
+   "estilo": "Executivo",
+   "avaliacao": "4,6",
+   "avaliacoes": "41",
+   "preco_visto": "284,05",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "lancheira-termica-skip-hop-zoo-porco-espinho",
+   "asin": "B0F8J2TYL6",
+   "nome": "Lancheira térmica Skip Hop Zoo porco-espinho",
+   "grupo": "Lancheiras e garrafas",
+   "publico": "Unissex",
+   "idade": "3 a 5 anos",
+   "estilo": "Bichinhos",
+   "avaliacao": "5,0",
+   "avaliacoes": "3",
+   "preco_visto": "159,90",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "lancheira-termica-buba-zoo-unicornio",
+   "asin": "B0F4H8FS9H",
+   "nome": "Lancheira térmica Buba Zoo unicórnio",
+   "grupo": "Lancheiras e garrafas",
+   "publico": "Feminino",
+   "idade": "3 a 5 anos",
+   "estilo": "Bichinhos",
+   "avaliacao": "4,5",
+   "avaliacoes": "37",
+   "preco_visto": "96,93",
+   "observacao": "Mais de 50 compras no mês",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "lancheira-termica-buba-zoo-gato",
+   "asin": "B0GTK5VRXH",
+   "nome": "Lancheira térmica Buba Zoo gato",
+   "grupo": "Lancheiras e garrafas",
+   "publico": "Feminino",
+   "idade": "3 a 5 anos",
+   "estilo": "Bichinhos",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "lancheira-termica-skip-hop-zoo-coala-rosa",
+   "asin": "B09B4NMDD4",
+   "nome": "Lancheira térmica Skip Hop Zoo coala rosa",
+   "grupo": "Lancheiras e garrafas",
+   "publico": "Feminino",
+   "idade": "3 a 5 anos",
+   "estilo": "Bichinhos",
+   "avaliacao": "4,7",
+   "avaliacoes": "84",
+   "preco_visto": "199,00",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "lancheira-skip-hop-zoo-gato",
+   "asin": "B0D7TL8KG8",
+   "nome": "Lancheira Skip Hop Zoo gato",
+   "grupo": "Lancheiras e garrafas",
+   "publico": "Unissex",
+   "idade": "3 a 5 anos",
+   "estilo": "Bichinhos",
+   "avaliacao": "5,0",
+   "avaliacoes": "4",
+   "preco_visto": "138,74",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "lancheira-termica-buba-magic-dino",
+   "asin": "B0DVD3N4GM",
+   "nome": "Lancheira térmica Buba Magic Dino",
+   "grupo": "Lancheiras e garrafas",
+   "publico": "Unissex",
+   "idade": "3 a 5 anos",
+   "estilo": "Bichinhos",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "Nº 34 em lancheiras reutilizáveis",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "kit-lanche-skip-hop-zoo-unicornio",
+   "asin": "B095MNZ9FR",
+   "nome": "Kit lanche Skip Hop Zoo unicórnio",
+   "grupo": "Lancheiras e garrafas",
+   "publico": "Feminino",
+   "idade": "3 a 5 anos",
+   "estilo": "Bichinhos",
+   "avaliacao": "4,9",
+   "avaliacoes": "28",
+   "preco_visto": "89,90",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "kit-lanche-skip-hop-zoo-narval-rosa",
+   "asin": "B087DH2JJR",
+   "nome": "Kit lanche Skip Hop Zoo narval rosa",
+   "grupo": "Lancheiras e garrafas",
+   "publico": "Feminino",
+   "idade": "3 a 5 anos",
+   "estilo": "Bichinhos",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "lancheira-termica-thermos-unicornio-roxa",
+   "asin": "B0CRM3HSS6",
+   "nome": "Lancheira térmica Thermos unicórnio roxa",
+   "grupo": "Lancheiras e garrafas",
+   "publico": "Feminino",
+   "idade": "6 a 10 anos",
+   "estilo": "Bichinhos",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "lancheira-termica-dermiwil-ursinho-pooh",
+   "asin": "B0F6ZCXQLZ",
+   "nome": "Lancheira térmica Dermiwil Ursinho Pooh",
+   "grupo": "Lancheiras e garrafas",
+   "publico": "Unissex",
+   "idade": "3 a 5 anos",
+   "estilo": "Personagem",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "garrafa-termica-infantil-capivara-500-ml-rosa",
+   "asin": "B0H22GT3S4",
+   "nome": "Garrafa térmica infantil capivara 500 ml rosa",
+   "grupo": "Lancheiras e garrafas",
+   "publico": "Feminino",
+   "idade": "6 a 10 anos",
+   "estilo": "Bichinhos",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "garrafa-termica-infantil-coelho-500-ml",
+   "asin": "B0DF8YHM16",
+   "nome": "Garrafa térmica infantil coelho 500 ml",
+   "grupo": "Lancheiras e garrafas",
+   "publico": "Unissex",
+   "idade": "3 a 5 anos",
+   "estilo": "Bichinhos",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "52,15",
+   "observacao": "O anúncio cita 350 e 500 ml",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "garrafa-termica-infantil-ovelha-500-ml",
+   "asin": "B0DF8WC8TH",
+   "nome": "Garrafa térmica infantil ovelha 500 ml",
+   "grupo": "Lancheiras e garrafas",
+   "publico": "Unissex",
+   "idade": "3 a 5 anos",
+   "estilo": "Bichinhos",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "59,90",
+   "observacao": "O anúncio cita 350 e 500 ml",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "garrafa-termica-infantil-panda-500-ml",
+   "asin": "B0DF8XH87C",
+   "nome": "Garrafa térmica infantil panda 500 ml",
+   "grupo": "Lancheiras e garrafas",
+   "publico": "Unissex",
+   "idade": "3 a 5 anos",
+   "estilo": "Bichinhos",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "49,40",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "garrafa-termica-toke-din-don-500-ml-preta",
+   "asin": "B0GBMYT94C",
+   "nome": "Garrafa térmica Toke Din Don 500 ml preta",
+   "grupo": "Lancheiras e garrafas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "estojo-box-100-lapis-azul",
+   "asin": "B0CPJSC7K1",
+   "nome": "Estojo box 100 lápis azul",
+   "grupo": "Estojos",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "66,10",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "estojo-box-universitario-100-lapis-preto",
+   "asin": "B0FB9D9K1V",
+   "nome": "Estojo box universitário 100 lápis preto",
+   "grupo": "Estojos",
+   "publico": "Feminino",
+   "idade": "11 anos ou mais",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "estojo-box-stitch-aloha-violeta-luxcel",
+   "asin": "B0GC7ZG4QN",
+   "nome": "Estojo box Stitch Aloha violeta Luxcel",
+   "grupo": "Estojos",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Personagem",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "56,90",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "estojo-box-100-lapis-roxo",
+   "asin": "B0CRFWMMSP",
+   "nome": "Estojo box 100 lápis roxo",
+   "grupo": "Estojos",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "estojo-box-ac-bag-100-lapis-azul",
+   "asin": "B0BP7Z8NCV",
+   "nome": "Estojo box AC Bag 100 lápis azul",
+   "grupo": "Estojos",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Básico",
+   "avaliacao": "4,6",
+   "avaliacoes": "694",
+   "preco_visto": "38,99",
+   "observacao": "Nota da listagem da família de cores",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "estojo-litwod-para-100-lapis-preto",
+   "asin": "B0CQ78KCTS",
+   "nome": "Estojo Litwod para 100 lápis preto",
+   "grupo": "Estojos",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "caderno-tilibra-colegial-10-materias-zip-preto",
+   "asin": "B0FCNWVQ9X",
+   "nome": "Caderno Tilibra colegial 10 matérias Zip preto",
+   "grupo": "Cadernos e agendas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "28,39",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "caderno-tilibra-10-materias-minnie",
+   "asin": "B0BG6K4DNK",
+   "nome": "Caderno Tilibra 10 matérias Minnie",
+   "grupo": "Cadernos e agendas",
+   "publico": "Feminino",
+   "idade": "11 anos ou mais",
+   "estilo": "Personagem",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "64,90",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "caderno-tilibra-10-materias-happy-lilas",
+   "asin": "B0BG6FBZYY",
+   "nome": "Caderno Tilibra 10 matérias Happy lilás",
+   "grupo": "Cadernos e agendas",
+   "publico": "Feminino",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "45,90",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "caderno-tilibra-10-materias-4fun",
+   "asin": "B0BG6F5PR9",
+   "nome": "Caderno Tilibra 10 matérias 4fun",
+   "grupo": "Cadernos e agendas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "45,90",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "caderno-tilibra-10-materias-capricho-azul",
+   "asin": "B0BG6GRPCM",
+   "nome": "Caderno Tilibra 10 matérias Capricho azul",
+   "grupo": "Cadernos e agendas",
+   "publico": "Feminino",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "64,90",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "caderno-tilibra-connect-pooh-fundo-bege",
+   "asin": "B0FS2PKKCQ",
+   "nome": "Caderno Tilibra Connect Pooh fundo bege",
+   "grupo": "Cadernos e agendas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Personagem",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "caderno-tilibra-connect-pooh-fundo-verde",
+   "asin": "B0DJ1TKBWH",
+   "nome": "Caderno Tilibra Connect Pooh fundo verde",
+   "grupo": "Cadernos e agendas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Personagem",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "caderno-tilibra-10-materias-gypsy",
+   "asin": "B0BG6J9L8B",
+   "nome": "Caderno Tilibra 10 matérias Gypsy",
+   "grupo": "Cadernos e agendas",
+   "publico": "Feminino",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "kit-5-cadernos-brochura-tilibra-preto",
+   "asin": "B0FPMYLZZK",
+   "nome": "Kit 5 cadernos brochura Tilibra preto",
+   "grupo": "Kits escolares",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "89,90",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "agenda-2027-tilibra-pepper-preta",
+   "asin": "B0G15BPN9W",
+   "nome": "Agenda 2027 Tilibra Pepper preta",
+   "grupo": "Cadernos e agendas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "24,50",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "agenda-2027-tilibra-pepper-rosa",
+   "asin": "B0G15KPWRZ",
+   "nome": "Agenda 2027 Tilibra Pepper rosa",
+   "grupo": "Cadernos e agendas",
+   "publico": "Feminino",
+   "idade": "11 anos ou mais",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "24,50",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "agenda-2027-tilibra-happy-verde",
+   "asin": "B0H3LRSXQS",
+   "nome": "Agenda 2027 Tilibra Happy verde",
+   "grupo": "Cadernos e agendas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "68,75",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "agenda-2027-tilibra-napoli-preta",
+   "asin": "B0H3LFF945",
+   "nome": "Agenda 2027 Tilibra Napoli preta",
+   "grupo": "Cadernos e agendas",
+   "publico": "Unissex",
+   "idade": "Faculdade",
+   "estilo": "Executivo",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "agenda-2027-tilibra-naturalis-verde",
+   "asin": "B0H3LDCSB8",
+   "nome": "Agenda 2027 Tilibra Naturalis verde",
+   "grupo": "Cadernos e agendas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "agenda-2027-tilibra-snoopy-amarela",
+   "asin": "B0H3LG1HXQ",
+   "nome": "Agenda 2027 Tilibra Snoopy amarela",
+   "grupo": "Cadernos e agendas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Personagem",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "58,90",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "agenda-2027-tilibra-spot-rosa-grande",
+   "asin": "B0H3LJSSMW",
+   "nome": "Agenda 2027 Tilibra Spot rosa grande",
+   "grupo": "Cadernos e agendas",
+   "publico": "Feminino",
+   "idade": "Faculdade",
+   "estilo": "Executivo",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "89,97",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "agenda-2027-tilibra-spot-roxa-grande",
+   "asin": "B0H3LHFWMG",
+   "nome": "Agenda 2027 Tilibra Spot roxa grande",
+   "grupo": "Cadernos e agendas",
+   "publico": "Feminino",
+   "idade": "Faculdade",
+   "estilo": "Executivo",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "75,33",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "lapis-de-cor-jumbo-faber-castell-24-cores",
+   "asin": "B072M2YNYS",
+   "nome": "Lápis de cor jumbo Faber-Castell 24 cores",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "3 a 5 anos",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "lapis-de-cor-faber-castell-supersoft-24",
+   "asin": "B077SS75S2",
+   "nome": "Lápis de cor Faber-Castell Supersoft 24",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "lapis-de-cor-faber-castell-supersoft-24-novo",
+   "asin": "B0FMFXH7RT",
+   "nome": "Lápis de cor Faber-Castell Supersoft 24 novo",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "lapis-bicolor-faber-castell-24-lapis-48-cores",
+   "asin": "B071FNWFJR",
+   "nome": "Lápis bicolor Faber-Castell 24 lápis 48 cores",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "43,01",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "lapis-de-cor-sextavado-faber-castell-24-cores",
+   "asin": "B077J3CTBM",
+   "nome": "Lápis de cor sextavado Faber-Castell 24 cores",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "19,99",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "kit-lapis-grip-apontador-e-borracha-preto",
+   "asin": "B072M2YZWS",
+   "nome": "Kit lápis Grip, apontador e borracha preto",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "kit-lapis-bicolor-faber-castell-24-cores",
+   "asin": "B071FNWNTB",
+   "nome": "Kit lápis bicolor Faber-Castell 24 cores",
+   "grupo": "Kits escolares",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Básico",
+   "avaliacao": "4,8",
+   "avaliacoes": "13620",
+   "preco_visto": "19,90",
+   "observacao": "Nº 43 em materiais escolares; mais de 50 compras no mês",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "kit-ecolapis-faber-castell-12-cores",
+   "asin": "B072JH6248",
+   "nome": "Kit EcoLápis Faber-Castell 12 cores",
+   "grupo": "Kits escolares",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Básico",
+   "avaliacao": "4,8",
+   "avaliacoes": "6500",
+   "preco_visto": "14,90",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "kit-compasso-tilibra-precision-7-pecas",
+   "asin": "B0FCPFRBKD",
+   "nome": "Kit compasso Tilibra Precision 7 peças",
+   "grupo": "Kits escolares",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Básico",
+   "avaliacao": "4,9",
+   "avaliacoes": "18",
+   "preco_visto": "35,72",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "estojo-com-kit-faber-castell-porco-espinho",
+   "asin": "B0942F4WW5",
+   "nome": "Estojo com kit Faber-Castell porco-espinho",
+   "grupo": "Kits escolares",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Bichinhos",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "82,10",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "estojo-com-kit-faber-castell-preguica",
+   "asin": "B09423DM16",
+   "nome": "Estojo com kit Faber-Castell preguiça",
+   "grupo": "Kits escolares",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Bichinhos",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "kit-faber-castell-glimmer-viagem",
+   "asin": "B0FMFWRCVJ",
+   "nome": "Kit Faber-Castell Glimmer viagem",
+   "grupo": "Kits escolares",
+   "publico": "Feminino",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "4,8",
+   "avaliacoes": "43",
+   "preco_visto": "14,20",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "marca-texto-stabilo-boss-pastel-6-cores",
+   "asin": "B0771QS91F",
+   "nome": "Marca-texto Stabilo Boss pastel 6 cores",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "4,8",
+   "avaliacoes": "3123",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "marca-texto-stabilo-boss-pastel-azul",
+   "asin": "B07L1HYXHL",
+   "nome": "Marca-texto Stabilo Boss pastel azul",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "marca-texto-stabilo-boss-pastel-4-cores",
+   "asin": "B085P2RT8Q",
+   "nome": "Marca-texto Stabilo Boss pastel 4 cores",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "marca-texto-stabilo-boss-pastel-8-cores",
+   "asin": "B085P2BTNX",
+   "nome": "Marca-texto Stabilo Boss pastel 8 cores",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "78,84",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "caneta-bic-cristal-fina-azul-50-unidades",
+   "asin": "B0778SPXYL",
+   "nome": "Caneta BIC Cristal Fina azul 50 unidades",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "Todas",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "33,55",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "caneta-gel-pentel-energel-0-7-bl27-azul",
+   "asin": "B077PYDH1K",
+   "nome": "Caneta gel Pentel Energel 0,7 BL27 azul",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Básico",
+   "avaliacao": "4,8",
+   "avaliacoes": "2560",
+   "preco_visto": "17,17",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "caneta-gel-pentel-energel-0-5-bln75-azul",
+   "asin": "B07V9XQ8JJ",
+   "nome": "Caneta gel Pentel Energel 0,5 BLN75 azul",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "caneta-gel-pentel-energel-makkuro-azul",
+   "asin": "B07V9GN1JX",
+   "nome": "Caneta gel Pentel Energel Makkuro azul",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "4,8",
+   "avaliacoes": "1710",
+   "preco_visto": "19,92",
+   "observacao": "Mais de 700 compras no mês",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "caneta-gel-pentel-energel-x-0-7-azul",
+   "asin": "B077PY6152",
+   "nome": "Caneta gel Pentel Energel X 0,7 azul",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Básico",
+   "avaliacao": "4,8",
+   "avaliacoes": "8979",
+   "preco_visto": "12,60",
+   "observacao": "Mais de 400 compras no mês",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "caneta-gel-pentel-energel-0-7-bl77tl-azul",
+   "asin": "B0B9T8FCL6",
+   "nome": "Caneta gel Pentel Energel 0,7 BL77TL azul",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "4,8",
+   "avaliacoes": "1129",
+   "preco_visto": "32,06",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "caneta-gel-pentel-energel-x-azul-petroleo",
+   "asin": "B07V7DSB8Y",
+   "nome": "Caneta gel Pentel Energel X azul-petróleo",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Moderno",
+   "avaliacao": "4,8",
+   "avaliacoes": "9761",
+   "preco_visto": "16,90",
+   "observacao": "Mais de 300 compras no mês",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "caneta-gel-pentel-energel-0-5-bln25-azul",
+   "asin": "B07V9GN6KK",
+   "nome": "Caneta gel Pentel Energel 0,5 BLN25 azul",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Básico",
+   "avaliacao": "4,8",
+   "avaliacoes": "2457",
+   "preco_visto": "19,00",
+   "observacao": "Mais de 50 compras no mês",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "apontador-com-deposito-faber-castell-sortido",
+   "asin": "B071FNWZ34",
+   "nome": "Apontador com depósito Faber-Castell sortido",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "apontador-e-borracha-faber-castell-mix-neon",
+   "asin": "B072JH6JKS",
+   "nome": "Apontador e borracha Faber-Castell Mix Neon",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Moderno",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "11,60",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "apontador-com-borracha-faber-castell-fc-mix",
+   "asin": "B078WZN2DW",
+   "nome": "Apontador com borracha Faber-Castell FC Mix",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Básico",
+   "avaliacao": "4,7",
+   "avaliacoes": "984",
+   "preco_visto": "15,40",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "apontador-minibox-faber-castell",
+   "asin": "B07FMRC7N7",
+   "nome": "Apontador Minibox Faber-Castell",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Básico",
+   "avaliacao": "4,8",
+   "avaliacoes": "11172",
+   "preco_visto": "6,40",
+   "observacao": "Nº 1 em apontadores; mais de 1 mil compras no mês",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "apontador-substituivel-faber-castell-123plzf",
+   "asin": "B071J8RQFL",
+   "nome": "Apontador substituível Faber-Castell 123PLZF",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Básico",
+   "avaliacao": "4,8",
+   "avaliacoes": "1846",
+   "preco_visto": "18,70",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "lapis-grip-rosa-neon-com-apontador-e-borracha",
+   "asin": "B0BB37YSHG",
+   "nome": "Lápis Grip rosa neon com apontador e borracha",
+   "grupo": "Lápis, canetas e borrachas",
+   "publico": "Feminino",
+   "idade": "6 a 10 anos",
+   "estilo": "Moderno",
+   "avaliacao": "4,8",
+   "avaliacoes": "1245",
+   "preco_visto": "17,50",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "refil-para-caderno-de-11-discos-100-folhas",
+   "asin": "B0D81Z4RDT",
+   "nome": "Refil para caderno de 11 discos 100 folhas",
+   "grupo": "Para a faculdade",
+   "publico": "Unissex",
+   "idade": "Faculdade",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "refil-pautado-grande-de-discos-100-folhas",
+   "asin": "B0C9YP4KMR",
+   "nome": "Refil pautado grande de discos 100 folhas",
+   "grupo": "Para a faculdade",
+   "publico": "Unissex",
+   "idade": "Faculdade",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "24,90",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "refil-de-discos-smart-sheet-100-folhas",
+   "asin": "B0D689K252",
+   "nome": "Refil de discos Smart Sheet 100 folhas",
+   "grupo": "Para a faculdade",
+   "publico": "Unissex",
+   "idade": "Faculdade",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "34,90",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "refil-para-caderno-de-11-discos-200-folhas",
+   "asin": "B0D81YM56C",
+   "nome": "Refil para caderno de 11 discos 200 folhas",
+   "grupo": "Para a faculdade",
+   "publico": "Unissex",
+   "idade": "Faculdade",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "47,40",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "calculadora-cientifica-casio-fx-991lacw",
+   "asin": "B0BRNL8H51",
+   "nome": "Calculadora científica Casio FX-991LACW",
+   "grupo": "Calculadoras",
+   "publico": "Unissex",
+   "idade": "Faculdade",
+   "estilo": "Básico",
+   "avaliacao": "4,9",
+   "avaliacoes": "1111",
+   "preco_visto": "167,99",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "calculadora-cientifica-casio-fx-991es-plus-2s4dt",
+   "asin": "B0846D5CBP",
+   "nome": "Calculadora científica Casio FX-991ES Plus 2S4DT",
+   "grupo": "Calculadoras",
+   "publico": "Unissex",
+   "idade": "Faculdade",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "174,99",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "calculadora-cientifica-casio-fx-991es-plus-2w4dt",
+   "asin": "B0CJ3Z9N6H",
+   "nome": "Calculadora científica Casio FX-991ES Plus 2W4DT",
+   "grupo": "Calculadoras",
+   "publico": "Unissex",
+   "idade": "Faculdade",
+   "estilo": "Básico",
+   "avaliacao": "4,8",
+   "avaliacoes": "624",
+   "preco_visto": "107,49",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "calculadora-casio-fx-991la-cw-classwiz",
+   "asin": "B0BQKRJC83",
+   "nome": "Calculadora Casio FX-991LA CW ClassWiz",
+   "grupo": "Calculadoras",
+   "publico": "Unissex",
+   "idade": "Faculdade",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "167,90",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "calculadora-cientifica-casio-fx-82es-plus",
+   "asin": "B00L3LH3O6",
+   "nome": "Calculadora científica Casio FX-82ES Plus",
+   "grupo": "Calculadoras",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "119,99",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "calculadora-casio-mx-12b-branca",
+   "asin": "B01N7WN7MC",
+   "nome": "Calculadora Casio MX-12B branca",
+   "grupo": "Calculadoras",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Básico",
+   "avaliacao": "4,8",
+   "avaliacoes": "447",
+   "preco_visto": "40,56",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "calculadora-casio-mx-12b-w4-preta",
+   "asin": "B0CN1LNJJ8",
+   "nome": "Calculadora Casio MX-12B-W4 preta",
+   "grupo": "Calculadoras",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Básico",
+   "avaliacao": "4,8",
+   "avaliacoes": "349",
+   "preco_visto": "32,89",
+   "observacao": "Mais vendida em calculadoras básicas; mais de 100 compras no mês",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "calculadora-casio-mx-12b-verde",
+   "asin": "B0B2Q3JZ6N",
+   "nome": "Calculadora Casio MX-12B verde",
+   "grupo": "Calculadoras",
+   "publico": "Unissex",
+   "idade": "6 a 10 anos",
+   "estilo": "Moderno",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "41,40",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "calculadora-de-mesa-casio-12-digitos-prata",
+   "asin": "B0DLQTRSFY",
+   "nome": "Calculadora de mesa Casio 12 dígitos prata",
+   "grupo": "Calculadoras",
+   "publico": "Unissex",
+   "idade": "11 anos ou mais",
+   "estilo": "Básico",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "51,99",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "caixa-surpresa-de-papelaria-kawaii-25-itens",
+   "asin": "B0DLLKGG3H",
+   "nome": "Caixa surpresa de papelaria kawaii 25 itens",
+   "grupo": "Personalizados e modernos",
+   "publico": "Feminino",
+   "idade": "11 anos ou mais",
+   "estilo": "Fofo",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "56,90",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "kit-200-adesivos-kawaii-impermeaveis",
+   "asin": "B0FM1VH99L",
+   "nome": "Kit 200 adesivos kawaii impermeáveis",
+   "grupo": "Personalizados e modernos",
+   "publico": "Feminino",
+   "idade": "11 anos ou mais",
+   "estilo": "Fofo",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "caixa-de-papelaria-kawaii-15-itens",
+   "asin": "B0CJQJ3NTJ",
+   "nome": "Caixa de papelaria kawaii 15 itens",
+   "grupo": "Personalizados e modernos",
+   "publico": "Feminino",
+   "idade": "11 anos ou mais",
+   "estilo": "Fofo",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  },
+  {
+   "id": "kit-papelaria-fofa-kt06-com-marca-texto",
+   "asin": "B0CXQ61WB7",
+   "nome": "Kit papelaria fofa Kt06 com marca-texto",
+   "grupo": "Personalizados e modernos",
+   "publico": "Feminino",
+   "idade": "11 anos ou mais",
+   "estilo": "Fofo",
+   "avaliacao": "",
+   "avaliacoes": "",
+   "preco_visto": "",
+   "observacao": "",
+   "falta": [
+    "imagem autorizada do modelo"
+   ]
+  }
+ ]
+}

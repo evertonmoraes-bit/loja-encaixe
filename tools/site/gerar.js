@@ -8,6 +8,8 @@ const { LOJA, SITE, CONTATO, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, PRODUT
 fs.writeFileSync(path.join(RAIZ, 'catalogo.js'), `// Gerado por tools/site/gerar.js. Não edite aqui: os produtos ficam em dados/loja.json.\nconst CATALOGO = ${JSON.stringify(TODOS.map(p => ({ id: p.id, nome: p.nome, cat: p.cat, resumo: p.resumo, ...(p.asin ? { asin: p.asin } : { busca: p.busca }), palavras: p.palavras, ...(temML(p) ? { ml: lojasDe(p).find(l => l.id === 'ml').href } : {}), ...(p.foto ? { foto: p.foto } : p.ext ? { ext: p.ext } : {}), ...(DESTAQUES.includes(p.id) ? { sel: 1 } : {}) }))).replace(/\},\{/g, '},\n{')};\n`);
 
 const DATA = CONSULTA && dataBR(CONSULTA), ativas = maisVendidos.filter(posicao);
+const AULAS = DEPS.find(d => d.id === 'volta-as-aulas');   // categoria de temporada: some da página inicial quando os produtos dela forem escondidos
+const gruposAulas = new Set(AULAS ? TODOS.filter(p => p.dep === AULAS.id && (AULAS.grupos || []).includes(p.grupo)).map(p => p.grupo) : []), KITS_AULAS = gruposAulas.size > 1 && gruposAulas.has('Kits escolares');
 const achadinhos = TODOS.filter(p => p.vitrines.includes('achadinhos')), verao = TODOS.filter(p => p.vitrines.includes('tendencias')), aulas = TODOS.filter(p => p.vitrines.includes('aulas'));
 const sel = DESTAQUES.filter(existe).map(prod), comparaveis = TODOS.filter(comparavel), comML = TODOS.filter(temML);
 const listaOficial = (id, texto) => `<a href="${esc(OFERTAS.listas(LISTAS[id].url))}" ${fora}>${texto}<span class="so-leitor"> (abre em outra aba)</span></a>`;
@@ -87,7 +89,12 @@ ${maisVendidos.length ? `<section class="sec junto" id="mais-vendidos"><div clas
   <div class="categorias deps">${tijolosDep('')}</div>
 </div></section>
 
-<section class="sec"><div class="wrap"><div class="faixa">
+${AULAS ? `<section class="sec" id="volta-as-aulas"><div class="wrap"><div class="faixa">
+  <div class="txt"><h2>${esc(AULAS.nome)}</h2><p>Mochilas, cadernos, lancheiras e kits, da creche à faculdade, com o que conferir em cada um.</p><div class="acoes"><a class="btn escura" href="departamentos/${AULAS.id}.html">Ver a lista</a>${KITS_AULAS ? `<a class="btn linha" href="departamentos/${AULAS.id}.html#g-kits-escolares">Kits escolares</a>` : ''}</div></div>
+  <div class="foto">${larga('', 'b-volta-as-aulas-2', '(max-width:860px) 92vw, 700px')}</div>
+</div></div></section>
+
+` : ''}<section class="sec"><div class="wrap"><div class="faixa">
   <div class="txt"><h2>Casa pronta para o calor</h2><p>Ventilador, garrafa térmica, protetor solar e itens de praia${ativas.length ? ` apareceram nas listas de mais vendidos da Amazon em ${DATA}` : ' para refrescar a casa e os passeios'}.</p><div class="acoes"><a class="btn escura" href="tendencias/">Ver as tendências</a><a class="btn linha" href="guias/verao.html">Ler o guia</a></div></div>
   <div class="foto">${larga('', 'copo', '(max-width:860px) 92vw, 700px')}</div>
 </div></div></section>
@@ -176,7 +183,7 @@ pagina({
 ${capaVitrine('../', 'tendencias', 'Tendências', 'O calor puxou a procura por ventilador, bebida gelada, protetor solar e praia. Em seguida vem a volta às aulas.', 'Caixa térmica com latas, ventilador, garrafa, protetor solar, óculos e bola na areia')}</div>
 <section class="sec"><div class="wrap"><div class="cab"><div><h2>Verão</h2><p>Para refrescar a casa, conservar a bebida e aproveitar a praia.</p></div><a class="seta" href="../guias/verao.html">Ler o guia de verão</a></div>
 ${grade('../', verao)}</div></section>
-${aulas.length ? `<section class="sec cinza"><div class="wrap"><div class="cab"><div><h2>Volta às aulas</h2><p>Janeiro é o mês de montar o canto de estudo, imprimir e trocar o que não aguentou o ano.</p></div></div>
+${aulas.length ? `<section class="sec cinza"><div class="wrap"><div class="cab"><div><h2>Volta às aulas</h2><p>Janeiro é o mês de montar o canto de estudo, imprimir e trocar o que não aguentou o ano.</p></div>${AULAS ? `<a class="seta" href="../departamentos/${AULAS.id}.html">Ver a categoria</a>` : ''}</div>
 ${grade('../', aulas)}</div></section>` : ''}
 <section class="sec"><div class="wrap dicas"><h2>Como sabemos que está em alta</h2><ol><li>Em 22/12/2026, 10 dos 30 mais vendidos de Casa na Amazon eram ventiladores, climatizadores ou ar-condicionado.</li><li>No mesmo dia, 4 dos 30 mais vendidos de Cozinha eram garrafas ou copos térmicos, e 4 dos 30 de Beleza eram protetores solares.</li><li>São números das categorias, e não de um produto específico. ${listaOficial('casa', 'Ver a lista de Casa de agora')}.</li></ol></div></section>`,
 });
@@ -272,7 +279,7 @@ for (const d of DEPARTAMENTOS) {
     arq: url, r: '../', og: ogDe('dep-' + d.id), categoria: d.id, mudou: ATUALIZADO, titulo: `${d.seo || d.titulo} | Encaixe`, desc: d.desc, semIndice: !ps.length,
     ld: [ldMigalhas([[d.nome, url]]), ldLista(d.titulo, d.desc, url, ps)],
     corpo: `<div class="wrap">${migalhas('../', [[d.nome]])}
-<div class="capa-cat capa-dep"><div class="txt"><h1>${esc(d.titulo)}</h1><p>${esc(d.abre)}</p></div><div class="mosaico" aria-hidden="true">${fs4.map((id, i) => foto('../', id, '(max-width:860px) 46vw, 330px', { alt: '', ja: i < 2 })).join('')}</div></div></div>
+<div class="capa-cat${d.larga ? '' : ' capa-dep'}"><div class="txt"><h1>${esc(d.titulo)}</h1><p>${esc(d.abre)}</p></div>${d.larga ? `<div class="foto">${larga('../', d.larga, '(max-width:860px) 92vw, 680px', { ja: 1, alt: d.larga_alt || '' })}</div>` : `<div class="mosaico" aria-hidden="true">${fs4.map((id, i) => foto('../', id, '(max-width:860px) 46vw, 330px', { alt: '', ja: i < 2 })).join('')}</div>`}</div></div>
 ${gs.length ? `<div class="wrap"><nav class="saltos" aria-label="Nesta página">${[...gs.map(g => [g.id, g.nome]), ...ex.saltos].map(([i, t]) => `<a href="#${i}">${esc(t)}</a>`).join('')}</nav></div>
 ${ex.antes}${gs.map(g => `<section class="sec curta" id="${g.id}"><div class="wrap"><div class="cab"><h2>${esc(g.nome)}</h2></div>\n${grade('../', g.ps)}</div></section>`).join('\n')}` : `${ex.antes}<section class="sec"><div class="wrap">${ps.length ? grade('../', ps, { h: 'h2' }) : '<p class="vazio">Os produtos deste departamento estão chegando.</p>'}</div></section>`}
 ${ps.length ? ex.depois : ''}
@@ -415,7 +422,7 @@ fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'), `<?xml version="1.0" encoding="
 /* ---------- conferência ---------- */
 const faltam = [];
 for (const p of TODOS) for (const t of [320, 640, 1000]) if (!fs.existsSync(path.join(RAIZ, arqFoto(p.id, t)))) faltam.push(arqFoto(p.id, t));
-for (const f of new Set([...GUIAS.map(g => g.foto), ...COMODOS.map(c => c.larga), 'b-mais-vendidos', 'b-achadinhos', 'b-tendencias', 'b-ofertas', 'b-comparar'])) for (const t of [800, 1600]) if (!fs.existsSync(path.join(RAIZ, `img/larga/${f}-${t}.webp`))) faltam.push(`img/larga/${f}-${t}.webp`);
+for (const f of new Set([...GUIAS.map(g => g.foto), ...COMODOS.map(c => c.larga), ...DEPS.map(d => d.larga).filter(Boolean), ...(AULAS ? ['b-volta-as-aulas-2'] : []), 'b-mais-vendidos', 'b-achadinhos', 'b-tendencias', 'b-ofertas', 'b-comparar'])) for (const t of [800, 1600]) if (!fs.existsSync(path.join(RAIZ, `img/larga/${f}-${t}.webp`))) faltam.push(`img/larga/${f}-${t}.webp`);
 console.log(`${mapa.length + 1} páginas em ${dataBR(HOJE)}: ${TODOS.length} produtos (${ativas.length} com posição, ${comML.length} com Mercado Livre, ${comparaveis.length} no comparador), ${DEPARTAMENTOS.length} departamentos, ${COMODOS.length} cômodos, ${GUIAS.length} guias.`);
 if (faltam.length) console.log(`Faltam ${faltam.length} imagens (rode tools/site/imagens.py): ${faltam.slice(0, 5).join(', ')}${faltam.length > 5 ? '…' : ''}`);
 module.exports = { faltam, ofertasDoDia: fila };

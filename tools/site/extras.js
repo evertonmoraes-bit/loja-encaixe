@@ -2,6 +2,23 @@
 // Os ids são os de dados/loja.json. Produto escondido ou apagado no painel sai destes blocos sozinho.
 const FONTE = 'Dados das páginas de especificações da Apple Brasil, consultadas em 23/12/2026. A bateria é o máximo de reprodução ou streaming de vídeo informado pela Apple; o uso real varia.';
 module.exports = {
+  'volta-as-aulas': {
+    kits: { titulo: 'Por idade', texto: 'Três itens para começar em cada fase. O resto vem da lista da escola.', lista: [
+      { nome: '3 a 5 anos', texto: 'Mochila pequena, lanche e água que a criança abre sozinha.', itens: ['mochila-infantil', 'lancheira-termica-escolar', 'garrafa-infantil-com-canudo'] },
+      { nome: '6 a 10 anos', texto: 'O material cresce, e o nome em tudo faz diferença.', itens: ['mochila-escolar-de-rodinhas', 'lapis-de-cor-24-cores', 'etiquetas-escolares-com-nome'] },
+      { nome: '11 a 14 anos', texto: 'Muitas matérias, agenda própria e estojo organizado.', itens: ['caderno-universitario-10-materias', 'agenda-escolar-2027', 'estojo-box-grande'] },
+      { nome: 'Ensino médio', texto: 'Para revisar, calcular e carregar menos peso.', itens: ['calculadora-cientifica', 'marca-texto-tons-pastel', 'caderno-de-discos'] },
+      { nome: 'Faculdade', texto: 'Notebook protegido e apostilas em ordem.', itens: ['mochila-universitaria-notebook', 'fichario-universitario', 'suporte-notebook-aluminio'] },
+      { nome: 'Canto de estudo em casa', texto: 'Para imprimir trabalho e assistir aula.', itens: ['epson-ecotank-l3250', 'mouse-logitech-m170', 'headset-jbl-quantum-100'] }] },
+    lista: { id: 'lista-de-material', titulo: 'Lista básica de material', texto: 'Um ponto de partida para o ensino fundamental. As quantidades são sugestões nossas: vale o que a escola pedir.', itens: [
+      ['caderno-universitario-10-materias', 'Caderno', '1 ou 2'], ['agenda-escolar-2027', 'Agenda 2027', '1'], ['estojo-escolar-com-ziper', 'Estojo', '1'], ['lapis-de-cor-24-cores', 'Lápis de cor', '1 caixa'], ['lapis-preto-borracha-e-apontador', 'Lápis preto, borracha e apontador', '4 lápis, 2 borrachas e 1 apontador'],
+      ['canetas-esferograficas', 'Canetas', '2 azuis, 1 preta e 1 vermelha'], ['marca-texto-tons-pastel', 'Marca-texto', '2 cores'], [null, 'Tesoura sem ponta', '1', 'tesoura escolar sem ponta'], [null, 'Cola em bastão', '2', 'cola em bastão escolar'], [null, 'Régua de 30 cm', '1', 'régua 30 cm escolar'],
+      [null, 'Canetinha hidrográfica', '1 jogo de 12', 'canetinha hidrográfica 12 cores'], ['etiquetas-escolares-com-nome', 'Etiquetas com nome', '1 cartela'], ['garrafa-de-agua-escolar', 'Garrafa de água', '1']] },
+    texto: { titulo: 'Como gastar menos na volta às aulas', p: [
+      'Separe a lista em três: o que já existe em casa, o que precisa ser novo e o que pode esperar fevereiro. Mochila, estojo e tesoura do ano passado muitas vezes servem.',
+      'Compre em conjunto o que acaba rápido, como lápis, borracha e caneta. No que dura anos, como calculadora e mochila, vale escolher melhor.',
+      'A escola não pode exigir material de uso coletivo, como produto de limpeza e papel higiênico, nem marca específica. Na dúvida, fale com o Procon da sua cidade.'] },
+  },
   apple: {
     texto: { titulo: 'Apple na Amazon: como escolher', p: [
       'Aqui na Encaixe você compara os modelos lado a lado antes de abrir a loja. Reunimos iPhone, Mac, iPad e acessórios, com as especificações que importam: tela, chip, armazenamento e bateria.',

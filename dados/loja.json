@@ -41,6 +41,42 @@
  "ofertas": [],
  "departamentos": [
   {
+   "id": "volta-as-aulas",
+   "nome": "Volta às Aulas 2027",
+   "curto": "Mochilas, cadernos e kits",
+   "titulo": "Volta às Aulas 2027",
+   "seo": "Volta às Aulas 2027: mochilas, cadernos e kits escolares",
+   "desc": "Mochilas masculinas, femininas e infantis, estojos, cadernos, lancheiras e kits, com o que conferir antes de comprar.",
+   "abre": "Da creche à faculdade, com o que conferir em cada item. Tenha a lista da escola na mão e comece pela mochila, que é o que mais pesa no dia.",
+   "dicas": [
+    "Veja em casa o que sobrou do ano passado. Tesoura, régua e estojo costumam servir de novo.",
+    "Mochila cheia não deve passar de 10% do peso da criança.",
+    "Em material para crianças, procure o selo do Inmetro.",
+    "Compare o preço por unidade nos kits: às vezes o item avulso sai melhor."
+   ],
+   "fotos": [
+    "mochila-escolar-masculina",
+    "mochila-escolar-feminina",
+    "kit-material-escolar-completo",
+    "lancheira-termica-escolar"
+   ],
+   "grupos": [
+    "Kits escolares",
+    "Mochilas femininas",
+    "Mochilas masculinas",
+    "Mochilas infantis e unissex",
+    "Estojos",
+    "Cadernos e agendas",
+    "Lápis, canetas e borrachas",
+    "Lancheiras e garrafas",
+    "Calculadoras",
+    "Para a faculdade",
+    "Personalizados e modernos"
+   ],
+   "larga": "b-volta-as-aulas",
+   "larga_alt": "Mochilas, lancheira, garrafa, livros e lápis de cor sobre uma mesa de madeira"
+  },
+  {
    "id": "tecnologia",
    "nome": "Tecnologia",
    "curto": "Fones, som e informática",
@@ -6728,6 +6764,3158 @@
    "vitrines": [],
    "alt": "Trocador aberto com apoio para a cabeça, fraldas e pacote de lenços ao lado",
    "palavras": "trocador portátil troca fralda passeio"
+  },
+  {
+   "id": "mochila-escolar-feminina",
+   "nome": "Mochila escolar feminina",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas femininas",
+   "busca": "mochila escolar feminina juvenil",
+   "ml": "",
+   "resumo": "Dois compartimentos e bolso para a garrafinha.",
+   "texto": "Para o ensino fundamental e médio. Cadernos vão no fundo, perto das costas, e o que é leve fica no bolso da frente.",
+   "bom": [
+    "Alças largas e acolchoadas em muitos modelos",
+    "Bolso lateral para garrafa",
+    "Bolso da frente para estojo e chaves"
+   ],
+   "confira": [
+    "Altura: a mochila não deve passar da linha da cintura",
+    "Se cabe o caderno universitário aberto na largura",
+    "Costura das alças, que é onde costuma romper"
+   ],
+   "combina": [
+    "estojo-escolar-com-ziper",
+    "garrafa-de-agua-escolar",
+    "agenda-escolar-2027"
+   ],
+   "vitrines": [
+    "aulas"
+   ],
+   "alt": "Mochila lilás com zíper claro, garrafa no bolso lateral e dois livros ao lado",
+   "palavras": "mochila menina adolescente lilás rosa costas escola"
+  },
+  {
+   "id": "mochila-feminina-para-notebook",
+   "nome": "Mochila feminina para notebook",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas femininas",
+   "busca": "mochila feminina notebook 15.6 escolar",
+   "ml": "",
+   "resumo": "Leva os cadernos e protege o notebook.",
+   "texto": "Tem divisória acolchoada para o computador. Serve para o ensino médio técnico, o cursinho e a faculdade.",
+   "bom": [
+    "Divisória acolchoada para notebook",
+    "Visual discreto, que serve para aula e estágio",
+    "Compartimento separado para os cadernos"
+   ],
+   "confira": [
+    "Tamanho da tela aceito: 14 ou 15,6 polegadas",
+    "Se o fundo também é acolchoado",
+    "Resistência à água do tecido e do zíper"
+   ],
+   "combina": [
+    "suporte-notebook-aluminio",
+    "caderno-de-discos",
+    "marca-texto-tons-pastel"
+   ],
+   "vitrines": [],
+   "alt": "Mochila rosa queimado ao lado de um notebook aberto",
+   "palavras": "mochila mulher faculdade cursinho computador"
+  },
+  {
+   "id": "mochila-escolar-masculina",
+   "nome": "Mochila escolar masculina",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas masculinas",
+   "busca": "mochila escolar masculina juvenil reforçada",
+   "ml": "",
+   "resumo": "Reforçada para o peso de todo dia.",
+   "texto": "Para quem leva livro, caderno e tênis na mesma mochila. Modelo com base reforçada aguenta melhor o chão da sala.",
+   "bom": [
+    "Compartimento principal largo",
+    "Bolso lateral para garrafa",
+    "Bolso da frente com zíper"
+   ],
+   "confira": [
+    "Se a base é reforçada",
+    "Altura: a mochila não deve passar da linha da cintura",
+    "Costura das alças e do puxador"
+   ],
+   "combina": [
+    "estojo-box-grande",
+    "garrafa-de-agua-escolar",
+    "caderno-universitario-10-materias"
+   ],
+   "vitrines": [
+    "aulas"
+   ],
+   "alt": "Mochila azul-marinho com detalhes laranja e dois livros ao lado",
+   "palavras": "mochila menino adolescente azul costas escola"
+  },
+  {
+   "id": "mochila-masculina-esportiva",
+   "nome": "Mochila masculina esportiva",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas masculinas",
+   "busca": "mochila masculina esportiva escolar",
+   "ml": "",
+   "resumo": "Da aula para o treino sem trocar de bolsa.",
+   "texto": "Espaço para a roupa do treino separado dos cadernos. Procure tecido que seca rápido e bolso para o tênis.",
+   "bom": [
+    "Tecido fácil de limpar",
+    "Espaço para roupa e material",
+    "Cores que disfarçam a sujeira"
+   ],
+   "confira": [
+    "Capacidade em litros informada no anúncio",
+    "Se há bolso separado para tênis ou roupa úmida",
+    "Se cabe o caderno universitário"
+   ],
+   "combina": [
+    "garrafa-de-agua-escolar",
+    "estojo-box-grande",
+    "headset-jbl-quantum-100"
+   ],
+   "vitrines": [],
+   "alt": "Mochila preta com detalhes verdes e uma bola ao lado",
+   "palavras": "mochila treino academia futebol preta menino"
+  },
+  {
+   "id": "mochila-infantil",
+   "nome": "Mochila infantil",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas infantis e unissex",
+   "busca": "mochila infantil escolar pequena",
+   "ml": "",
+   "resumo": "Tamanho certo para as costas pequenas.",
+   "texto": "Para a creche e a pré-escola, com espaço para a agenda, uma troca de roupa e o lanche. Bichinho no desenho ajuda a criança a achar a dela.",
+   "bom": [
+    "Leve, para a criança carregar sozinha",
+    "Zíper grande, fácil de puxar",
+    "Fica na altura das costas de crianças pequenas"
+   ],
+   "confira": [
+    "Altura: mais ou menos 30 cm para a pré-escola",
+    "Se cabe a agenda da escola",
+    "Idade indicada e peças pequenas soltas"
+   ],
+   "combina": [
+    "lancheira-termica-escolar",
+    "garrafa-infantil-com-canudo",
+    "etiquetas-escolares-com-nome"
+   ],
+   "vitrines": [
+    "aulas"
+   ],
+   "alt": "Mochila infantil amarela em forma de ursinho, com blocos de montar ao lado",
+   "palavras": "mochila creche pré-escola bichinho menino menina"
+  },
+  {
+   "id": "mochila-escolar-de-rodinhas",
+   "nome": "Mochila escolar de rodinhas",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas infantis e unissex",
+   "busca": "mochila escolar de rodinhas infantil",
+   "ml": "",
+   "resumo": "Tira o peso dos livros das costas.",
+   "texto": "Indicada quando a lista de livros é grande e o caminho é plano. Em escola com muita escada, a de costas funciona melhor.",
+   "bom": [
+    "O peso vai no chão, e não nas costas",
+    "Puxador com altura regulável em muitos modelos",
+    "Alguns modelos também têm alça de costas"
+   ],
+   "confira": [
+    "Peso da mochila vazia",
+    "Altura do puxador para a criança",
+    "Se as rodas têm reposição ou garantia"
+   ],
+   "combina": [
+    "lancheira-termica-escolar",
+    "estojo-box-grande",
+    "etiquetas-escolares-com-nome"
+   ],
+   "vitrines": [
+    "aulas"
+   ],
+   "alt": "Mochila azul de rodinhas com bolso amarelo e lancheira combinando",
+   "palavras": "mochila carrinho rodas infantil menino menina"
+  },
+  {
+   "id": "estojo-box-grande",
+   "nome": "Estojo box grande",
+   "dep": "volta-as-aulas",
+   "grupo": "Estojos",
+   "busca": "estojo escolar box 100 lápis",
+   "ml": "",
+   "resumo": "Abre inteiro e deixa cada lápis no lugar.",
+   "texto": "Formato de caixa com elásticos por dentro. Bom para quem leva lápis de cor, canetinha e marca-texto juntos.",
+   "bom": [
+    "Elásticos internos separam as cores",
+    "Fica em pé e aberto na carteira",
+    "Protege as pontas"
+   ],
+   "confira": [
+    "Quantos lápis cabem de verdade nos elásticos",
+    "Se cabe dentro da mochila que você tem",
+    "Se o zíper dá a volta inteira"
+   ],
+   "combina": [
+    "lapis-de-cor-24-cores",
+    "marca-texto-tons-pastel",
+    "canetas-esferograficas"
+   ],
+   "vitrines": [],
+   "alt": "Estojo roxo em formato de caixa com três lápis de cor na frente",
+   "palavras": "estojo 100 pens grande organizador caixa"
+  },
+  {
+   "id": "estojo-escolar-com-ziper",
+   "nome": "Estojo escolar com zíper",
+   "dep": "volta-as-aulas",
+   "grupo": "Estojos",
+   "busca": "estojo escolar com zíper",
+   "ml": "",
+   "resumo": "O básico que cabe em qualquer mochila.",
+   "texto": "Leva caneta, lápis, borracha e apontador. Para o ensino médio e a faculdade, costuma ser tudo o que se usa.",
+   "bom": [
+    "Ocupa pouco espaço",
+    "Fácil de lavar",
+    "Um compartimento só, sem perder nada"
+   ],
+   "confira": [
+    "Comprimento: lápis novo tem perto de 18 cm",
+    "Se o forro sai para lavar",
+    "Se o puxador do zíper é firme"
+   ],
+   "combina": [
+    "canetas-esferograficas",
+    "lapis-preto-borracha-e-apontador",
+    "marca-texto-tons-pastel"
+   ],
+   "vitrines": [],
+   "alt": "Estojo rosa em formato de tubo com zíper branco, lápis e borracha na frente",
+   "palavras": "estojo simples tubo necessaire lápis"
+  },
+  {
+   "id": "caderno-universitario-10-materias",
+   "nome": "Caderno universitário 10 matérias",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "busca": "caderno universitário espiral 10 matérias capa dura",
+   "ml": "",
+   "resumo": "Todas as matérias em um caderno só.",
+   "texto": "Capa dura protege as folhas na mochila. Para quem escreve muito, vale separar em dois cadernos e levar só o do dia.",
+   "bom": [
+    "Divisória para cada matéria",
+    "Capa dura e espiral",
+    "Formato grande, com mais linhas por página"
+   ],
+   "confira": [
+    "Número de folhas: varia de 160 a 200",
+    "Gramatura do papel, se você usa caneta gel",
+    "Se a escola pede brochura em vez de espiral"
+   ],
+   "combina": [
+    "canetas-esferograficas",
+    "marca-texto-tons-pastel",
+    "mochila-escolar-masculina"
+   ],
+   "vitrines": [
+    "aulas"
+   ],
+   "alt": "Caderno espiral verde-azulado com faixas coloridas, caneta e borracha",
+   "palavras": "caderno grande capa dura espiral matérias folhas"
+  },
+  {
+   "id": "agenda-escolar-2027",
+   "nome": "Agenda escolar 2027",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "busca": "agenda escolar 2027 espiral",
+   "ml": "",
+   "resumo": "Prova, trabalho e recado em um lugar só.",
+   "texto": "Uma página por dia ajuda a ver a semana antes que ela aperte. Na educação infantil, é por ela que a escola fala com a família.",
+   "bom": [
+    "Um espaço para cada dia",
+    "Espiral, que abre por inteiro",
+    "Cabe no bolso da mochila"
+   ],
+   "confira": [
+    "Se o ano impresso é 2027",
+    "Se a escola já entrega agenda própria",
+    "Tamanho da página"
+   ],
+   "combina": [
+    "canetas-esferograficas",
+    "mochila-escolar-feminina",
+    "marca-texto-tons-pastel"
+   ],
+   "vitrines": [
+    "aulas"
+   ],
+   "alt": "Agenda vermelha com 2027 na capa e caneta dourada ao lado",
+   "palavras": "agenda planner diária planejamento 2027"
+  },
+  {
+   "id": "caderno-de-discos",
+   "nome": "Caderno de discos",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "busca": "caderno de discos folhas removíveis universitário",
+   "ml": "",
+   "resumo": "Tire, troque e reorganize as folhas.",
+   "texto": "As folhas saem e voltam sem rasgar, porque ficam presas por discos. Você leva só as matérias do dia e compra refil em vez de caderno novo.",
+   "bom": [
+    "Folhas saem e voltam para outra ordem",
+    "Aceita refil",
+    "Um caderno só para o ano todo"
+   ],
+   "confira": [
+    "Tamanho e número de discos: o refil precisa ser igual",
+    "Gramatura das folhas",
+    "Quantas folhas os discos aguentam"
+   ],
+   "combina": [
+    "marca-texto-tons-pastel",
+    "canetas-esferograficas",
+    "fichario-universitario"
+   ],
+   "vitrines": [],
+   "alt": "Caderno verde de bolinhas preso por discos, com folhas pautadas ao lado",
+   "palavras": "caderno inteligente argolado refil folhas removíveis"
+  },
+  {
+   "id": "lapis-de-cor-24-cores",
+   "nome": "Lápis de cor 24 cores",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "busca": "lápis de cor 24 cores escolar",
+   "ml": "",
+   "resumo": "Cores suficientes para o ano inteiro.",
+   "texto": "Com 24 cores já dá para fazer sombra e tom de pele sem misturar tanto. Para os menores, o lápis triangular ajuda a segurar.",
+   "bom": [
+    "Boa variedade para desenho e mapas",
+    "Dura mais que o jogo de 12 no uso diário",
+    "Pode dividir a caixa entre irmãos"
+   ],
+   "confira": [
+    "Se são 24 lápis ou 12 lápis de duas pontas",
+    "Formato: triangular ajuda quem está aprendendo",
+    "Selo do Inmetro"
+   ],
+   "combina": [
+    "lapis-preto-borracha-e-apontador",
+    "estojo-box-grande",
+    "kit-material-escolar-completo"
+   ],
+   "vitrines": [],
+   "alt": "Caixa laranja com 24 lápis de cor em ordem de arco-íris",
+   "palavras": "lapis colorido desenho pintar arte"
+  },
+  {
+   "id": "canetas-esferograficas",
+   "nome": "Canetas esferográficas",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "busca": "caneta esferográfica azul preta vermelha kit",
+   "ml": "",
+   "resumo": "Azul, preta e vermelha para o ano.",
+   "texto": "A esferográfica seca na hora e não borra na mão de quem é canhoto. Caixa fechada compensa para quem divide com os irmãos.",
+   "bom": [
+    "Seca rápido",
+    "Escreve em quase todo papel",
+    "Fácil de achar e repor"
+   ],
+   "confira": [
+    "Ponta: fina para letra pequena, média para o resto",
+    "Quantidade de cada cor no pacote",
+    "Em prova e concurso, pedem corpo transparente"
+   ],
+   "combina": [
+    "caderno-universitario-10-materias",
+    "estojo-escolar-com-ziper",
+    "agenda-escolar-2027"
+   ],
+   "vitrines": [
+    "aulas"
+   ],
+   "alt": "Porta-canetas branco com canetas azuis, preta, vermelha e verde",
+   "palavras": "caneta azul preta vermelha caixa escrever"
+  },
+  {
+   "id": "marca-texto-tons-pastel",
+   "nome": "Marca-texto em tons pastel",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "busca": "marca texto tons pastel kit",
+   "ml": "",
+   "resumo": "Destaca sem cansar a vista.",
+   "texto": "Dê um sentido para cada cor: definição, data, exemplo. Na revisão, você acha o assunto antes de ler.",
+   "bom": [
+    "Cores suaves, que não escondem a letra",
+    "Ajuda a separar assuntos por cor",
+    "Bom para resumo e mapa mental"
+   ],
+   "confira": [
+    "Quantas cores vêm no estojo",
+    "Se atravessa a folha: teste no fim do caderno",
+    "Tipo de tinta, se você escreve com caneta gel"
+   ],
+   "combina": [
+    "caderno-de-discos",
+    "canetas-esferograficas",
+    "fichario-universitario"
+   ],
+   "vitrines": [],
+   "alt": "Seis marca-textos em tons pastel e uma folha com três traços coloridos",
+   "palavras": "marca texto pastel resumo lettering estudo"
+  },
+  {
+   "id": "lapis-preto-borracha-e-apontador",
+   "nome": "Lápis, borracha e apontador",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "busca": "kit lápis preto borracha apontador com depósito",
+   "ml": "",
+   "resumo": "O trio que some primeiro no ano.",
+   "texto": "Compre com folga e marque com o nome. Apontador com depósito evita a sujeira na carteira.",
+   "bom": [
+    "Resolve a base do estojo",
+    "Apontador com depósito não suja",
+    "Fácil de repor durante o ano"
+   ],
+   "confira": [
+    "Graduação do lápis: HB ou nº 2 para escrever",
+    "Se o apontador serve para lápis jumbo",
+    "Se a borracha é macia e não mancha"
+   ],
+   "combina": [
+    "estojo-escolar-com-ziper",
+    "etiquetas-escolares-com-nome",
+    "lapis-de-cor-24-cores"
+   ],
+   "vitrines": [],
+   "alt": "Lápis pretos em uma caixa azul, com borracha e apontador na frente",
+   "palavras": "lapis grafite hb borracha branca apontador deposito"
+  },
+  {
+   "id": "kit-material-escolar-completo",
+   "nome": "Kit de material escolar completo",
+   "dep": "volta-as-aulas",
+   "grupo": "Kits escolares",
+   "busca": "kit material escolar completo",
+   "ml": "",
+   "resumo": "A lista quase inteira em uma compra só.",
+   "texto": "Reúne caderno, lápis, caneta, borracha e régua. Compare item por item com a lista da escola antes de fechar.",
+   "bom": [
+    "Economiza tempo de procurar cada item",
+    "Bom ponto de partida para o fundamental",
+    "Alguns kits já trazem o estojo"
+   ],
+   "confira": [
+    "A lista de itens e a quantidade de cada um",
+    "Se os cadernos são do formato que a escola pede",
+    "Selo do Inmetro nos itens infantis"
+   ],
+   "combina": [
+    "mochila-escolar-masculina",
+    "etiquetas-escolares-com-nome",
+    "lapis-de-cor-24-cores"
+   ],
+   "vitrines": [
+    "aulas"
+   ],
+   "alt": "Cadernos, estojo, lápis no copo, borracha, apontador e régua reunidos",
+   "palavras": "kit escolar lista completa caderno lápis régua"
+  },
+  {
+   "id": "kit-mochila-lancheira-e-estojo",
+   "nome": "Kit mochila, lancheira e estojo",
+   "dep": "volta-as-aulas",
+   "grupo": "Kits escolares",
+   "busca": "kit mochila escolar lancheira estojo",
+   "ml": "",
+   "resumo": "Tudo combinando, do estojo à lancheira.",
+   "texto": "O conjunto evita comprar três peças que não conversam. Veja se a mochila serve para a idade, porque é ela que manda no kit.",
+   "bom": [
+    "As três peças combinam",
+    "Uma compra resolve o principal",
+    "Bom presente para o primeiro ano na escola"
+   ],
+   "confira": [
+    "Medida da mochila para a idade",
+    "Se a lancheira é térmica",
+    "Se dá para comprar cada peça de reposição"
+   ],
+   "combina": [
+    "garrafa-infantil-com-canudo",
+    "etiquetas-escolares-com-nome",
+    "lapis-de-cor-24-cores"
+   ],
+   "vitrines": [
+    "aulas"
+   ],
+   "alt": "Mochila rosa com lancheira e estojo na mesma cor",
+   "palavras": "kit 3 peças conjunto mochila lancheira menina menino"
+  },
+  {
+   "id": "lancheira-termica-escolar",
+   "nome": "Lancheira térmica escolar",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "busca": "lancheira térmica escolar infantil",
+   "ml": "",
+   "resumo": "Segura a temperatura até o recreio.",
+   "texto": "A bolsa térmica conserva, mas não gela: para iogurte e queijo, ponha gelo reutilizável. Lave o forro toda semana.",
+   "bom": [
+    "Forro térmico, fácil de limpar",
+    "Alça de mão ou transversal",
+    "Cabe pote e garrafinha em muitos modelos"
+   ],
+   "confira": [
+    "Medida interna com o pote que você usa",
+    "Se o forro é lavável",
+    "Se a garrafa cabe em pé"
+   ],
+   "combina": [
+    "garrafa-infantil-com-canudo",
+    "mochila-infantil",
+    "etiquetas-escolares-com-nome"
+   ],
+   "vitrines": [
+    "aulas"
+   ],
+   "alt": "Lancheira verde com bolso amarelo, pote de lanche e maçã",
+   "palavras": "lancheira bolsa termica lanche recreio merenda"
+  },
+  {
+   "id": "garrafa-infantil-com-canudo",
+   "nome": "Garrafa infantil com canudo",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "busca": "garrafa infantil com canudo escolar",
+   "ml": "",
+   "resumo": "A criança abre e bebe sozinha.",
+   "texto": "Tampa com trava evita molhar os cadernos. Canudo pede escovinha, então veja se a peça sai para lavar.",
+   "bom": [
+    "Tampa que a criança consegue abrir",
+    "Trava contra vazamento em muitos modelos",
+    "Alça para carregar"
+   ],
+   "confira": [
+    "Se o canudo sai para lavar",
+    "Se o material é livre de BPA",
+    "Se cabe no bolso da mochila ou da lancheira"
+   ],
+   "combina": [
+    "lancheira-termica-escolar",
+    "mochila-infantil",
+    "etiquetas-escolares-com-nome"
+   ],
+   "vitrines": [],
+   "alt": "Garrafa infantil azul com rostinho e tampa amarela com canudo",
+   "palavras": "garrafinha squeeze criança escola agua"
+  },
+  {
+   "id": "garrafa-de-agua-escolar",
+   "nome": "Garrafa de água escolar",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "busca": "garrafa de água térmica inox 500ml escolar",
+   "ml": "",
+   "resumo": "Água gelada até a última aula.",
+   "texto": "A de inox conserva por mais tempo e aguenta queda. A de plástico pesa menos, o que conta em mochila cheia.",
+   "bom": [
+    "Alça para levar na mão",
+    "Boca larga facilita a limpeza e o gelo",
+    "Cabe no bolso lateral da maioria das mochilas"
+   ],
+   "confira": [
+    "Diâmetro, para o bolso da mochila",
+    "Peso da garrafa vazia",
+    "Se a vedação da tampa tem reposição"
+   ],
+   "combina": [
+    "mochila-escolar-masculina",
+    "mochila-escolar-feminina",
+    "lancheira-termica-escolar"
+   ],
+   "vitrines": [],
+   "alt": "Duas garrafas térmicas com alça, uma azul e uma rosa",
+   "palavras": "garrafa termica squeeze inox agua juvenil"
+  },
+  {
+   "id": "calculadora-cientifica",
+   "nome": "Calculadora científica",
+   "dep": "volta-as-aulas",
+   "grupo": "Calculadoras",
+   "busca": "calculadora científica escolar",
+   "ml": "",
+   "resumo": "Para física, química e matemática do médio.",
+   "texto": "Faz seno, raiz, potência e fração. Aprenda a usar antes da prova: cada modelo põe as teclas em um lugar.",
+   "bom": [
+    "Funções do ensino médio e do começo da faculdade",
+    "Capa protetora em muitos modelos",
+    "Dura vários anos"
+   ],
+   "confira": [
+    "Número de funções que o professor pede",
+    "Se a prova permite: o Enem e muitos vestibulares proíbem",
+    "Pilha, solar ou as duas"
+   ],
+   "combina": [
+    "caderno-universitario-10-materias",
+    "mochila-universitaria-notebook",
+    "lapis-preto-borracha-e-apontador"
+   ],
+   "vitrines": [
+    "aulas"
+   ],
+   "alt": "Calculadora científica preta com papel pautado e lápis",
+   "palavras": "calculadora seno raiz engenharia ensino medio"
+  },
+  {
+   "id": "calculadora-basica",
+   "nome": "Calculadora básica",
+   "dep": "volta-as-aulas",
+   "grupo": "Calculadoras",
+   "busca": "calculadora básica 8 ou 12 dígitos",
+   "ml": "",
+   "resumo": "Conta rápida, tecla grande.",
+   "texto": "Para o fundamental, o curso técnico e a casa. Teclas grandes diminuem o erro de digitação.",
+   "bom": [
+    "Simples de usar",
+    "Teclas grandes",
+    "Muitas funcionam com luz e pilha"
+   ],
+   "confira": [
+    "8 ou 12 dígitos no visor",
+    "Se cabe no estojo",
+    "Se a escola permite usar em sala"
+   ],
+   "combina": [
+    "estojo-box-grande",
+    "caderno-universitario-10-materias",
+    "kit-material-escolar-completo"
+   ],
+   "vitrines": [],
+   "alt": "Calculadora básica clara com teclas rosa, lápis e borracha",
+   "palavras": "calculadora simples mesa bolso"
+  },
+  {
+   "id": "mochila-universitaria-notebook",
+   "nome": "Mochila universitária para notebook",
+   "dep": "volta-as-aulas",
+   "grupo": "Para a faculdade",
+   "busca": "mochila notebook 15.6 resistente à água universitária",
+   "ml": "",
+   "resumo": "Computador protegido, visual neutro.",
+   "texto": "Serve para aula, estágio e viagem curta. Prefira a divisória do notebook suspensa, que não encosta no chão.",
+   "bom": [
+    "Divisória acolchoada para notebook",
+    "Cores neutras, para qualquer estilo",
+    "Bolsos para carregador e fones"
+   ],
+   "confira": [
+    "Tamanho da tela do seu notebook",
+    "Resistência à água",
+    "Se a alça de trás encaixa na mala"
+   ],
+   "combina": [
+    "suporte-notebook-aluminio",
+    "mouse-logitech-m170",
+    "caderno-de-discos"
+   ],
+   "vitrines": [],
+   "alt": "Mochila cinza ao lado de um notebook fechado",
+   "palavras": "mochila faculdade trabalho unissex computador antifurto"
+  },
+  {
+   "id": "fichario-universitario",
+   "nome": "Fichário universitário",
+   "dep": "volta-as-aulas",
+   "grupo": "Para a faculdade",
+   "busca": "fichário universitário 4 argolas com folhas",
+   "ml": "",
+   "resumo": "Uma divisória por matéria, folhas à vontade.",
+   "texto": "Bom para quem imprime material e quer guardar junto da anotação. Em casa ficam as matérias antigas, e na mochila vai só o fichário.",
+   "bom": [
+    "Aceita folha avulsa e apostila furada",
+    "Divisórias por matéria",
+    "Refil fácil de achar"
+   ],
+   "confira": [
+    "Número de argolas do refil",
+    "Tamanho: A4 ou universitário",
+    "Se cabe na mochila, porque é mais largo"
+   ],
+   "combina": [
+    "marca-texto-tons-pastel",
+    "canetas-esferograficas",
+    "calculadora-cientifica"
+   ],
+   "vitrines": [],
+   "alt": "Fichário verde com divisórias coloridas e dois marca-textos",
+   "palavras": "fichario argolas folhas divisorias apostila faculdade"
+  },
+  {
+   "id": "etiquetas-escolares-com-nome",
+   "nome": "Etiquetas escolares com nome",
+   "dep": "volta-as-aulas",
+   "grupo": "Personalizados e modernos",
+   "busca": "etiquetas escolares personalizadas com nome",
+   "ml": "",
+   "resumo": "Material com nome volta para casa.",
+   "texto": "Marque lápis, garrafa, lancheira e casaco. As de vinil aguentam água, e as de tecido vão com o ferro.",
+   "bom": [
+    "Diminui a perda de material",
+    "Tamanhos diferentes na mesma cartela",
+    "Muitas resistem à água"
+   ],
+   "confira": [
+    "Como enviar o nome ao vendedor",
+    "Prazo de produção antes do início das aulas",
+    "Se resiste à lava-louças ou à máquina de lavar"
+   ],
+   "combina": [
+    "lancheira-termica-escolar",
+    "garrafa-infantil-com-canudo",
+    "mochila-infantil"
+   ],
+   "vitrines": [
+    "aulas"
+   ],
+   "alt": "Cartela com seis etiquetas de nomes em cores diferentes",
+   "palavras": "etiqueta adesiva personalizada nome aluno vinil"
+  },
+  {
+   "id": "kit-papelaria-fofa",
+   "nome": "Kit de papelaria fofa",
+   "dep": "volta-as-aulas",
+   "grupo": "Personalizados e modernos",
+   "busca": "kit papelaria fofa kawaii",
+   "ml": "",
+   "resumo": "Para quem gosta de caderno bonito.",
+   "texto": "Caneta, marca-texto, bloquinho e adesivo no mesmo estilo. É um presente fácil para quem está mudando de escola.",
+   "bom": [
+    "Peças que combinam entre si",
+    "Bom presente",
+    "Anima quem não gosta de estudar"
+   ],
+   "confira": [
+    "Lista do que vem: alguns kits são sortidos",
+    "Idade indicada, por causa das peças pequenas",
+    "Se a escola aceita material com enfeite"
+   ],
+   "combina": [
+    "marca-texto-tons-pastel",
+    "agenda-escolar-2027",
+    "estojo-escolar-com-ziper"
+   ],
+   "vitrines": [],
+   "alt": "Caderno lilás de bolinhas, lápis coloridos, marca-textos e um ursinho decorativo",
+   "palavras": "papelaria kawaii criativa adesivo presente menina"
+  },
+  {
+   "id": "mochila-tilibra-academie-young-preta",
+   "nome": "Mochila Tilibra Académie Young preta",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas masculinas",
+   "asin": "B0B52FVBQ1",
+   "ml": "",
+   "resumo": "Para levar cadernos, livros e o lanche.",
+   "texto": "Confira no anúncio as medidas e os bolsos antes de escolher.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Cor do anúncio",
+    "Vendedor e garantia"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Mochila Tilibra Académie Young preta",
+   "palavras": "unissex 11 anos ou mais básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "mochila-tilibra-academie-splashes-preta",
+   "nome": "Mochila Tilibra Académie Splashes preta",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas masculinas",
+   "asin": "B0B52HK14D",
+   "ml": "",
+   "resumo": "Para levar cadernos, livros e o lanche.",
+   "texto": "Confira no anúncio as medidas e os bolsos antes de escolher.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Cor do anúncio",
+    "Vendedor e garantia"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Mochila Tilibra Académie Splashes preta",
+   "palavras": "unissex 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "mochila-tilibra-academie-sunshine",
+   "nome": "Mochila Tilibra Académie Sunshine",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas femininas",
+   "asin": "B0B52GMSX4",
+   "ml": "",
+   "resumo": "Para levar cadernos, livros e o lanche.",
+   "texto": "Confira no anúncio as medidas e os bolsos antes de escolher.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Cor do anúncio",
+    "Vendedor e garantia"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Mochila Tilibra Académie Sunshine",
+   "palavras": "feminino 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "mochila-tilibra-happy-336491",
+   "nome": "Mochila Tilibra Happy 336491",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas femininas",
+   "asin": "B0B52KD84Y",
+   "ml": "",
+   "resumo": "Para levar cadernos, livros e o lanche.",
+   "texto": "Confira no anúncio as medidas e os bolsos antes de escolher.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Cor do anúncio",
+    "Vendedor e garantia"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Mochila Tilibra Happy 336491",
+   "palavras": "feminino 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "mochila-escolar-grande-com-estojo-azul",
+   "nome": "Mochila escolar grande com estojo azul",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas infantis e unissex",
+   "asin": "B0FZM613WX",
+   "ml": "",
+   "resumo": "Para levar cadernos, livros e o lanche.",
+   "texto": "Confira no anúncio as medidas e os bolsos antes de escolher.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Cor do anúncio",
+    "Vendedor e garantia"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Mochila escolar grande com estojo azul",
+   "palavras": "unissex 11 anos ou mais básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "mochila-humita-juvenil-antifurto",
+   "nome": "Mochila Humita juvenil antifurto",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas masculinas",
+   "asin": "B0C1S8HBG6",
+   "ml": "",
+   "resumo": "Para levar cadernos, livros e o lanche.",
+   "texto": "Confira no anúncio as medidas e os bolsos antes de escolher.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Cor do anúncio",
+    "Vendedor e garantia"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Mochila Humita juvenil antifurto",
+   "palavras": "masculino 11 anos ou mais básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "mochila-masculina-basica-40-litros-preta",
+   "nome": "Mochila masculina básica 40 litros preta",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas masculinas",
+   "asin": "B0GF3DJH2V",
+   "ml": "",
+   "resumo": "Para levar cadernos, livros e o lanche.",
+   "texto": "Confira no anúncio as medidas e os bolsos antes de escolher.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Cor do anúncio",
+    "Vendedor e garantia"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Mochila masculina básica 40 litros preta",
+   "palavras": "masculino 11 anos ou mais básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "kit-mochila-de-rodinha-super-mario-luxcel",
+   "nome": "Kit mochila de rodinha Super Mario Luxcel",
+   "dep": "volta-as-aulas",
+   "grupo": "Kits escolares",
+   "asin": "B0BQX11VMB",
+   "ml": "",
+   "resumo": "Vários itens da lista em uma compra.",
+   "texto": "Compare o que vem no kit com a lista da escola.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Lista do que vem",
+    "Quantidade de cada item",
+    "Selo do Inmetro"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Kit mochila de rodinha Super Mario Luxcel",
+   "palavras": "unissex 6 a 10 anos personagem",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "mochila-de-rodinha-stitch-azul-luxcel-g",
+   "nome": "Mochila de rodinha Stitch azul Luxcel G",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas infantis e unissex",
+   "asin": "B0FPMKGGTD",
+   "ml": "",
+   "resumo": "Para levar cadernos, livros e o lanche.",
+   "texto": "Confira no anúncio as medidas e os bolsos antes de escolher.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Cor do anúncio",
+    "Vendedor e garantia"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Mochila de rodinha Stitch azul Luxcel G",
+   "palavras": "unissex 6 a 10 anos personagem",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "mochila-de-rodinha-up4you-crinkle-preta",
+   "nome": "Mochila de rodinha Up4You Crinkle preta",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas infantis e unissex",
+   "asin": "B0CP868PJP",
+   "ml": "",
+   "resumo": "Para levar cadernos, livros e o lanche.",
+   "texto": "Confira no anúncio as medidas e os bolsos antes de escolher.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Cor do anúncio",
+    "Vendedor e garantia"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Mochila de rodinha Up4You Crinkle preta",
+   "palavras": "unissex 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "mochila-targus-geolite-essentials-15-6",
+   "nome": "Mochila Targus Geolite Essentials 15,6",
+   "dep": "volta-as-aulas",
+   "grupo": "Para a faculdade",
+   "asin": "B091V2PSFC",
+   "ml": "",
+   "resumo": "Para levar cadernos, livros e o lanche.",
+   "texto": "Confira no anúncio as medidas e os bolsos antes de escolher.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Cor do anúncio",
+    "Vendedor e garantia"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Mochila Targus Geolite Essentials 15,6",
+   "palavras": "unissex faculdade básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "mochila-antifurto-com-cadeado-e-usb-15-6",
+   "nome": "Mochila antifurto com cadeado e USB 15,6",
+   "dep": "volta-as-aulas",
+   "grupo": "Para a faculdade",
+   "asin": "B0FPDQ1282",
+   "ml": "",
+   "resumo": "Para levar cadernos, livros e o lanche.",
+   "texto": "Confira no anúncio as medidas e os bolsos antes de escolher.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Cor do anúncio",
+    "Vendedor e garantia"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Mochila antifurto com cadeado e USB 15,6",
+   "palavras": "unissex faculdade executivo",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "mochila-tokshop-para-notebook-40-litros",
+   "nome": "Mochila Tokshop para notebook 40 litros",
+   "dep": "volta-as-aulas",
+   "grupo": "Para a faculdade",
+   "asin": "B0BZQFJWKP",
+   "ml": "",
+   "resumo": "Para levar cadernos, livros e o lanche.",
+   "texto": "Confira no anúncio as medidas e os bolsos antes de escolher.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Cor do anúncio",
+    "Vendedor e garantia"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Mochila Tokshop para notebook 40 litros",
+   "palavras": "unissex faculdade executivo",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "mochila-conversivel-targus-tbb595gl",
+   "nome": "Mochila conversível Targus TBB595GL",
+   "dep": "volta-as-aulas",
+   "grupo": "Para a faculdade",
+   "asin": "B08C7ZYV71",
+   "ml": "",
+   "resumo": "Para levar cadernos, livros e o lanche.",
+   "texto": "Confira no anúncio as medidas e os bolsos antes de escolher.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Cor do anúncio",
+    "Vendedor e garantia"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Mochila conversível Targus TBB595GL",
+   "palavras": "unissex faculdade executivo",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "mochila-targus-safire-plus-tbb581",
+   "nome": "Mochila Targus Safire Plus TBB581",
+   "dep": "volta-as-aulas",
+   "grupo": "Para a faculdade",
+   "asin": "B0855BCT6X",
+   "ml": "",
+   "resumo": "Para levar cadernos, livros e o lanche.",
+   "texto": "Confira no anúncio as medidas e os bolsos antes de escolher.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Cor do anúncio",
+    "Vendedor e garantia"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Mochila Targus Safire Plus TBB581",
+   "palavras": "unissex faculdade executivo",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "lancheira-termica-skip-hop-zoo-porco-espinho",
+   "nome": "Lancheira térmica Skip Hop Zoo porco-espinho",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "asin": "B0F8J2TYL6",
+   "ml": "",
+   "resumo": "Para o lanche e a água da escola.",
+   "texto": "Veja se cabe na mochila e se é fácil de lavar.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Como lavar",
+    "Idade indicada"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Lancheira térmica Skip Hop Zoo porco-espinho",
+   "palavras": "unissex 3 a 5 anos bichinhos",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "lancheira-termica-buba-zoo-unicornio",
+   "nome": "Lancheira térmica Buba Zoo unicórnio",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "asin": "B0F4H8FS9H",
+   "ml": "",
+   "resumo": "Para o lanche e a água da escola.",
+   "texto": "Veja se cabe na mochila e se é fácil de lavar.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Como lavar",
+    "Idade indicada"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Lancheira térmica Buba Zoo unicórnio",
+   "palavras": "feminino 3 a 5 anos bichinhos",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "lancheira-termica-buba-zoo-gato",
+   "nome": "Lancheira térmica Buba Zoo gato",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "asin": "B0GTK5VRXH",
+   "ml": "",
+   "resumo": "Para o lanche e a água da escola.",
+   "texto": "Veja se cabe na mochila e se é fácil de lavar.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Como lavar",
+    "Idade indicada"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Lancheira térmica Buba Zoo gato",
+   "palavras": "feminino 3 a 5 anos bichinhos",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "lancheira-termica-skip-hop-zoo-coala-rosa",
+   "nome": "Lancheira térmica Skip Hop Zoo coala rosa",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "asin": "B09B4NMDD4",
+   "ml": "",
+   "resumo": "Para o lanche e a água da escola.",
+   "texto": "Veja se cabe na mochila e se é fácil de lavar.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Como lavar",
+    "Idade indicada"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Lancheira térmica Skip Hop Zoo coala rosa",
+   "palavras": "feminino 3 a 5 anos bichinhos",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "lancheira-skip-hop-zoo-gato",
+   "nome": "Lancheira Skip Hop Zoo gato",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "asin": "B0D7TL8KG8",
+   "ml": "",
+   "resumo": "Para o lanche e a água da escola.",
+   "texto": "Veja se cabe na mochila e se é fácil de lavar.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Como lavar",
+    "Idade indicada"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Lancheira Skip Hop Zoo gato",
+   "palavras": "unissex 3 a 5 anos bichinhos",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "lancheira-termica-buba-magic-dino",
+   "nome": "Lancheira térmica Buba Magic Dino",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "asin": "B0DVD3N4GM",
+   "ml": "",
+   "resumo": "Para o lanche e a água da escola.",
+   "texto": "Veja se cabe na mochila e se é fácil de lavar.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Como lavar",
+    "Idade indicada"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Lancheira térmica Buba Magic Dino",
+   "palavras": "unissex 3 a 5 anos bichinhos",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "kit-lanche-skip-hop-zoo-unicornio",
+   "nome": "Kit lanche Skip Hop Zoo unicórnio",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "asin": "B095MNZ9FR",
+   "ml": "",
+   "resumo": "Para o lanche e a água da escola.",
+   "texto": "Veja se cabe na mochila e se é fácil de lavar.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Como lavar",
+    "Idade indicada"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Kit lanche Skip Hop Zoo unicórnio",
+   "palavras": "feminino 3 a 5 anos bichinhos",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "kit-lanche-skip-hop-zoo-narval-rosa",
+   "nome": "Kit lanche Skip Hop Zoo narval rosa",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "asin": "B087DH2JJR",
+   "ml": "",
+   "resumo": "Para o lanche e a água da escola.",
+   "texto": "Veja se cabe na mochila e se é fácil de lavar.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Como lavar",
+    "Idade indicada"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Kit lanche Skip Hop Zoo narval rosa",
+   "palavras": "feminino 3 a 5 anos bichinhos",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "lancheira-termica-thermos-unicornio-roxa",
+   "nome": "Lancheira térmica Thermos unicórnio roxa",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "asin": "B0CRM3HSS6",
+   "ml": "",
+   "resumo": "Para o lanche e a água da escola.",
+   "texto": "Veja se cabe na mochila e se é fácil de lavar.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Como lavar",
+    "Idade indicada"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Lancheira térmica Thermos unicórnio roxa",
+   "palavras": "feminino 6 a 10 anos bichinhos",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "lancheira-termica-dermiwil-ursinho-pooh",
+   "nome": "Lancheira térmica Dermiwil Ursinho Pooh",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "asin": "B0F6ZCXQLZ",
+   "ml": "",
+   "resumo": "Para o lanche e a água da escola.",
+   "texto": "Veja se cabe na mochila e se é fácil de lavar.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Como lavar",
+    "Idade indicada"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Lancheira térmica Dermiwil Ursinho Pooh",
+   "palavras": "unissex 3 a 5 anos personagem",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "garrafa-termica-infantil-capivara-500-ml-rosa",
+   "nome": "Garrafa térmica infantil capivara 500 ml rosa",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "asin": "B0H22GT3S4",
+   "ml": "",
+   "resumo": "Para o lanche e a água da escola.",
+   "texto": "Veja se cabe na mochila e se é fácil de lavar.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Como lavar",
+    "Idade indicada"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Garrafa térmica infantil capivara 500 ml rosa",
+   "palavras": "feminino 6 a 10 anos bichinhos",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "garrafa-termica-infantil-coelho-500-ml",
+   "nome": "Garrafa térmica infantil coelho 500 ml",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "asin": "B0DF8YHM16",
+   "ml": "",
+   "resumo": "Para o lanche e a água da escola.",
+   "texto": "Veja se cabe na mochila e se é fácil de lavar.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Como lavar",
+    "Idade indicada"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Garrafa térmica infantil coelho 500 ml",
+   "palavras": "unissex 3 a 5 anos bichinhos",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "garrafa-termica-infantil-ovelha-500-ml",
+   "nome": "Garrafa térmica infantil ovelha 500 ml",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "asin": "B0DF8WC8TH",
+   "ml": "",
+   "resumo": "Para o lanche e a água da escola.",
+   "texto": "Veja se cabe na mochila e se é fácil de lavar.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Como lavar",
+    "Idade indicada"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Garrafa térmica infantil ovelha 500 ml",
+   "palavras": "unissex 3 a 5 anos bichinhos",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "garrafa-termica-infantil-panda-500-ml",
+   "nome": "Garrafa térmica infantil panda 500 ml",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "asin": "B0DF8XH87C",
+   "ml": "",
+   "resumo": "Para o lanche e a água da escola.",
+   "texto": "Veja se cabe na mochila e se é fácil de lavar.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Como lavar",
+    "Idade indicada"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Garrafa térmica infantil panda 500 ml",
+   "palavras": "unissex 3 a 5 anos bichinhos",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "garrafa-termica-toke-din-don-500-ml-preta",
+   "nome": "Garrafa térmica Toke Din Don 500 ml preta",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "asin": "B0GBMYT94C",
+   "ml": "",
+   "resumo": "Para o lanche e a água da escola.",
+   "texto": "Veja se cabe na mochila e se é fácil de lavar.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Como lavar",
+    "Idade indicada"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Garrafa térmica Toke Din Don 500 ml preta",
+   "palavras": "unissex 11 anos ou mais básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "estojo-box-100-lapis-azul",
+   "nome": "Estojo box 100 lápis azul",
+   "dep": "volta-as-aulas",
+   "grupo": "Estojos",
+   "asin": "B0CPJSC7K1",
+   "ml": "",
+   "resumo": "Guarda lápis e canetas separados.",
+   "texto": "Veja se o tamanho cabe na mochila que você já tem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas",
+    "Quantos lápis cabem",
+    "Cor do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Estojo box 100 lápis azul",
+   "palavras": "unissex 6 a 10 anos básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "estojo-box-universitario-100-lapis-preto",
+   "nome": "Estojo box universitário 100 lápis preto",
+   "dep": "volta-as-aulas",
+   "grupo": "Estojos",
+   "asin": "B0FB9D9K1V",
+   "ml": "",
+   "resumo": "Guarda lápis e canetas separados.",
+   "texto": "Veja se o tamanho cabe na mochila que você já tem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas",
+    "Quantos lápis cabem",
+    "Cor do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Estojo box universitário 100 lápis preto",
+   "palavras": "feminino 11 anos ou mais básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "estojo-box-stitch-aloha-violeta-luxcel",
+   "nome": "Estojo box Stitch Aloha violeta Luxcel",
+   "dep": "volta-as-aulas",
+   "grupo": "Estojos",
+   "asin": "B0GC7ZG4QN",
+   "ml": "",
+   "resumo": "Guarda lápis e canetas separados.",
+   "texto": "Veja se o tamanho cabe na mochila que você já tem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas",
+    "Quantos lápis cabem",
+    "Cor do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Estojo box Stitch Aloha violeta Luxcel",
+   "palavras": "unissex 6 a 10 anos personagem",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "estojo-box-100-lapis-roxo",
+   "nome": "Estojo box 100 lápis roxo",
+   "dep": "volta-as-aulas",
+   "grupo": "Estojos",
+   "asin": "B0CRFWMMSP",
+   "ml": "",
+   "resumo": "Guarda lápis e canetas separados.",
+   "texto": "Veja se o tamanho cabe na mochila que você já tem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas",
+    "Quantos lápis cabem",
+    "Cor do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Estojo box 100 lápis roxo",
+   "palavras": "unissex 6 a 10 anos básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "estojo-box-ac-bag-100-lapis-azul",
+   "nome": "Estojo box AC Bag 100 lápis azul",
+   "dep": "volta-as-aulas",
+   "grupo": "Estojos",
+   "asin": "B0BP7Z8NCV",
+   "ml": "",
+   "resumo": "Guarda lápis e canetas separados.",
+   "texto": "Veja se o tamanho cabe na mochila que você já tem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas",
+    "Quantos lápis cabem",
+    "Cor do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Estojo box AC Bag 100 lápis azul",
+   "palavras": "unissex 11 anos ou mais básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "estojo-litwod-para-100-lapis-preto",
+   "nome": "Estojo Litwod para 100 lápis preto",
+   "dep": "volta-as-aulas",
+   "grupo": "Estojos",
+   "asin": "B0CQ78KCTS",
+   "ml": "",
+   "resumo": "Guarda lápis e canetas separados.",
+   "texto": "Veja se o tamanho cabe na mochila que você já tem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Medidas",
+    "Quantos lápis cabem",
+    "Cor do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Estojo Litwod para 100 lápis preto",
+   "palavras": "unissex 11 anos ou mais básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "caderno-tilibra-colegial-10-materias-zip-preto",
+   "nome": "Caderno Tilibra colegial 10 matérias Zip preto",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "asin": "B0FCNWVQ9X",
+   "ml": "",
+   "resumo": "Para anotar aula, prova e trabalho.",
+   "texto": "Confira o formato que a escola pede.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Número de folhas ou o ano da agenda",
+    "Formato",
+    "Capa do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caderno Tilibra colegial 10 matérias Zip preto",
+   "palavras": "unissex 11 anos ou mais básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "caderno-tilibra-10-materias-minnie",
+   "nome": "Caderno Tilibra 10 matérias Minnie",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "asin": "B0BG6K4DNK",
+   "ml": "",
+   "resumo": "Para anotar aula, prova e trabalho.",
+   "texto": "Confira o formato que a escola pede.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Número de folhas ou o ano da agenda",
+    "Formato",
+    "Capa do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caderno Tilibra 10 matérias Minnie",
+   "palavras": "feminino 11 anos ou mais personagem",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "caderno-tilibra-10-materias-happy-lilas",
+   "nome": "Caderno Tilibra 10 matérias Happy lilás",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "asin": "B0BG6FBZYY",
+   "ml": "",
+   "resumo": "Para anotar aula, prova e trabalho.",
+   "texto": "Confira o formato que a escola pede.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Número de folhas ou o ano da agenda",
+    "Formato",
+    "Capa do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caderno Tilibra 10 matérias Happy lilás",
+   "palavras": "feminino 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "caderno-tilibra-10-materias-4fun",
+   "nome": "Caderno Tilibra 10 matérias 4fun",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "asin": "B0BG6F5PR9",
+   "ml": "",
+   "resumo": "Para anotar aula, prova e trabalho.",
+   "texto": "Confira o formato que a escola pede.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Número de folhas ou o ano da agenda",
+    "Formato",
+    "Capa do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caderno Tilibra 10 matérias 4fun",
+   "palavras": "unissex 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "caderno-tilibra-10-materias-capricho-azul",
+   "nome": "Caderno Tilibra 10 matérias Capricho azul",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "asin": "B0BG6GRPCM",
+   "ml": "",
+   "resumo": "Para anotar aula, prova e trabalho.",
+   "texto": "Confira o formato que a escola pede.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Número de folhas ou o ano da agenda",
+    "Formato",
+    "Capa do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caderno Tilibra 10 matérias Capricho azul",
+   "palavras": "feminino 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "caderno-tilibra-connect-pooh-fundo-bege",
+   "nome": "Caderno Tilibra Connect Pooh fundo bege",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "asin": "B0FS2PKKCQ",
+   "ml": "",
+   "resumo": "Para anotar aula, prova e trabalho.",
+   "texto": "Confira o formato que a escola pede.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Número de folhas ou o ano da agenda",
+    "Formato",
+    "Capa do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caderno Tilibra Connect Pooh fundo bege",
+   "palavras": "unissex 11 anos ou mais personagem",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "caderno-tilibra-connect-pooh-fundo-verde",
+   "nome": "Caderno Tilibra Connect Pooh fundo verde",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "asin": "B0DJ1TKBWH",
+   "ml": "",
+   "resumo": "Para anotar aula, prova e trabalho.",
+   "texto": "Confira o formato que a escola pede.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Número de folhas ou o ano da agenda",
+    "Formato",
+    "Capa do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caderno Tilibra Connect Pooh fundo verde",
+   "palavras": "unissex 11 anos ou mais personagem",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "caderno-tilibra-10-materias-gypsy",
+   "nome": "Caderno Tilibra 10 matérias Gypsy",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "asin": "B0BG6J9L8B",
+   "ml": "",
+   "resumo": "Para anotar aula, prova e trabalho.",
+   "texto": "Confira o formato que a escola pede.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Número de folhas ou o ano da agenda",
+    "Formato",
+    "Capa do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caderno Tilibra 10 matérias Gypsy",
+   "palavras": "feminino 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "kit-5-cadernos-brochura-tilibra-preto",
+   "nome": "Kit 5 cadernos brochura Tilibra preto",
+   "dep": "volta-as-aulas",
+   "grupo": "Kits escolares",
+   "asin": "B0FPMYLZZK",
+   "ml": "",
+   "resumo": "Vários itens da lista em uma compra.",
+   "texto": "Compare o que vem no kit com a lista da escola.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Lista do que vem",
+    "Quantidade de cada item",
+    "Selo do Inmetro"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Kit 5 cadernos brochura Tilibra preto",
+   "palavras": "unissex 6 a 10 anos básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "agenda-2027-tilibra-pepper-preta",
+   "nome": "Agenda 2027 Tilibra Pepper preta",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "asin": "B0G15BPN9W",
+   "ml": "",
+   "resumo": "Para anotar aula, prova e trabalho.",
+   "texto": "Confira o formato que a escola pede.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Número de folhas ou o ano da agenda",
+    "Formato",
+    "Capa do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Agenda 2027 Tilibra Pepper preta",
+   "palavras": "unissex 11 anos ou mais básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "agenda-2027-tilibra-pepper-rosa",
+   "nome": "Agenda 2027 Tilibra Pepper rosa",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "asin": "B0G15KPWRZ",
+   "ml": "",
+   "resumo": "Para anotar aula, prova e trabalho.",
+   "texto": "Confira o formato que a escola pede.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Número de folhas ou o ano da agenda",
+    "Formato",
+    "Capa do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Agenda 2027 Tilibra Pepper rosa",
+   "palavras": "feminino 11 anos ou mais básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "agenda-2027-tilibra-happy-verde",
+   "nome": "Agenda 2027 Tilibra Happy verde",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "asin": "B0H3LRSXQS",
+   "ml": "",
+   "resumo": "Para anotar aula, prova e trabalho.",
+   "texto": "Confira o formato que a escola pede.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Número de folhas ou o ano da agenda",
+    "Formato",
+    "Capa do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Agenda 2027 Tilibra Happy verde",
+   "palavras": "unissex 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "agenda-2027-tilibra-napoli-preta",
+   "nome": "Agenda 2027 Tilibra Napoli preta",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "asin": "B0H3LFF945",
+   "ml": "",
+   "resumo": "Para anotar aula, prova e trabalho.",
+   "texto": "Confira o formato que a escola pede.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Número de folhas ou o ano da agenda",
+    "Formato",
+    "Capa do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Agenda 2027 Tilibra Napoli preta",
+   "palavras": "unissex faculdade executivo",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "agenda-2027-tilibra-naturalis-verde",
+   "nome": "Agenda 2027 Tilibra Naturalis verde",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "asin": "B0H3LDCSB8",
+   "ml": "",
+   "resumo": "Para anotar aula, prova e trabalho.",
+   "texto": "Confira o formato que a escola pede.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Número de folhas ou o ano da agenda",
+    "Formato",
+    "Capa do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Agenda 2027 Tilibra Naturalis verde",
+   "palavras": "unissex 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "agenda-2027-tilibra-snoopy-amarela",
+   "nome": "Agenda 2027 Tilibra Snoopy amarela",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "asin": "B0H3LG1HXQ",
+   "ml": "",
+   "resumo": "Para anotar aula, prova e trabalho.",
+   "texto": "Confira o formato que a escola pede.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Número de folhas ou o ano da agenda",
+    "Formato",
+    "Capa do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Agenda 2027 Tilibra Snoopy amarela",
+   "palavras": "unissex 11 anos ou mais personagem",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "agenda-2027-tilibra-spot-rosa-grande",
+   "nome": "Agenda 2027 Tilibra Spot rosa grande",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "asin": "B0H3LJSSMW",
+   "ml": "",
+   "resumo": "Para anotar aula, prova e trabalho.",
+   "texto": "Confira o formato que a escola pede.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Número de folhas ou o ano da agenda",
+    "Formato",
+    "Capa do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Agenda 2027 Tilibra Spot rosa grande",
+   "palavras": "feminino faculdade executivo",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "agenda-2027-tilibra-spot-roxa-grande",
+   "nome": "Agenda 2027 Tilibra Spot roxa grande",
+   "dep": "volta-as-aulas",
+   "grupo": "Cadernos e agendas",
+   "asin": "B0H3LHFWMG",
+   "ml": "",
+   "resumo": "Para anotar aula, prova e trabalho.",
+   "texto": "Confira o formato que a escola pede.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Número de folhas ou o ano da agenda",
+    "Formato",
+    "Capa do anúncio"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Agenda 2027 Tilibra Spot roxa grande",
+   "palavras": "feminino faculdade executivo",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "lapis-de-cor-jumbo-faber-castell-24-cores",
+   "nome": "Lápis de cor jumbo Faber-Castell 24 cores",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B072M2YNYS",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Lápis de cor jumbo Faber-Castell 24 cores",
+   "palavras": "unissex 3 a 5 anos básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "lapis-de-cor-faber-castell-supersoft-24",
+   "nome": "Lápis de cor Faber-Castell Supersoft 24",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B077SS75S2",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Lápis de cor Faber-Castell Supersoft 24",
+   "palavras": "unissex 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "lapis-de-cor-faber-castell-supersoft-24-novo",
+   "nome": "Lápis de cor Faber-Castell Supersoft 24 novo",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B0FMFXH7RT",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Lápis de cor Faber-Castell Supersoft 24 novo",
+   "palavras": "unissex 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "lapis-bicolor-faber-castell-24-lapis-48-cores",
+   "nome": "Lápis bicolor Faber-Castell 24 lápis 48 cores",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B071FNWFJR",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Lápis bicolor Faber-Castell 24 lápis 48 cores",
+   "palavras": "unissex 6 a 10 anos básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "lapis-de-cor-sextavado-faber-castell-24-cores",
+   "nome": "Lápis de cor sextavado Faber-Castell 24 cores",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B077J3CTBM",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Lápis de cor sextavado Faber-Castell 24 cores",
+   "palavras": "unissex 6 a 10 anos básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "kit-lapis-grip-apontador-e-borracha-preto",
+   "nome": "Kit lápis Grip, apontador e borracha preto",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B072M2YZWS",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Kit lápis Grip, apontador e borracha preto",
+   "palavras": "unissex 6 a 10 anos básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "kit-lapis-bicolor-faber-castell-24-cores",
+   "nome": "Kit lápis bicolor Faber-Castell 24 cores",
+   "dep": "volta-as-aulas",
+   "grupo": "Kits escolares",
+   "asin": "B071FNWNTB",
+   "ml": "",
+   "resumo": "Vários itens da lista em uma compra.",
+   "texto": "Compare o que vem no kit com a lista da escola.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Lista do que vem",
+    "Quantidade de cada item",
+    "Selo do Inmetro"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Kit lápis bicolor Faber-Castell 24 cores",
+   "palavras": "unissex 6 a 10 anos básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "kit-ecolapis-faber-castell-12-cores",
+   "nome": "Kit EcoLápis Faber-Castell 12 cores",
+   "dep": "volta-as-aulas",
+   "grupo": "Kits escolares",
+   "asin": "B072JH6248",
+   "ml": "",
+   "resumo": "Vários itens da lista em uma compra.",
+   "texto": "Compare o que vem no kit com a lista da escola.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Lista do que vem",
+    "Quantidade de cada item",
+    "Selo do Inmetro"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Kit EcoLápis Faber-Castell 12 cores",
+   "palavras": "unissex 6 a 10 anos básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "kit-compasso-tilibra-precision-7-pecas",
+   "nome": "Kit compasso Tilibra Precision 7 peças",
+   "dep": "volta-as-aulas",
+   "grupo": "Kits escolares",
+   "asin": "B0FCPFRBKD",
+   "ml": "",
+   "resumo": "Vários itens da lista em uma compra.",
+   "texto": "Compare o que vem no kit com a lista da escola.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Lista do que vem",
+    "Quantidade de cada item",
+    "Selo do Inmetro"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Kit compasso Tilibra Precision 7 peças",
+   "palavras": "unissex 11 anos ou mais básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "estojo-com-kit-faber-castell-porco-espinho",
+   "nome": "Estojo com kit Faber-Castell porco-espinho",
+   "dep": "volta-as-aulas",
+   "grupo": "Kits escolares",
+   "asin": "B0942F4WW5",
+   "ml": "",
+   "resumo": "Vários itens da lista em uma compra.",
+   "texto": "Compare o que vem no kit com a lista da escola.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Lista do que vem",
+    "Quantidade de cada item",
+    "Selo do Inmetro"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Estojo com kit Faber-Castell porco-espinho",
+   "palavras": "unissex 6 a 10 anos bichinhos",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "estojo-com-kit-faber-castell-preguica",
+   "nome": "Estojo com kit Faber-Castell preguiça",
+   "dep": "volta-as-aulas",
+   "grupo": "Kits escolares",
+   "asin": "B09423DM16",
+   "ml": "",
+   "resumo": "Vários itens da lista em uma compra.",
+   "texto": "Compare o que vem no kit com a lista da escola.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Lista do que vem",
+    "Quantidade de cada item",
+    "Selo do Inmetro"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Estojo com kit Faber-Castell preguiça",
+   "palavras": "unissex 6 a 10 anos bichinhos",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "kit-faber-castell-glimmer-viagem",
+   "nome": "Kit Faber-Castell Glimmer viagem",
+   "dep": "volta-as-aulas",
+   "grupo": "Kits escolares",
+   "asin": "B0FMFWRCVJ",
+   "ml": "",
+   "resumo": "Vários itens da lista em uma compra.",
+   "texto": "Compare o que vem no kit com a lista da escola.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Lista do que vem",
+    "Quantidade de cada item",
+    "Selo do Inmetro"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Kit Faber-Castell Glimmer viagem",
+   "palavras": "feminino 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "marca-texto-stabilo-boss-pastel-6-cores",
+   "nome": "Marca-texto Stabilo Boss pastel 6 cores",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B0771QS91F",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Marca-texto Stabilo Boss pastel 6 cores",
+   "palavras": "unissex 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "marca-texto-stabilo-boss-pastel-azul",
+   "nome": "Marca-texto Stabilo Boss pastel azul",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B07L1HYXHL",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Marca-texto Stabilo Boss pastel azul",
+   "palavras": "unissex 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "marca-texto-stabilo-boss-pastel-4-cores",
+   "nome": "Marca-texto Stabilo Boss pastel 4 cores",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B085P2RT8Q",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Marca-texto Stabilo Boss pastel 4 cores",
+   "palavras": "unissex 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "marca-texto-stabilo-boss-pastel-8-cores",
+   "nome": "Marca-texto Stabilo Boss pastel 8 cores",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B085P2BTNX",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Marca-texto Stabilo Boss pastel 8 cores",
+   "palavras": "unissex 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "caneta-bic-cristal-fina-azul-50-unidades",
+   "nome": "Caneta BIC Cristal Fina azul 50 unidades",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B0778SPXYL",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caneta BIC Cristal Fina azul 50 unidades",
+   "palavras": "unissex todas básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "caneta-gel-pentel-energel-0-7-bl27-azul",
+   "nome": "Caneta gel Pentel Energel 0,7 BL27 azul",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B077PYDH1K",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caneta gel Pentel Energel 0,7 BL27 azul",
+   "palavras": "unissex 11 anos ou mais básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "caneta-gel-pentel-energel-0-5-bln75-azul",
+   "nome": "Caneta gel Pentel Energel 0,5 BLN75 azul",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B07V9XQ8JJ",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caneta gel Pentel Energel 0,5 BLN75 azul",
+   "palavras": "unissex 11 anos ou mais básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "caneta-gel-pentel-energel-makkuro-azul",
+   "nome": "Caneta gel Pentel Energel Makkuro azul",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B07V9GN1JX",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caneta gel Pentel Energel Makkuro azul",
+   "palavras": "unissex 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "caneta-gel-pentel-energel-x-0-7-azul",
+   "nome": "Caneta gel Pentel Energel X 0,7 azul",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B077PY6152",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caneta gel Pentel Energel X 0,7 azul",
+   "palavras": "unissex 11 anos ou mais básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "caneta-gel-pentel-energel-0-7-bl77tl-azul",
+   "nome": "Caneta gel Pentel Energel 0,7 BL77TL azul",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B0B9T8FCL6",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caneta gel Pentel Energel 0,7 BL77TL azul",
+   "palavras": "unissex 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "caneta-gel-pentel-energel-x-azul-petroleo",
+   "nome": "Caneta gel Pentel Energel X azul-petróleo",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B07V7DSB8Y",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caneta gel Pentel Energel X azul-petróleo",
+   "palavras": "unissex 11 anos ou mais moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "caneta-gel-pentel-energel-0-5-bln25-azul",
+   "nome": "Caneta gel Pentel Energel 0,5 BLN25 azul",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B07V9GN6KK",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caneta gel Pentel Energel 0,5 BLN25 azul",
+   "palavras": "unissex 11 anos ou mais básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "apontador-com-deposito-faber-castell-sortido",
+   "nome": "Apontador com depósito Faber-Castell sortido",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B071FNWZ34",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Apontador com depósito Faber-Castell sortido",
+   "palavras": "unissex 6 a 10 anos básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "apontador-e-borracha-faber-castell-mix-neon",
+   "nome": "Apontador e borracha Faber-Castell Mix Neon",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B072JH6JKS",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Apontador e borracha Faber-Castell Mix Neon",
+   "palavras": "unissex 6 a 10 anos moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "apontador-com-borracha-faber-castell-fc-mix",
+   "nome": "Apontador com borracha Faber-Castell FC Mix",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B078WZN2DW",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Apontador com borracha Faber-Castell FC Mix",
+   "palavras": "unissex 6 a 10 anos básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "apontador-minibox-faber-castell",
+   "nome": "Apontador Minibox Faber-Castell",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B07FMRC7N7",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Apontador Minibox Faber-Castell",
+   "palavras": "unissex 6 a 10 anos básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "apontador-substituivel-faber-castell-123plzf",
+   "nome": "Apontador substituível Faber-Castell 123PLZF",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B071J8RQFL",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Apontador substituível Faber-Castell 123PLZF",
+   "palavras": "unissex 11 anos ou mais básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "lapis-grip-rosa-neon-com-apontador-e-borracha",
+   "nome": "Lápis Grip rosa neon com apontador e borracha",
+   "dep": "volta-as-aulas",
+   "grupo": "Lápis, canetas e borrachas",
+   "asin": "B0BB37YSHG",
+   "ml": "",
+   "resumo": "Para o estojo do ano inteiro.",
+   "texto": "Veja a quantidade que vem na embalagem.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Quantidade na embalagem",
+    "Cor e espessura da ponta",
+    "Vendedor"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Lápis Grip rosa neon com apontador e borracha",
+   "palavras": "feminino 6 a 10 anos moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "refil-para-caderno-de-11-discos-100-folhas",
+   "nome": "Refil para caderno de 11 discos 100 folhas",
+   "dep": "volta-as-aulas",
+   "grupo": "Para a faculdade",
+   "asin": "B0D81Z4RDT",
+   "ml": "",
+   "resumo": "Folhas novas para o caderno de discos.",
+   "texto": "Confira o número de discos e o tamanho do seu caderno.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Tamanho da folha",
+    "Número de furos",
+    "Gramatura"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Refil para caderno de 11 discos 100 folhas",
+   "palavras": "unissex faculdade básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "refil-pautado-grande-de-discos-100-folhas",
+   "nome": "Refil pautado grande de discos 100 folhas",
+   "dep": "volta-as-aulas",
+   "grupo": "Para a faculdade",
+   "asin": "B0C9YP4KMR",
+   "ml": "",
+   "resumo": "Folhas novas para o caderno de discos.",
+   "texto": "Confira o número de discos e o tamanho do seu caderno.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Tamanho da folha",
+    "Número de furos",
+    "Gramatura"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Refil pautado grande de discos 100 folhas",
+   "palavras": "unissex faculdade básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "refil-de-discos-smart-sheet-100-folhas",
+   "nome": "Refil de discos Smart Sheet 100 folhas",
+   "dep": "volta-as-aulas",
+   "grupo": "Para a faculdade",
+   "asin": "B0D689K252",
+   "ml": "",
+   "resumo": "Folhas novas para o caderno de discos.",
+   "texto": "Confira o número de discos e o tamanho do seu caderno.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Tamanho da folha",
+    "Número de furos",
+    "Gramatura"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Refil de discos Smart Sheet 100 folhas",
+   "palavras": "unissex faculdade básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "refil-para-caderno-de-11-discos-200-folhas",
+   "nome": "Refil para caderno de 11 discos 200 folhas",
+   "dep": "volta-as-aulas",
+   "grupo": "Para a faculdade",
+   "asin": "B0D81YM56C",
+   "ml": "",
+   "resumo": "Folhas novas para o caderno de discos.",
+   "texto": "Confira o número de discos e o tamanho do seu caderno.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Tamanho da folha",
+    "Número de furos",
+    "Gramatura"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Refil para caderno de 11 discos 200 folhas",
+   "palavras": "unissex faculdade básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "calculadora-cientifica-casio-fx-991lacw",
+   "nome": "Calculadora científica Casio FX-991LACW",
+   "dep": "volta-as-aulas",
+   "grupo": "Calculadoras",
+   "asin": "B0BRNL8H51",
+   "ml": "",
+   "resumo": "Para as contas da escola e da faculdade.",
+   "texto": "Confira com o professor quais funções são pedidas.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Funções",
+    "Pilha ou luz",
+    "Se a prova permite"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Calculadora científica Casio FX-991LACW",
+   "palavras": "unissex faculdade básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "calculadora-cientifica-casio-fx-991es-plus-2s4dt",
+   "nome": "Calculadora científica Casio FX-991ES Plus 2S4DT",
+   "dep": "volta-as-aulas",
+   "grupo": "Calculadoras",
+   "asin": "B0846D5CBP",
+   "ml": "",
+   "resumo": "Para as contas da escola e da faculdade.",
+   "texto": "Confira com o professor quais funções são pedidas.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Funções",
+    "Pilha ou luz",
+    "Se a prova permite"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Calculadora científica Casio FX-991ES Plus 2S4DT",
+   "palavras": "unissex faculdade básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "calculadora-cientifica-casio-fx-991es-plus-2w4dt",
+   "nome": "Calculadora científica Casio FX-991ES Plus 2W4DT",
+   "dep": "volta-as-aulas",
+   "grupo": "Calculadoras",
+   "asin": "B0CJ3Z9N6H",
+   "ml": "",
+   "resumo": "Para as contas da escola e da faculdade.",
+   "texto": "Confira com o professor quais funções são pedidas.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Funções",
+    "Pilha ou luz",
+    "Se a prova permite"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Calculadora científica Casio FX-991ES Plus 2W4DT",
+   "palavras": "unissex faculdade básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "calculadora-casio-fx-991la-cw-classwiz",
+   "nome": "Calculadora Casio FX-991LA CW ClassWiz",
+   "dep": "volta-as-aulas",
+   "grupo": "Calculadoras",
+   "asin": "B0BQKRJC83",
+   "ml": "",
+   "resumo": "Para as contas da escola e da faculdade.",
+   "texto": "Confira com o professor quais funções são pedidas.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Funções",
+    "Pilha ou luz",
+    "Se a prova permite"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Calculadora Casio FX-991LA CW ClassWiz",
+   "palavras": "unissex faculdade básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "calculadora-cientifica-casio-fx-82es-plus",
+   "nome": "Calculadora científica Casio FX-82ES Plus",
+   "dep": "volta-as-aulas",
+   "grupo": "Calculadoras",
+   "asin": "B00L3LH3O6",
+   "ml": "",
+   "resumo": "Para as contas da escola e da faculdade.",
+   "texto": "Confira com o professor quais funções são pedidas.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Funções",
+    "Pilha ou luz",
+    "Se a prova permite"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Calculadora científica Casio FX-82ES Plus",
+   "palavras": "unissex 11 anos ou mais básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "calculadora-casio-mx-12b-branca",
+   "nome": "Calculadora Casio MX-12B branca",
+   "dep": "volta-as-aulas",
+   "grupo": "Calculadoras",
+   "asin": "B01N7WN7MC",
+   "ml": "",
+   "resumo": "Para as contas da escola e da faculdade.",
+   "texto": "Confira com o professor quais funções são pedidas.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Funções",
+    "Pilha ou luz",
+    "Se a prova permite"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Calculadora Casio MX-12B branca",
+   "palavras": "unissex 6 a 10 anos básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "calculadora-casio-mx-12b-w4-preta",
+   "nome": "Calculadora Casio MX-12B-W4 preta",
+   "dep": "volta-as-aulas",
+   "grupo": "Calculadoras",
+   "asin": "B0CN1LNJJ8",
+   "ml": "",
+   "resumo": "Para as contas da escola e da faculdade.",
+   "texto": "Confira com o professor quais funções são pedidas.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Funções",
+    "Pilha ou luz",
+    "Se a prova permite"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Calculadora Casio MX-12B-W4 preta",
+   "palavras": "unissex 6 a 10 anos básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "calculadora-casio-mx-12b-verde",
+   "nome": "Calculadora Casio MX-12B verde",
+   "dep": "volta-as-aulas",
+   "grupo": "Calculadoras",
+   "asin": "B0B2Q3JZ6N",
+   "ml": "",
+   "resumo": "Para as contas da escola e da faculdade.",
+   "texto": "Confira com o professor quais funções são pedidas.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Funções",
+    "Pilha ou luz",
+    "Se a prova permite"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Calculadora Casio MX-12B verde",
+   "palavras": "unissex 6 a 10 anos moderno",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "calculadora-de-mesa-casio-12-digitos-prata",
+   "nome": "Calculadora de mesa Casio 12 dígitos prata",
+   "dep": "volta-as-aulas",
+   "grupo": "Calculadoras",
+   "asin": "B0DLQTRSFY",
+   "ml": "",
+   "resumo": "Para as contas da escola e da faculdade.",
+   "texto": "Confira com o professor quais funções são pedidas.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Funções",
+    "Pilha ou luz",
+    "Se a prova permite"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Calculadora de mesa Casio 12 dígitos prata",
+   "palavras": "unissex 11 anos ou mais básico",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "caixa-surpresa-de-papelaria-kawaii-25-itens",
+   "nome": "Caixa surpresa de papelaria kawaii 25 itens",
+   "dep": "volta-as-aulas",
+   "grupo": "Personalizados e modernos",
+   "asin": "B0DLLKGG3H",
+   "ml": "",
+   "resumo": "Papelaria com estilo.",
+   "texto": "Veja a lista do que vem, porque alguns itens são sortidos.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Lista do que vem",
+    "Idade indicada",
+    "Prazo de entrega"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caixa surpresa de papelaria kawaii 25 itens",
+   "palavras": "feminino 11 anos ou mais fofo",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "kit-200-adesivos-kawaii-impermeaveis",
+   "nome": "Kit 200 adesivos kawaii impermeáveis",
+   "dep": "volta-as-aulas",
+   "grupo": "Personalizados e modernos",
+   "asin": "B0FM1VH99L",
+   "ml": "",
+   "resumo": "Papelaria com estilo.",
+   "texto": "Veja a lista do que vem, porque alguns itens são sortidos.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Lista do que vem",
+    "Idade indicada",
+    "Prazo de entrega"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Kit 200 adesivos kawaii impermeáveis",
+   "palavras": "feminino 11 anos ou mais fofo",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "caixa-de-papelaria-kawaii-15-itens",
+   "nome": "Caixa de papelaria kawaii 15 itens",
+   "dep": "volta-as-aulas",
+   "grupo": "Personalizados e modernos",
+   "asin": "B0CJQJ3NTJ",
+   "ml": "",
+   "resumo": "Papelaria com estilo.",
+   "texto": "Veja a lista do que vem, porque alguns itens são sortidos.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Lista do que vem",
+    "Idade indicada",
+    "Prazo de entrega"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Caixa de papelaria kawaii 15 itens",
+   "palavras": "feminino 11 anos ou mais fofo",
+   "foto": "indisponivel",
+   "ativo": false
+  },
+  {
+   "id": "kit-papelaria-fofa-kt06-com-marca-texto",
+   "nome": "Kit papelaria fofa Kt06 com marca-texto",
+   "dep": "volta-as-aulas",
+   "grupo": "Personalizados e modernos",
+   "asin": "B0CXQ61WB7",
+   "ml": "",
+   "resumo": "Papelaria com estilo.",
+   "texto": "Veja a lista do que vem, porque alguns itens são sortidos.",
+   "bom": [
+    "Página exata do modelo na Amazon"
+   ],
+   "confira": [
+    "Lista do que vem",
+    "Idade indicada",
+    "Prazo de entrega"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Kit papelaria fofa Kt06 com marca-texto",
+   "palavras": "feminino 11 anos ou mais fofo",
+   "foto": "indisponivel",
+   "ativo": false
   }
  ]
 }
