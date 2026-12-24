@@ -7056,8 +7056,38 @@
     "canetas-esferograficas"
    ],
    "vitrines": [],
-   "alt": "Estojo roxo em formato de caixa com três lápis de cor na frente",
-   "palavras": "estojo 100 pens grande organizador caixa"
+   "alt": "Estojo azul em formato de caixa, com alça em cima e zíper em volta",
+   "palavras": "estojo 100 pens grande organizador caixa",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "estojo-box-universitario",
+   "nome": "Estojo box preto",
+   "dep": "volta-as-aulas",
+   "grupo": "Estojos",
+   "busca": "estojo box preto universitário 100 lápis",
+   "ml": "",
+   "resumo": "Cabe tudo, não chama atenção.",
+   "texto": "O mesmo formato de caixa, em cor lisa. Leva canetas, marca-texto, calculadora pequena e cabos.",
+   "bom": [
+    "Cor que não mostra sujeira",
+    "Alça lateral para carregar",
+    "Guarda mais que material de escrita"
+   ],
+   "confira": [
+    "Medida, para caber na mochila",
+    "Se tem elásticos ou bandeja interna",
+    "Se a calculadora que você usa cabe"
+   ],
+   "combina": [
+    "mochila-universitaria-notebook",
+    "fichario-universitario",
+    "mochila-discreta-para-notebook"
+   ],
+   "vitrines": [],
+   "alt": "Estojo preto em formato de caixa, com zíper em volta e alça lateral",
+   "palavras": "estojo grande faculdade masculino organizador",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "estojo-escolar-com-ziper",
@@ -7642,6 +7672,35 @@
    "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
+   "id": "garrafa-termica-de-panda",
+   "nome": "Garrafa térmica infantil de panda",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "busca": "garrafa térmica infantil panda inox",
+   "ml": "",
+   "resumo": "Preto e branco, serve para irmão e irmã.",
+   "texto": "A tampa abre no botão e tem orelhinhas. Treine em casa antes do primeiro dia, para a criança abrir sozinha.",
+   "bom": [
+    "Tampa de botão",
+    "Alça em arco, fácil de segurar",
+    "Cores neutras"
+   ],
+   "confira": [
+    "Se a tampa desmonta para lavar",
+    "Capacidade em ml",
+    "Idade indicada pela marca"
+   ],
+   "combina": [
+    "lancheira-de-dinossauro",
+    "mochila-infantil",
+    "etiquetas-escolares-com-nome"
+   ],
+   "vitrines": [],
+   "alt": "Garrafa infantil branca com rosto de panda e tampa preta com orelhas",
+   "palavras": "garrafinha agua creche menino menina unissex",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
    "id": "garrafa-de-agua-escolar",
    "nome": "Garrafa de água escolar",
    "dep": "volta-as-aulas",
@@ -7668,6 +7727,35 @@
    "vitrines": [],
    "alt": "Duas garrafas térmicas com alça, uma azul e uma rosa",
    "palavras": "garrafa termica squeeze inox agua juvenil"
+  },
+  {
+   "id": "garrafa-termica-preta-lisa",
+   "nome": "Garrafa térmica preta lisa",
+   "dep": "volta-as-aulas",
+   "grupo": "Lancheiras e garrafas",
+   "busca": "garrafa térmica inox preta 500ml",
+   "ml": "",
+   "resumo": "Sem estampa, da escola ao trabalho.",
+   "texto": "Tampa de rosca, sem botão nem canudo: menos peças para lavar e para perder. Não tem alça, então vai no bolso da mochila.",
+   "bom": [
+    "Tampa de rosca simples",
+    "Visual neutro",
+    "Formato fino, bom para o bolso lateral"
+   ],
+   "confira": [
+    "Capacidade em ml",
+    "Se é de inox com parede dupla",
+    "Se a boca é larga para lavar e pôr gelo"
+   ],
+   "combina": [
+    "mochila-discreta-para-notebook",
+    "mochila-que-vira-maleta",
+    "lancheira-termica-juvenil"
+   ],
+   "vitrines": [],
+   "alt": "Garrafa térmica preta fosca com tampa de rosca de inox",
+   "palavras": "garrafinha agua inox masculina faculdade trabalho",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "calculadora-cientifica",
