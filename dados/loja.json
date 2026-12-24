@@ -1252,12 +1252,13 @@
     "n": 12,
     "data": "2026-12-22"
    },
-   "alt": "Liquidificador preto com vitamina roxa, morangos, mirtilos e bananas",
+   "alt": "Liquidificador preto com vitamina roxa, ao lado de morangos, mirtilos e banana",
    "palavras": "liquidificador oster vitamina suco jarra",
    "ml_igual": "sim",
    "ml_pagina": "https://www.mercadolivre.com.br/liquidificador-oliq610-1400w-full-32l-cor-preto-oster-127v/p/MLB16602518",
    "ml_prova": "Mesma marca, código (OLIQ610), cor preta e voltagem (127 V).",
-   "ml_nota": ""
+   "ml_nota": "",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas. A jarra do anúncio é de plástico, e não de vidro"
   },
   {
    "id": "faqueiro-tramontina-buzios",
@@ -1325,12 +1326,13 @@
     "n": 14,
     "data": "2026-12-22"
    },
-   "alt": "Panela de pressão preta ao lado de uma tigela de feijão, alho e folhas de louro",
+   "alt": "Panela de pressão preta na bancada, com feijão, alho e folhas de louro",
    "palavras": "panela de pressao antiaderente feijao tramontina vancouver",
    "ml_igual": "sim",
    "ml_pagina": "https://www.mercadolivre.com.br/panela-de-presso-vancouver-effect-em-aluminio-com-revestimento-interno-e-externo-antiaderente-starflon-max-20-cm-45-l-preto-tramontina/p/MLB10892513",
    "ml_prova": "Mesma marca, linha (Vancouver Effect), 20 cm, 4,5 L e cor preta.",
-   "ml_nota": ""
+   "ml_nota": "",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "potes-de-vidro-640ml",
@@ -2278,12 +2280,13 @@
     "n": 1,
     "data": "2026-12-22"
    },
-   "alt": "Embalagem de percarbonato com um medidor cheio de pó branco e uma toalha dobrada",
+   "alt": "Embalagem branca e azul, medidor cheio de pó branco e toalhas dobradas",
    "palavras": "tira manchas alvejante lavar roupa branca limpeza",
    "ml_igual": "sim",
    "ml_pagina": "https://www.mercadolivre.com.br/percarbonato-de-sodio-100-puro-tira-manchas-alvejante-1kg-calisul/p/MLB51183406",
    "ml_prova": "Mesma marca (Calisul), produto e peso (1 kg).",
-   "ml_nota": ""
+   "ml_nota": "",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "clamper-energia-5",
@@ -4199,8 +4202,9 @@
    "vitrines": [
     "achadinhos"
    ],
-   "alt": "Prateleira preta no azulejo com xampu, condicionador, sabonete e toalha",
-   "palavras": "box xampu shampoo suporte"
+   "alt": "Prateleira preta com ganchos no azulejo, com dois frascos, sabonete, toalha e bucha",
+   "palavras": "box xampu shampoo suporte",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "dispenser",
@@ -4230,8 +4234,9 @@
    "vitrines": [
     "achadinhos"
    ],
-   "alt": "Dispenser triplo de parede com xampu, condicionador e sabonete",
-   "palavras": "saboneteira shampoo xampu condicionador"
+   "alt": "Dispenser triplo branco no azulejo, com três sabonetes líquidos coloridos",
+   "palavras": "saboneteira shampoo xampu condicionador",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "ganchos",
