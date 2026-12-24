@@ -7208,6 +7208,486 @@
    "alt": "Smart TV Philco 32 polegadas com Roku",
    "palavras": "televisao tv 32 smart roku quarto",
    "ativo": false
+  },
+  {
+   "id": "power-bank-basike-20000",
+   "nome": "Power bank Basike 20.000 mAh",
+   "dep": "tecnologia",
+   "busca": "power bank Basike 20000mAh 22.5W",
+   "ml": "",
+   "resumo": "Bateria extra com cabo embutido e visor.",
+   "texto": "Carrega o celular fora de casa sem procurar cabo. O visor mostra quanto ainda tem de carga.",
+   "bom": [
+    "Cabos embutidos",
+    "Visor de carga",
+    "Carga rápida de 22,5 W, segundo o anúncio"
+   ],
+   "confira": [
+    "Capacidade real informada em mAh",
+    "Limite da companhia aérea, se for viajar",
+    "Selo da Anatel no produto e na embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Power bank Basike 20.000 mAh",
+   "palavras": "bateria portatil carregador celular viagem",
+   "ativo": false
+  },
+  {
+   "id": "power-bank-audiophile-20000",
+   "nome": "Power bank Audiophile 20.000 mAh",
+   "dep": "tecnologia",
+   "busca": "power bank Audiophile 20000mah",
+   "ml": "",
+   "resumo": "Bateria portátil de grande capacidade.",
+   "texto": "Para viagem e dia longo na rua. Tem visor digital e carga rápida de 22,5 W, segundo o anúncio.",
+   "bom": [
+    "20.000 mAh informados",
+    "Visor digital",
+    "Serve para celular e tablet"
+   ],
+   "confira": [
+    "Capacidade real informada em mAh",
+    "Limite da companhia aérea, se for viajar",
+    "Selo da Anatel no produto e na embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Power bank Audiophile 20.000 mAh",
+   "palavras": "bateria portatil carregador celular turbo",
+   "ativo": false
+  },
+  {
+   "id": "power-bank-magnetico-tantsa",
+   "nome": "Power bank magnético Tantsa 5.000 mAh",
+   "dep": "tecnologia",
+   "busca": "power bank magnético Tantsa 5000mah iPhone",
+   "ml": "",
+   "resumo": "Gruda atrás do iPhone e carrega sem cabo.",
+   "texto": "Fino e leve, serve para completar a carga do dia. A capacidade é menor que a dos modelos com cabo.",
+   "bom": [
+    "Fixa por ímã",
+    "Carrega por indução",
+    "Pequeno para o bolso"
+   ],
+   "confira": [
+    "Capacidade real informada em mAh",
+    "Limite da companhia aérea, se for viajar",
+    "Selo da Anatel no produto e na embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Power bank magnético Tantsa 5.000 mAh",
+   "palavras": "bateria magnetica magsafe iphone inducao",
+   "ativo": false
+  },
+  {
+   "id": "carregador-dtimp-30w-iphone",
+   "nome": "Carregador USB-C DTimp 30 W para iPhone",
+   "dep": "tecnologia",
+   "busca": "carregador 30w Dtimp iPhone usb c",
+   "ml": "",
+   "resumo": "Tomada USB-C para o iPhone que veio sem carregador.",
+   "texto": "O anúncio cita iPhone 8 ao 14 Pro Max. Para outros modelos, confira o conector do cabo.",
+   "bom": [
+    "30 W informados no anúncio",
+    "Saída USB-C",
+    "Cor branca"
+   ],
+   "confira": [
+    "Conector do seu aparelho: USB-C ou Lightning",
+    "Potência aceita pelo celular",
+    "Selo da Anatel no produto e na embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Carregador USB-C DTimp 30 W para iPhone",
+   "palavras": "carregador fonte iphone usb c turbo",
+   "ativo": false
+  },
+  {
+   "id": "carregador-ebs-40w",
+   "nome": "Carregador EBS Acoustic 40 W para iPhone",
+   "dep": "tecnologia",
+   "busca": "carregador 40w EBS Acoustic iPhone",
+   "ml": "",
+   "resumo": "Segunda tomada de carga para casa ou trabalho.",
+   "texto": "Carregador de parede indicado no anúncio para iPhone 11 ao 14 Pro Max. Evita levar o mesmo carregador na bolsa todo dia.",
+   "bom": [
+    "40 W informados no anúncio",
+    "Indicado para iPhone 11 ao 14",
+    "Cor branca"
+   ],
+   "confira": [
+    "Conector do seu aparelho: USB-C ou Lightning",
+    "Potência aceita pelo celular",
+    "Selo da Anatel no produto e na embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Carregador EBS Acoustic 40 W para iPhone",
+   "palavras": "carregador iphone parede turbo",
+   "ativo": false
+  },
+  {
+   "id": "carregador-60w-galaxy",
+   "nome": "Carregador rápido 60 W para Galaxy",
+   "dep": "tecnologia",
+   "busca": "carregador super rápido 60w Samsung Galaxy S24",
+   "ml": "",
+   "resumo": "Carga rápida para a linha Galaxy S.",
+   "texto": "Carregador compatível com vários Galaxy, do S20 FE ao S24 Ultra, segundo o anúncio. O aparelho limita a potência que recebe.",
+   "bom": [
+    "60 W informados no anúncio",
+    "Indicado para a linha Galaxy S",
+    "Saída USB-C"
+   ],
+   "confira": [
+    "Conector do seu aparelho: USB-C ou Lightning",
+    "Potência aceita pelo celular",
+    "Selo da Anatel no produto e na embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Carregador rápido 60 W para Galaxy",
+   "palavras": "carregador samsung galaxy turbo usb c",
+   "ativo": false
+  },
+  {
+   "id": "carregador-brasiliana-67w",
+   "nome": "Carregador Brasiliana Tech 67 W com cabo",
+   "dep": "tecnologia",
+   "busca": "carregador turbo 67w Brasiliana Tech cabo tipo c",
+   "ml": "",
+   "resumo": "Fonte e cabo USB-C no mesmo pacote.",
+   "texto": "Para celular Android com entrada USB-C. O cabo já vem junto.",
+   "bom": [
+    "Cabo USB-C incluso",
+    "67 W informados no anúncio",
+    "Cor branca"
+   ],
+   "confira": [
+    "Conector do seu aparelho: USB-C ou Lightning",
+    "Potência aceita pelo celular",
+    "Selo da Anatel no produto e na embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Carregador Brasiliana Tech 67 W com cabo",
+   "palavras": "carregador turbo tipo c android cabo",
+   "ativo": false
+  },
+  {
+   "id": "cabo-usb-c-60w-nylon",
+   "nome": "Cabo USB-C trançado de 60 W, 1 metro",
+   "dep": "tecnologia",
+   "busca": "cabo usb-c turbo 60w nylon trançado 1m",
+   "ml": "",
+   "resumo": "Cabo trançado para trocar o que já está gasto.",
+   "texto": "O revestimento de nylon resiste melhor a dobras do que o cabo liso. Tem 1 metro.",
+   "bom": [
+    "Revestimento de nylon trançado",
+    "Até 60 W, segundo o anúncio",
+    "1 metro"
+   ],
+   "confira": [
+    "Conector do seu aparelho: USB-C ou Lightning",
+    "Potência aceita pelo celular",
+    "Selo da Anatel no produto e na embalagem"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Cabo USB-C trançado de 60 W, 1 metro",
+   "palavras": "cabo usb c trancado carregador",
+   "ativo": false
+  },
+  {
+   "id": "suporte-celular-ayann",
+   "nome": "Suporte veicular Ayann com ventosa",
+   "dep": "tecnologia",
+   "busca": "suporte celular veicular Ayann ventosa",
+   "ml": "",
+   "resumo": "Celular à vista no painel ou no vidro.",
+   "texto": "Prende por ventosa e segura o celular para usar o GPS. Serve em vários tamanhos de aparelho.",
+   "bom": [
+    "Fixa por ventosa",
+    "Vai no painel ou no para-brisa",
+    "Regula para vários celulares"
+   ],
+   "confira": [
+    "Peso e tamanho do seu celular",
+    "Lugar de fixar: painel, vidro ou saída de ar",
+    "Se atrapalha a visão ou os airbags"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Suporte veicular Ayann com ventosa",
+   "palavras": "suporte carro celular gps ventosa",
+   "ativo": false
+  },
+  {
+   "id": "suporte-celular-casenn-360",
+   "nome": "Suporte veicular Casenn com giro 360°",
+   "dep": "tecnologia",
+   "busca": "suporte celular veicular Casenn 360",
+   "ml": "",
+   "resumo": "Gira para deixar o GPS deitado ou em pé.",
+   "texto": "Suporte com ventosa para painel de carro ou caminhão. O giro ajuda a achar o ângulo sem reflexo.",
+   "bom": [
+    "Giro de 360°",
+    "Fixa por ventosa",
+    "Para carro e caminhão"
+   ],
+   "confira": [
+    "Peso e tamanho do seu celular",
+    "Lugar de fixar: painel, vidro ou saída de ar",
+    "Se atrapalha a visão ou os airbags"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Suporte veicular Casenn com giro 360°",
+   "palavras": "suporte carro caminhao celular giro",
+   "ativo": false
+  },
+  {
+   "id": "suporte-magnetico-steel",
+   "nome": "Suporte magnético Steel para carro",
+   "dep": "tecnologia",
+   "busca": "suporte veicular magnético Steel celular",
+   "ml": "",
+   "resumo": "Encosta o celular e ele fica.",
+   "texto": "Usa ímã no lugar da garra. Uma placa fina vai na capinha ou no aparelho.",
+   "bom": [
+    "Põe e tira com uma mão",
+    "Ocupa pouco espaço",
+    "Fixação por ímã"
+   ],
+   "confira": [
+    "Peso e tamanho do seu celular",
+    "Lugar de fixar: painel, vidro ou saída de ar",
+    "Se atrapalha a visão ou os airbags"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Suporte magnético Steel para carro",
+   "palavras": "suporte magnetico ima carro celular",
+   "ativo": false
+  },
+  {
+   "id": "suporte-magnetico-baseus",
+   "nome": "Suporte magnético Baseus Small Ears",
+   "dep": "tecnologia",
+   "busca": "Baseus Small Ears suporte magnético 360",
+   "ml": "",
+   "resumo": "Suporte pequeno de metal para o painel.",
+   "texto": "Fica colado com adesivo e gira 360°. Discreto para quem não gosta de ventosa.",
+   "bom": [
+    "Giro de 360°",
+    "Fixa com adesivo",
+    "Marca Baseus"
+   ],
+   "confira": [
+    "Peso e tamanho do seu celular",
+    "Lugar de fixar: painel, vidro ou saída de ar",
+    "Se atrapalha a visão ou os airbags"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Suporte magnético Baseus Small Ears",
+   "palavras": "suporte magnetico baseus carro painel",
+   "ativo": false
+  },
+  {
+   "id": "suporte-hmaston-cj-51",
+   "nome": "Suporte magnético H'maston CJ-51",
+   "dep": "tecnologia",
+   "busca": "H'maston CJ-51 suporte magnético veicular",
+   "ml": "",
+   "resumo": "Suporte de ímã simples para o carro.",
+   "texto": "Modelo com giro de 360° para ajustar a tela ao motorista. Pequeno, não cobre o painel.",
+   "bom": [
+    "Giro de 360°",
+    "Fixação por ímã",
+    "Tamanho pequeno"
+   ],
+   "confira": [
+    "Peso e tamanho do seu celular",
+    "Lugar de fixar: painel, vidro ou saída de ar",
+    "Se atrapalha a visão ou os airbags"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Suporte magnético H'maston CJ-51",
+   "palavras": "suporte magnetico carro celular",
+   "ativo": false
+  },
+  {
+   "id": "capa-fosca-galaxy-magnetica",
+   "nome": "Capa fosca com ímã para Samsung Galaxy",
+   "dep": "tecnologia",
+   "busca": "capinha Samsung fosca com magsafe",
+   "ml": "",
+   "resumo": "Acessório magnético também no Galaxy.",
+   "texto": "A capa tem um anel de ímã que permite usar suporte e carregador magnéticos. O acabamento fosco marca menos os dedos.",
+   "bom": [
+    "Anel magnético",
+    "Acabamento fosco",
+    "Várias cores"
+   ],
+   "confira": [
+    "Modelo exato do seu celular",
+    "Se tem ímã para acessórios magnéticos",
+    "Altura da borda em volta da câmera"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Capa fosca com ímã para Samsung Galaxy",
+   "palavras": "capinha case samsung magnetica fosca",
+   "ativo": false
+  },
+  {
+   "id": "capa-silicone-iphone-pelicula",
+   "nome": "Capa de silicone para iPhone com película",
+   "dep": "tecnologia",
+   "busca": "capinha silicone iPhone magsafe película 3d",
+   "ml": "",
+   "resumo": "Capa e película de uma vez.",
+   "texto": "Kit para proteger a frente e as costas do aparelho novo. Escolha o modelo exato do iPhone.",
+   "bom": [
+    "Película inclusa",
+    "Silicone, com toque macio",
+    "Compatível com acessórios magnéticos"
+   ],
+   "confira": [
+    "Modelo exato do seu celular",
+    "Se tem ímã para acessórios magnéticos",
+    "Altura da borda em volta da câmera"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Capa de silicone para iPhone com película",
+   "palavras": "capinha iphone silicone pelicula kit",
+   "ativo": false
+  },
+  {
+   "id": "balanca-davely-cook",
+   "nome": "Balança digital de cozinha Davely Cook 10 kg",
+   "dep": "casa-e-cozinha",
+   "busca": "balança digital Davely Cook 10kg",
+   "ml": "",
+   "resumo": "Receita e porção na medida certa.",
+   "texto": "Pesa até 10 kg e tem função tara, que desconta o peso do pote. Ajuda em confeitaria e em dieta.",
+   "bom": [
+    "Até 10 kg",
+    "Função tara",
+    "Visor digital"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Material e como lavar",
+    "Se as pilhas ou peças vêm junto"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Balança digital de cozinha Davely Cook 10 kg",
+   "palavras": "balanca cozinha dieta confeitaria",
+   "ativo": false
+  },
+  {
+   "id": "panela-arroz-mondial-fast-rice",
+   "nome": "Panela de arroz Mondial Fast Rice 5",
+   "dep": "casa-e-cozinha",
+   "busca": "Mondial Fast Rice 5 Premium NPE-08",
+   "ml": "",
+   "resumo": "Arroz pronto sem vigiar o fogão.",
+   "texto": "Você põe arroz e água, liga e ela muda para aquecer no fim. O anúncio pesquisado é de 220 V.",
+   "bom": [
+    "Desliga o cozimento sozinha",
+    "Mantém aquecido",
+    "Libera uma boca do fogão"
+   ],
+   "confira": [
+    "Voltagem: 127 V ou 220 V",
+    "Espaço na bancada e altura do armário",
+    "Capacidade para o tamanho da sua família"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Panela de arroz Mondial Fast Rice 5",
+   "palavras": "panela arroz eletrica mondial",
+   "ativo": false
+  },
+  {
+   "id": "panela-pressao-eletrica-philco",
+   "nome": "Panela de pressão elétrica Philco 6 L",
+   "dep": "casa-e-cozinha",
+   "busca": "Philco PPP01P panela de pressão elétrica",
+   "ml": "",
+   "resumo": "Feijão na pressão sem ficar olhando a válvula.",
+   "texto": "Panela de 6 litros que controla tempo e pressão. Boa para família e para cozinhar em quantidade.",
+   "bom": [
+    "6 litros",
+    "Controla o tempo de cozimento",
+    "Dispensa o fogão"
+   ],
+   "confira": [
+    "Voltagem: 127 V ou 220 V",
+    "Espaço na bancada e altura do armário",
+    "Capacidade para o tamanho da sua família"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Panela de pressão elétrica Philco 6 L",
+   "palavras": "panela pressao eletrica feijao philco",
+   "ativo": false
+  },
+  {
+   "id": "mixer-elgin-turbo-chef",
+   "nome": "Mixer Elgin Turbo Chef 3 em 1",
+   "dep": "casa-e-cozinha",
+   "busca": "mixer Elgin Turbo Chef 3 em 1 200W",
+   "ml": "",
+   "resumo": "Bate sopa e tritura direto na panela.",
+   "texto": "Mixer de 200 W com acessórios para bater e triturar. Ocupa menos espaço que um liquidificador.",
+   "bom": [
+    "Três funções",
+    "Menos louça para lavar",
+    "Fácil de guardar"
+   ],
+   "confira": [
+    "Voltagem: 127 V ou 220 V",
+    "Espaço na bancada e altura do armário",
+    "Capacidade para o tamanho da sua família"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Mixer Elgin Turbo Chef 3 em 1",
+   "palavras": "mixer triturador batedor sopa",
+   "ativo": false
+  },
+  {
+   "id": "coador-inox-tragaluz",
+   "nome": "Coador de café de inox Tragaluz 103",
+   "dep": "casa-e-cozinha",
+   "busca": "coador café inox 103 Tragaluz",
+   "ml": "",
+   "resumo": "Café coado sem filtro de papel.",
+   "texto": "Filtro permanente de inox no tamanho 103. Lava e usa de novo; parte do pó fino pode passar.",
+   "bom": [
+    "Dispensa filtro de papel",
+    "Inox, fácil de lavar",
+    "Tamanho 103"
+   ],
+   "confira": [
+    "Medidas e capacidade",
+    "Material e como lavar",
+    "Se as pilhas ou peças vêm junto"
+   ],
+   "combina": [],
+   "vitrines": [],
+   "alt": "Coador de café de inox Tragaluz 103",
+   "palavras": "coador cafe inox filtro reutilizavel",
+   "ativo": false
   }
  ]
 }
