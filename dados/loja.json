@@ -6793,8 +6793,9 @@
    "vitrines": [
     "aulas"
    ],
-   "alt": "Mochila lilás com zíper claro, garrafa no bolso lateral e dois livros ao lado",
-   "palavras": "mochila menina adolescente lilás rosa costas escola"
+   "alt": "Mochila lilás lisa com bolso na frente e bolso lateral, e uma mão ao lado",
+   "palavras": "mochila menina adolescente lilás rosa costas escola",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "mochila-feminina-para-notebook",
@@ -6851,8 +6852,9 @@
    "vitrines": [
     "aulas"
    ],
-   "alt": "Mochila azul-marinho com detalhes laranja e dois livros ao lado",
-   "palavras": "mochila menino adolescente azul costas escola"
+   "alt": "Mochila preta lisa segurada pela alça de cima",
+   "palavras": "mochila menino adolescente preta lisa costas escola",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "mochila-masculina-esportiva",
@@ -6941,6 +6943,35 @@
    ],
    "alt": "Mochila azul de rodinhas com bolso amarelo e lancheira combinando",
    "palavras": "mochila carrinho rodas infantil menino menina"
+  },
+  {
+   "id": "mochila-escolar-lisa",
+   "nome": "Mochila escolar lisa",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas infantis e unissex",
+   "busca": "mochila escolar lisa unissex",
+   "ml": "",
+   "resumo": "Sem estampa, serve por vários anos.",
+   "texto": "Cor lisa não sai de moda e passa de um irmão para o outro. Para dar personalidade, use um chaveiro.",
+   "bom": [
+    "Combina com qualquer estojo e lancheira",
+    "Bolso da frente e bolso lateral",
+    "Serve para qualquer idade, no tamanho certo"
+   ],
+   "confira": [
+    "Altura: a mochila não deve passar da linha da cintura",
+    "Como limpar, principalmente nas cores claras",
+    "Se as alças são acolchoadas"
+   ],
+   "combina": [
+    "chaveiro-para-mochila",
+    "estojo-escolar-com-ziper",
+    "garrafa-de-agua-escolar"
+   ],
+   "vitrines": [],
+   "alt": "Mochila amarela lisa segurada pela alça de cima",
+   "palavras": "mochila basica amarela unissex cor lisa menino menina",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "estojo-box-grande",
@@ -7545,6 +7576,35 @@
    "vitrines": [],
    "alt": "Mochila cinza de linhas retas com cabo ligado a um carregador portátil",
    "palavras": "mochila segurança cadeado menino adolescente"
+  },
+  {
+   "id": "mochila-juvenil-estampada",
+   "nome": "Mochila juvenil estampada",
+   "dep": "volta-as-aulas",
+   "grupo": "Mochilas masculinas",
+   "busca": "mochila juvenil masculina estampada preta",
+   "ml": "",
+   "resumo": "Fundo escuro, estampa que aparece.",
+   "texto": "O fundo preto disfarça a sujeira do dia a dia e a estampa evita a troca de mochila na sala.",
+   "bom": [
+    "Fácil de reconhecer",
+    "Bolso lateral de tela para a garrafa",
+    "Compartimentos separados para cadernos e objetos pequenos"
+   ],
+   "confira": [
+    "Se a estampa é a mesma da foto do anúncio",
+    "Se cabe o caderno universitário",
+    "Costura das alças e do puxador"
+   ],
+   "combina": [
+    "estojo-duplo-juvenil",
+    "garrafa-esportiva-1-litro",
+    "lancheira-termica-juvenil"
+   ],
+   "vitrines": [],
+   "alt": "Mochila preta com respingos de tinta azul e cinza, e uma mão abrindo o bolso",
+   "palavras": "mochila preta azul tinta menino adolescente estampa",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
    "id": "mochila-juvenil-gamer",
