@@ -35,6 +35,43 @@ ul,ol{padding:0}
 .pular{position:absolute;left:12px;top:-60px;z-index:60;background:#fff;color:var(--azul);padding:12px 18px;border-radius:0 0 10px 10px;font-weight:600}
 .pular:focus{top:0}
 
+/* chat da loja */
+.chat-assistente{position:fixed;right:18px;bottom:18px;z-index:45}
+.chat-abrir{display:flex;align-items:center;gap:9px;min-height:48px;padding:10px 16px;border:0;border-radius:999px;background:var(--azul);color:#fff;box-shadow:0 12px 32px rgba(15,23,42,.28);font-weight:700}
+.chat-abrir svg{width:21px;height:21px}
+.chat-painel{position:absolute;right:0;bottom:58px;width:min(380px,calc(100vw - 32px));height:min(560px,calc(100vh - 140px));overflow:hidden;border:1px solid var(--linha);border-radius:18px;background:#fff;color:var(--tinta);box-shadow:0 24px 60px rgba(15,23,42,.28);display:grid;grid-template-rows:auto 1fr auto}
+.chat-painel header{display:flex;align-items:center;justify-content:space-between;min-height:64px;padding:10px 10px 10px 16px;border-bottom:1px solid var(--linha);background:var(--azul);color:#fff}
+.chat-painel header>div{display:flex;align-items:center;gap:8px}
+.chat-painel h2{font-size:17px}
+.chat-status{width:8px;height:8px;border-radius:50%;background:#4ADE80;box-shadow:0 0 0 3px rgba(74,222,128,.15)}
+.chat-painel header button{width:40px;height:40px;border:0;border-radius:9px;background:transparent;color:#fff;display:grid;place-items:center}
+.chat-painel header button:hover{background:rgba(255,255,255,.12)}
+.chat-painel header button svg{width:20px;height:20px}
+.chat-mensagens{overflow-y:auto;padding:16px;scroll-behavior:smooth}
+.chat-boas-vindas,.chat-msg{max-width:88%;padding:10px 12px;margin:0 0 10px;border-radius:12px;font-size:14.5px;line-height:1.45}
+.chat-boas-vindas,.chat-msg.bot{background:var(--cinza);border-bottom-left-radius:4px}
+.chat-privacidade{margin:0 0 14px;color:var(--tinta-2);font-size:12px;line-height:1.4}
+.chat-privacidade a{color:var(--tinta);font-weight:600;text-underline-offset:2px}
+.chat-msg.user{margin-left:auto;background:var(--azul);color:#fff;border-bottom-right-radius:4px}
+.chat-msg a{color:inherit;text-decoration:underline;text-underline-offset:2px}
+.chat-msg.bot a{color:var(--verde-escuro);font-weight:700}
+.chat-sugestoes{display:flex;flex-wrap:wrap;gap:7px;margin-top:8px}
+.chat-sugestoes button{border:1px solid var(--linha);border-radius:999px;background:#fff;padding:8px 10px;color:var(--tinta);font-size:13px}
+.chat-sugestoes button:hover{border-color:var(--verde-vivo);color:var(--verde-escuro)}
+.chat-form{display:grid;grid-template-columns:1fr 44px;gap:8px;padding:10px;border-top:1px solid var(--linha)}
+.chat-form textarea{resize:none;max-height:96px;min-height:44px;border:1px solid var(--linha);border-radius:10px;padding:10px 11px;line-height:22px}
+.chat-form textarea:focus{border-color:var(--verde-vivo);outline:2px solid rgba(5,150,105,.18)}
+.chat-form button{width:44px;height:44px;border:0;border-radius:10px;background:var(--verde);color:#fff;display:grid;place-items:center}
+.chat-form button:disabled{opacity:.55;cursor:not-allowed}
+.chat-form button svg{width:20px;height:20px}
+
+@media (max-width:860px){
+  .chat-assistente{right:12px;bottom:72px}
+  .chat-abrir{width:48px;padding:13px;border-radius:50%;justify-content:center}
+  .chat-abrir span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .chat-painel{right:-1px;bottom:58px;height:min(520px,calc(100vh - 150px))}
+}
+
 /* aviso de afiliado e topo */
 .aviso{background:var(--cinza);color:var(--tinta-2);font-size:13px;line-height:1.45;text-align:center;padding:8px 0}
 .aviso b{color:var(--tinta);font-weight:600}

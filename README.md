@@ -48,3 +48,13 @@ Nada disso abre a Amazon nem o Mercado Livre: os programas não permitem coleta 
 - As imagens são próprias ou autorizadas. Foto de anúncio não pode ser copiada.
 
 Mais detalhes dos geradores em `tools/LEIA.md`.
+
+## Assistente ChatGPT
+
+O chat usa o catálogo local como contexto e envia mensagens a um proxy seguro em `tools/chat/server.js`. O segredo da OpenAI fica apenas no ambiente do servidor e nunca é colocado em `config.js` ou em páginas estáticas.
+
+```sh
+OPENAI_API_KEY=... OPENAI_MODEL=gpt-4o-mini PORT=8787 node tools/chat/server.js
+```
+
+O endpoint deve ficar disponível na mesma origem como `POST /api/chat`. Em produção, configure o servidor ou um reverso para encaminhar essa rota sem expor `OPENAI_API_KEY`. Se o reverso encaminhar `X-Forwarded-For`, só habilite `CHAT_TRUST_PROXY=1` quando ele sobrescrever esse cabeçalho com o IP real do visitante. O widget não mostra preço, estoque ou avaliação por conta própria e direciona respostas sem dados ao vivo para a página da loja parceira. Mensagens enviadas ao chat são processadas pela OpenAI; veja a página de Privacidade.

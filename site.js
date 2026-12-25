@@ -115,4 +115,61 @@
     try { await navigator.clipboard.writeText(url); b.textContent = "Link copiado" } catch (_) { b.textContent = url }
     setTimeout(() => { b.textContent = "Compartilhar" }, 4000);
   });
+
+  /* ---- assistente ChatGPT da loja ---- */
+  const chatAbrir = $("chat-abrir"), chatPainel = $("chat-painel"), chatFechar = $("chat-fechar");
+  const chatForm = $("chat-form"), chatInput = $("chat-input"), chatMensagens = $("chat-mensagens");
+  const chatHistorico = [];
+  const abrirChat = () => { chatPainel.hidden = false; chatAbrir.setAttribute("aria-expanded", "true"); chatInput.focus() };
+  const fecharChat = () => { chatPainel.hidden = true; chatAbrir.setAttribute("aria-expanded", "false"); chatAbrir.focus() };
+  if (chatAbrir && chatPainel) {
+    chatAbrir.addEventListener("click", () => chatPainel.hidden ? abrirChat() : fecharChat());
+    chatFechar.addEventListener("click", fecharChat);
+    document.addEventListener("keydown", e => { if (e.key === "Escape" && !chatPainel.hidden) fecharChat() });
+  }
+  const adicionarTextoSeguro = (elemento, texto) => {
+    const partes = String(texto).split(/(https?:\/\/[^\s]+)/g);
+    for (const parte of partes) {
+      if (!/^https?:\/\//.test(parte)) { elemento.append(document.createTextNode(parte)); continue }
+      const match = parte.match(/^(https?:\/\/[^.,!?;)\]}]+)([.,!?;)\]}]+)$/);
+      const urlTexto = match ? match[1] : parte;
+      const sobra = match ? match[2] : "";
+      try {
+        const url = new URL(urlTexto);
+        if (!["http:", "https:"].includes(url.protocol)) throw new Error("url_invalida");
+        const link = document.createElement("a");
+        link.href = url.href; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = urlTexto;
+        elemento.append(link);
+        if (sobra) elemento.append(document.createTextNode(sobra));
+      } catch (_) { elemento.append(document.createTextNode(parte)) }
+    }
+  };
+  const adicionarMensagem = (texto, tipo) => {
+    const p = document.createElement("p"); p.className = `chat-msg ${tipo}`;
+    adicionarTextoSeguro(p, texto);
+    chatMensagens.append(p); chatMensagens.scrollTop = chatMensagens.scrollHeight;
+  };
+  const enviarChat = async texto => {
+    const mensagem = texto.trim(); if (!mensagem) return;
+    adicionarMensagem(mensagem, "user"); chatHistorico.push({ role: "user", content: mensagem });
+    chatInput.value = ""; chatInput.style.height = "";
+    const botao = chatForm.querySelector('button[type="submit"]'); botao.disabled = true;
+    adicionarMensagem("Pensando…", "bot"); const aguardando = chatMensagens.lastElementChild;
+    try {
+      const resposta = await fetch("/api/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: chatHistorico.slice(-8), page: location.pathname }) });
+      if (!resposta.ok) throw new Error(`chat_${resposta.status}`);
+      const dados = await resposta.json(); if (!dados.message) throw new Error("chat_empty");
+      aguardando.remove(); adicionarMensagem(dados.message, "bot"); chatHistorico.push({ role: "assistant", content: dados.message });
+    } catch (_) {
+      aguardando.remove(); adicionarMensagem("Não consegui responder agora. Tente novamente ou fale pelo WhatsApp no rodapé da loja.", "bot");
+    } finally { botao.disabled = false; chatInput.focus() }
+  };
+  if (chatForm) {
+    chatForm.addEventListener("submit", e => { e.preventDefault(); enviarChat(chatInput.value) });
+    chatInput.addEventListener("input", () => { chatInput.style.height = "auto"; chatInput.style.height = `${Math.min(chatInput.scrollHeight, 96)}px` });
+    chatInput.addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey) { e.preventDefault(); chatForm.requestSubmit() } });
+  }
+  document.querySelectorAll("[data-chat-pergunta]").forEach(b => b.addEventListener("click", () => {
+    abrirChat(); enviarChat(b.dataset.chatPergunta); b.closest(".chat-sugestoes").remove();
+  }));
 })();
