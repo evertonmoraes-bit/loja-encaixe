@@ -50,5 +50,23 @@
    "posicoes": 61,
    "versao": 1
   }
+ },
+ {
+  "quando": "25/12/2026 às 07:06",
+  "titulo": "Tudo certo",
+  "itens": [
+   "293 produtos, 334 páginas e 2716 links de loja conferidos; os da Amazon estão todos com lojaencaixe-20.",
+   "Mais 87 produtos desde a última conferência.",
+   "Para conferir o preço hoje: Máscara Lola Morte Súbita 450 g; Panela de pressão Tramontina 4,5 L; Pato gel adesivo, 2 refis; Impressora Epson EcoTank L3250; Suporte articulado para monitor ELG F80N; Algodão quadrado Bellacotton Baby; Aspirador vertical Electrolux STK15; Pano reutilizável Scott Duramax, 3 rolos."
+  ],
+  "n": {
+   "produtos": 293,
+   "amazon": 2712,
+   "ml": 0,
+   "comparador": 0,
+   "ofertas": [],
+   "posicoes": 61,
+   "versao": 1
+  }
  }
 ]
