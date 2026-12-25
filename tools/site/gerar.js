@@ -409,7 +409,7 @@ ${faixaInsta('', 'Acompanhe o desafio pelo Instagram', `No perfil ${CONTATO.inst
 const PAGINAS = [
   ['sobre', 'Sobre a Encaixe', 'Quem é a Encaixe, como escolhemos o que indicar e como falar com a gente.', 'sobre'],
   ['transparencia', 'Como ganhamos dinheiro', 'Como a Encaixe ganha com links de afiliado da Amazon e do Mercado Livre, e o que isso muda para você.'],
-  ['privacidade', 'Privacidade', 'O site da Encaixe não tem cadastro nem carrinho e não pede seus dados. Veja o que acontece quando você toca em um botão de loja.'],
+  ['privacidade', 'Privacidade', 'Veja como a Encaixe trata os dados de navegação, os links de lojas parceiras e as mensagens enviadas ao assistente de chat.'],
   ['creditos', 'Créditos das imagens', 'De quem são as imagens do site da Encaixe e a licença das fotos usadas em versões anteriores.'],
 ];
 for (const [arq, h1, desc, aba] of PAGINAS) {

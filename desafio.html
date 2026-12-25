@@ -25,10 +25,10 @@
 <link rel="apple-touch-icon" href="icone-180.png">
 <link rel="preload" href="fontes/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fontes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="site.css?v=f003385a">
+<link rel="stylesheet" href="site.css?v=b8d98e9d">
 <script src="config.js?v=90ae20b4" defer></script>
 <script src="catalogo.js?v=99c27e28" defer></script>
-<script src="site.js?v=73814d35" defer></script>
+<script src="site.js?v=ee91b026" defer></script>
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Início","item":"https://lojaencaixe.com.br/"},{"@type":"ListItem","position":2,"name":"Desafio 7 cantos","item":"https://lojaencaixe.com.br/desafio.html"}]},{"@type":"ItemList","name":"Desafio 7 cantos","description":"Sete dias, sete cantos da casa. Um guia por dia, com passo a passo, erros comuns e o que ajuda em cada canto.","itemListElement":[{"@type":"ListItem","position":1,"name":"Como organizar a gaveta de meias e roupa íntima","url":"https://lojaencaixe.com.br/guias/gaveta.html"},{"@type":"ListItem","position":2,"name":"Como manter a pia da cozinha livre","url":"https://lojaencaixe.com.br/guias/pia.html"},{"@type":"ListItem","position":3,"name":"Como organizar a geladeira e desperdiçar menos","url":"https://lojaencaixe.com.br/guias/geladeira.html"},{"@type":"ListItem","position":4,"name":"Como organizar a despensa com potes","url":"https://lojaencaixe.com.br/guias/despensa.html"},{"@type":"ListItem","position":5,"name":"Como organizar um banheiro pequeno","url":"https://lojaencaixe.com.br/guias/banheiro.html"},{"@type":"ListItem","position":6,"name":"Como ganhar espaço no guarda-roupa","url":"https://lojaencaixe.com.br/guias/guarda-roupa.html"},{"@type":"ListItem","position":7,"name":"Como organizar a lavanderia e a área de serviço","url":"https://lojaencaixe.com.br/guias/lavanderia.html"}]}]}</script>
 </head>
 <body>
@@ -82,5 +82,34 @@
   <div class="wrap"><div class="fim"><span>© 2026 Encaixe</span><span>CNPJ 44.766.480/0001-71</span><span>Imagens ilustrativas criadas pela Encaixe, sem vínculo com as marcas. Preço e modelo são os da loja parceira.</span></div></div>
 </footer>
 <nav class="abas" aria-label="Atalhos"><a href="./"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11.5 12 5l8 6.500V20h-5.500v-5h-5v5H4v-8.500Z"/></svg><span>Início</span></a><a href="mais-vendidos/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 20V6h6v14M9 11H3.500v9h17v-6H15"/></svg><span>Mais vendidos</span></a><a href="categorias/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/></svg><span>Categorias</span></a><a href="ofertas/"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12.5V5h7.5L20 13.5 13.5 20 4 12.5Z"/><circle cx="8.3" cy="9" r="1.2" fill="currentColor" stroke="none"/></svg><span>Ofertas</span></a></nav>
+<aside class="chat-assistente" id="chat-assistente" aria-label="Assistente da Encaixe">
+  <button class="chat-abrir" id="chat-abrir" type="button" aria-controls="chat-painel" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 10h8M8 14h5"/></svg>
+    <span>Ajuda da Encaixe</span>
+  </button>
+  <section class="chat-painel" id="chat-painel" hidden aria-labelledby="chat-titulo">
+    <header>
+      <div><span class="chat-status" aria-hidden="true"></span><h2 id="chat-titulo">Assistente Encaixe</h2></div>
+      <button id="chat-fechar" type="button" aria-label="Fechar conversa">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="chat-mensagens" id="chat-mensagens" role="log" aria-live="polite" aria-relevant="additions">
+      <p class="chat-boas-vindas">Posso ajudar a encontrar um produto ou explicar o que conferir antes da compra.</p>
+      <p class="chat-privacidade">Sua mensagem é processada pela OpenAI. Não envie dados pessoais. <a href="privacidade.html">Privacidade</a></p>
+      <div class="chat-sugestoes" aria-label="Perguntas sugeridas">
+        <button type="button" data-chat-pergunta="Qual iPhone é melhor para mim?">Qual iPhone escolher?</button>
+        <button type="button" data-chat-pergunta="Quero organizar uma gaveta pequena">Organizar uma gaveta</button>
+      </div>
+    </div>
+    <form class="chat-form" id="chat-form">
+      <label class="so-leitor" for="chat-input">Sua pergunta</label>
+      <textarea id="chat-input" name="mensagem" rows="1" maxlength="500" placeholder="Ex.: preciso de um organizador para despensa" autocomplete="off"></textarea>
+      <button type="submit" aria-label="Enviar mensagem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+      </button>
+    </form>
+  </section>
+</aside>
 </body>
 </html>

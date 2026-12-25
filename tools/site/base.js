@@ -177,6 +177,35 @@ ${corpo.trim()}
   <div class="wrap"><div class="fim"><span>© 2026 Encaixe</span><span>CNPJ ${CONTATO.cnpj}</span><span>Imagens ilustrativas criadas pela Encaixe, sem vínculo com as marcas. Preço e modelo são os da loja parceira.</span></div></div>
 </footer>
 ${/com-fixo/.test(classe) ? '' : `<nav class="abas" aria-label="Atalhos">${abas.map(([t, u, k, i]) => `<a href="${u}"${aqui(k)}>${i}<span>${t}</span></a>`).join('')}</nav>`}
+<aside class="chat-assistente" id="chat-assistente" aria-label="Assistente da Encaixe">
+  <button class="chat-abrir" id="chat-abrir" type="button" aria-controls="chat-painel" aria-expanded="false">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a4 4 0 0 1-4 4H8l-5 3V7a4 4 0 0 1 4-4h10a4 4 0 0 1 4 4z"/><path d="M8 10h8M8 14h5"/></svg>
+    <span>Ajuda da Encaixe</span>
+  </button>
+  <section class="chat-painel" id="chat-painel" hidden aria-labelledby="chat-titulo">
+    <header>
+      <div><span class="chat-status" aria-hidden="true"></span><h2 id="chat-titulo">Assistente Encaixe</h2></div>
+      <button id="chat-fechar" type="button" aria-label="Fechar conversa">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </header>
+    <div class="chat-mensagens" id="chat-mensagens" role="log" aria-live="polite" aria-relevant="additions">
+      <p class="chat-boas-vindas">Posso ajudar a encontrar um produto ou explicar o que conferir antes da compra.</p>
+      <p class="chat-privacidade">Sua mensagem é processada pela OpenAI. Não envie dados pessoais. <a href="${r}privacidade.html">Privacidade</a></p>
+      <div class="chat-sugestoes" aria-label="Perguntas sugeridas">
+        <button type="button" data-chat-pergunta="Qual iPhone é melhor para mim?">Qual iPhone escolher?</button>
+        <button type="button" data-chat-pergunta="Quero organizar uma gaveta pequena">Organizar uma gaveta</button>
+      </div>
+    </div>
+    <form class="chat-form" id="chat-form">
+      <label class="so-leitor" for="chat-input">Sua pergunta</label>
+      <textarea id="chat-input" name="mensagem" rows="1" maxlength="500" placeholder="Ex.: preciso de um organizador para despensa" autocomplete="off"></textarea>
+      <button type="submit" aria-label="Enviar mensagem">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 2L11 13"/><path d="M22 2l-7 20-4-9-9-4z"/></svg>
+      </button>
+    </form>
+  </section>
+</aside>
 </body>
 </html>
 `;
