@@ -20,6 +20,7 @@
     .replace(/\b(btus?)\s*\/\s*h\b/g,"$1")
     .replace(/(\d)\s+(?=v\b)/g,"$1")
     .replace(/\b(iphone|ipad)(?=\d)/g,"$1 ")
+    .replace(/\bairfryers?\b/g,"air fryer")
     .split(/[^a-z0-9]+/).filter(Boolean);
   const termoBase = x => {
     if (/^(?:feminin[oa]s?|mulher(?:es)?)$/.test(x)) return "feminin";
@@ -32,6 +33,17 @@
   let contextoBusca = null;
   const LIGACAO = new Set(["de", "da", "do", "para", "pra", "com", "e", "o", "a", "os", "as", "em", "no", "na"]);
   const termos = texto => palavras(texto).filter((x, i, l) => !(LIGACAO.has(x) && l.length > 1)).map(termoBase);
+  // Categorias complementares. O ID "geladeira" corresponde a organizadores.
+  const eletros = new Set([
+    "airfryer", "airfryer-philips-walita", "air-fryer-oven-mondial", "mixer-elgin",
+    "liquidificador", "liquidificador-oster-1400", "cafeteira-eletrica", "cafeteira-oster-2day",
+    "purificador-electrolux", "aspirador-electrolux-stk15", "extratora-wap-spot-cleaner",
+    "forno-eletrico", "sanduicheira"
+  ]);
+  const filtrarCat = (p,cat) => !cat || p.cat === cat ||
+    (cat === "Climatização" && /^(ar-condicionado|ventilador)(-|$)/.test(p.id)) ||
+    (cat === "Eletrodomésticos" && eletros.has(p.id));
+  const categoriasDeBusca = new Map([["climatizacao","Climatização"],["eletrodomestico","Eletrodomésticos"]]);
   for (const p of P) {
     p._nome = " " + palavras(p.nome).join(" ");
     p._categoria = termos(p.cat || "").join(" ");
@@ -46,7 +58,7 @@
     // Ao procurar "perfumes", priorize a categoria em vez de produtos "sem perfume".
     const categoria = t.join(" ");
     const nota = p => t.reduce((n, x) => n + (p._nome.includes(" " + x) ? 0 : 1), p._categoria===categoria ? 0 : t.length+1);
-    return P.filter(p => t.every(x => p._tudo.includes(" " + x))).sort((a, b) => nota(a) - nota(b));
+    return P.filter(p => t.every(x => categoriasDeBusca.has(x) ? filtrarCat(p,categoriasDeBusca.get(x)) : p._tudo.includes(" " + x))).sort((a, b) => nota(a) - nota(b));
   }
   const naAmazon = texto => {
     const a = document.createElement("a"); a.href = amazon ? amazon.url(texto) : "https://www.amazon.com.br/"; a.target = "_blank"; a.rel = "noopener sponsored"; a.textContent = `Procurar “${texto}” na Amazon`; return a;
@@ -238,9 +250,6 @@
     });
     const restaurar=()=>Math.max(passo,Number(history.state?.itens)||passo);
     let limite=restaurar();
-    const filtrarCat=(p,cat)=> !cat || p.cat===cat ||
-      (cat==="Climatização" && /^(ar-condicionado|ventilador)(-|$)/.test(p.id)) ||
-      (cat==="Eletrodomésticos" && /^(mixer|liquidificador|air-fryer|cafeteira|aspirador-electrolux|geladeira|forno-eletrico|sanduicheira)(-|$)/.test(p.id));
     const mostrar=(reset=false)=>{
       const q=ler(), termo=(q.get("busca")||"").trim(), loja=["ml","amazon"].includes(q.get("loja"))?q.get("loja"):"";
       const cat=opcoes.find(x=>semAcento(x)===semAcento(q.get("categoria")||""))||"";
@@ -343,7 +352,7 @@
     const termo = (url.get("busca") || "").trim(); let buscando = !!termo;
     const plural = n => `${n} ${n > 1 ? "produtos" : "produto"}`;
     const montar = () => {
-      const serve = p => filtro === "Seleção" ? p.sel : filtro === "Tudo" || p.cat === filtro, naLoja = li => !loja || li.querySelector(`[data-loja="${loja}"]`);
+      const serve = p => filtro === "Seleção" ? p.sel : filtro === "Tudo" || filtrarCat(p,filtro), naLoja = li => !loja || li.querySelector(`[data-loja="${loja}"]`);
       const lista = (buscando ? achar(termo).map(p => ordem.find(li => li.dataset.id === p.id)).filter(Boolean) : ordem.filter(li => serve(porId[li.dataset.id]))).filter(naLoja);
       const visiveis = new Set(lista.slice(0, limite)), sobra = lista.length - visiveis.size;
       for (const li of ordem) li.hidden = !visiveis.has(li);

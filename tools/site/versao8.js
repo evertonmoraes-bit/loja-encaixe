@@ -55,7 +55,13 @@ function rodape(t,r){
 }
 function catalogo(t,todos){
   const n=todos.filter(novo).length;
-  return t.replace('<option value="achados">123 novidades</option>','<option value="selecao8">'+n+' novidades</option><option value="achados">Achados</option>')
+  const diretos=todos.filter(p=>p.asin).length;
+  const atalhos=[
+    diretos ? '<a href="?colecao=direto">Links diretos ('+diretos+')</a>' : '',
+    todos.some(p=>p.categoria==='Eletrodomésticos') ? '<a href="?categoria=Eletrodom%C3%A9sticos">Eletrodomésticos</a>' : ''
+  ].join('');
+  return t.replace('<div class="acessos">','<div class="acessos">'+atalhos)
+          .replace('<option value="achados">123 novidades</option>','<option value="selecao8">'+n+' novidades</option><option value="achados">Achados</option>')
           .replace('<a href="?colecao=achados">123 novidades</a>','<a href="?colecao=selecao8">'+n+' novidades</a><a href="?colecao=achados">Achados</a>');
 }
 function inicio(t,todos,card){
