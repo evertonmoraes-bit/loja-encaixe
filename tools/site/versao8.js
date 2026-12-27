@@ -44,7 +44,7 @@ function menu(t,r,todos){
 }
 // As capas antigas contêm alguns links fixos. Preserve apenas os destinos publicados.
 function destinos(t,todos) {
-  const deps = new Set(todos.map(p=>p.dep)), cats = new Set(todos.map(p=>p.cat));
+  const deps = new Set(todos.map(p=>p.dep)), cats = new Set(todos.map(p=>p.categoria || p.cat));
   return t.replace(/<a\b[^>]*\bhref="(?:\.\.\/|\/)?departamentos\/([a-z0-9-]+)\.html(?:[?#][^"]*)?"[^>]*>[\s\S]*?<\/a>/g,
       (link,dep)=>deps.has(dep) ? link : '')
     .replace(/<a\b[^>]*\bhref="(?:\.\.\/|\/)?produtos\/\?categoria=([^"&]+)"[^>]*>[\s\S]*?<\/a>/g,

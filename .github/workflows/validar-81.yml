@@ -32,6 +32,11 @@ jobs:
           node tools/site/gerar.js
           node tools/site/conferir.js
           node tools/site/verificar-81.cjs
-      - name: Testar a remoção de departamentos
-        if: hashFiles('tools/site/verificar-81.cjs') != ''
-        run: node tools/site/testar.js departamento
+  departamentos:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - run: node tools/site/testar.js departamento

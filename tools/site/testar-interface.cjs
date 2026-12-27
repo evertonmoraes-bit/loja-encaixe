@@ -5,7 +5,7 @@ async function testar(){
   const b=await chromium.launch({executablePath:process.env.OG_CHROME||undefined});
   try{
     const p=await b.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
-    p.set_default_timeout(6500);
+    p.setDefaultTimeout(6500);
     await p.route('**/*',route=>{
       const u=new URL(route.request().url);
       const arq=path.resolve(raiz,'.'+decodeURIComponent(u.pathname)+(u.pathname.endsWith('/')?'index.html':''));
