@@ -66,10 +66,22 @@ function inicio(t,todos,card){
       const n=itens.filter(p=>p.dep===k).length;
       return n ? m.replace('Ver os 50','Ver os '+n) : '';
     });
-  const prateleira=modelo.novos.replace('Ver os 200','Ver os '+itens.length)+itens.slice(0,12).map(p=>card(p,'h3')).join('\n')+'</ul></div></section>\n';
+  // Os destaques acompanham o painel. Remover o ASIN ou ocultar a ficha retira o cartão.
+  const ids=['caminhao-basculante-de-brinquedo','lavadora-de-alta-pressao','telefone-de-brinquedo',
+    'jogo-de-soquetes-com-catraca','torre-de-equilibrio-de-madeira','jogo-de-chaves-combinadas',
+    'jogo-de-batalha-naval','arco-de-serra-manual'];
+  const diretos=todos.filter(p=>p.asin);
+  const destaques=ids.map(id=>diretos.find(p=>p.id===id)).filter(Boolean);
+  const atalhos=destaques.length ? `<section class="wrap lancamentos diretos" aria-labelledby="titulo-diretos">
+  <div class="cab junto"><div><h2 id="titulo-diretos">Direto ao produto na Amazon</h2><p>Brinquedos e ferramentas com anúncio específico. Compare o modelo, a tensão e os itens do kit antes de comprar.</p></div>
+  <a class="seta" href="produtos/?colecao=direto">Ver todos (${diretos.length})</a></div>
+  <div class="rola-caixa"><ul class="grade rola" data-rola="Produtos com link direto">${destaques.map(p=>card(p,'h3')).join('\n')}</ul></div></section>
+` : '';
+  const recentes=itens.filter(p=>!destaques.includes(p)).slice(0,12);
+  const prateleira=modelo.novos.replace('Ver os 200','Ver os '+itens.length)+recentes.map(p=>card(p,'h3')).join('\n')+'</ul></div></section>\n';
   const inicio=t.indexOf('<div class="wrap rapido">'), fim=t.indexOf('<section class="wrap lancamentos"');
   if(inicio<0||fim<inicio)throw Error('Confira o modelo da capa antes de publicar.');
-  return capa+t.slice(inicio,fim)+prateleira+t.slice(fim).replaceAll('Novos na vitrine','Outros achados');
+  return capa+t.slice(inicio,fim)+atalhos+prateleira+t.slice(fim).replaceAll('Novos na vitrine','Outros achados');
 }
 function colecao({TODOS,pagina,cartao,ATUALIZADO,ldMigalhas}){
   const itens=selecao(TODOS), arq='selecao/index.html';

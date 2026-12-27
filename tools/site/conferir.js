@@ -43,6 +43,39 @@ const paginas = []; (function anda(d) { for (const e of fs.readdirSync(path.join
 const des = t => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 const ler = {}, html = f => ler[f] = ler[f] || fs.readFileSync(path.join(RAIZ, f), 'utf8'), ids = {}, idsDe = f => ids[f] = ids[f] || new Set([...html(f).matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
 const existe = f => fs.existsSync(path.join(RAIZ, f)), titulos = new Map();
+// Uma tag válida não basta se o botão aponta para outro produto.
+// Analisa a grade, o botão principal da ficha e o botão fixo do celular.
+function conferirDestino(p, bloco, origem, rotulo, fixo = false) {
+  const botoes = [...bloco.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)]
+    .filter(m => fixo ? m[1].startsWith('https://www.amazon.com.br/') : m[0].includes('data-loja="amazon"'));
+  if (botoes.length !== 1) return erro(origem, p.id + ': esperado um botão Amazon em ' + rotulo);
+  let alvo;
+  try { alvo = new URL(des(botoes[0][1])) } catch { return erro(origem, p.id + ': endereço inválido em ' + rotulo) }
+  const destino = p.asin ? alvo.pathname === '/dp/' + p.asin :
+    alvo.pathname === '/s' && alvo.searchParams.getAll('k').length === 1 && alvo.searchParams.get('k') === p.busca;
+  if (!destino || alvo.origin !== 'https://www.amazon.com.br' || alvo.searchParams.getAll('tag').join() !== TAG_DA_LOJA)
+    erro(origem, p.id + ': destino diferente do cadastro em ' + rotulo);
+}
+const arqGrade = 'produtos/index.html', cartoes = new Map();
+if (existe(arqGrade)) {
+  const grade = html(arqGrade).match(/<ul\b[^>]*id="grade"[^>]*>([\s\S]*?)<\/ul>/)?.[1] || '';
+  for (const m of grade.matchAll(/<li\b[^>]*data-id="([^"]+)"[^>]*>[\s\S]*?<\/li>/g)) {
+    if (cartoes.has(m[1])) erro(arqGrade, 'cartão repetido: ' + m[1]);
+    cartoes.set(m[1], m[0]);
+  }
+}
+if (cartoes.size !== TODOS.length) erro(arqGrade, 'a quantidade de cartões difere do catálogo ativo');
+for (const p of TODOS) {
+  const ficha = 'produtos/' + p.id + '.html', cartao = cartoes.get(p.id) || '';
+  if (!cartao.includes('href="../' + ficha + '"')) erro(arqGrade, 'falta o caminho da ficha de ' + p.id);
+  conferirDestino(p, cartao, arqGrade, 'cartão');
+  if (!existe(ficha)) { erro(ficha, 'ficha ausente'); continue }
+  const pagina = html(ficha);
+  for (const id of ['comprar', 'fixo']) {
+    const area = pagina.split('id="' + id + '"')[1]?.split('</div>')[0] || '';
+    conferirDestino(p, area, ficha, id, id === 'fixo');
+  }
+}
 // sites de fora que não são loja: rede social, contato, leis e a privacidade do GitHub
 const OUTROS = /^https:\/\/((www\.)?instagram\.com\/loja\.encaixe\/?$|wa\.me\/|www\.gov\.br\/|docs\.github\.com\/)/;   // na página de créditos valem todos os sites das licenças
 for (const f of paginas) {

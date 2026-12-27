@@ -1124,3 +1124,10 @@ nav.abas a{position:relative;font-size:clamp(10px,2.85vw,12px);min-width:0}
 @media(max-width:380px){
  .prod .pe .btn{min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere;line-height:1.22;text-align:center;padding:6px 4px}
 }
+
+/* Informação de afiliado no ponto de decisão. */
+.prod .legenda-afiliado{display:block;text-align:center;font:500 12px/1.35 var(--corpo);color:var(--tinta-2)}
+.ficha .aviso-compra{font-size:.93rem;line-height:1.45;color:var(--tinta-2);margin:18px 0 8px}
+.aviso-compra a{font-weight:600;text-underline-offset:3px;color:var(--tinta)}
+.diretos .cab p{max-width:64ch}
+@media(max-width:600px){.diretos .cab{flex-wrap:wrap}.diretos .cab h2{max-width:20ch}}
