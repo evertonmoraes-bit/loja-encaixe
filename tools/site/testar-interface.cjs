@@ -96,6 +96,57 @@ async function testar(){
       if(n===0)assert.equal(numero,0); else assert(numero>=n,t);
     }
     assert.deepEqual(erros,[]);
+    for (const [id,compacta] of [['balanca-digital-de-cozinha',true],['telefone-de-brinquedo',true],['perfume-feminino-de-peonia',false]]) {
+      await visita('/produtos/'+id+'.html');
+      for (const w of [320,390,1366]) {
+        await visao(w);
+        await p.click('.abrir-foto');
+        await p.waitForFunction(()=>document.querySelector('dialog[open] .zoom-area img')?.naturalWidth>0);
+        const metrica=()=>p.evaluate(()=>{
+          const area=document.querySelector('.zoom-area'), img=area.querySelector('img');
+          return {largura:img.width,real:img.naturalWidth,extra:area.scrollWidth-area.clientWidth,fora:document.documentElement.scrollWidth-innerWidth};
+        });
+        const inicial=await metrica();
+        assert(inicial.largura>100&&inicial.largura<=inicial.real);
+        assert.equal(inicial.fora,0); assert.equal(inicial.extra,0);
+        assert.equal(inicial.real<=320,compacta);
+        await p.click('.zoom-controles button:last-child');
+        assert((await metrica()).largura>inicial.largura);
+        await p.keyboard.press('0');
+        assert.equal((await metrica()).largura,inicial.largura);
+        await p.keyboard.press('Escape');
+        assert(!await p.isVisible('dialog.zoom-vitrine'));
+      }
+    }
+    console.log('Imagens de três coleções, zoom, teclado e tamanho original conferidos em três larguras.');
+    await visao(390);
+    await p.route('**/serra-circular-eletrica-640.webp',r=>r.abort());
+    await p.route('**/serra-circular-eletrica-1000.webp',r=>r.abort());
+    await visita('/produtos/serra-circular-eletrica.html');
+    await p.waitForFunction(()=> {
+      const img=document.querySelector('.fotona img');
+      return img.hidden || (img.naturalWidth>0 && !img.srcset);
+    }).catch(async e=> {
+      console.error('Falha ao recuperar a foto',await p.locator('.fotona img').evaluate(img=>[img.outerHTML,img.currentSrc,img.naturalWidth,img.complete]));
+      throw e;
+    });
+    assert.equal(await p.locator('.fotona img').evaluate(img=>img.naturalWidth),320);
+    await p.click('.abrir-foto');
+    await p.waitForFunction(()=>document.querySelector('dialog[open] .zoom-area img')?.naturalWidth===320);
+    await p.keyboard.press('Escape');
+    await p.route('**/coelho-de-pelucia-*.webp',r=>r.abort());
+    await visita('/produtos/coelho-de-pelucia.html');
+    await p.waitForSelector('.fotona .foto-indisponivel');
+    assert(await p.isVisible('#comprar a[data-loja=amazon]'));
+    assert.equal(await p.locator('.abrir-foto').count(),0);
+    console.log('Falhas simuladas de fotos, miniatura e acesso à compra conferidos.');
+    await visita('/produtos/');
+    for(const [q,n] of [['ar condicionado 12000btus',4],['ar condicionado 12 mil 220 V',3],['ar condicionado 12000btus 127 V',1],['ar condicionado 12000btus 110 V',0],['perfume homem',10]]){
+      await busca(q); assert.equal(await itens(),n,q);
+    }
+    await busca('iphone17');assert(await itens()>0);
+    console.log('Buscas com BTU, tensão, público e iPhone sem espaço conferidas.');
+    assert.deepEqual(erros,[]);
     await p.route('**/config.js*',r=>r.fulfill({contentType:'application/javascript',body:fs.readFileSync('config.js','utf8').replace('CHAT_IA = false','CHAT_IA = true')}));
     await p.route('**/api/chat',r=>r.fulfill({status:405,body:''}));
     await visita('/');
