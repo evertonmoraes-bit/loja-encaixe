@@ -513,16 +513,30 @@
 /* Uma falha de rede só permite trocar o tamanho da foto do mesmo produto. */
 ;(() => {
   const seletor = '.prod .moldura img, .ficha .fotona img';
+  const tentativas = new WeakSet();
   function recuperar(img) {
-    if (!img.matches?.(seletor) || img.hidden) return;
+    if (!img.matches?.(seletor) || img.hidden || tentativas.has(img) || img.naturalWidth) return;
     if (img.srcset) {
-      const anterior = img.currentSrc, normal = img.src;
-      img.removeAttribute('srcset');
-      img.removeAttribute('sizes');
-      img.src = anterior.endsWith('-320.webp') || anterior.endsWith('-320.jpg')
-        ? normal : normal.replace(/-640\.(webp|jpg)$/,'-320.$1');
+      // Carregue a alternativa separadamente. Assim, um erro atrasado do
+      // primeiro pedido não esconde a miniatura que ainda está chegando.
+      tentativas.add(img);
+      const teste = new Image();
+      teste.onload = () => {
+        img.src = teste.src;
+        img.removeAttribute('sizes');
+        img.removeAttribute('srcset');
+        if (teste.naturalWidth <= 320) img.dataset.original = teste.src;
+        tentativas.delete(img);
+      };
+      teste.onerror = () => indisponivel(img);
+      teste.src = /-320\.(webp|jpg)$/.test(img.currentSrc)
+        ? img.src : img.src.replace(/-640\.(webp|jpg)$/, '-320.$1');
       return;
     }
+    indisponivel(img);
+  }
+  function indisponivel(img) {
+    if (!img.isConnected || img.hidden) return;
     const aviso = document.createElement('span');
     aviso.className = 'foto-indisponivel';
     aviso.textContent = 'Imagem indisponível';

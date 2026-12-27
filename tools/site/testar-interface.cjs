@@ -123,7 +123,14 @@ async function testar(){
     await p.route('**/serra-circular-eletrica-640.webp',r=>r.abort());
     await p.route('**/serra-circular-eletrica-1000.webp',r=>r.abort());
     await visita('/produtos/serra-circular-eletrica.html');
-    await p.waitForFunction(()=>document.querySelector('.fotona img')?.naturalWidth===320);
+    await p.waitForFunction(()=> {
+      const img=document.querySelector('.fotona img');
+      return img.hidden || (img.naturalWidth>0 && !img.srcset);
+    }).catch(async e=> {
+      console.error('Falha ao recuperar a foto',await p.locator('.fotona img').evaluate(img=>[img.outerHTML,img.currentSrc,img.naturalWidth,img.complete]));
+      throw e;
+    });
+    assert.equal(await p.locator('.fotona img').evaluate(img=>img.naturalWidth),320);
     await p.click('.abrir-foto');
     await p.waitForFunction(()=>document.querySelector('dialog[open] .zoom-area img')?.naturalWidth===320);
     await p.keyboard.press('Escape');
