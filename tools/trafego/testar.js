@@ -30,15 +30,55 @@ teste('inteligência artificial: texto ruim é barrado, falha não para a rodada
 teste('aprendizado compara antes e depois só com número real', async () => { let e = await aprovada(); const n = e.campanhas[0].nome; e = await roda(e, '2027-01-02', { comandos: [cmd('metricas', { lista: nums(n, '2026-12-28', 5, { custo: 9, cliques: 15, conversoes: 0 }) })] }); e = await roda(e, '2027-01-04', { comandos: [cmd('metricas', { lista: nums(n, '2027-01-03', 2, { custo: 5, cliques: 10 }) })] }); e = await roda(e, '2027-01-12'); assert.equal(e.licoes.length, 1) });
 
 // script do Google Ads, com uma conta de mentira
-function conta({ gasto = 0, campanhas, sinal: s, parada }) {
+function conta({ gasto = 0, campanhas, sinal: s, parada, cache = {} }) {
   const log = [], env = { gasto, campanhas, log, enviados: [] }, obj = c => ({ getName: () => c.nome, isEnabled: () => c.on, isPaused: () => !c.on, pause: () => { c.on = false }, enable: () => { c.on = true }, getBudget: () => ({ getAmount: () => c.orc, setAmount: v => { c.orc = v }, isExplicitlyShared: () => !!c.dividido }) });
   const iter = l => { let i = 0; return { hasNext: () => i < l.length, next: () => l[i++] } }, sel = tipo => () => { const f = []; const o = { withCondition: x => (f.push(x), o), get: () => iter(campanhas.filter(c => (c.tipo || 'campaigns') === tipo && f.every(x => x === 'campaign.status = ENABLED' ? c.on : /LIKE 'ENCAIXE%'/.test(x) ? c.nome.startsWith('ENCAIXE') : true)).map(obj)) }; return o };
-  const g = { AdsApp: { currentAccount: () => ({ getStatsFor: () => ({ getCost: () => gasto }) }), campaigns: sel('campaigns'), shoppingCampaigns: sel('shopping'), videoCampaigns: sel('video'), performanceMaxCampaigns: sel('pmax'), getExecutionInfo: () => ({ isPreview: () => false }), search: q => iter(/segments/.test(q) ? [{ campaign: { name: 'ENCAIXE | A' }, segments: { date: '2026-12-24' }, metrics: { costMicros: '1500000', clicks: '3', impressions: '90', conversions: 1 } }] : campanhas.filter(c => c.on).map(c => ({ campaign: { name: c.nome } }))) }, UrlFetchApp: { fetch: (u, o) => { if (/dispatches/.test(u)) { env.enviados.push(JSON.parse(o.payload)); return { getResponseCode: () => 204 } } const d = /sinal/.test(u) ? s : parada; return { getResponseCode: () => d ? 200 : 404, getContentText: () => JSON.stringify(d) } } }, Logger: { log: x => log.push(String(x)) }, MailApp: { sendEmail() {} } };
+  const g = { PropertiesService: {getScriptProperties: () => ({getProperty:k=>cache[k], setProperty:(k,v)=>{cache[k]=v}})}, AdsApp: { currentAccount: () => ({ getCustomerId: ()=>'simulada', getStatsFor: () => ({ getCost: () => gasto }) }), campaigns: sel('campaigns'), shoppingCampaigns: sel('shopping'), videoCampaigns: sel('video'), performanceMaxCampaigns: sel('pmax'), getExecutionInfo: () => ({ isPreview: () => false }), search: q => iter(/segments/.test(q) ? [{ campaign: { name: 'ENCAIXE | A' }, segments: { date: '2026-12-24' }, metrics: { costMicros: '1500000', clicks: '3', impressions: '90', conversions: 1 } }] : campanhas.filter(c => c.on).map(c => ({ campaign: { name: c.nome } }))) }, UrlFetchApp: { fetch: (u, o) => { if (/dispatches/.test(u)) { env.enviados.push(JSON.parse(o.payload)); return { getResponseCode: () => 204 } } const d = /sinal/.test(u) ? s : parada; return { getResponseCode: () => d ? 200 : 404, getContentText: () => JSON.stringify(d) } } }, Logger: { log: x => log.push(String(x)) }, MailApp: { sendEmail() {} } };
   return Object.assign(env, { g, roda(antes = x => x) { vm.runInNewContext(antes(fs.readFileSync(path.join(__dirname, 'google-ads-script.js'), 'utf8')) + '\nmain();', g); return env } });
 }
-const S1 = (o = {}) => ({ v: 1, parada: false, limiteMes: 1000, campanhas: { 'ENCAIXE | A': { ligada: true, orcDia: 9.86 }, 'ENCAIXE | B': { ligada: false, orcDia: 9 } }, ...o });
+const S1 = (o = {}) => ({ v: 1, quando: new Date().toISOString(), parada: false, limiteMes: 1000, campanhas: { 'ENCAIXE | A': { ligada: true, orcDia: 9.86 }, 'ENCAIXE | B': { ligada: false, orcDia: 9 } }, ...o });
 teste('script: liga só a aprovada e não toca em campanha de fora', () => { const c = [{ nome: 'ENCAIXE | A', on: false, orc: 50 }, { nome: 'ENCAIXE | B', on: true, orc: 9 }, { nome: 'ENCAIXE | C', on: true, orc: 9 }, { nome: 'Minha antiga', on: true, orc: 5 }]; conta({ campanhas: c, sinal: S1() }).roda(); assert.deepEqual(c.map(x => x.on), [true, false, false, true]); assert.equal(c[0].orc, 9.86); assert.equal(c[3].orc, 5) });
 teste('script: limite do mês, emergência pelos dois caminhos, em todo tipo de campanha', () => { for (const o of [{ gasto: 951, sinal: S1() }, { gasto: 951 }, { sinal: S1({ parada: true }) }, { sinal: S1(), parada: { ligada: true } }]) { const c = ['campaigns', 'shopping', 'video', 'pmax'].map(t => ({ nome: 'x' + t, tipo: t, on: true, orc: 1 })); conta({ campanhas: c, ...o }).roda(); assert.ok(c.every(x => !x.on), JSON.stringify(o)) } });
 teste('script: sem sinal não liga nada; soma acima do teto ou verba dividida também não', () => { let c = [{ nome: 'ENCAIXE | A', on: false, orc: 1 }]; conta({ campanhas: c }).roda(); assert.equal(c[0].on, false); conta({ campanhas: c, sinal: S1({ campanhas: { 'ENCAIXE | A': { ligada: true, orcDia: 60 } } }) }).roda(); assert.equal(c[0].on, false); c = [{ nome: 'ENCAIXE | A', on: true, orc: 1, dividido: true }]; conta({ campanhas: c, sinal: S1() }).roda(); assert.equal(c[0].on, false) });
 teste('script: os números que ele manda são aceitos pelos robôs', async () => { const r = conta({ campanhas: [], sinal: S1() }).roda(t => t.replace("CHAVE_GITHUB = ''", "CHAVE_GITHUB = 'x'")); assert.equal(r.enviados.length, 1); const e = await roda(S.novo(), '2026-12-24', { recebidos: [r.enviados[0].client_payload.linhas] }); assert.equal(e.metricas['ENCAIXE | A']['2026-12-24'].custo, 1.5); assert.equal(e.integracoes.find(i => i.nome === 'Google Ads').estado, 'ligado') });
+const profit = require('./robos/profit.js');
+teste('PROFIT começa na primeira movimentação e conta meses civis', () => {
+  const e = S.novo(); e.config.custosMes = 10;
+  e.custos.push({data:'2026-12-31', valor:3});
+  e.comissoes.push({data:'2027-01-01',estado:'aprovada',valor:40});
+  e.metricas.exemplo = {'2027-02-01':{custo:2, cliques:3, impressoes:40, conversoes:0}};
+  const d=profit.contar(e,'2027-02-03');
+  assert.equal(d.tudo.custos,33); assert.equal(d.tudo.lucro,5); assert.equal(d.mes.custos,10);
+});
+teste('PROFIT considera comissão anterior ao início dos anúncios', () => {
+  const e=S.novo(); e.comissoes.push({data:'2026-12-20',estado:'aprovada',valor:20});
+  assert.equal(profit.contar(e,'2027-01-02').tudo.aprovadas,20);
+});
+teste('comissão pendente não libera gasto de teste já esgotado', async () => {
+  let e=await aprovada(); const nome=e.campanhas[0].nome;
+  e=await roda(e,'2027-01-28',{comandos:[cmd('metricas',{lista:nums(nome,'2026-12-29',31,{custo:9.8,cliques:14})}),cmd('comissoes',{lista:[{data:'2027-01-06',valor:500,estado:'pendente',loja:'amazon',item:''}]})]});
+  assert.equal(e.dinheiro.tudo.pendentes,500); assert.equal(e.campanhas[0].situacao,'pausada'); assert.equal(profit.teto(e,'2027-01-28').porDia,0);
+});
+const amostra = () => ['campaigns','shopping','video','pmax'].flatMap(tipo=>['ENCAIXE | A','ENCAIXE pessoal'].map(nome=>({nome,tipo,on:true,orc:9.86})));
+teste('script: um sinal de três horas ou mais só pausa o prefixo da loja', () => {
+  const c=amostra(); conta({campanhas:c,sinal:S1({quando:new Date(Date.now()-10800000).toISOString()})}).roda();
+  assert.deepEqual(c.map(x=>x.on),[false,true,false,true,false,true,false,true]);
+});
+teste('script: datas inválidas ou futuras não autorizam gasto', () => {
+  for(const quando of [undefined,'inválida',new Date(Date.now()+60000).toISOString()]){
+    const c=amostra(); conta({campanhas:c,sinal:S1({quando})}).roda();
+    assert.deepEqual(c.map(x=>x.on),[false,true,false,true,false,true,false,true]);
+  }
+});
+teste('script: não reativa sem rede e mantém o último teto', () => {
+  const cache={}, c=amostra(); conta({campanhas:c,sinal:S1({limiteMes:400}),cache}).roda();
+  c[0].on=false; conta({campanhas:c,cache}).roda(); assert.equal(c[0].on,false); assert.equal(c[2].on,true);
+  conta({campanhas:c,cache,gasto:390}).roda(); assert(c.every(x=>!x.on));
+});
+teste('script: sem sinal e sem histórico, pausa só o prefixo da loja', () => {
+  const c=amostra(); conta({campanhas:c}).roda(); assert.deepEqual(c.map(x=>x.on),[false,true,false,true,false,true,false,true]);
+});
+teste('script: um limite mensal menor também reduz o teto diário', () => {
+  const c=amostra(); conta({campanhas:c,sinal:S1({limiteMes:200})}).roda(); assert(!c[0].on); assert(c[1].on);
+});
 (async () => { let ruim = 0; for (const [n, f] of T) try { await f(); console.log('ok   ' + n) } catch (x) { ruim++; console.log('ERRO ' + n + '\n     ' + (x.stack || x).split('\n').slice(0, 4).join('\n     ')) } console.log(`${T.length - ruim} de ${T.length} testes passaram.`); process.exit(ruim ? 1 : 0) })();

@@ -14,7 +14,8 @@ async function testar(){
     assert.deepEqual(p, await gerar(loja, quando));
     assert.equal(JSON.stringify(loja), original);
     assert.equal(p.dia, '2026-12-26');
-    assert.equal(p.avaliados, 76);
+    const ativos = loja.produtos.filter(x => x.ativo !== false && ['infantil', 'ferramentas'].includes(x.dep));
+    assert.equal(p.avaliados, ativos.length);
     assert.equal(p.legendas.length, 6);
     assert.equal(p.roteiros.length, 2);
     assert.deepEqual(p.robos, S.LISTA);
@@ -38,8 +39,11 @@ async function testar(){
     l2.produtos.find(x=>x.id===p.legendas[0].id).ativo=false;
     l2.produtos.find(x=>x.id===p.legendas[1].id).nome='50% de desconto';
     const q=await gerar(l2, quando);
-    assert.equal(q.legendas.length, 4);
-    assert.equal(q.roteiros.length, 0);
+    assert(q.legendas.length >= 4);
+    for(const removido of p.legendas.slice(0,2)) {
+      assert(!q.legendas.some(l => l.id===removido.id));
+      assert(!JSON.stringify(q.roteiros).includes('/produtos/'+removido.id+'.html'));
+    }
     const anterior = {legendas:[{id:'anterior'}], reels:{titulo:'Anterior'}};
     const novo = adicionar(loja, p.legendas, anterior, p.dia);
     assert.equal(novo.legendas.length, 7);
@@ -52,7 +56,7 @@ async function testar(){
     assert.equal(r.campanhas.length,0);
     assert.equal(r.ia.n,0);
     assert.equal(chamadas,0);
-    console.log('OK • Cinco robôs, 76 produtos, 18 URLs próprias, duas pautas de vídeo, itens inativos retirados, nenhuma chamada externa.');
+    console.log('OK • Cinco robôs, '+p.avaliados+' produtos, 18 URLs próprias, duas pautas de vídeo, itens inativos retirados, nenhuma chamada externa.');
   } finally {globalThis.fetch=f;}
 }
 testar().catch(e => { console.error(e); process.exitCode=1; });

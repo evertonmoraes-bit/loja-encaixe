@@ -9,14 +9,41 @@ var EMAIL = '';               // opcional: e-mail para avisos
 var CHAVE_GITHUB = '';        // opcional: chave do GitHub só deste repositório (Contents: Read and write). Sem ela, cole o relatório no painel.
 var REPO = 'evertonmoraes-bit/loja-encaixe', PREFIXO = 'ENCAIXE | ';
 
+// A data é a da rodada do motor. Reler um arquivo em cache não renova a autorização.
+var VALIDADE_MS = 3 * 60 * 60 * 1000;
+function recente(s, agora) {
+  if (!s || s.v !== 1 || typeof s.quando !== 'string' || !s.campanhas || typeof s.campanhas !== 'object'
+      || Array.isArray(s.campanhas) || !Number.isFinite(s.limiteMes) || s.limiteMes < 0 || typeof s.parada !== 'boolean') return false;
+  var d = Date.parse(s.quando);
+  return isFinite(d) && new Date(d).toISOString() === s.quando && d <= agora && agora - d < VALIDADE_MS;
+}
+function memoria() {
+  try {
+    return PropertiesService.getScriptProperties();
+  } catch (e) { return null; }
+}
 function main() {
   var avisos = [], gasto = AdsApp.currentAccount().getStatsFor('THIS_MONTH').getCost(), sinal = ler('trafego-estado', 'sinal.json'), rapida = ler('trafego-comandos', 'parada.json');
-  var parada = !!(sinal && sinal.parada) || !!(rapida && rapida.ligada), limite = Math.min(LIMITE_MES, sinal && sinal.limiteMes >= 0 ? sinal.limiteMes : LIMITE_MES), cheio = gasto >= limite * FOLGA;
+  var agora = Date.now(), banco = memoria(), anterior = null;
+  var chave = 'encaixe_ultimo_sinal_' + AdsApp.currentAccount().getCustomerId();
+  try { if (banco) anterior = JSON.parse(banco.getProperty(chave)); } catch(e) { Logger.log('Sem cópia do último sinal.'); }
+  var atual = recente(sinal, agora);
+  if (atual && anterior && recente(anterior, agora) && sinal.quando < anterior.quando) atual = false;
+  if (atual && banco && !AdsApp.getExecutionInfo().isPreview()) {
+    try { banco.setProperty(chave, JSON.stringify({v: 1, quando:sinal.quando, campanhas:{}, limiteMes:sinal.limiteMes, parada:sinal.parada})); }
+    catch(e) { Logger.log('Não foi possível guardar o horário do sinal.'); }
+  }
+  var parada = !!(sinal && sinal.parada) || !!(rapida && rapida.ligada) || !!(!atual && anterior && anterior.parada);
+  var limite = LIMITE_MES;
+  if (!atual && anterior && Number.isFinite(anterior.limiteMes) && anterior.limiteMes >= 0) limite = Math.min(limite, anterior.limiteMes);
+  if (sinal && Number.isFinite(sinal.limiteMes) && sinal.limiteMes >= 0) limite = Math.min(limite, sinal.limiteMes);
+  var cheio = gasto >= limite * FOLGA;
   if (parada || cheio) {
     var n = pausarTudo(); if (n) avisos.push((parada ? 'Parada de emergência' : 'Limite do mês') + ': ' + n + ' campanha(s) pausada(s). Gasto no mês: R$ ' + gasto.toFixed(2));
     var sobra = ativas(); if (sobra.length) avisos.push('ATENÇÃO: não consegui pausar ' + sobra.join(', ') + '. Pause no aplicativo do Google Ads.');
-  } else if (sinal && sinal.v === 1) obedecer(sinal, avisos);
-  else avisos.push('Não consegui ler as ordens dos robôs. Não liguei nada, e o limite do mês continua valendo.');
+  } else if (atual) obedecer(sinal, avisos, limite);
+  else if (!sinal && recente(anterior, agora)) avisos.push('Falha na leitura. Mantive o teto anterior, sem novas ativações.');
+  else avisos.push('Sem autorização recente. Campanhas ENCAIXE pausadas: ' + pausarTudo(true));
   mandar(avisos);
   for (var i = 0; i < avisos.length; i++) Logger.log(avisos[i]);
   if (EMAIL && avisos.length) MailApp.sendEmail(EMAIL, 'Encaixe AI Traffic', avisos.join('\n'));
@@ -24,19 +51,30 @@ function main() {
 function ler(ramo, arq) {
   try { var r = UrlFetchApp.fetch('https://raw.githubusercontent.com/' + REPO + '/' + ramo + '/' + arq + '?t=' + Date.now(), { muteHttpExceptions: true }); return r.getResponseCode() === 200 ? JSON.parse(r.getContentText()) : null } catch (e) { return null }
 }
-function pausarTudo() {
+function pausarTudo(soEncaixe) {
   var n = 0, tipos = ['campaigns', 'shoppingCampaigns', 'videoCampaigns', 'performanceMaxCampaigns'];
-  for (var i = 0; i < tipos.length; i++) try { var it = AdsApp[tipos[i]]().withCondition('campaign.status = ENABLED').get(); while (it.hasNext()) { it.next().pause(); n++ } } catch (e) { Logger.log(tipos[i] + ': ' + e) }
+  for (var i = 0; i < tipos.length; i++) try { var it = AdsApp[tipos[i]]().withCondition('campaign.status = ENABLED').get(); while (it.hasNext()) {
+      var c = it.next();
+      if (soEncaixe && c.getName().indexOf(PREFIXO) !== 0) continue;
+      try { c.pause(); n++ } catch (e) { Logger.log('Falha ao pausar ' + c.getName() + ': ' + e); }
+    } } catch (e) { Logger.log(tipos[i] + ': ' + e) }
   return n;
 }
 function ativas() {
   if (AdsApp.getExecutionInfo().isPreview()) return [];
   var l = [], it = AdsApp.search("SELECT campaign.name FROM campaign WHERE campaign.status = 'ENABLED'"); while (it.hasNext()) l.push(it.next().campaign.name); return l;
 }
-function obedecer(sinal, avisos) {
+function obedecer(sinal, avisos, limite) {
+  var diario = Math.min(MAX_DIA, Math.floor(limite * 100 / 30.4) / 100);
   var nomes = Object.keys(sinal.campanhas || {}), soma = 0, i;
-  for (i = 0; i < nomes.length; i++) if (sinal.campanhas[nomes[i]].ligada) soma += Number(sinal.campanhas[nomes[i]].orcDia) || 0;
-  var podeLigar = soma <= MAX_DIA + 0.01; if (!podeLigar) avisos.push('Os orçamentos somam R$ ' + soma.toFixed(2) + ' por dia, acima de R$ ' + MAX_DIA + '. Não liguei nada.');
+  for (i = 0; i < nomes.length; i++) {
+    var ordem = sinal.campanhas[nomes[i]];
+    if (!ordem || typeof ordem.ligada !== 'boolean' || (ordem.ligada && (!Number.isFinite(ordem.orcDia) || ordem.orcDia <= 0))) {
+      avisos.push('Ordem inválida. Campanhas ENCAIXE pausadas: ' + pausarTudo(true)); return;
+    }
+    if (ordem.ligada) soma += ordem.orcDia;
+  }
+  var podeLigar = soma <= diario + 0.000001; if (!podeLigar) avisos.push('Os orçamentos somam R$ ' + soma.toFixed(2) + ' por dia, acima de R$ ' + diario + '. Não liguei nada.');
   var it = AdsApp.campaigns().withCondition("campaign.name LIKE 'ENCAIXE%'").withCondition('campaign.status IN (ENABLED, PAUSED)').get();
   while (it.hasNext()) {
     var c = it.next(), nome = c.getName(); if (nome.indexOf(PREFIXO) !== 0) continue;

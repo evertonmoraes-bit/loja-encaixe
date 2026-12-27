@@ -42,6 +42,14 @@ function menu(t,r,todos){
   }
   return t;
 }
+// As capas antigas contêm alguns links fixos. Preserve apenas os destinos publicados.
+function destinos(t,todos) {
+  const deps = new Set(todos.map(p=>p.dep)), cats = new Set(todos.map(p=>p.cat));
+  return t.replace(/<a\b[^>]*\bhref="(?:\.\.\/|\/)?departamentos\/([a-z0-9-]+)\.html(?:[?#][^"]*)?"[^>]*>[\s\S]*?<\/a>/g,
+      (link,dep)=>deps.has(dep) ? link : '')
+    .replace(/<a\b[^>]*\bhref="(?:\.\.\/|\/)?produtos\/\?categoria=([^"&]+)"[^>]*>[\s\S]*?<\/a>/g,
+      (link,cat)=>cats.has(decodeURIComponent(cat)) ? link : '');
+}
 function rodape(t,r){
   return t.replace('href="'+r+'novidades/">Novidades</a>', 'href="'+r+'selecao/">Novidades</a>');
 }
@@ -65,11 +73,13 @@ function inicio(t,todos,card){
 }
 function colecao({TODOS,pagina,cartao,ATUALIZADO,ldMigalhas}){
   const itens=selecao(TODOS), arq='selecao/index.html';
-  const topo=modelo.colecao.replace('200 opções',itens.length+' opções');
+  const topo=modelo.colecao.replace('200 opções',itens.length+' opções')
+    .replace(/<button type="button" data-valor="(perfumes|ferramentas|roupas|infantil)"[^>]*>[^<]+<\/button>/g,
+      (b,dep)=>itens.some(p=>p.dep===dep)?b:'');
   const cards=itens.map(p=>cartao('../',p,{h:'h2',extra:' data-id="'+p.id+'"'}));
   pagina({arq,r:'../',og:'img/banner/v8.webp',mudou:ATUALIZADO,titulo:'Novidades da Encaixe | Perfumes, ferramentas, roupas e brinquedos',
     desc:'Descubra as novidades em perfumes, ferramentas, roupas e brinquedos. Confira as opções de cada categoria.',
     ld:[ldMigalhas([['Novidades','selecao/']])],
     corpo:topo+'<ul class="grade" id="chegadas">'+cards.join('\n')+'</ul></section>'});
 }
-module.exports={preparar,intercalar,menu,rodape,catalogo,inicio,colecao};
+module.exports={destinos,preparar,intercalar,menu,rodape,catalogo,inicio,colecao};

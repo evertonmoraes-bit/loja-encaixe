@@ -56,3 +56,11 @@ O repositório é público. Vendas, comissões, gastos e conversas ficam cifrado
 - Medir saída para a loja parceira: falta a tag do Google na loja, que muda a política de segurança e a página de privacidade.
 - Comissão por campanha: a Amazon não informa de qual anúncio veio a venda. O PROFIT compara o total.
 - Meta Ads: prepara legenda e roteiro, sem campanha paga nem remarketing.
+
+## Atualização 8.1
+
+O TARGET confere as páginas regeneradas na própria rodada. O PROFIT usa apenas as comissões aprovadas para os cálculos de ganho. O acumulado considera a primeira movimentação em anúncios, comissões ou custos e aplica o custo fixo mensal atual a cada mês civil iniciado, inclusive os parciais. Mudanças no custo fixo recalculam os meses anteriores.
+
+No Google Ads, atualize o script existente com [google-ads-script.js](google-ads-script.js). Preserve seus limites, configurações locais, destinatário e chave opcional. Confira o resultado em **Visualizar** antes de salvar. Use uma única cópia agendada por conta. A publicação da loja não troca o código dentro do Google Ads.
+
+O sinal vale por três horas a partir da rodada do motor. Sem acesso temporário ao sinal, a última autorização válida mantém o teto sem novas ativações. Se houver uma ordem inválida ou vencida, ou se faltar uma autorização válida em memória, a próxima execução tenta pausar apenas campanhas cujo nome começa com `ENCAIXE | `. A parada de emergência e o limite mensal mantêm a proteção da conta inteira.
