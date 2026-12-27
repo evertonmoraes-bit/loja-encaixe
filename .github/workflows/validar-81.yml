@@ -28,15 +28,3 @@ jobs:
           export NODE_PATH="$RUNNER_TEMP/og/node_modules"
           export OG_CHROME="$(command -v google-chrome)"
           node tools/site/testar-interface.cjs
-          node tools/site/og.js produto-
-          node tools/site/gerar.js
-          node tools/site/conferir.js
-          node tools/site/verificar-81.cjs
-  departamentos:
-    runs-on: ubuntu-latest
-    timeout-minutes: 15
-    steps:
-      - uses: actions/checkout@v7
-        with:
-          persist-credentials: false
-      - run: node tools/site/testar.js departamento

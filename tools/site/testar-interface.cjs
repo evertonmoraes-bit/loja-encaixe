@@ -7,7 +7,7 @@ async function testar(){
     const p=await b.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
     p.setDefaultTimeout(6500);
     await p.route('**/*',route=>{
-      const u=new URL(route.request().url);
+      const u=new URL(route.request().url());
       const arq=path.resolve(raiz,'.'+decodeURIComponent(u.pathname)+(u.pathname.endsWith('/')?'index.html':''));
       if(u.origin===origem&&arq.startsWith(raiz+path.sep)&&fs.statSync(arq,{throwIfNoEntry:false})?.isFile())return route.fulfill({path:arq});
       erros.push(u.pathname);return route.abort();
