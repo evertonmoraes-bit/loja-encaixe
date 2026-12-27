@@ -312,7 +312,7 @@
         { c: "confira", r: "Confira antes de comprar", t: "linhas", l: 4, v: p.confira, dica: "Um por linha: medida, voltagem, o que vem na caixa." }] },
       { titulo: "Links de afiliado", campos: [
         { c: "amazon", r: "Amazon: link do produto ou código (ASIN)", t: "link", colar: 1, v: p.asin || "", olha: t => { if (!t) return null; const r = REGRAS.lerAmazon(t, TAG); return r.asin ? { ok: `${r.aviso ? r.aviso + " " : ""}O botão vai abrir amazon.com.br/dp/${r.asin} com o identificador ${TAG}.` } : r } },
-        { c: "busca", r: "Ou palavras para buscar na Amazon", v: p.busca, dica: "Use quando não há um produto exato. Com o link acima preenchido, a busca não é usada." },
+        { c: "busca", r: "Palavras para buscar na Amazon", v: p.busca, dica: "Com o link do produto, a ficha também oferece essa busca para ver outras opções. Sem o link, a busca é o destino principal." },
         { c: "ml", r: "Mercado Livre: link gerado na sua conta", t: "link", colar: 1, v: p.ml, olha: t => { if (!t) return null; const r = REGRAS.lerML(t, PERFIL_ML), o = r.link && dados.produtos.find(x => x.id !== p.id && x.ml === r.link); return o ? { erro: `Este link já está em ${o.nome}.` } : r.link ? { ok: "Link de afiliado reconhecido." } : r }, dica: "O link entra como veio. Sem ele, o botão do Mercado Livre não aparece." },
         { c: "igual", r: "Conferi: é o mesmo modelo nas duas lojas (entra no comparador)", t: "marca", v: p.ml_igual === "sim" }] },
       { titulo: "Imagem", dica: "Não use fotos copiadas dos anúncios da Amazon ou do Mercado Livre: as regras dos programas não deixam.", campos: [

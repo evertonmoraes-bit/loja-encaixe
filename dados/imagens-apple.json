@@ -81,7 +81,9 @@
    "fonte": "Ilustração da Encaixe revisada com inteligência artificial",
    "sha256": "8955b88a49d7d4863d4107770c9df540daf3cf92d42d49fdfe8b49da74eebec7",
    "cor": "Lavanda"
-  }
+  },
+  "asin": "B0GQWVYKZV",
+  "variante": "Versão lavanda com 256 GB de armazenamento e tela de 6,3 polegadas."
  },
  "iphone-17e": {
   "nome": "iPhone 17e",
@@ -100,7 +102,9 @@
    "fonte": "Ilustração da Encaixe revisada com inteligência artificial",
    "sha256": "f7bf8851aeac387b4b7e4fd38973050f042b45d00b7690a8e7ae06bac3a1578b",
    "cor": "Rosa-pálido"
-  }
+  },
+  "asin": "B0GTRZFNJM",
+  "variante": "Modelo rosa-pálido de 256 GB com chip A19."
  },
  "iphone-16": {
   "nome": "iPhone 16 de 128 GB",
@@ -156,7 +160,9 @@
    "fonte": "3D próprio, com medidas e cores da ficha oficial",
    "sha256": "458956eb2a3f45dc21e7492edec27a14023612ad7970d59fedab96c8a54e6a50",
    "cor": "Azul-céu"
-  }
+  },
+  "asin": "B0GR1NC23Q",
+  "variante": "Modelo azul-céu com chip M5, 16 GB de memória e SSD de 512 GB."
  },
  "macbook-air-15-m5": {
   "nome": "MacBook Air de 15 polegadas (M5)",
@@ -281,7 +287,9 @@
    "fonte": "Ilustração da Encaixe revisada com inteligência artificial",
    "sha256": "8625c409474d6cbc9541e907aef2b83ad1c303907969d11f5d6e2b79a5e0797d",
    "cor": "Roxo"
-  }
+  },
+  "asin": "B0GQWNGXQH",
+  "variante": "Modelo roxo de 11 polegadas com chip M4, Wi-Fi e 128 GB."
  },
  "ipad-mini-a20-pro": {
   "nome": "iPad mini (A20 Pro)",
@@ -314,7 +322,9 @@
    "tipo": "ilustracao",
    "fonte": "Ilustração criada com IA para a Loja Encaixe",
    "sha256": "82eb3836a1846a06443544d381ff3665fc3a576dea5cbce0aedf82975604b526"
-  }
+  },
+  "asin": "B0FQGMGVCT",
+  "variante": "Fones sem fio com cancelamento ativo de ruído e estojo com conector USB-C."
  },
  "apple-watch-series-12": {
   "nome": "Apple Watch Series 12",

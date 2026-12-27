@@ -9,7 +9,7 @@ const REGRAS = require('../../painel/regras.js');
 const { LOJA, SITE, CONTATO, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, PRODUTOS, NOVOS, DESTAQUES, KITS, GUIAS, PUBLICADO, ATUALIZADO } = require('./dados.js');
 
 /* ---------- dados para a busca do site ---------- */
-fs.writeFileSync(path.join(RAIZ, 'catalogo.js'), `// Gerado por tools/site/gerar.js. Não edite aqui: os produtos ficam em dados/loja.json.\nconst CATALOGO = ${JSON.stringify(TODOS.map(p => ({ id: p.id, nome: p.nome, cat: p.categoria || p.cat, grupo: p.grupo, faixa: p.faixa, colecao: p.colecao, nivel: p.nivel, ...(V7.novo(p.id) ? {novo:1} : {}), resumo: p.resumo, ...(p.asin ? { asin: p.asin } : { busca: p.busca }), palavras: p.palavras, ...(temML(p) ? { ml: lojasDe(p).find(l => l.id === 'ml').href } : {}), ...(p.foto ? { foto: p.foto } : p.ext ? { ext: p.ext } : {}), ...(DESTAQUES.includes(p.id) ? { sel: 1 } : {}) }))).replace(/\},\{/g, '},\n{')};\n`);
+fs.writeFileSync(path.join(RAIZ, 'catalogo.js'), `// Gerado por tools/site/gerar.js. Não edite aqui: os produtos ficam em dados/loja.json.\nconst CATALOGO = ${JSON.stringify(TODOS.map(p => ({ id: p.id, nome: p.nome, cat: p.categoria || p.cat, grupo: p.grupo, faixa: p.faixa, colecao: p.colecao, nivel: p.nivel, ...(V7.novo(p.id) ? {novo:1} : {}), resumo: p.resumo, ...(p.asin ? { asin: p.asin } : {}), ...(p.busca ? { busca: p.busca } : {}), palavras: p.palavras, ...(temML(p) ? { ml: lojasDe(p).find(l => l.id === 'ml').href } : {}), ...(p.foto ? { foto: p.foto } : p.ext ? { ext: p.ext } : {}), ...(DESTAQUES.includes(p.id) ? { sel: 1 } : {}) }))).replace(/\},\{/g, '},\n{')};\n`);
 
 const DATA = CONSULTA && dataBR(CONSULTA), ativas = maisVendidos.filter(posicao);
 const AULAS = DEPS.find(d => d.id === 'volta-as-aulas');   // categoria de temporada: some da página inicial quando os produtos dela forem escondidos
@@ -337,6 +337,7 @@ for (const p of TODOS) {
   const vizinhos = TODOS.filter(x => novo ? x.dep === p.dep : x.comodo === p.comodo), mesmos = [...(p.grupo ? vizinhos.filter(x => x.grupo === p.grupo) : []), ...vizinhos].map(x => x.id);
   const juntos = [...p.combina, ...mesmos, ...DESTAQUES].filter((x, i, l) => x !== p.id && existe(x) && l.indexOf(x) === i).slice(0, 4).map(prod);
   const desc = novo ? `${p.resumo} Veja os pontos fortes e o que conferir antes de comprar.` : `${p.resumo} Veja o que conferir antes de comprar e compare os preços na loja parceira.`;
+  const buscaAlternativa = p.asin && p.busca ? amazon({ ...p, asin: undefined }) : null;
   const t1 = `${p.nome}: ${novo ? 'o que conferir' : 'como escolher'} | Encaixe`, destino = ls.map(l => l.id === 'amazon' && !p.asin ? `a busca por “${esc(p.busca)}” na Amazon` : l.id === 'amazon' ? 'a página deste produto na Amazon' : l.id === 'ml' ? 'o anúncio no Mercado Livre' : `a busca ${l.nome}`);
   pagina({
     arq: url, r: '../', og: ogDe('produto-' + p.id), categoria: c.id, classe: 'com-fixo', mudou: p.mudou || ATUALIZADO, titulo: t1.length > 70 ? `${p.nome} | Encaixe` : t1, desc,
@@ -351,9 +352,9 @@ for (const p of TODOS) {
     <p class="resumo">${esc(p.resumo)}</p>
     <p class="texto">${esc(p.texto)}</p>
     <ul class="bons">${p.bom.map(b => `<li>${I.certo}<span>${esc(b)}</span></li>`).join('')}</ul>
-    <div class="comprar" id="comprar">${botoes(p)}</div>
+    <div class="comprar" id="comprar">${botoes(p)}${buscaAlternativa ? `<a class="btn outra" href="${buscaAlternativa}" ${fora}>Ver outras opções na Amazon<span class="so-leitor"> (abre em outra aba)</span></a>` : ''}</div>
     ${q ? `<p class="posicao" data-ate="${q.ate}">${I.podio}<span><b>Nº ${q.n} em ${esc(q.nome)}</b> entre os mais vendidos da Amazon em ${dataBR(q.data)}. ${listaOficial(q.lista, 'Ver a lista de agora')}</span></p>` : ''}
-    <p class="destino"><b>Publicidade.</b> ${nl > 1 ? `Os botões abrem, em outra aba, ${destino.slice(0, -1).join(', ')} e ${destino[nl - 1]}` : `O botão abre, em outra aba, ${destino[0] || 'a loja parceira'}`}, com ${p.asin ? 'fotos reais, preço do dia e avaliações' : 'modelos, preços do dia e avaliações'} de quem comprou. ${nl > 1 ? 'São links de afiliado' : 'É um link de afiliado'}: a Encaixe pode ganhar uma comissão, sem custo a mais para você. <a href="../transparencia.html">Entenda</a></p>
+    ${buscaAlternativa ? `<p class="destino"><b>Publicidade.</b> A imagem é ilustrativa. Confira a versão e o preço na loja parceira. Os links de afiliado abrem em outra aba e podem gerar comissão para a Encaixe. <a href="../transparencia.html">Entenda</a></p>` : `<p class="destino"><b>Publicidade.</b> ${nl > 1 ? `Os botões abrem, em outra aba, ${destino.slice(0, -1).join(', ')} e ${destino[nl - 1]}` : `O botão abre, em outra aba, ${destino[0] || 'a loja parceira'}`}, com ${p.asin ? 'fotos reais, preço do dia e avaliações' : 'modelos, preços do dia e avaliações'} de quem comprou. ${nl > 1 ? 'São links de afiliado' : 'É um link de afiliado'}: a Encaixe pode ganhar uma comissão, sem custo a mais para você. <a href="../transparencia.html">Entenda</a></p>`}
     ${comparavel(p) ? `<p class="destino">Mesmo modelo nas duas lojas. <a href="../comparar/#conta">Comparar preço, frete e devolução</a></p>` : ''}
     <section class="confira" aria-labelledby="confira"><h2 id="confira">Confira antes de comprar</h2><ul>${p.confira.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${p.asin ? `<p class="codigo">Código do produto na Amazon (ASIN): <b>${p.asin}</b></p>` : ''}</section>
   </div>

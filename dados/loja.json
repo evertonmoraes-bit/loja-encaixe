@@ -4923,7 +4923,7 @@
    "grupo": "iPhone",
    "busca": "iPhone 17",
    "ml": "",
-   "resumo": "O equilíbrio da linha: tela de 6,3 polegadas e 256 GB de base.",
+   "resumo": "Versão lavanda com 256 GB de armazenamento e tela de 6,3 polegadas.",
    "texto": "Atual e completo, sem os recursos profissionais da linha Pro. Começa com 256 GB, espaço de sobra para fotos e aplicativos na maioria dos casos.",
    "bom": [
     "Tela OLED de 6,3 polegadas",
@@ -4944,7 +4944,9 @@
    "vitrines": [],
    "alt": "iPhone 17 lavanda de costas, com duas câmeras na vertical, ao lado de outro de frente",
    "palavras": "apple celular smartphone 256gb 512gb",
-   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe"
+   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
+   "asin": "B0GQWVYKZV",
+   "mudou": "2026-12-27"
   },
   {
    "id": "iphone-17e",
@@ -4953,7 +4955,7 @@
    "grupo": "iPhone",
    "busca": "iPhone 17e",
    "ml": "",
-   "resumo": "A porta de entrada da linha atual, com o chip do iPhone 17.",
+   "resumo": "Modelo rosa-pálido de 256 GB com chip A19.",
    "texto": "Bom para o primeiro iPhone, para presentear ou para quem usa o celular para fotos, mensagens e redes sociais. Já começa com 256 GB.",
    "bom": [
     "Tela OLED de 6,1 polegadas",
@@ -4974,7 +4976,9 @@
    "vitrines": [],
    "alt": "iPhone 17e rosa-pálido de costas, com uma câmera só, ao lado de outro de frente",
    "palavras": "apple celular smartphone entrada primeiro iphone barato 256gb 512gb",
-   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe"
+   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
+   "asin": "B0GTRZFNJM",
+   "mudou": "2026-12-27"
   },
   {
    "id": "iphone-16",
@@ -5042,7 +5046,7 @@
    "grupo": "Mac",
    "busca": "MacBook Air 13 M5",
    "ml": "",
-   "resumo": "O notebook leve da Apple para levar todos os dias.",
+   "resumo": "Modelo azul-céu com chip M5, 16 GB de memória e SSD de 512 GB.",
    "texto": "Para estudo, escritório e criação leve. A bateria foi feita para passar o dia longe da tomada, e o corpo fino cabe em qualquer mochila.",
    "bom": [
     "Tela Liquid Retina de 13,6 polegadas",
@@ -5061,7 +5065,9 @@
    "vitrines": [],
    "alt": "MacBook Air de 13 polegadas azul-céu aberto, em fundo cinza-claro",
    "palavras": "apple notebook computador laptop mac",
-   "origem": "Ilustração 3D feita pela Encaixe com base no modelo real, sem vínculo com a Apple"
+   "origem": "Ilustração 3D feita pela Encaixe com base no modelo real, sem vínculo com a Apple",
+   "asin": "B0GR1NC23Q",
+   "mudou": "2026-12-27"
   },
   {
    "id": "macbook-air-15-m5",
@@ -5214,12 +5220,12 @@
    "grupo": "iPad",
    "busca": "iPad Air M4",
    "ml": "",
-   "resumo": "Para desenhar, anotar e trabalhar, em 11 ou 13 polegadas.",
+   "resumo": "Modelo roxo de 11 polegadas com chip M4, Wi-Fi e 128 GB.",
    "texto": "Mais potente que o iPad de entrada. Com teclado e caneta, vendidos à parte, vira uma estação de estudo portátil.",
    "bom": [
     "Chip M4",
-    "Tela de 11 ou de 13 polegadas",
-    "Armazenamento de 128 GB a 1 TB"
+    "Tela de 11 polegadas",
+    "128 GB de armazenamento"
    ],
    "confira": [
     "Tamanho da tela no anúncio: 11 ou 13",
@@ -5234,7 +5240,9 @@
    "vitrines": [],
    "alt": "iPad Air roxo de 11 polegadas de costas, ao lado do de 13 polegadas com a tela acesa",
    "palavras": "apple tablet desenho estudo m4",
-   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe"
+   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
+   "asin": "B0GQWNGXQH",
+   "mudou": "2026-12-27"
   },
   {
    "id": "ipad-mini-a20-pro",
@@ -5271,7 +5279,7 @@
    "grupo": "Acessórios Apple",
    "busca": "AirPods Pro 3",
    "ml": "",
-   "resumo": "Fone sem fio com cancelamento de ruído, para ônibus e escritório.",
+   "resumo": "Fones sem fio com cancelamento ativo de ruído e estojo com conector USB-C.",
    "texto": "O cancelamento ativo reduz o barulho de fora, e o modo ambiente deixa ouvir o que acontece ao redor. Conecta rápido com iPhone, iPad e Mac.",
    "bom": [
     "Cancelamento ativo de ruído",
@@ -5292,7 +5300,9 @@
    "vitrines": [],
    "alt": "Fones brancos no estojo de recarga aberto",
    "palavras": "apple fone de ouvido bluetooth sem fio airpod",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com a marca"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com a marca",
+   "asin": "B0FQGMGVCT",
+   "mudou": "2026-12-27"
   },
   {
    "id": "apple-watch-series-12",
@@ -5885,6 +5895,7 @@
     "Diverte crianças e adultos"
    ],
    "confira": [
+    "Edição da Estrela com lançadores e palmeira",
     "Idade indicada e peças pequenas",
     "Quantas pessoas jogam",
     "Selo do Inmetro na foto da embalagem"
@@ -5894,7 +5905,8 @@
    "alt": "Palmeira de brinquedo, macaquinhos vermelhos e dois lançadores amarelos",
    "palavras": "jogo estrela tabuleiro família clássico",
    "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
-   "mudou": "2026-12-26"
+   "mudou": "2026-12-27",
+   "asin": "B077P99RTC"
   },
   {
    "id": "hot-wheels-carrinhos",
@@ -5951,20 +5963,19 @@
   },
   {
    "id": "banco-imobiliario",
-   "nome": "Jogo Banco Imobiliário",
+   "nome": "Banco Imobiliário, edição grande",
    "dep": "infantil",
    "grupo": "6 a 10 anos",
    "busca": "Banco Imobiliário Estrela",
    "ml": "",
    "resumo": "Negocie terrenos, construa imóveis e guarde dinheiro para o próximo aluguel.",
-   "texto": "Escolha entre as edições com notas ou cartão e veja quantas pessoas podem jogar.",
+   "texto": "Confira o tamanho do tabuleiro aberto e o espaço necessário para acomodar os jogadores e organizar as notas.",
    "bom": [
-    "Reúne a família por horas",
-    "Treina contas e planejamento",
-    "Há versões com notas e com cartão"
+    "Compra e negociação de imóveis durante a partida",
+    "Planejamento dos gastos com aluguéis e construções"
    ],
    "confira": [
-    "Qual versão está no anúncio",
+    "Edição grande da Estrela, referência 1201602800019",
     "Idade e número de jogadores",
     "Selo do Inmetro na foto da embalagem"
    ],
@@ -5973,7 +5984,8 @@
    "alt": "Caixa de jogo de tabuleiro com cidade, casinhas e dados",
    "palavras": "jogo tabuleiro estrela família dinheiro",
    "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
-   "mudou": "2026-12-26"
+   "mudou": "2026-12-27",
+   "asin": "B01N6A114U"
   },
   {
    "id": "kit-ciencias",
@@ -6031,20 +6043,20 @@
   },
   {
    "id": "detetive-jogo",
-   "nome": "Jogo Detetive",
+   "nome": "Jogo Detetive com aplicativo",
    "dep": "infantil",
    "grupo": "6 a 10 anos",
    "busca": "Jogo Detetive Estrela",
    "ml": "",
    "resumo": "Cruze pistas para descobrir o responsável, o local e a arma do crime.",
-   "texto": "Compare as edições pelo número de participantes e pela quantidade de leitura exigida nas cartas.",
+   "texto": "A edição indicada conta com aplicativo. Confira na caixa como jogar e se o recurso digital é compatível com o seu celular.",
    "bom": [
     "Treina dedução e memória",
     "Partidas em família",
     "Clássico dos tabuleiros"
    ],
    "confira": [
-    "Qual versão está no anúncio",
+    "Edição da Estrela com aplicativo",
     "Idade e número de jogadores",
     "Selo do Inmetro na foto da embalagem"
    ],
@@ -6053,7 +6065,8 @@
    "alt": "Caixa de jogo com detetive, mansão e lupa",
    "palavras": "jogo tabuleiro estrela mistério família",
    "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
-   "mudou": "2026-12-26"
+   "mudou": "2026-12-27",
+   "asin": "B077PLGRBY"
   },
   {
    "id": "cubo-magico",
@@ -6136,12 +6149,12 @@
   },
   {
    "id": "war-jogo",
-   "nome": "Jogo War",
+   "nome": "Jogo War Grow",
    "dep": "infantil",
    "grupo": "10 anos ou mais",
    "busca": "War Grow jogo de tabuleiro",
    "ml": "",
-   "resumo": "Adapte sua estratégia à medida que o mapa muda de mãos.",
+   "resumo": "Jogo de estratégia para 3 a 6 pessoas, com objetivos secretos e disputa de territórios.",
    "texto": "Veja o número de jogadores e a duração estimada da edição escolhida para planejar a partida.",
    "bom": [
     "Objetivos secretos",
@@ -6158,7 +6171,8 @@
    "alt": "Caixa de jogo com mapa do mundo e soldadinhos",
    "palavras": "jogo tabuleiro grow estratégia guerra",
    "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
-   "mudou": "2026-12-26"
+   "mudou": "2026-12-27",
+   "asin": "B077P8D5Q5"
   },
   {
    "id": "xadrez-jogo",
@@ -6188,13 +6202,13 @@
   },
   {
    "id": "catan-jogo",
-   "nome": "Jogo Catan",
+   "nome": "Catan, o jogo de tabuleiro da Devir",
    "dep": "infantil",
    "grupo": "10 anos ou mais",
    "busca": "Catan jogo de tabuleiro",
    "ml": "",
    "resumo": "Negocie recursos e planeje onde construir estradas e vilas.",
-   "texto": "Para começar, procure o jogo base em português. Confira se a caixa anunciada é uma expansão.",
+   "texto": "O link indica o jogo base da Devir, referência BGCATAN3. Confira o idioma das cartas e das regras antes de comprar.",
    "bom": [
     "Nenhuma partida é igual",
     "Treina negociação",
@@ -6210,7 +6224,8 @@
    "alt": "Caixa vermelha de jogo com sol, campos e vila",
    "palavras": "jogo tabuleiro moderno estratégia board game",
    "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
-   "mudou": "2026-12-26"
+   "mudou": "2026-12-27",
+   "asin": "B07SPGRB71"
   },
   {
    "id": "quebra-cabeca-1000",
@@ -12268,16 +12283,16 @@
   },
   {
    "id": "martelo-de-unha",
-   "nome": "Martelo de unha",
+   "nome": "Martelo de unha magnético MTX 450 g",
    "dep": "ferramentas",
    "grupo": "Ferramentas manuais",
    "busca": "martelo de unha emborrachado",
    "ml": "",
-   "resumo": "A face plana bate o prego e a unha curva ajuda a retirá-lo da madeira.",
-   "texto": "Na comparação, observe o peso da cabeça. Para pequenos reparos em molduras, uma cabeça leve facilita o controle.",
+   "resumo": "A unha curva ajuda a remover pregos. O cabo é de fibra.",
+   "texto": "O modelo indicado pesa 450 g. Para trabalhos em molduras, compare o peso e o comprimento do cabo com o espaço disponível.",
    "bom": [
-    "Cabeça mais leve para pequenos reparos em molduras",
-    "Cabo emborrachado para uma pegada mais confortável"
+    "Unha curva para retirar pregos",
+    "Cabeça magnética para apoiar o prego"
    ],
    "confira": [
     "Peso da cabeça em gramas",
@@ -12293,7 +12308,8 @@
    "alt": "Martelo de aço com unha curva e cabo preto e laranja",
    "palavras": "martelo carpinteiro marcenaria martelo de orelha pregos tirar prego",
    "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
-   "mudou": "2026-12-26"
+   "mudou": "2026-12-27",
+   "asin": "B0779GTMTB"
   },
   {
    "id": "vestido-midi-manga-curta",
@@ -12384,12 +12400,12 @@
   },
   {
    "id": "alicate-universal",
-   "nome": "Alicate universal",
+   "nome": "Alicate universal Tramontina 8″",
    "dep": "ferramentas",
    "grupo": "Ferramentas manuais",
    "busca": "alicate universal emborrachado",
    "ml": "",
-   "resumo": "Segure peças pequenas e faça dobras em arames com o mesmo alicate.",
+   "resumo": "Modelo de 8 polegadas para segurar peças e dobrar arames.",
    "texto": "Compare o tipo e a espessura do arame com a capacidade de corte indicada para o modelo.",
    "bom": [
     "Ponta estriada para segurar chapas pequenas",
@@ -12409,7 +12425,8 @@
    "alt": "Alicate universal com ponta metálica e cabos vermelhos e pretos",
    "palavras": "alicate de mão universal arame reparos oficina",
    "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
-   "mudou": "2026-12-26"
+   "mudou": "2026-12-27",
+   "asin": "B076KP7X7F"
   },
   {
    "id": "calca-pantalona-alfaiataria",
@@ -12499,16 +12516,16 @@
   },
   {
    "id": "chave-inglesa",
-   "nome": "Chave inglesa ajustável",
+   "nome": "Chave inglesa ajustável Vonder 10″",
    "dep": "ferramentas",
    "grupo": "Ferramentas manuais",
    "busca": "chave inglesa ajustável",
    "ml": "",
-   "resumo": "A boca regulável se adapta a porcas de várias medidas e poupa espaço na maleta.",
+   "resumo": "A boca regulável permite trabalhar com porcas de várias medidas.",
    "texto": "Compare a abertura máxima com a largura da porca. Embaixo da pia, veja também quanto espaço há para girar o cabo.",
    "bom": [
-    "Abertura ajustável para porcas e parafusos sextavados",
-    "Modelos de cabo curto ocupam menos espaço na bolsa"
+    "Ajuste da abertura pela rosca",
+    "Uma só chave para diferentes medidas de porca"
    ],
    "confira": [
     "Abertura máxima da boca em milímetros",
@@ -12524,7 +12541,8 @@
    "alt": "Chave inglesa prateada com rosca de ajuste junto à abertura",
    "palavras": "chave de boca regulável chave de ajuste porca sextavada ajustavel",
    "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
-   "mudou": "2026-12-26"
+   "mudou": "2026-12-27",
+   "asin": "B076XYJNYM"
   },
   {
    "id": "camisa-feminina-manga-longa",
@@ -12615,16 +12633,16 @@
   },
   {
    "id": "jogo-de-chaves-allen",
-   "nome": "Jogo de chaves Allen",
+   "nome": "Jogo de chaves Allen Vonder, 9 peças",
    "dep": "ferramentas",
    "grupo": "Ferramentas manuais",
    "busca": "jogo chaves allen métricas",
    "ml": "",
-   "resumo": "Chaves em L para apertar parafusos com sextavado interno em móveis e bicicletas.",
+   "resumo": "Chaves métricas de 1,5 a 10 mm, com ponta abaulada.",
    "texto": "Confira se as medidas são em milímetros ou polegadas. Uma medida parecida pode não encaixar direito.",
    "bom": [
-    "Suporte por tamanho para localizar a chave certa",
-    "Hastes de comprimentos diferentes para encaixes mais fundos"
+    "Nove medidas para diferentes parafusos",
+    "Ponta abaulada para alcançar encaixes em ângulo"
    ],
    "confira": [
     "Se o conjunto é métrico ou em polegadas",
@@ -12640,7 +12658,8 @@
    "alt": "Conjunto de chaves hexagonais em L preso a um suporte vermelho",
    "palavras": "chave allen alen allen métrica sextavada interna kit bicicleta móveis",
    "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
-   "mudou": "2026-12-26"
+   "mudou": "2026-12-27",
+   "asin": "B078YWYWSC"
   },
   {
    "id": "legging-cintura-alta",
@@ -12845,16 +12864,15 @@
   },
   {
    "id": "jogo-fenda-phillips",
-   "nome": "Jogo de chaves de fenda e Phillips",
+   "nome": "Jogo de fenda e Phillips Tramontina, 6 peças",
    "dep": "ferramentas",
    "grupo": "Ferramentas manuais",
    "busca": "jogo chaves fenda phillips",
    "ml": "",
-   "resumo": "Pontas retas e em cruz para ajustar puxadores, dobradiças e gavetas.",
+   "resumo": "Seis chaves para parafusos de fenda e Phillips. Referência 44115406.",
    "texto": "Para trabalhar dentro de uma gaveta, veja se o jogo inclui uma chave curta. Para parafusos fundos, compare as hastes.",
    "bom": [
-    "Dois tipos de ponta no mesmo kit",
-    "Cabos de cores ou tamanhos diferentes facilitam separar as chaves"
+    "Dois tipos de ponta no mesmo conjunto"
    ],
    "confira": [
     "Quantidade de chaves de cada tipo",
@@ -12870,7 +12888,8 @@
    "alt": "Chaves de fenda e Phillips alinhadas com cabos em verde e preto",
    "palavras": "jogo chave philips phillips fenda cruzada ponta reta kit parafusos",
    "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
-   "mudou": "2026-12-26"
+   "mudou": "2026-12-27",
+   "asin": "B076MB7QM2"
   },
   {
    "id": "regata-canelada-feminina",
@@ -13886,12 +13905,12 @@
   },
   {
    "id": "esquadro-carpinteiro",
-   "nome": "Esquadro de carpinteiro",
+   "nome": "Esquadro de carpinteiro MTX 350 mm",
    "dep": "ferramentas",
    "grupo": "Medição e oficina",
    "busca": "esquadro carpinteiro 90 graus",
    "ml": "",
-   "resumo": "Ajuda a traçar linhas a 90° na madeira e conferir os cantos de portas, caixas e molduras.",
+   "resumo": "Esquadro de alumínio para marcar ângulos retos em tábuas e molduras.",
    "texto": "Compare o comprimento útil da régua com a largura das tábuas que costuma marcar.",
    "bom": [
     "Cabo com face de apoio para a borda da peça",
@@ -13911,7 +13930,8 @@
    "alt": "Esquadro em L com régua metálica e base laranja",
    "palavras": "esquadro carpintaria marcenaria régua ângulo reto noventa graus",
    "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
-   "mudou": "2026-12-26"
+   "mudou": "2026-12-27",
+   "asin": "B07X6GS8MN"
   },
   {
    "id": "bermuda-cargo-infantil",
@@ -19382,18 +19402,19 @@
   },
   {
    "id": "arco-de-serra-manual",
-   "nome": "Arco de serra manual",
+   "nome": "Arco de serra Stanley Pro 12″",
    "dep": "ferramentas",
    "grupo": "Ferramentas manuais",
    "busca": "arco de serra manual ajustável para metal",
    "ml": "",
-   "resumo": "Faz cortes em tubos, vergalhões finos e perfis metálicos.",
-   "texto": "Confira o comprimento da lâmina e a regulagem de tensão.",
+   "resumo": "Modelo 15-098 para lâmina de 12 polegadas (305 mm).",
+   "texto": "Compare o espaço de trabalho com a altura do arco. Na troca da lâmina, escolha o tipo de dente adequado ao material.",
    "bom": [
     "Faz cortes em tubos, vergalhões finos e perfis metálicos."
    ],
    "confira": [
-    "Confira o comprimento da lâmina e a regulagem de tensão."
+    "Comprimento de 305 mm",
+    "Lâmina incluída e materiais indicados pelo fabricante"
    ],
    "combina": [
     "jogo-de-chaves-combinadas",
@@ -19408,7 +19429,8 @@
    "mudou": "2026-12-27",
    "categoria": "Ferramentas",
    "nivel": "economica",
-   "colecao": "selecao8"
+   "colecao": "selecao8",
+   "asin": "B00V8ISAWS"
   },
   {
    "id": "espatula-de-aco-inox",
@@ -19802,18 +19824,19 @@
   },
   {
    "id": "jogo-de-chaves-combinadas",
-   "nome": "Jogo de chaves combinadas",
+   "nome": "Jogo de chaves combinadas Stanley, 6 peças",
    "dep": "ferramentas",
    "grupo": "Ferramentas manuais",
    "busca": "jogo de chaves combinadas métricas com suporte",
    "ml": "",
-   "resumo": "Cada chave reúne uma boca aberta e outra fechada para porcas da mesma medida.",
-   "texto": "Confira quais medidas em milímetros acompanham o suporte.",
+   "resumo": "Seis chaves em milímetros, com boca aberta de um lado e fechada do outro.",
+   "texto": "Confira se o conjunto cobre as medidas das porcas e dos parafusos que você usa com mais frequência.",
    "bom": [
     "Cada chave reúne uma boca aberta e outra fechada para porcas da mesma medida."
    ],
    "confira": [
-    "Confira quais medidas em milímetros acompanham o suporte."
+    "Medidas em milímetros incluídas no conjunto",
+    "Se acompanha suporte ou estojo"
    ],
    "combina": [
     "jogo-de-soquetes-com-catraca",
@@ -19828,22 +19851,24 @@
    "mudou": "2026-12-27",
    "categoria": "Ferramentas",
    "nivel": "intermediaria",
-   "colecao": "selecao8"
+   "colecao": "selecao8",
+   "asin": "B0C21KCZNF"
   },
   {
    "id": "jogo-de-soquetes-com-catraca",
-   "nome": "Jogo de soquetes com catraca",
+   "nome": "Jogo de soquetes Vonder com catraca, 16 peças",
    "dep": "ferramentas",
    "grupo": "Ferramentas manuais",
    "busca": "jogo de soquetes métricos com chave catraca e estojo",
    "ml": "",
-   "resumo": "A catraca permite girar o parafuso sem retirar o soquete a cada movimento.",
-   "texto": "Compare o quadrado de encaixe e as medidas dos soquetes.",
+   "resumo": "Encaixe de ¼″ e soquetes sextavados de 4 a 13 mm.",
+   "texto": "Confira as medidas usadas nos seus reparos. As 16 peças do conjunto incluem a catraca e os acessórios.",
    "bom": [
     "A catraca permite girar o parafuso sem retirar o soquete a cada movimento."
    ],
    "confira": [
-    "Compare o quadrado de encaixe e as medidas dos soquetes."
+    "Encaixe de ¼″ dos acessórios",
+    "Medidas dos soquetes incluídos"
    ],
    "combina": [
     "alicate-rebitador",
@@ -19858,7 +19883,8 @@
    "mudou": "2026-12-27",
    "categoria": "Ferramentas",
    "nivel": "intermediaria",
-   "colecao": "selecao8"
+   "colecao": "selecao8",
+   "asin": "B0F1N9FF5W"
   },
   {
    "id": "alicate-rebitador",
@@ -20672,18 +20698,19 @@
   },
   {
    "id": "lavadora-de-alta-pressao",
-   "nome": "Lavadora de alta pressão",
+   "nome": "Lavadora de alta pressão WAP Líder 2200, 127 V",
    "dep": "ferramentas",
    "grupo": "Limpeza e manutenção",
    "busca": "lavadora de alta pressão elétrica com mangueira e lança",
    "ml": "",
-   "resumo": "O jato concentrado ajuda a desprender a sujeira de pisos externos.",
-   "texto": "Compare a pressão de trabalho, a vazão e o comprimento da mangueira.",
+   "resumo": "Versão de 127 V e 1.750 W para lavar pisos e áreas externas.",
+   "texto": "O link abre a versão de 127 V. Para conferir outras tensões, use a busca de opções abaixo.",
    "bom": [
     "O jato concentrado ajuda a desprender a sujeira de pisos externos."
    ],
    "confira": [
-    "Compare a pressão de trabalho, a vazão e o comprimento da mangueira."
+    "Tensão de 127 V no anúncio e compatibilidade com a tomada",
+    "Vazão, comprimento da mangueira e acessórios incluídos"
    ],
    "combina": [
     "compressor-de-ar-com-reservatorio",
@@ -20698,7 +20725,8 @@
    "mudou": "2026-12-27",
    "categoria": "Ferramentas",
    "nivel": "premium",
-   "colecao": "selecao8"
+   "colecao": "selecao8",
+   "asin": "B076QDPG79"
   },
   {
    "id": "compressor-de-ar-com-reservatorio",
@@ -23065,13 +23093,13 @@
   },
   {
    "id": "caminhao-basculante-de-brinquedo",
-   "nome": "Caminhão basculante de brinquedo",
+   "nome": "Caminhão Strong Basculante NIG Brinquedos",
    "dep": "infantil",
    "grupo": "Faz de conta",
    "busca": "caminhão basculante de brinquedo caçamba móvel",
    "ml": "",
-   "resumo": "A caçamba levanta para descarregar a carga.",
-   "texto": "O movimento da caçamba faz parte da brincadeira de obra. Veja se a tampa traseira também abre.",
+   "resumo": "Com a pá, a criança enche a caçamba e depois a inclina para descarregar.",
+   "texto": "O caminhão tem caçamba articulada. Antes de escolher, veja o tamanho do brinquedo e a faixa etária indicados pelo fabricante.",
    "bom": [
     "A caçamba móvel permite repetir o ciclo de carga e descarga"
    ],
@@ -23092,7 +23120,8 @@
    "mudou": "2026-12-27",
    "nivel": "intermediaria",
    "categoria": "Brinquedos",
-   "colecao": "selecao8"
+   "colecao": "selecao8",
+   "asin": "B085FR4Q9Q"
   },
   {
    "id": "escavadeira-de-brinquedo",
