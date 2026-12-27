@@ -989,7 +989,7 @@ body:has(#todas-categorias[open]){overflow:hidden}
 .v8-sel .filtros.escolha>span{min-width:5.5rem;font-weight:600}
 .v8-link{color:var(--verde-escuro)}
 .prod[data-colecao="selecao8"] .moldura img{object-fit:contain;padding:7%;background:#fff}
-.prod[data-colecao="selecao8"] .moldura img[srcset]{padding:2%}
+.prod[data-colecao="selecao8"] .moldura img[srcset]{padding:4%}
 .prod[data-colecao="selecao8"] .cat{color:#126144}
 .prod[data-colecao="selecao8"] .pe .tipo{font-size:.81rem}
 .frag .mosaico img{mix-blend-mode:multiply}

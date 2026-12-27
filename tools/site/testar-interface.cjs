@@ -130,7 +130,14 @@ async function testar(){
       console.error('Falha ao recuperar a foto',await p.locator('.fotona img').evaluate(img=>[img.outerHTML,img.currentSrc,img.naturalWidth,img.complete]));
       throw e;
     });
-    assert.equal(await p.locator('.fotona img').evaluate(img=>img.naturalWidth),320);
+    // Chrome pode informar naturalWidth corrigido pela densidade do srcset anterior.
+    // Confira o caminho realmente exibido e decodifique a miniatura sem esse srcset.
+    const recuperada = await p.locator('.fotona img').evaluate(async img=>{
+      await img.decode();
+      const arq=new Image();arq.src=img.currentSrc;await arq.decode();
+      return [new URL(img.currentSrc).pathname,arq.naturalWidth,arq.naturalHeight,img.width>0&&!img.hidden];
+    });
+    assert.deepEqual(recuperada,['/img/produtos/serra-circular-eletrica-320.webp',320,320,true]);
     await p.click('.abrir-foto');
     await p.waitForFunction(()=>document.querySelector('dialog[open] .zoom-area img')?.naturalWidth===320);
     await p.keyboard.press('Escape');

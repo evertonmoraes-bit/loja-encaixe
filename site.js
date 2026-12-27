@@ -15,7 +15,7 @@
   // Preserve a tensão informada. Uma busca por 127 V não deve indicar 220 V.
   const palavras = t => semAcento(t)
     .replace(/\b(\d{1,2})\s*mil(?=\b|btus?\b)/g,(_,n)=>n+"000")
-    .replace(/(\d)[. ](?=\d{3}(?:btus?)?\b)/g,"$1")
+    .replace(/\b(\d{1,2})[. ](?=\d{3}(?:btus?)?\b(?!\s*v\b))/g,"$1")
     .replace(/(\d)(?=btus?\b)/g,"$1 ")
     .replace(/\b(btus?)\s*\/\s*h\b/g,"$1")
     .replace(/(\d)\s+(?=v\b)/g,"$1")
