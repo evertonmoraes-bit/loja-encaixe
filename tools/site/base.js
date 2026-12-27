@@ -111,7 +111,7 @@ function pagina({ arq, r = '', titulo, desc, og, tipo = 'website', ld, corpo, ab
   const abas = [['Início', ini, 'inicio', I.casa], ['Mais vendidos', `${r}mais-vendidos/`, 'mais-vendidos', I.podio], ['Categorias', `${r}categorias/`, 'categorias', I.grade], ['Ofertas', `${r}ofertas/`, 'ofertas', I.preco]];
   const html = `<!DOCTYPE html>
 <!-- Página gerada por tools/site/gerar.js. Não edite aqui: produtos e links ficam em dados/loja.json (painel da loja); IDs de afiliado, em config.js. -->
-<html lang="pt-BR" data-raiz="${r}">
+<html lang="pt-BR" data-versao="8.1" data-raiz="${r}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -192,7 +192,7 @@ ${/com-fixo/.test(classe) ? '' : `<nav class="abas" aria-label="Atalhos">${abas.
     </header>
     <div class="chat-mensagens" id="chat-mensagens" role="log" aria-live="polite" aria-relevant="additions">
       <p class="chat-boas-vindas">Posso ajudar a encontrar um produto ou explicar o que conferir antes da compra.</p>
-      <p class="chat-privacidade">Sua mensagem é processada pela OpenAI. Não envie dados pessoais. <a href="${r}privacidade.html">Privacidade</a></p>
+      <p class="chat-privacidade">Esta ajuda consulta o catálogo no seu aparelho.  <a href="${r}privacidade.html">Privacidade</a></p>
       <div class="chat-sugestoes" aria-label="Perguntas sugeridas">
         <button type="button" data-chat-pergunta="Qual iPhone é melhor para mim?">Qual iPhone escolher?</button>
         <button type="button" data-chat-pergunta="Quero organizar uma gaveta pequena">Organizar uma gaveta</button>

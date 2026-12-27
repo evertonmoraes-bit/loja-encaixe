@@ -27,6 +27,7 @@ jobs:
           npm install --prefix "$RUNNER_TEMP/og" --no-save --no-audit --no-fund --ignore-scripts playwright@1.62.1
           export NODE_PATH="$RUNNER_TEMP/og/node_modules"
           export OG_CHROME="$(command -v google-chrome)"
+          node tools/site/testar-interface.cjs
           node tools/site/og.js produto-
           node tools/site/gerar.js
           node tools/site/conferir.js

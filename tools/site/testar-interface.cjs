@@ -1,0 +1,90 @@
+// Execute após gerar as páginas. Todas as requisições são interceptadas localmente.
+const assert=require('node:assert/strict'), path=require('node:path'), fs=require('node:fs'), {chromium}=require('playwright');
+const origem='https://lojaencaixe.com.br', raiz=process.cwd(), erros=[];
+async function testar(){
+  const b=await chromium.launch({executablePath:process.env.OG_CHROME||undefined});
+  try{
+    const p=await b.newPage({viewport:{width:390,height:844},reducedMotion:'reduce',serviceWorkers:'block'});
+    p.set_default_timeout(6500);
+    await p.route('**/*',route=>{
+      const u=new URL(route.request().url);
+      const arq=path.resolve(raiz,'.'+decodeURIComponent(u.pathname)+(u.pathname.endsWith('/')?'index.html':''));
+      if(u.origin===origem&&arq.startsWith(raiz+path.sep)&&fs.statSync(arq,{throwIfNoEntry:false})?.isFile())return route.fulfill({path:arq});
+      erros.push(u.pathname);return route.abort();
+    });
+    p.on('pageerror',e=>{console.error(e.message);erros.push(e.message)});
+    const visita=async url=>{await p.goto(origem+url);await p.evaluate(()=>document.fonts.ready)};
+    const itens=()=>p.locator('#grade .prod:not([hidden])').count();
+    const selecionar=()=>p.locator('#chegadas .prod:not([hidden])').count();
+    const busca=async t=>{await p.fill('#busca',t);await p.press('#busca','Enter')};
+    const visao=async w=>{await p.set_viewport_size({width:w,height:w>500?940:812});await p.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))))};
+    for(const url of ['/','/produtos/','/selecao/?linha=perfumes','/produtos/perfume-feminino-de-peonia.html','/ofertas/','/comparar/','/climatizacao/','/departamentos/ferramentas.html']){
+      await visita(url);
+      assert.equal(await p.getAttribute('html','data-versao'),'8.1');
+      for(const w of [320,360,390,430,768,1366]){
+        await visao(w);
+        const m=await p.evaluate(()=>{
+          const primeiro=document.querySelector('#grade .prod:not([hidden])');
+          const corte=[...document.querySelectorAll('.abas a, .barra-catalogo button, .prod .pe a, h1, .prod .corpo h2')].filter(el=>el.clientWidth>0&&el.scrollWidth>el.clientWidth+2).map(el=>el.textContent.trim().slice(0,28));
+          return {excesso:document.documentElement.scrollWidth-innerWidth,topo:Math.round(primeiro?.getBoundingClientRect().top||0),corte:corte.slice(0,3)};
+        });
+        if(m.excesso||m.corte.length||url==='/produtos/')console.log(url,w,JSON.stringify(m));
+        assert.equal(m.excesso,0,url+' em '+w);
+        if(url==='/produtos/'&&w<500)assert(m.topo>0&&m.topo<610);
+      }
+      await visao(390);
+    }
+    console.log('48 combinações de páginas e larguras conferidas');
+    await visita('/');
+    await busca('perfume premium'); await p.waitForURL('**/produtos/?busca=perfume+premium');
+    assert.equal(await itens(),10);
+    await visita('/produtos/');
+    assert.equal(await itens(),24);
+    await p.click('#ver-mais'); assert.equal(await itens(),48);
+    await p.click('.abrir-filtros'); await p.selectOption('#categoria-catalogo','Perfumes');
+    assert.equal(await itens(),24);
+    await p.goBack(); await p.waitForFunction(()=>document.querySelectorAll('#grade .prod:not([hidden])').length===48);
+    await p.goForward(); await p.waitForFunction(()=>document.querySelector('#categoria-catalogo').value==='Perfumes');
+    await busca('premium');
+    assert.equal(await itens(),10); assert(p.url().includes('categoria=Perfumes'));
+    await busca('ferramentas');
+    assert.equal(await itens(),0); assert.equal(await p.getAttribute('#vazio a','href'),'?busca=ferramentas');
+    await p.click('.apagar-busca'); assert.equal(await itens(),24);
+    await p.click('.modo-lista'); await p.reload();
+    assert(await p.isVisible('#grade.em-lista')); await p.click('.modo-lista');
+    await p.locator('#grade .prod:visible .salvar-item').first().click();
+    assert.equal(await p.innerText('.aba-salvos b'),'1');await p.click('.aba-salvos');
+    await p.waitForURL('**/produtos/?favoritos=1');
+    assert.equal(await itens(),1);await p.click('#grade .prod:visible .salvar-item');assert.equal(await itens(),0);
+    console.log('Histórico, filtros, lista e favoritos conferidos');
+    await visita('/produtos/?busca=ssd+sn850x');
+    await p.locator('#grade .prod:visible .corpo a').first().click();
+    assert((await p.getAttribute('#comprar a[data-loja=amazon]','href')).includes('amazon.com.br/dp/'));
+    await visita('/produtos/?loja=ml');
+    assert(await p.isVisible('#vazio a[href^="https://meli.la/"]'));
+    await visita('/selecao/?linha=perfumes&nivel=premium');
+    assert.equal(await selecionar(),10);
+    await visita('/selecao/');
+    assert.equal(await selecionar(),24);
+    await p.click('.v8-sel .mais-linha button');assert.equal(await selecionar(),48);
+    await p.selectOption('select[name=linha]','roupas');
+    await p.selectOption('select[name=grupo]','Feminino');
+    assert.equal(await selecionar(),21);
+    console.log('Destinos e seleção por grupo conferidos');
+    await visita('/produtos/');
+    await p.click('#chat-abrir');
+    for(const [q,re] of [['quero perfume premium',/10 resultados/],['prazo de entrega',/CEP/],['meus favoritos',/coração/]]){
+      await p.fill('#chat-input',q);await p.press('#chat-input','Enter');assert.match(await p.locator('.ajuda-local').last().innerText(),re);
+    }
+    await p.keyboard.press('Escape');assert(!await p.isVisible('#chat-painel'));
+    console.log('Ajuda local conferida');
+    assert.deepEqual(erros,[]);
+    await visita('/produtos/');
+    for(const [t,n] of [['ferramentas econômicas',15],['roupa feminina',21],['perfumes femininos',1],['ar condicionado 9.000 btus 127 V',1],['climatização',1],['camisa social',1],['ferramentas elétricas',1],['perfumes árabes',1],['iphone',1],['brinquedo premium',1],['mouse',1],['camiseta dry fit',1],['portátil',1],['ventilador',1],['zzzzzzzzz',0]]){
+      await busca(t);const numero=await itens();console.log('busca',t,numero);
+      if(n===0)assert.equal(numero,0); else assert(numero>=n,t);
+    }
+    assert.deepEqual(erros,[]);
+  }finally{await b.close()}
+}
+testar().catch(e=>{console.error(e);process.exitCode=1});

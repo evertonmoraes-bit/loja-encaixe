@@ -49,12 +49,20 @@ Nada disso abre a Amazon nem o Mercado Livre: os programas não permitem coleta 
 
 Mais detalhes dos geradores em `tools/LEIA.md`.
 
-## Assistente ChatGPT
+## Catálogo e ajuda da versão 8.1
 
-O chat usa o catálogo local como contexto e envia mensagens a um proxy seguro em `tools/chat/server.js`. O segredo da OpenAI fica apenas no ambiente do servidor e nunca é colocado em `config.js` ou em páginas estáticas.
+O cliente pode guardar favoritos neste navegador, escolher grade ou lista e voltar à mesma consulta com os filtros e a quantidade de produtos que já carregou. Os links da loja continuam vindo de `dados/loja.json` e de `config.js`.
+
+A ajuda consulta o catálogo no navegador e responde a perguntas de compra, entrega e favoritos. A opção `CHAT_IA` fica desligada no GitHub Pages. Só mude para `true` em `config.js` quando houver um servidor com `POST /api/chat` na mesma origem. Nessa modalidade a OpenAI recebe as perguntas e a ajuda local continua disponível em caso de falha.
 
 ```sh
 OPENAI_API_KEY=... OPENAI_MODEL=gpt-4o-mini PORT=8787 node tools/chat/server.js
 ```
 
-O endpoint deve ficar disponível na mesma origem como `POST /api/chat`. Em produção, configure o servidor ou um reverso para encaminhar essa rota sem expor `OPENAI_API_KEY`. Se o reverso encaminhar `X-Forwarded-For`, só habilite `CHAT_TRUST_PROXY=1` quando ele sobrescrever esse cabeçalho com o IP real do visitante. O widget não mostra preço, estoque ou avaliação por conta própria e direciona respostas sem dados ao vivo para a página da loja parceira. Mensagens enviadas ao chat são processadas pela OpenAI; veja a página de Privacidade.
+Mantenha a chave apenas no ambiente do servidor. Se usar um proxy reverso, só habilite `CHAT_TRUST_PROXY=1` se ele sobrescrever `X-Forwarded-For` com o IP real do visitante.
+
+## Verificação
+
+Rode `node tools/site/gerar.js` e `node tools/site/conferir.js` em uma cópia do repositório. Para gerar as imagens de compartilhamento antes de criar as páginas, siga a etapa de instalação do Playwright e geração do arquivo `.github/workflows/pages.yml`. Depois da geração completa, rode `node tools/site/verificar-81.cjs` para conferir os destinos e as imagens e `node tools/site/testar-interface.cjs` para verificar a navegação no Chrome com as mesmas variáveis do Playwright. Os testes da interface usam as quantidades do catálogo de lançamento da 8.1.
+
+Para simular os robôs rode `node tools/trafego/testar.js` e `node tools/trafego/testar-organico.js`. Veja as [instruções de atualização do script do Google Ads](tools/trafego/LEIA.md).
