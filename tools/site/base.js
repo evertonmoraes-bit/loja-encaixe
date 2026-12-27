@@ -67,7 +67,7 @@ function cartao(r, p, { extra = '', h = 'h3', selo = '', so } = {}) {
   <div class="corpo">${selo || `<span class="cat">${esc((p.colecao==='selecao8' && p.categoria ? p.categoria+' · '+p.grupo : marcaDe(p) || p.grupo || p.cat))}</span>`}
   <${h}><a href="${r}produtos/${p.id}.html">${junto(p.nome)}</a></${h}>
   <p>${esc(p.resumo)}</p></div>
-  <div class="pe">${require("./versao7").faixa(p) || `<span class="tipo${p.asin ? ' exato' : ''}">${p.colecao==="selecao8" && !p.asin ? "Imagem ilustrativa" : tipoLink(p)}</span>`}${botoes(p, { peq: 1, so })}<small class="legenda-afiliado">Link de afiliado</small></div>
+  <div class="pe">${p.asin && ["achados","selecao8"].includes(p.colecao) && !p.ext && !p.foto ? '<span class="tipo exato">Link direto · Imagem ilustrativa</span>' : require("./versao7").faixa(p) || `<span class="tipo${p.asin ? ' exato' : ''}">${p.colecao==="selecao8" && !p.asin ? "Imagem ilustrativa" : tipoLink(p)}</span>`}${botoes(p, { peq: 1, so })}<small class="legenda-afiliado">Link de afiliado</small></div>
 </li>`;
 }
 const seloPos = p => { const q = posicao(p); return q ? `<span class="pos" data-ate="${q.ate}">Nº ${q.n} em ${esc(q.curto)}</span>` : `<span class="cat">${esc(marcaDe(p) || p.cat)}</span>` };
