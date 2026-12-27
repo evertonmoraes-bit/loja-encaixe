@@ -1,0 +1,76 @@
+.clima { padding-bottom: clamp(36px, 5vw, 72px) }
+.clima-capa {
+  background: radial-gradient(ellipse at 94% 0, #25517b 0, transparent 65%), var(--azul);
+  border-radius: var(--r);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 22px;
+  padding: clamp(24px, 3.2vw, 46px) clamp(24px, 4vw, 60px);
+  color: white;
+}
+.clima-capa h1 { font-size: clamp(30px, 4.1vw, 56px); letter-spacing: -.035em; line-height: 1.04 }
+.clima-rotulo { color: #a8ddff; font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: .13em; margin-bottom: 10px }
+.clima-capa h1 + p { font-size: clamp(16px, 1.4vw, 19px); max-width: 62ch; line-height: 1.48; color: #e4edf8; margin-top: 12px }
+.clima-capa svg { height: auto; flex: none; width: 25%; color: #e4f6ff }
+.clima-guia { padding: 6px 0; margin-bottom: 10px; font-size: 16px }
+.clima-guia summary { cursor: pointer; font-weight: 600; padding: 10px 0; width: fit-content }
+.clima-guia summary:hover { text-decoration: underline; text-underline-offset: .2em }
+.clima-guia > div { display: grid; gap: 24px; grid-template-columns: repeat(3, minmax(0, 1fr)); color: var(--tinta-2); line-height: 1.5; padding: 8px 0 12px }
+.clima-guia strong { display: block; color: var(--tinta); margin-bottom: 4px }
+#clima-filtros {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr)) auto;
+  align-items: end;
+  gap: 18px;
+  padding: 20px;
+  border-radius: var(--r);
+  background: var(--cinza);
+}
+#clima-filtros label { font-weight: 600; font-size: 14px }
+#clima-filtros select {
+  display: block;
+  margin-top: 5px;
+  width: 100%;
+  padding: 0 9px;
+  height: 46px;
+  font: 500 16px var(--corpo);
+  cursor: pointer;
+  border-radius: 10px;
+  border: 1px solid #a2b1c5;
+  background: white;
+  color: var(--azul);
+}
+#clima-filtros select:hover, #clima-filtros .clima-ativo { border-color: #225485 }
+#clima-filtros .clima-ativo { color: #123e67; background: #e5f1ff }
+.clima button[type=reset] { min-height: 46px; border: none; padding: 0 16px; border-radius: 10px; font-weight: 600; font-size: 15px; background: var(--azul); color: white }
+.clima button[type=reset]:hover { background: #284465 }
+.clima-resumo { margin: 28px 0 18px; display: flex; gap: 8px 28px; flex-wrap: wrap; align-items: center; justify-content: space-between }
+.clima-resumo h2 { font-size: clamp(24px, 2.1vw, 32px) }
+.clima-resumo p { color: var(--tinta-2); font-size: 14px; line-height: 1.5 }
+.clima .prod .corpo p { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 3px }
+.clima .prod .corpo p span { background: #eaf1f7; color: #244058; font-size: 13px; font-weight: 600; border-radius: 6px; padding: 4px 7px }
+.clima .prod .btn { white-space: normal; text-align: center; line-height: 1.3; min-height: 44px }
+#clima-vazio { text-align: center; padding: 34px 18px; border: 1px solid var(--linha); border-radius: var(--r) }
+#clima-vazio p { max-width: 50ch; margin: 0 auto 16px }
+@media (max-width: 860px) {
+  #clima-filtros { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 14px }
+  #clima-filtros button { grid-column: 1 / -1 }
+  .clima-guia > div { grid-template-columns: 1fr; gap: 14px }
+}
+@media (max-width: 620px) {
+  .clima-capa svg { display: none }
+  .clima-capa { padding: 24px 20px }
+  .clima-capa h1 + p { font-size: 15px }
+  .clima-guia { margin-bottom: 0 }
+  .clima-resumo { margin: 20px 0 15px }
+  .clima .prod .corpo p { gap: 4px; margin-top: 9px }
+  .clima .prod .corpo p span { font-size: 12px; padding: 3px 5px }
+}
+@media (max-width: 390px) {
+  #clima-filtros { padding: 10px; gap: 9px }
+  #clima-filtros select { padding-inline: 3px }
+}
+@media (max-width: 350px) {
+  #clima-filtros, .clima .grade:not(.rola) { grid-template-columns: minmax(0, 1fr) }
+}

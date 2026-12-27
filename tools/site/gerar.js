@@ -1,11 +1,13 @@
 // Gera todas as páginas da loja a partir de dados/loja.json (produtos, categorias e links), dados.js (guias, contato), conteudo/ (textos) e config.js (IDs de afiliado).
 // Uso: node tools/site/gerar.js        (escreve os arquivos .html, catalogo.js e sitemap.xml na raiz do projeto)
+const V7 = require('./versao7.js');
+V7.preparar();
 const { fs, path, RAIZ, OFERTAS, PERFIL_ML, erro, esc, prod, existe, guia, catDe, HOJE, dataBR, gira, lojasDe, amazon, temML, comparavel, fora, posicao, maisVendidos, CONSULTA, I, arqFoto, junto, DEPS, foto, larga, ogDe, botoes, marcaDe, tipoLink, vitrineDe, seloPos, grade, prateleira, cartaoGuia, temFoto, fotosDe, tijolosDep, tijolosComodo, siga, faixaInsta, migalhas, ldMigalhas, ldLista, ORG, atalho, vitrines, capaVitrine, AVISO, pagina, mapa } = require('./base.js');
 const REGRAS = require('../../painel/regras.js');
 const { LOJA, SITE, CONTATO, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, PRODUTOS, NOVOS, DESTAQUES, KITS, GUIAS, PUBLICADO, ATUALIZADO } = require('./dados.js');
 
 /* ---------- dados para a busca do site ---------- */
-fs.writeFileSync(path.join(RAIZ, 'catalogo.js'), `// Gerado por tools/site/gerar.js. Não edite aqui: os produtos ficam em dados/loja.json.\nconst CATALOGO = ${JSON.stringify(TODOS.map(p => ({ id: p.id, nome: p.nome, cat: p.cat, resumo: p.resumo, ...(p.asin ? { asin: p.asin } : { busca: p.busca }), palavras: p.palavras, ...(temML(p) ? { ml: lojasDe(p).find(l => l.id === 'ml').href } : {}), ...(p.foto ? { foto: p.foto } : p.ext ? { ext: p.ext } : {}), ...(DESTAQUES.includes(p.id) ? { sel: 1 } : {}) }))).replace(/\},\{/g, '},\n{')};\n`);
+fs.writeFileSync(path.join(RAIZ, 'catalogo.js'), `// Gerado por tools/site/gerar.js. Não edite aqui: os produtos ficam em dados/loja.json.\nconst CATALOGO = ${JSON.stringify(TODOS.map(p => ({ id: p.id, nome: p.nome, cat: p.categoria || p.cat, grupo: p.grupo, faixa: p.faixa, colecao: p.colecao, ...(V7.novo(p.id) ? {novo:1} : {}), resumo: p.resumo, ...(p.asin ? { asin: p.asin } : { busca: p.busca }), palavras: p.palavras, ...(temML(p) ? { ml: lojasDe(p).find(l => l.id === 'ml').href } : {}), ...(p.foto ? { foto: p.foto } : p.ext ? { ext: p.ext } : {}), ...(DESTAQUES.includes(p.id) ? { sel: 1 } : {}) }))).replace(/\},\{/g, '},\n{')};\n`);
 
 const DATA = CONSULTA && dataBR(CONSULTA), ativas = maisVendidos.filter(posicao);
 const AULAS = DEPS.find(d => d.id === 'volta-as-aulas');   // categoria de temporada: some da página inicial quando os produtos dela forem escondidos
@@ -50,9 +52,9 @@ const maca = temGrupo('iPhone') && temGrupo('Mac') ? `<section class="sec primei
 ` : '';
 const premium = ['iphone-18-pro-max', 'macbook-pro-14-m6', 'forno-eletrico', 'airpods-pro-3', 'cafeteira-eletrica', 'apple-watch-series-12', 'panelas', 'imac-24-m6', 'escorredor-de-inox', 'ipad-air-m4', 'garrafa-termica-de-mesa', 'potes-de-vidro-com-tampa-de-bambu'].filter(existe).map(prod);   // escolha da loja, sem promessa de preço nem de posição
 pagina({
-  arq: 'index.html', og: 'og/inicio.jpg', aba: 'inicio', mudou: HOJE,
-  titulo: 'Encaixe | Mais vendidos, achadinhos e organização para casa',
-  desc: 'Tecnologia, cozinha, beleza, ferramentas e organizadores para casa, com o que conferir antes de comprar. Escolha na Encaixe e compre na loja parceira.',
+  arq: 'index.html', og: 'img/banner/colecao-social.jpg', aba: 'inicio', mudou: HOJE,
+  titulo: 'Encaixe | Roupas, academia, ferramentas, brinquedos e tecnologia',
+  desc: 'Descubra roupas, moda fitness, ferramentas, brinquedos, casa e tecnologia. Compare as opções da Amazon e explore nossa vitrine no Mercado Livre.',
   busca: 'Loja de afiliados brasileira chamada Encaixe, com mais vendidos, achadinhos, tendências, ofertas e organização para casa. O visitante escolhe por departamento, por cômodo ou pela busca, lê o que conferir antes de comprar e segue para a Amazon ou o Mercado Livre. Tem comparador de lojas. Visual azul profundo, branco e cinza claro, com botões de compra verdes, dourado nas ofertas e imagens próprias de cada produto. Também serve como modelo de site de afiliados.',
   ld: [ORG, { '@type': 'WebSite', '@id': SITE + '#site', name: 'Encaixe', alternateName: 'Loja Encaixe', url: SITE, inLanguage: 'pt-BR', publisher: { '@id': SITE + '#loja' } }],
   corpo: `
@@ -97,7 +99,7 @@ ${premium.length > 5 ? `<section class="sec junto" id="premium"><div class="wrap
 
 ${AULAS ? `<section class="sec" id="volta-as-aulas"><div class="wrap"><div class="faixa">
   <div class="txt"><h2>${esc(AULAS.nome)}</h2><p>Mochilas, cadernos, lancheiras e kits, da creche à faculdade, com o que conferir em cada um.</p><div class="acoes"><a class="btn escura" href="departamentos/${AULAS.id}.html">Ver a lista</a>${KITS_AULAS ? `<a class="btn linha" href="departamentos/${AULAS.id}.html#g-kits-escolares">Kits escolares</a>` : ''}</div></div>
-  <div class="foto">${larga('', 'b-volta-as-aulas-2', '(max-width:860px) 92vw, 700px')}</div>
+  <div class="foto">${larga('', 'b-volta-as-aulas-2', '(max-width:860px) 92vw, 700px', { alt: 'Mochila rosa, caderno de dez matérias, lápis de cor, estojo, borrachas e calculadora.' })}</div>
 </div></div></section>
 
 ` : ''}<section class="sec"><div class="wrap"><div class="faixa">
@@ -241,7 +243,7 @@ ${vitrineML ? `<section class="sec${comparaveis.length ? '' : ' junto'}"><div cl
 pagina({
   arq: 'produtos/index.html', r: '../', og: 'og/inicio.jpg', aba: 'produtos', mudou: ATUALIZADO,
   titulo: 'Todos os produtos da loja | Encaixe',
-  desc: `Os ${TODOS.length} produtos da Encaixe em tecnologia, Apple, casa, beleza, ferramentas, brinquedos, bebê, automotivos e organização, com filtro por loja.`,
+  desc: `Os ${TODOS.length} produtos da Encaixe em tecnologia, Apple, casa, beleza, roupas, academia, ferramentas e brinquedos, com filtros por categoria e loja.`,
   ld: [ldMigalhas([['Produtos', 'produtos/']])],
   corpo: `<section id="produtos"><div class="wrap">${migalhas('../', [['Produtos']])}
 <div class="cab grande"><div><h1 id="titulo-grade">Todos os produtos</h1><p id="sub-grade">${TODOS.length} produtos para casa, trabalho e dia a dia. As imagens ilustram o produto; preço, cor e entrega você confere na loja.</p></div></div>
@@ -318,7 +320,7 @@ for (const p of TODOS) {
   const t1 = `${p.nome}: ${novo ? 'o que conferir' : 'como escolher'} | Encaixe`, destino = ls.map(l => l.id === 'amazon' && !p.asin ? `a busca por “${esc(p.busca)}” na Amazon` : l.id === 'amazon' ? 'a página deste produto na Amazon' : l.id === 'ml' ? 'o anúncio no Mercado Livre' : `a busca ${l.nome}`);
   pagina({
     arq: url, r: '../', og: ogDe('produto-' + p.id), categoria: c.id, classe: 'com-fixo', mudou: p.mudou || ATUALIZADO, titulo: t1.length > 70 ? `${p.nome} | Encaixe` : t1, desc,
-    ld: [ldMigalhas([[c.nome, c.url], [p.nome, url]]), { '@type': 'WebPage', name: p.nome, description: desc, url: SITE + url, inLanguage: 'pt-BR', ...(p.foto ? {} : { primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${arqFoto(p.id, 1000)}`, width: 1000, height: 1000 } }), isPartOf: { '@type': 'WebSite', name: 'Encaixe', url: SITE } }],
+    ld: [ldMigalhas([[c.nome, c.url], [p.nome, url]]), { '@type': 'WebPage', name: p.nome, description: desc, url: SITE + url, inLanguage: 'pt-BR', ...(p.foto ? {} : { primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${arqFoto(p.id, 1000)}`, width: V7.largura(arqFoto(p.id,1000)), height: V7.largura(arqFoto(p.id,1000),1) } }), isPartOf: { '@type': 'WebSite', name: 'Encaixe', url: SITE } }],
     corpo: `<div class="wrap">${migalhas('../', [[c.nome, c.url], [p.nome]])}
 <div class="ficha">
   <figure class="fotona-caixa"><div class="fotona">${foto('../', p.id, '(max-width:860px) 92vw, 640px', { ja: 1 })}</div><figcaption>${p.foto ? 'Ainda não temos imagem deste produto. Veja as fotos reais na loja.' : p.origem ? `${esc(p.origem)}. Cor e detalhes podem mudar no anúncio da loja.` : novo ? 'Imagem ilustrativa criada pela Encaixe, sem vínculo com a marca. Veja as fotos reais na loja.' : 'Imagem ilustrativa do tipo de produto, feita pela Encaixe. Marca, cor, medida e quantidade mudam em cada anúncio.'}</figcaption></figure>
@@ -423,6 +425,7 @@ pagina({
 <div class="respiro"></div><div class="cab"><h2>Comece por aqui</h2></div>${grade('/', [...maisVendidos.slice(0, 2), ...sel.slice(0, 2)])}<div class="respiro"></div></div>`,
 });
 
+V7.colecoes({RAIZ, TODOS, mapa, SITE, ATUALIZADO, esc, cartao:require('./base.js').cartao, amazon, temML});
 /* ---------- mapa para os buscadores ---------- */
 fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${mapa.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d || ATUALIZADO}</lastmod></url>`).join('\n')}\n</urlset>\n`);
 

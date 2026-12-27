@@ -11,8 +11,8 @@
 
   /* ---- busca ---- */
   const semAcento = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  const palavras = t => semAcento(t).split(/[^a-z0-9]+/).filter(Boolean);
-  for (const p of P) { p._nome = " " + palavras(p.nome).join(" "); p._tudo = " " + palavras([p.nome, p.cat, p.resumo, p.busca, p.palavras].join(" ")).join(" ") }
+  const palavras = t => semAcento(t).replace(/(\d)[. ](?=\d{3}\b)/g,"$1").replace(/(\d)\s+(?=v\b)/g,"$1").split(/[^a-z0-9]+/).filter(Boolean);
+  for (const p of P) { p._nome = " " + palavras(p.nome).join(" "); p._tudo = " " + palavras([p.nome, p.cat, p.resumo, p.busca, p.palavras, p.grupo].join(" ")).join(" ") }
   const LIGACAO = new Set(["de", "da", "do", "para", "pra", "com", "e", "o", "a", "os", "as", "em", "no", "na"]);
   function achar(texto) {
     const t = palavras(texto).filter((x, i, l) => !(LIGACAO.has(x) && l.length > 1)).map(x => x.length > 3 ? x.replace(/s$/, "") : x);
@@ -54,9 +54,157 @@
     });
   }
 
+  /* Lista pessoal. O navegador guarda somente os identificadores do catálogo. */
+  const chave = "encaixe-favoritos-v1", icone = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.85" stroke-linejoin="round" aria-hidden="true"><path d="M20.4 5.8a5.5 5.5 0 0 0-7.8 0l-.6.7-.6-.7a5.5 5.5 0 1 0-7.8 7.8L12 21l8.4-7.4a5.5 5.5 0 0 0 0-7.8Z"/></svg>';
+  const lerSalvos = () => {
+    try { return new Set(JSON.parse(localStorage.getItem(chave)||"[]").filter(id => Object.hasOwn(porId,id))) }
+    catch { return new Set() }
+  };
+  let favoritos = lerSalvos(), avisoTimer;
+  const aviso = document.createElement("div");
+  aviso.className="aviso-salvo"; aviso.setAttribute("role","status"); document.body.append(aviso);
+  const salvosLink=document.querySelector(".ir-salvos");
+  const botoes = new Map();
+  function atualizarCoracao(b,id){
+    const ativo=favoritos.has(id), acao=ativo ? "Remover dos favoritos" : "Salvar nos favoritos";
+    b.setAttribute("aria-pressed",String(ativo));
+    b.setAttribute("aria-label",acao+" — "+porId[id].nome); b.title=acao;
+  }
+  function incluirCoracao(caixa,id){
+    if(!Object.hasOwn(porId,id) || !caixa) return;
+    const b=document.createElement("button");
+    b.type="button"; b.className="salvar-item"; b.innerHTML=icone; b.dataset.salvar=id;
+    atualizarCoracao(b,id);
+    if(!botoes.has(id)) botoes.set(id,[]);
+    botoes.get(id).push(b); caixa.append(b);
+  }
+  function contarFavoritos(){
+    if(!salvosLink) return;
+    const n=favoritos.size;
+    salvosLink.querySelector("b").textContent=n||"";
+    salvosLink.setAttribute("aria-label","Meus favoritos ("+n+")");
+  }
+  if(P.length){
+    document.querySelectorAll(".prod").forEach(item=>{
+      const id=item.dataset.id||item.querySelector(".corpo a")?.pathname.split("/").pop().replace(/\.html$/,"");
+      incluirCoracao(item,id);
+    });
+    incluirCoracao(document.querySelector(".ficha .fotona"),location.pathname.split("/").pop().replace(/\.html$/,""));
+    contarFavoritos();
+  }
+  let atualizarLista=()=>{};
+  document.addEventListener("click",e=>{
+    const b=e.target.closest("[data-salvar]");
+    if(!b) return;
+    const id=b.dataset.salvar, tinha=favoritos.has(id);
+    tinha ? favoritos.delete(id) : favoritos.add(id);
+    let ok=true;
+    try {localStorage.setItem(chave,JSON.stringify([...favoritos]))}catch{ok=false}
+    botoes.get(id)?.forEach(btn=>atualizarCoracao(btn,id)); contarFavoritos();
+    clearTimeout(avisoTimer);
+    aviso.textContent=ok ? (tinha?"Removido dos favoritos":"Salvo nos favoritos deste navegador") : "Armazenamento indisponível. A lista vale só nesta página.";
+    avisoTimer=setTimeout(()=>{aviso.textContent=""},2350);
+    atualizarLista();
+    if(b.closest("[hidden]")) (document.querySelector("#grade .prod:not([hidden]) .salvar-item")||$("titulo-grade"))?.focus({preventScroll:true});
+  });
+  function sincronizar(){
+    favoritos=lerSalvos(); contarFavoritos();
+    for(const [id,arr] of botoes) for(const b of arr) atualizarCoracao(b,id);
+    atualizarLista();
+  }
+  addEventListener("storage",e=>{if(e.key===chave||e.key===null) sincronizar()});
+  addEventListener("pageshow",e=>{if(e.persisted) sincronizar()});
+  const maisCats=$("todas-categorias"), abrirCats=$("abrir-categorias");
+  if(maisCats?.showModal && abrirCats){
+    abrirCats.hidden=false;
+    abrirCats.addEventListener("click",()=>maisCats.showModal());
+    maisCats.addEventListener("click",e=>{if(e.target===maisCats || e.target.closest("a,button")) maisCats.close()});
+  }
+
+  /* Catálogo. Cada combinação pode ser aberta pelo histórico ou por link. */
+  const grade=$("grade"), segmento=$("filtro-loja");
+  if(grade && segmento && P.length){
+    const ordem=[...grade.children], itens=new Map(ordem.map(li=>[li.dataset.id,li])), passo=Number(grade.dataset.passo)||24;
+    const filtros=$("filtros"), limpar=$("limpar-filtros"), titulo=$("titulo-grade"), sub=$("sub-grade");
+    const categorias=$("categoria-catalogo"), ordemLista=$("ordem-catalogo"), grupo=$("grupo-catalogo");
+    const opcoes=[...new Set(P.map(p=>p.cat))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
+    opcoes.forEach(cat=>categorias.add(new Option(cat,cat)));
+    const campos={categoria:categorias,ordem:ordemLista,colecao:grupo};
+    const ler=()=>new URLSearchParams(location.search);
+    let limite=passo;
+    const filtrarCat=(p,cat)=> !cat || p.cat===cat ||
+      (cat==="Climatização" && /^(ar-condicionado|ventilador)(-|$)/.test(p.id)) ||
+      (cat==="Eletrodomésticos" && /^(mixer|liquidificador|air-fryer|cafeteira|aspirador-electrolux|geladeira|forno-eletrico|sanduicheira)(-|$)/.test(p.id));
+    const mostrar=(reset=false)=>{
+      const q=ler(), termo=(q.get("busca")||"").trim(), loja=["ml","amazon"].includes(q.get("loja"))?q.get("loja"):"";
+      const cat=opcoes.find(x=>semAcento(x)===semAcento(q.get("categoria")||""))||"";
+      const colecao=q.get("favoritos")==="1"?"favoritos":(["achados","direto","buscas","favoritos"].includes(q.get("colecao"))?q.get("colecao"):"");
+      const ordemAtual=["az","za"].includes(q.get("ordem"))?q.get("ordem"):"";
+      const soFavoritos=colecao==="favoritos";
+      atualizarLista=soFavoritos?()=>mostrar():()=>{};
+      if(reset)limite=passo;
+      categorias.value=cat; grupo.value=colecao; ordemLista.value=ordemAtual;
+      if(campo && document.activeElement!==campo) campo.value=termo;
+      filtros.hidden=false; segmento.hidden=false;
+      segmento.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.loja===loja)));
+      limpar.disabled=!(loja||cat||colecao||ordemAtual||termo);
+      const base=termo?achar(termo):ordem.map(li=>porId[li.dataset.id]);
+      const selecionados=base.filter(p=>p&&itens.has(p.id)&&filtrarCat(p,cat)
+        && (!loja||itens.get(p.id).querySelector('[data-loja="'+loja+'"]'))
+        && (!soFavoritos||favoritos.has(p.id))
+        && (colecao!=="achados"||p.colecao==="achados")
+        && (colecao!=="direto"||p.asin)
+        && (colecao!=="buscas"||!p.asin));
+      if(ordemAtual)selecionados.sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR",{numeric:true})*(ordemAtual==="az"?1:-1));
+      const visiveis=selecionados.slice(0,limite).map(p=>itens.get(p.id)), conjunto=new Set(visiveis);
+      for(const li of ordem)li.hidden=!conjunto.has(li);
+      if(!visiveis.every((el,i)=>el===grade.children[i])) grade.prepend(...visiveis);
+      const n=selecionados.length, exibidos=visiveis.length, vazio=$("vazio"), mais=$("ver-mais");
+      const nomes={favoritos:"Meus favoritos",achados:"Novos na vitrine",direto:"Produtos com link direto",buscas:"Sugestões de busca"};
+      titulo.textContent=loja==="ml"?"Vitrine no Mercado Livre":termo?'Resultados para “'+termo+'”':nomes[colecao]||cat||"Todos os produtos";
+      const detalhe=soFavoritos?"Os favoritos ficam salvos neste navegador.":colecao==="achados"||colecao==="buscas"?"Cada sugestão abre uma busca na Amazon.":colecao==="direto"?"Os links abrem a página do produto na Amazon.":"Confira o preço e o modelo na loja parceira.";
+      sub.textContent=loja==="ml"?"O Mercado Livre tem uma vitrine geral da Encaixe. Os filtros individuais valem para a Amazon.":(n===1?"1 item":n+" itens")+(exibidos<n?" · "+exibidos+" na tela":"")+" · "+detalhe;
+      filtros.hidden=loja==="ml";
+      vazio.hidden=!!n; vazio.replaceChildren();
+      if(!n){
+        if(loja==="ml") vazio.append($("sem-ml").content.cloneNode(true));
+        else if(soFavoritos&&!favoritos.size){
+          const a=document.createElement("a");a.href=raiz+"produtos/";a.textContent="Explorar o catálogo";
+          vazio.append("Toque no coração de um produto para guardá-lo aqui. ",a);
+        }else{
+          vazio.append("Nenhum item para essa combinação. Experimente limpar os filtros. ");
+          if(termo)vazio.append(naAmazon(termo));
+        }
+      }
+      mais.hidden=n<=limite;
+      mais.textContent="Ver mais "+Math.min(passo,n-exibidos)+" "+(n-exibidos===1?"item":"itens");
+    };
+    function alterar(k,valor){
+      const q=ler();
+      if(k==="colecao")q.delete("favoritos");
+      if(k==="limpar")for(const nome of ["categoria","colecao","favoritos","busca","loja","ordem"])q.delete(nome);
+      else if(valor)q.set(k,valor);else q.delete(k);
+      const destino=location.pathname+(q.size?"?"+q:"");
+      if(destino!==location.pathname+location.search)history.pushState(null,"",destino);
+      mostrar(true);
+    }
+    segmento.addEventListener("click",e=>{const b=e.target.closest("button[data-loja]");if(b)alterar("loja",b.dataset.loja)});
+    for(const [nome,controle] of Object.entries(campos))controle.addEventListener("change",()=>alterar(nome,controle.value));
+    limpar.addEventListener("click",()=>alterar("limpar",""));
+    $("ver-mais").addEventListener("click",()=>{
+      const antes=limite;limite+=passo;mostrar();
+      grade.children[antes]?.querySelector("a")?.focus({preventScroll:true});
+    });
+    addEventListener("popstate",()=>mostrar(true));
+    mostrar(true);
+  }
+
+  if(grade && P.length){
+    addEventListener("claude:export", e => e.detail.setRows("#grade", P.map(p => ({ Produto: p.nome, Categoria: p.cat, "Descrição": p.resumo, Amazon: amazon ? amazon.url(p.busca, p.id, p) || "" : "", "Mercado Livre": p.ml || "" }))));
+  }
   /* ---- vitrine (página inicial e catálogo): filtro por categoria e por loja, resultado da busca e "mostrar mais" ---- */
-  const grade = $("grade"), mostra = (id, sim) => { if ($(id)) $(id).hidden = !sim };
-  if (grade && P.length) {
+  const mostra = (id, sim) => { if ($(id)) $(id).hidden = !sim };
+  if (grade && !segmento && P.length) {
     const ordem = [...grade.children], passo = +grade.dataset.passo || Infinity, inicial = grade.dataset.filtro, TITULO = $("titulo-grade").textContent, SUB = $("sub-grade").textContent, segmento = $("filtro-loja");
     const url = new URLSearchParams(location.search), NOME = { amazon: "na Amazon", ml: "no Mercado Livre" };
     let filtro = inicial, limite = passo, loja = segmento && NOME[url.get("loja")] ? url.get("loja") : "";
@@ -71,7 +219,7 @@
       document.querySelectorAll("#filtros button").forEach(b => b.setAttribute("aria-pressed", String(!buscando && b.dataset.cat === filtro)));
       document.querySelectorAll("#filtro-loja button").forEach(b => b.setAttribute("aria-pressed", String(b.dataset.loja === loja)));
       $("titulo-grade").textContent = buscando ? `Resultado para “${termo}”` : filtro === inicial ? TITULO : filtro === "Tudo" ? "Todos os produtos" : filtro;
-      $("sub-grade").textContent = !lista.length ? (loja && !buscando ? `Nenhum produto ${NOME[loja]} aqui ainda` : "Nenhum produto encontrado") : buscando ? `${plural(lista.length)} ${lista.length > 1 ? "encontrados" : "encontrado"}` : filtro === inicial && !loja ? SUB : `${plural(lista.length)}${loja ? " " + NOME[loja] : ""}`;
+      $("sub-grade").textContent = !lista.length ? (loja && !buscando ? `${loja==="ml"?"Vitrine da Encaixe no Mercado Livre":"Nenhum produto encontrado"}` : "Nenhum produto encontrado") : buscando ? `${plural(lista.length)} ${lista.length > 1 ? "encontrados" : "encontrado"}` : filtro === inicial && !loja ? SUB : `${plural(lista.length)}${loja ? " " + NOME[loja] : ""}`;
       mostra("ver-todos", filtro === "Seleção"); mostra("ver-mais", sobra > 0); if ($("ver-mais")) $("ver-mais").textContent = `Mostrar mais produtos (${sobra})`;
       const v = $("vazio"); v.hidden = !!lista.length; v.textContent = "";
       if (!lista.length) {
@@ -88,7 +236,7 @@
     });
     if (buscando) campo.value = termo;
     if (buscando || loja || ordem.filter(li => !li.hidden).length > passo) montar();
-    addEventListener("claude:export", e => e.detail.setRows("#grade", P.map(p => ({ Produto: p.nome, Categoria: p.cat, "Descrição": p.resumo, Amazon: amazon ? amazon.url(p.busca, p.id, p) || "" : "", "Mercado Livre": p.ml || "" }))));
+
   }
 
   /* ---- prateleiras: setas para quem usa mouse; no celular, é só arrastar ---- */
@@ -110,7 +258,7 @@
   /* ---- "Compartilhar" dos guias: abre o compartilhamento do celular; no computador, copia o link ---- */
   document.addEventListener("click", async e => {
     const b = e.target.closest("[data-compartilhar]"); if (!b) return;
-    const c = document.querySelector('link[rel="canonical"]'), url = c ? c.href : location.href.split("#")[0], title = document.title.split(" | ")[0];
+    const url = location.href.split("#")[0], title = document.title.split(" | ")[0];
     if (navigator.share) { try { await navigator.share({ title, url }) } catch (_) { } return }
     try { await navigator.clipboard.writeText(url); b.textContent = "Link copiado" } catch (_) { b.textContent = url }
     setTimeout(() => { b.textContent = "Compartilhar" }, 4000);
@@ -173,3 +321,77 @@
     abrirChat(); enviarChat(b.dataset.chatPergunta); b.closest(".chat-sugestoes").remove();
   }));
 })();
+/* Ampliação acessível das imagens de produto */
+;(() => {
+  const photo = document.querySelector('.ficha .fotona img');
+  if (!photo || photo.dataset.original || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+  const open = document.createElement('button');
+  open.type='button';
+  open.className='abrir-foto';
+  open.innerHTML='<span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8M10 6v8"/></svg>Ampliar</span>';
+  const modal=document.createElement('dialog');
+  modal.className='zoom-vitrine';
+  modal.setAttribute('aria-label','Imagem ampliada');
+  modal.innerHTML='<header><strong></strong><button type="button" aria-label="Fechar imagem">×</button></header><img alt=""><p>Imagem ilustrativa. Confira os detalhes no anúncio da loja parceira.</p>';
+  modal.querySelector('strong').textContent=document.querySelector('h1')?.textContent || 'Produto';
+  const large=modal.querySelector('img');
+  large.alt=photo.alt;
+  photo.after(open);
+  document.body.append(modal);
+  open.onclick=()=>{
+    large.src=photo.dataset.original||photo.src.replace(/-(320|640)\./,'-1000.');
+    modal.showModal();
+  };
+  modal.querySelector('button').onclick=()=>modal.close();
+  modal.onclick=e=>{if(e.target===modal)modal.close()};
+  large.onerror=()=>{if(large.src!==photo.currentSrc)large.src=photo.currentSrc};
+})();
+
+
+/* Vitrines de novidades e moda fitness. Os filtros viajam com o endereço. */
+;(()=>{
+ const panel=document.querySelector('.escolha-box');
+ if(panel) {
+  const groups=[...panel.querySelectorAll('[data-filtro-op]')];
+  const cards=[...document.querySelectorAll('#chegadas .prod, #g-feminino .prod[data-linha="academia"], #g-masculino .prod[data-linha="academia"]')];
+  const sections=[...document.querySelectorAll('#g-feminino,#g-masculino')];
+  const status=document.getElementById('total-escolha');
+  function filter(){
+   const params=new URLSearchParams(location.search),active={};
+   for(const group of groups){
+    const buttons=[...group.querySelectorAll('button')], key=group.dataset.filtroOp;
+    const value=params.get(key)||'';
+    const choice=buttons.find(b=>b.dataset.valor.toLowerCase()===value.toLowerCase())||buttons[0];
+    for(const b of buttons)b.setAttribute('aria-pressed',String(b===choice));
+    if(choice.dataset.valor)active[key]=choice.dataset.valor;
+   }
+   let total=0;
+   for(const c of cards){
+    c.hidden=Object.entries(active).some(([key,val])=>c.dataset[key]!==val);
+    if(!c.hidden)total++;
+   }
+   for(const section of sections)section.hidden=!section.querySelector('.prod:not([hidden])');
+   status.textContent=total===1?'1 opção':total+' opções';
+  }
+  panel.addEventListener('click',e=>{
+   const b=e.target.closest('button[data-valor]'); if(!b)return;
+   const url=new URL(location.href), key=b.closest('[data-filtro-op]').dataset.filtroOp;
+   if(b.dataset.valor)url.searchParams.set(key,b.dataset.valor.toLowerCase());else url.searchParams.delete(key);
+   url.hash='';history.pushState(null,'',url);filter();
+  });
+  addEventListener('popstate',filter);
+  panel.hidden=false;filter();
+ }
+ for(const button of document.querySelectorAll('[data-copiar]')){
+  button.hidden=false;
+  button.addEventListener('click',async()=>{
+   const msg=button.closest('.ml-ficha').querySelector('[role=status]');
+   const title=button.dataset.copiar;
+   try{await navigator.clipboard.writeText(title);msg.textContent='Nome copiado. Cole na busca do Mercado Livre.'}
+   catch{msg.textContent=title; const range=new Range();range.selectNodeContents(msg);const sel=window.getSelection();sel.removeAllRanges();sel.addRange(range)}
+  })
+ }
+ const nav=document.querySelector('.cats .wrap'), current=nav?.querySelector('[aria-current=page]');
+ if(current&&current.offsetLeft>nav.clientWidth-90)nav.scrollLeft=current.offsetLeft-nav.offsetLeft-20;
+})();
+
