@@ -3,6 +3,7 @@
  * A geração diária continua nos scripts originais do GitHub Pages. */
 'use strict';
 const fs = require('node:fs');
+const V8 = require('./versao8.js');
 const path = require('node:path');
 const {createHash} = require('node:crypto');
 const {gunzipSync} = require('node:zlib');
@@ -33,7 +34,7 @@ function preparar() {
 }
 const dimensoes = id => modelos.dimensoes[id] || [320,320];
 const largura = (arquivo,eixo=0) => arquivo.endsWith('-320.webp') ? dimensoes(path.basename(arquivo,'-320.webp'))[eixo] : 1000;
-const atributos = (p,esc) => Object.entries({linha:p.dep,grupo:p.grupo,faixa:p.faixa,colecao:p.colecao})
+const atributos = (p,esc) => Object.entries({linha:p.dep,grupo:p.grupo,faixa:p.faixa,colecao:p.colecao,nivel:p.nivel})
   .filter(([,v])=>v).map(([k,v])=>' data-'+k+'="'+esc(v)+'"').join('');
 const faixa = p => {
   const faixas = {economica:'Econômico',intermediaria:'Intermediário',premium:'Premium'};
@@ -51,26 +52,27 @@ function montar(html,{arq,r,V,TODOS,esc,cartao,PERFIL_ML,temML,amazon,fora}) {
   const selecionar = ids => ids.map(dados).filter(Boolean);
   const card = (p,h) => cartao(r,p,{h,extra:' data-id="'+esc(p.id)+'"'});
   const area = t=>t.replaceAll('@raiz@',r);
-  let menu = area(modelos.menu);
+  let menu = V8.menu(area(modelos.menu),r,TODOS);
   if(arq.startsWith('departamentos/')) menu=menu.replace('href="'+r+arq+'"','aria-current="page" href="'+r+arq+'"');
   html=html.replace(/<nav class="cats"[\s\S]*?<\/nav>/,()=>menu)
     .replace(/<a class="seguir".*?<\/a>/,a=>'<div class="usuario">'+area(modelos.favoritos)+a+'</div>')
-    .replace('placeholder="Buscar na Encaixe"', 'placeholder="Buscar entre '+n+' itens"');
+    .replace('placeholder="Buscar: fone, potes, air fryer"', 'placeholder="Buscar entre '+n+' itens"');
   if(arq==='index.html'){
     const cards=selecionar(modelos.destaques).map(p=>card(p,'h3'));
-    const topo=contagem(comCards(modelos.inicio,cards))
+    const topo=contagem(comCards(V8.inicio(modelos.inicio,TODOS,card),cards))
       .replace(/12 opções/g,modelos.modelos.filter(t=>dados(t.match(/data-id="([^"]+)"/)[1])).length+' opções');
     html=html.replace(/<section class="hero escuro">[\s\S]*?<\/section>/,()=>topo);
   } else if(arq==='produtos/index.html'){
     const ordem=selecionar(modelos.ordem), inclusoes=TODOS.filter(p=>!ordem.includes(p));
-    html=incluir(html,contagem(comCards(modelos.catalogo,[...inclusoes,...ordem].map(p=>card(p,'h2')))));
+    html=incluir(html,contagem(comCards(V8.catalogo(modelos.catalogo,TODOS),V8.intercalar([...inclusoes,...ordem]).map(p=>card(p,'h2')))));
   } else if(arq==='departamentos/academia.html'){
     const academia=modelos.academia.replace('18 opções',TODOS.filter(p=>p.dep==='academia' && ['Feminino','Masculino'].includes(p.grupo)).length+' opções');
     html=html.replace(/(<main id="conteudo">)[\s\S]*?(?=<section class="sec curta" id="g-(?:feminino|masculino)")/,(_,a)=>a+academia);
   } else if(arq.startsWith('produtos/')){
     const p=dados(path.basename(arq,'.html'));
     if(p && !p.asin) html=html.replaceAll('Ver ofertas na Amazon','Buscar na Amazon');
-    if(p && p.colecao==='achados'){
+    if(p && p.colecao==='selecao8')html=html.replace('class="ficha"','class="ficha v8-ficha"');
+    if(p && ['achados','selecao8'].includes(p.colecao)){
       if (p.texto===p.confira[0]) html=html.replace(/<p class="texto">.*?<\/p>/,'');
       if (p.bom.length===1 && p.bom[0]===p.resumo) html=html.replace(/<ul class="bons">.*?<\/ul>/,'');
       if(p.categoria) html=html.replace(/<a class="cat"[^>]*>.*?<\/a>/,()=>'<a class="cat" href="../produtos/?categoria='+encodeURIComponent(p.categoria)+'">'+esc(p.categoria)+'</a>');
@@ -85,7 +87,7 @@ function montar(html,{arq,r,V,TODOS,esc,cartao,PERFIL_ML,temML,amazon,fora}) {
     }
   }
   if(arq==='departamentos/academia.html') html=html.replace(/(<section[^>]*id="g-outros"[\s\S]*?<h2>).*?<\/h2>/,(_,a)=>a+'Acessórios para o treino</h2>');
-  return versoes(html,V);
+  return versoes(V8.rodape(html,r),V);
 }
 function colecoes({RAIZ,TODOS,mapa,SITE,ATUALIZADO,cartao,esc,amazon,temML}) {
   const V=Object.fromEntries(['site.css','site.js','catalogo.js','config.js'].map(f=>[f,f+'?v='+sha(fs.readFileSync(path.join(RAIZ,f))).slice(0,10)]));
@@ -93,7 +95,7 @@ function colecoes({RAIZ,TODOS,mapa,SITE,ATUALIZADO,cartao,esc,amazon,temML}) {
   function gravar(dir,html){
     const pasta=path.join(RAIZ,dir);
     fs.mkdirSync(pasta,{recursive:true});
-    fs.writeFileSync(path.join(pasta,'index.html'),versoes(html,V).replace('Buscar entre 500 itens','Buscar entre '+TODOS.length+' itens'));
+    fs.writeFileSync(path.join(pasta,'index.html'),versoes(V8.rodape(V8.menu(html,'../',TODOS),'../'),V));
     mapa.push([SITE+dir+'/',ATUALIZADO]);
   }
   const lista=modelos.novos.map(id=>dados.get(id)).filter(Boolean);

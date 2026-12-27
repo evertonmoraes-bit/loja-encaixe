@@ -138,7 +138,7 @@
     const mostrar=(reset=false)=>{
       const q=ler(), termo=(q.get("busca")||"").trim(), loja=["ml","amazon"].includes(q.get("loja"))?q.get("loja"):"";
       const cat=opcoes.find(x=>semAcento(x)===semAcento(q.get("categoria")||""))||"";
-      const colecao=q.get("favoritos")==="1"?"favoritos":(["achados","direto","buscas","favoritos"].includes(q.get("colecao"))?q.get("colecao"):"");
+      const colecao=q.get("favoritos")==="1"?"favoritos":(["selecao8","achados","direto","buscas","favoritos"].includes(q.get("colecao"))?q.get("colecao"):"");
       const ordemAtual=["az","za"].includes(q.get("ordem"))?q.get("ordem"):"";
       const soFavoritos=colecao==="favoritos";
       atualizarLista=soFavoritos?()=>mostrar():()=>{};
@@ -152,6 +152,7 @@
       const selecionados=base.filter(p=>p&&itens.has(p.id)&&filtrarCat(p,cat)
         && (!loja||itens.get(p.id).querySelector('[data-loja="'+loja+'"]'))
         && (!soFavoritos||favoritos.has(p.id))
+        && (colecao!=="selecao8"||p.colecao==="selecao8")
         && (colecao!=="achados"||p.colecao==="achados")
         && (colecao!=="direto"||p.asin)
         && (colecao!=="buscas"||!p.asin));
@@ -160,9 +161,9 @@
       for(const li of ordem)li.hidden=!conjunto.has(li);
       if(!visiveis.every((el,i)=>el===grade.children[i])) grade.prepend(...visiveis);
       const n=selecionados.length, exibidos=visiveis.length, vazio=$("vazio"), mais=$("ver-mais");
-      const nomes={favoritos:"Meus favoritos",achados:"Novos na vitrine",direto:"Produtos com link direto",buscas:"Sugestões de busca"};
+      const nomes={favoritos:"Meus favoritos",achados:"Achados da Encaixe",selecao8:"Novidades da Encaixe",direto:"Produtos com link direto",buscas:"Sugestões de busca"};
       titulo.textContent=loja==="ml"?"Vitrine no Mercado Livre":termo?'Resultados para “'+termo+'”':nomes[colecao]||cat||"Todos os produtos";
-      const detalhe=soFavoritos?"Os favoritos ficam salvos neste navegador.":colecao==="achados"||colecao==="buscas"?"Cada sugestão abre uma busca na Amazon.":colecao==="direto"?"Os links abrem a página do produto na Amazon.":"Confira o preço e o modelo na loja parceira.";
+      const detalhe=soFavoritos?"Os favoritos ficam salvos neste navegador.":colecao==="selecao8"||colecao==="achados"||colecao==="buscas"?"Imagens ilustrativas. Confira os modelos na loja parceira.":colecao==="direto"?"Os links abrem a página do produto na Amazon.":"Confira o preço e o modelo na loja parceira.";
       sub.textContent=loja==="ml"?"O Mercado Livre tem uma vitrine geral da Encaixe. Os filtros individuais valem para a Amazon.":(n===1?"1 item":n+" itens")+(exibidos<n?" · "+exibidos+" na tela":"")+" · "+detalhe;
       filtros.hidden=loja==="ml";
       vazio.hidden=!!n; vazio.replaceChildren();
@@ -324,7 +325,7 @@
 /* Ampliação acessível das imagens de produto */
 ;(() => {
   const photo = document.querySelector('.ficha .fotona img');
-  if (!photo || photo.dataset.original || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+  if (!photo || (photo.dataset.original && !photo.closest(".v8-ficha")) || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
   const open = document.createElement('button');
   open.type='button';
   open.className='abrir-foto';
@@ -340,6 +341,7 @@
   document.body.append(modal);
   open.onclick=()=>{
     large.src=photo.dataset.original||photo.src.replace(/-(320|640)\./,'-1000.');
+    if(photo.closest(".v8-ficha"))modal.classList.add("zoom-v8");
     modal.showModal();
   };
   modal.querySelector('button').onclick=()=>modal.close();
@@ -444,3 +446,25 @@
   atualizar();
   if(ancora && (ancora.id.startsWith('g-') || ancora.id==='kits'))ancora.scrollIntoView({behavior:'instant'});
 })();
+
+/* Menus compactos para a seleção em telas estreitas. Os dois modos
+   usam o mesmo filtro, incluindo a navegação por histórico. */
+;(()=>{
+ const panel=document.querySelector('.v8-sel .escolha-box')
+ if(!panel)return
+ const form=document.createElement('div')
+ form.className='v8-mobile-controls refinar'
+ panel.querySelectorAll('[data-filtro-op]').forEach(group=>{
+   const label=document.createElement('label'), pick=document.createElement('select')
+   label.append(group.getAttribute('aria-label'),pick)
+   const choices=Array.from(group.querySelectorAll('button'))
+   for (const b of choices)pick.add(new Option(b.textContent,b.dataset.valor))
+   const sync=()=>{pick.value=choices.find(b=>b.getAttribute('aria-pressed')==='true')?.dataset.valor||''}
+   pick.onchange=()=>choices[pick.selectedIndex].click()
+   panel.addEventListener('click',sync)
+   window.addEventListener('popstate',sync)
+   sync()
+   form.append(label)
+ })
+ panel.append(form)
+})()

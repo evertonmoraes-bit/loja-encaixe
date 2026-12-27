@@ -2,12 +2,14 @@
 // Uso: node tools/site/gerar.js        (escreve os arquivos .html, catalogo.js e sitemap.xml na raiz do projeto)
 const V7 = require('./versao7.js');
 V7.preparar();
+const V8 = require('./versao8.js');
+V8.preparar();
 const { fs, path, RAIZ, OFERTAS, PERFIL_ML, erro, esc, prod, existe, guia, catDe, HOJE, dataBR, gira, lojasDe, amazon, temML, comparavel, fora, posicao, maisVendidos, CONSULTA, I, arqFoto, junto, DEPS, foto, larga, ogDe, botoes, marcaDe, tipoLink, vitrineDe, seloPos, grade, prateleira, cartaoGuia, temFoto, fotosDe, tijolosDep, tijolosComodo, siga, faixaInsta, migalhas, ldMigalhas, ldLista, ORG, atalho, vitrines, capaVitrine, AVISO, pagina, mapa } = require('./base.js');
 const REGRAS = require('../../painel/regras.js');
 const { LOJA, SITE, CONTATO, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, PRODUTOS, NOVOS, DESTAQUES, KITS, GUIAS, PUBLICADO, ATUALIZADO } = require('./dados.js');
 
 /* ---------- dados para a busca do site ---------- */
-fs.writeFileSync(path.join(RAIZ, 'catalogo.js'), `// Gerado por tools/site/gerar.js. Não edite aqui: os produtos ficam em dados/loja.json.\nconst CATALOGO = ${JSON.stringify(TODOS.map(p => ({ id: p.id, nome: p.nome, cat: p.categoria || p.cat, grupo: p.grupo, faixa: p.faixa, colecao: p.colecao, ...(V7.novo(p.id) ? {novo:1} : {}), resumo: p.resumo, ...(p.asin ? { asin: p.asin } : { busca: p.busca }), palavras: p.palavras, ...(temML(p) ? { ml: lojasDe(p).find(l => l.id === 'ml').href } : {}), ...(p.foto ? { foto: p.foto } : p.ext ? { ext: p.ext } : {}), ...(DESTAQUES.includes(p.id) ? { sel: 1 } : {}) }))).replace(/\},\{/g, '},\n{')};\n`);
+fs.writeFileSync(path.join(RAIZ, 'catalogo.js'), `// Gerado por tools/site/gerar.js. Não edite aqui: os produtos ficam em dados/loja.json.\nconst CATALOGO = ${JSON.stringify(TODOS.map(p => ({ id: p.id, nome: p.nome, cat: p.categoria || p.cat, grupo: p.grupo, faixa: p.faixa, colecao: p.colecao, nivel: p.nivel, ...(V7.novo(p.id) ? {novo:1} : {}), resumo: p.resumo, ...(p.asin ? { asin: p.asin } : { busca: p.busca }), palavras: p.palavras, ...(temML(p) ? { ml: lojasDe(p).find(l => l.id === 'ml').href } : {}), ...(p.foto ? { foto: p.foto } : p.ext ? { ext: p.ext } : {}), ...(DESTAQUES.includes(p.id) ? { sel: 1 } : {}) }))).replace(/\},\{/g, '},\n{')};\n`);
 
 const DATA = CONSULTA && dataBR(CONSULTA), ativas = maisVendidos.filter(posicao);
 const AULAS = DEPS.find(d => d.id === 'volta-as-aulas');   // categoria de temporada: some da página inicial quando os produtos dela forem escondidos
@@ -23,6 +25,7 @@ const oficiais = `${atalho(OFERTAS.dia, 'Ofertas do dia na Amazon', 'Todas as pr
 // ofertas cadastradas no painel: saem sozinhas quando o prazo acaba
 const campanhas = (LOJA.ofertas || []).filter(o => o.ate >= HOJE).map(o => `<a class="loja" data-ate="${o.ate}" href="${esc(o.link)}" ${fora}><span><b>${esc(o.titulo)}</b><span>${esc(o.texto)} ${o.loja === 'ml' ? 'No Mercado Livre' : 'Na Amazon'}, até ${dataBR(o.ate)}.</span></span><i>${I.fora}</i></a>`).join('\n    ');
 
+V8.colecao({TODOS, pagina, cartao:require('./base.js').cartao, ATUALIZADO, ldMigalhas});
 /* ---------- página inicial ---------- */
 const FAQ = [
   ['A Encaixe vende os produtos?', 'Não. A Encaixe indica produtos e leva você até a loja parceira, que vende, cobra e entrega. Hoje são a Amazon e o Mercado Livre.'],
@@ -52,9 +55,9 @@ const maca = temGrupo('iPhone') && temGrupo('Mac') ? `<section class="sec primei
 ` : '';
 const premium = ['iphone-18-pro-max', 'macbook-pro-14-m6', 'forno-eletrico', 'airpods-pro-3', 'cafeteira-eletrica', 'apple-watch-series-12', 'panelas', 'imac-24-m6', 'escorredor-de-inox', 'ipad-air-m4', 'garrafa-termica-de-mesa', 'potes-de-vidro-com-tampa-de-bambu'].filter(existe).map(prod);   // escolha da loja, sem promessa de preço nem de posição
 pagina({
-  arq: 'index.html', og: 'img/banner/colecao-social.jpg', aba: 'inicio', mudou: HOJE,
-  titulo: 'Encaixe | Roupas, academia, ferramentas, brinquedos e tecnologia',
-  desc: 'Descubra roupas, moda fitness, ferramentas, brinquedos, casa e tecnologia. Compare as opções da Amazon e explore nossa vitrine no Mercado Livre.',
+  arq: 'index.html', og: 'img/banner/v8.webp', aba: 'inicio', mudou: HOJE,
+  titulo: 'Encaixe | Perfumes, ferramentas, roupas, brinquedos e tecnologia',
+  desc: 'Descubra perfumes, roupas, moda fitness, ferramentas, brinquedos, casa e tecnologia. Compare as opções da Amazon e explore nossa vitrine no Mercado Livre.',
   busca: 'Loja de afiliados brasileira chamada Encaixe, com mais vendidos, achadinhos, tendências, ofertas e organização para casa. O visitante escolhe por departamento, por cômodo ou pela busca, lê o que conferir antes de comprar e segue para a Amazon ou o Mercado Livre. Tem comparador de lojas. Visual azul profundo, branco e cinza claro, com botões de compra verdes, dourado nas ofertas e imagens próprias de cada produto. Também serve como modelo de site de afiliados.',
   ld: [ORG, { '@type': 'WebSite', '@id': SITE + '#site', name: 'Encaixe', alternateName: 'Loja Encaixe', url: SITE, inLanguage: 'pt-BR', publisher: { '@id': SITE + '#loja' } }],
   corpo: `

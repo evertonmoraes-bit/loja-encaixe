@@ -1,0 +1,75 @@
+/* Coleção 8. A descrição e os destinos vêm de dados/loja.json.
+ * No pacote só entram fotos ilustrativas da vitrine e a capa responsiva. */
+'use strict';
+const fs=require('node:fs'), path=require('node:path');
+const {gunzipSync}=require('node:zlib');
+const {createHash}=require('node:crypto');
+const modelo=require('./v8-vitrine.json');
+const posicao=new Map(modelo.ordem.map((id,i)=>[id,i]));
+const novo=p=>p.colecao==='selecao8';
+const selecao=lista=>lista.filter(novo).sort((a,b)=>(posicao.get(a.id)??1e6)-(posicao.get(b.id)??1e6));
+function preparar(){
+  const pacote=fs.readFileSync(path.join(__dirname,'v8-imagens.json.gz'));
+  if(createHash('sha256').update(pacote).digest('hex')!=='629885a271cae98a5b8477df1188958ebb33ed596237abd2bd2da49259b5f968')
+    throw Error('O pacote de imagens da versão 8 está incompleto.');
+  const fotos=JSON.parse(gunzipSync(pacote,{maxOutputLength:6*1024*1024}));
+  const esperadas=new Set(['img/banner/v8.webp','img/banner/v8-mobile.webp',...modelo.ordem.map(id=>'img/produtos/'+id+'-320.webp')]);
+  for(const [arq,str] of Object.entries(fotos)){
+    if(!/^img\/(produtos|banner)\/[a-z0-9-]+\.webp$/.test(arq)||!esperadas.delete(arq))throw Error('Foto inesperada em '+arq);
+    const buf=Buffer.from(str,'base64');
+    if(buf.toString('ascii',0,4)!=='RIFF'||buf.toString('ascii',8,12)!=='WEBP'||buf.readUInt32LE(4)+8!==buf.length)throw Error('Imagem WebP inválida em '+arq);
+    const destino=path.resolve(__dirname,'../..',arq);
+    // A edição individual do painel sempre prevalece.
+    if(!fs.existsSync(destino)){fs.mkdirSync(path.dirname(destino),{recursive:true});fs.writeFileSync(destino,buf)}
+  }
+  if(esperadas.size)throw Error('Faltam imagens da coleção 8.');
+}
+function intercalar(lista){
+  const base=lista.filter(p=>!novo(p)), recentes=selecao(lista);
+  for(let i=0;i<recentes.length;i+=4)base.splice(i/4*14,0,...recentes.slice(i,i+4));
+  return base;
+}
+function menu(t,r,todos){
+  const n=todos.filter(novo).length;
+  const link=(dest,texto)=>'<a href="'+r+dest+'">'+texto+'</a>';
+  t=t.replaceAll('500 itens',todos.length+' itens')
+     .replace('class="nova-aba" href="'+r+'produtos/?colecao=achados"','class="nova-aba" href="'+r+'selecao/"')
+     .replace(link('produtos/?colecao=achados','123 novidades'),link('selecao/',n+' novidades')+link('produtos/?colecao=achados','Achados'))
+     .replace('Escolha uma categoria ou veja as 72 novas opções.',link('selecao/','Veja as novidades')+' ou explore as coleções anteriores.');
+  if(todos.some(p=>p.dep==='perfumes')){
+    t=t.replace(link('departamentos/beleza.html','Beleza'),link('departamentos/perfumes.html','Perfumes')+link('departamentos/beleza.html','Beleza'))
+       .replace(link('produtos/?categoria=Ferramentas','Ferramentas'),link('produtos/?categoria=Perfumes','Perfumes')+link('produtos/?categoria=Ferramentas','Ferramentas'));
+  }
+  return t;
+}
+function rodape(t,r){
+  return t.replace('href="'+r+'novidades/">Novidades</a>', 'href="'+r+'selecao/">Novidades</a>');
+}
+function catalogo(t,todos){
+  const n=todos.filter(novo).length;
+  return t.replace('<option value="achados">123 novidades</option>','<option value="selecao8">'+n+' novidades</option><option value="achados">Achados</option>')
+          .replace('<a href="?colecao=achados">123 novidades</a>','<a href="?colecao=selecao8">'+n+' novidades</a><a href="?colecao=achados">Achados</a>');
+}
+function inicio(t,todos,card){
+  const itens=selecao(todos);
+  if(!itens.length)return t;
+  const capa=modelo.capa.replace('200 escolhas',itens.length+' escolhas').replace('700 itens',todos.length+' itens')
+    .replace(/<a class="atalho-([a-z]+)"[^>]*>[\s\S]*?<\/a>/g,(m,k)=>{
+      const n=itens.filter(p=>p.dep===k).length;
+      return n ? m.replace('Ver os 50','Ver os '+n) : '';
+    });
+  const prateleira=modelo.novos.replace('Ver os 200','Ver os '+itens.length)+itens.slice(0,12).map(p=>card(p,'h3')).join('\n')+'</ul></div></section>\n';
+  const inicio=t.indexOf('<div class="wrap rapido">'), fim=t.indexOf('<section class="wrap lancamentos"');
+  if(inicio<0||fim<inicio)throw Error('Confira o modelo da capa antes de publicar.');
+  return capa+t.slice(inicio,fim)+prateleira+t.slice(fim).replaceAll('Novos na vitrine','Outros achados');
+}
+function colecao({TODOS,pagina,cartao,ATUALIZADO,ldMigalhas}){
+  const itens=selecao(TODOS), arq='selecao/index.html';
+  const topo=modelo.colecao.replace('200 opções',itens.length+' opções');
+  const cards=itens.map(p=>cartao('../',p,{h:'h2',extra:' data-id="'+p.id+'"'}));
+  pagina({arq,r:'../',og:'img/banner/v8.webp',mudou:ATUALIZADO,titulo:'Novidades da Encaixe | Perfumes, ferramentas, roupas e brinquedos',
+    desc:'Descubra as novidades em perfumes, ferramentas, roupas e brinquedos. Confira as opções de cada categoria.',
+    ld:[ldMigalhas([['Novidades','selecao/']])],
+    corpo:topo+'<ul class="grade" id="chegadas">'+cards.join('\n')+'</ul></section>'});
+}
+module.exports={preparar,intercalar,menu,rodape,catalogo,inicio,colecao};
