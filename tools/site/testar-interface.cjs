@@ -17,7 +17,7 @@ async function testar(){
     const itens=()=>p.locator('#grade .prod:not([hidden])').count();
     const selecionar=()=>p.locator('#chegadas .prod:not([hidden])').count();
     const busca=async t=>{await p.fill('#busca',t);await p.press('#busca','Enter')};
-    const visao=async w=>{await p.set_viewport_size({width:w,height:w>500?940:812});await p.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))))};
+    const visao=async w=>{await p.setViewportSize({width:w,height:w>500?940:812});await p.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))))};
     for(const url of ['/','/produtos/','/selecao/?linha=perfumes','/produtos/perfume-feminino-de-peonia.html','/ofertas/','/comparar/','/climatizacao/','/departamentos/ferramentas.html']){
       await visita(url);
       assert.equal(await p.getAttribute('html','data-versao'),'8.1');
