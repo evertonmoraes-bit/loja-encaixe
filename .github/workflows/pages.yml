@@ -26,6 +26,11 @@ jobs:
       entrada: ${{ steps.registro.outputs.entrada }}
     steps:
       - uses: actions/checkout@v7
+      - name: Gerar as imagens de compartilhamento dos produtos
+        run: |
+          npm install --prefix "$RUNNER_TEMP/og" --no-save --no-audit --no-fund --ignore-scripts playwright@1.62.1
+          export NODE_PATH="$RUNNER_TEMP/og/node_modules"
+          OG_CHROME="$(command -v google-chrome)" node tools/site/og.js produto-
       - name: Refazer as páginas
         run: node tools/site/gerar.js
       - name: Conferir links, avisos e imagens
