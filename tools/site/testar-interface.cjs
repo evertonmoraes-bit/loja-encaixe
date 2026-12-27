@@ -29,6 +29,7 @@ async function testar(){
           return {excesso:document.documentElement.scrollWidth-innerWidth,topo:Math.round(primeiro?.getBoundingClientRect().top||0),corte:corte.slice(0,3)};
         });
         if(m.excesso||m.corte.length||url==='/produtos/')console.log(url,w,JSON.stringify(m));
+        assert.deepEqual(m.corte,[],url+' em '+w);
         assert.equal(m.excesso,0,url+' em '+w);
         if(url==='/produtos/'&&w<500)assert(m.topo>0&&m.topo<610);
       }
@@ -57,6 +58,16 @@ async function testar(){
     await p.waitForURL('**/produtos/?favoritos=1');
     assert.equal(await itens(),1);await p.click('#grade .prod:visible .salvar-item');assert.equal(await itens(),0);
     console.log('Histórico, filtros, lista e favoritos conferidos');
+    await visita('/produtos/?colecao=direto');
+    assert.match(await p.innerText('#sub-grade'),/24 de 136 produtos/);
+    await p.selectOption('#ordem-catalogo','az');
+    await p.click('.modo-lista');
+    for(const w of [320,390,768,1366]){
+      await visao(w);
+      assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth),0);
+    }
+    await visao(390);
+    await p.click('.modo-lista');
     await visita('/produtos/?busca=ssd+sn850x');
     await p.locator('#grade .prod:visible .corpo a').first().click();
     assert((await p.getAttribute('#comprar a[data-loja=amazon]','href')).includes('amazon.com.br/dp/'));
@@ -85,6 +96,13 @@ async function testar(){
       if(n===0)assert.equal(numero,0); else assert(numero>=n,t);
     }
     assert.deepEqual(erros,[]);
+    await p.route('**/config.js*',r=>r.fulfill({contentType:'application/javascript',body:fs.readFileSync('config.js','utf8').replace('CHAT_IA = false','CHAT_IA = true')}));
+    await p.route('**/api/chat',r=>r.fulfill({status:405,body:''}));
+    await visita('/');
+    await p.click('#chat-abrir');await p.fill('#chat-input','frete');await p.press('#chat-input','Enter');
+    assert.match(await p.locator('.ajuda-local').last().innerText(),/CEP/);
+    assert.deepEqual(erros,[]);
+    console.log('Falha de IA simulada, ajuda local disponível.');
   }finally{await b.close()}
 }
 testar().catch(e=>{console.error(e);process.exitCode=1});

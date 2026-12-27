@@ -1113,3 +1113,14 @@ nav.abas a{position:relative;font-size:clamp(10px,2.85vw,12px);min-width:0}
  .barra-catalogo .abrir-filtros svg{width:17px}
  nav.abas a{font-size:10px}
 }
+
+@media(max-width:700px){
+ #produtos:has(.barra-catalogo) .migalhas,.v8-sel .migalhas{display:none}
+ #produtos:has(.barra-catalogo) .cab.grande,.v8-sel .cab.grande{padding-top:16px}
+ #produtos:has(.barra-catalogo) .cab.grande p{margin-top:6px}
+ #produtos:has(.barra-catalogo) .acessos{margin:0}
+ #produtos:has(.barra-catalogo) .barra-catalogo{margin:8px 0 14px}
+}
+@media(max-width:380px){
+ .prod .pe .btn{min-width:0;min-height:44px;white-space:normal;overflow-wrap:anywhere;line-height:1.22;text-align:center;padding:6px 4px}
+}

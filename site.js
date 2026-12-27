@@ -254,7 +254,10 @@
       if(ordemAtual)selecionados.sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR",{numeric:true})*(ordemAtual==="az"?1:-1));
       const visiveis=selecionados.slice(0,limite).map(p=>itens.get(p.id)), conjunto=new Set(visiveis);
       for (const li of visiveis) incluirCoracao(li,li.dataset.id);
-      for(const li of ordem)if(li.hidden===conjunto.has(li))li.hidden=!li.hidden;
+      for(const li of ordem){
+        const oculto=!conjunto.has(li);
+        if(li.hidden!==oculto)li.hidden=oculto;
+      }
       if(!visiveis.every((el,i)=>el===grade.children[i])) grade.prepend(...visiveis);
       const n=selecionados.length, exibidos=visiveis.length, vazio=$("vazio"), mais=$("ver-mais");
       const nomes={favoritos:"Meus favoritos",achados:"Achados da Encaixe",selecao8:"Novidades da Encaixe",direto:"Produtos com link direto",buscas:"Sugestões de busca"};
@@ -374,7 +377,7 @@
     setTimeout(() => { b.textContent = "Compartilhar" }, 4000);
   });
 
-  /* ---- assistente ChatGPT da loja ---- */
+  /* ---- ajuda da loja e integração opcional com IA ---- */
   const chatAbrir = $("chat-abrir"), chatPainel = $("chat-painel"), chatFechar = $("chat-fechar");
   const chatForm = $("chat-form"), chatInput = $("chat-input"), chatMensagens = $("chat-mensagens");
   const chatHistorico = [];
