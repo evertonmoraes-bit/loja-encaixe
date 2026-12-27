@@ -1,0 +1,36 @@
+name: Conferir Loja Encaixe 8.1
+on:
+  push:
+    branches: [validar-encaixe-8-1]
+permissions:
+  contents: read
+jobs:
+  validar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - name: Conferir código, páginas e links da vitrine
+        run: |
+          node --check site.js
+          node tools/site/gerar.js
+          node tools/site/conferir.js
+      - name: Testar os robôs em simulação
+        run: |
+          node tools/trafego/testar.js
+          node tools/trafego/testar-organico.js
+      - name: Conferir catálogo em telas de celular e computador
+        if: hashFiles('tools/site/verificar-81.cjs') != ''
+        run: |
+          npm install --prefix "$RUNNER_TEMP/og" --no-save --no-audit --no-fund --ignore-scripts playwright@1.62.1
+          export NODE_PATH="$RUNNER_TEMP/og/node_modules"
+          export OG_CHROME="$(command -v google-chrome)"
+          node tools/site/og.js produto-
+          node tools/site/gerar.js
+          node tools/site/conferir.js
+          node tools/site/verificar-81.cjs
+      - name: Testar a remoção de departamentos
+        if: hashFiles('tools/site/verificar-81.cjs') != ''
+        run: node tools/site/testar.js departamento
