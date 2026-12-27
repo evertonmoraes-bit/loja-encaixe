@@ -72,6 +72,10 @@ pagina({
   </div>
 </section>
 
+${['infantil','ferramentas'].every(id=>DEPARTAMENTOS.some(d=>d.id===id) && require('./extras.js')[id].kits.lista.some(k=>k.itens.every(existe)))?`<nav class="wrap guias-casa" aria-label="Ideias para o fim de semana">
+<a href="departamentos/infantil.html#kits"><img src="img/banner/guia-infantil.webp" loading="lazy" alt="" width="1280" height="720"><span><b>Brincar em família</b><em>Ver três ideias de brincadeiras</em></span></a>
+<a href="departamentos/ferramentas.html#kits"><img src="img/banner/guia-ferramentas.webp" loading="lazy" alt="" width="1280" height="720"><span><b>Da medida à montagem</b><em>Escolher ferramentas pelo projeto</em></span></a>
+</nav>`:''}
 ${maca}<section class="sec ${maca ? 'junto' : 'primeira'}" aria-labelledby="t-vit"><div class="wrap">
   <h2 class="so-leitor" id="t-vit">Vitrines da loja</h2>
   ${vitrines('')}
@@ -283,13 +287,26 @@ function extrasDe(id, r) {
 }
 for (const d of DEPARTAMENTOS) {
   const ps = NOVOS.filter(p => p.dep === d.id), fs4 = fotosDe(d).slice(0, (d.fotos || []).length === 3 && d.fotos.every(temFoto) ? 3 : 4), url = `departamentos/${d.id}.html`, gs = porGrupo(d, ps), ex = ps.length ? extrasDe(d.id, '../') : { antes: '', depois: '', saltos: [] };
+  const guia=['infantil','ferramentas'].includes(d.id) && gs.length && ex.saltos.some(([id])=>id==='kits');
+  const escolhas=guia ? `<div class="wrap guia-escolha" data-guia="${d.id}" hidden>
+    <div class="guia-busca"><label for="busca-setor">${d.id==='infantil'?'Qual brincadeira você procura?':'O que falta na sua bancada?'}</label>
+    <input type="search" id="busca-setor" placeholder="${d.id==='infantil'?'Ex. blocos, cartas ou triciclo':'Ex. trena, alicate ou chave'}" aria-label="Buscar em ${esc(d.nome)}" autocomplete="off"></div>
+    <div class="guia-opcoes" role="group" aria-label="Filtrar por grupo"><button type="button" data-secao="" aria-pressed="true">Todos</button>
+    ${gs.map(g=>`<button type="button" data-secao="${g.id}" aria-pressed="false">${esc(g.nome)}</button>`).join('')}</div>
+    <div class="guia-rodape"><span role="status"></span><button type="button" hidden>Limpar filtros</button></div>
+    ${d.id==='infantil'?'<p>As idades são sugestões. Confira a faixa etária da versão escolhida na embalagem.</p>':''}
+  </div>` : '';
   pagina({
     arq: url, r: '../', og: ogDe('dep-' + d.id), categoria: d.id, mudou: ATUALIZADO, titulo: `${d.seo || d.titulo} | Encaixe`, desc: d.desc, semIndice: !ps.length,
     ld: [ldMigalhas([[d.nome, url]]), ldLista(d.titulo, d.desc, url, ps)],
     corpo: `<div class="wrap">${migalhas('../', [[d.nome]])}
-<div class="capa-cat${d.larga ? '' : ' capa-dep'}"><div class="txt"><h1>${esc(d.titulo)}</h1><p>${esc(d.abre)}</p></div>${d.larga ? `<div class="foto">${larga('../', d.larga, '(max-width:860px) 92vw, 680px', { ja: 1, alt: d.larga_alt || '' })}</div>` : `<div class="mosaico" aria-hidden="true">${fs4.map((id, i) => foto('../', id, '(max-width:860px) 46vw, 330px', { alt: '', ja: i < 2 })).join('')}</div>`}</div></div>
+${guia ? `<div class="guia-capa guia-${d.id}">
+ <div class="guia-texto"><span>${ps.length} produtos</span><h1>${esc(d.titulo)}</h1><p>${esc(d.abre)}</p><a href="#kits">${d.id==='infantil'?'Ideias para brincar em família':'Escolher pelo projeto'}</a></div>
+ <img src="../img/banner/guia-${d.id}.webp" width="1280" height="720" alt="${d.id==='infantil'?'Cozinha em miniatura e um chá de faz de conta':'Parafusadeira, trena, esquadro e chaves sobre uma bancada'}" fetchpriority="high">
+</div>` : `<div class="capa-cat${d.larga ? '' : ' capa-dep'}"><div class="txt"><h1>${esc(d.titulo)}</h1><p>${esc(d.abre)}</p></div>${d.larga ? `<div class="foto">${larga('../', d.larga, '(max-width:860px) 92vw, 680px', { ja: 1, alt: d.larga_alt || '' })}</div>` : `<div class="mosaico" aria-hidden="true">${fs4.map((id, i) => foto('../', id, '(max-width:860px) 46vw, 330px', { alt: '', ja: i < 2 })).join('')}</div>`}</div>`}</div>
+${escolhas}
 ${gs.length ? `<div class="wrap"><nav class="saltos" aria-label="Nesta página">${[...gs.map(g => [g.id, g.nome]), ...ex.saltos].map(([i, t]) => `<a href="#${i}">${esc(t)}</a>`).join('')}</nav></div>
-${ex.antes}${gs.map(g => `<section class="sec curta" id="${g.id}"><div class="wrap"><div class="cab"><h2>${esc(g.nome)}</h2></div>\n${grade('../', g.ps)}</div></section>`).join('\n')}` : `${ex.antes}<section class="sec"><div class="wrap">${ps.length ? grade('../', vitrineDe(ps), { h: 'h2' }) : '<p class="vazio">Os produtos deste departamento estão chegando.</p>'}</div></section>`}
+${ex.antes}${gs.map(g => `<section class="sec curta" id="${g.id}"><div class="wrap"><div class="cab"><h2>${esc(g.nome)}</h2></div>\n${grade('../', g.ps,guia?{classe:' guia-lista'}:{})}</div></section>`).join('\n')}` : `${ex.antes}<section class="sec"><div class="wrap">${ps.length ? grade('../', vitrineDe(ps), { h: 'h2' }) : '<p class="vazio">Os produtos deste departamento estão chegando.</p>'}</div></section>`}
 ${ps.length ? ex.depois : ''}
 ${d.id === 'casa-e-cozinha' ? `<section class="sec junto"><div class="wrap"><div class="cab"><div><h2>Organização para a cozinha</h2><p>Potes, etiquetas e organizadores para o que já está em casa.</p></div><a class="seta" href="../categorias/cozinha.html">Ver tudo de cozinha</a></div>
 ${prateleira('../', PRODUTOS.filter(p => p.comodo === 'cozinha').slice(0, 10), 'Organização para a cozinha')}</div></section>` : ''}

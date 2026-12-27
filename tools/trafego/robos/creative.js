@@ -32,7 +32,7 @@ module.exports = async function creative({ e, loja, diz, ia, plano }) {
       if (t.length >= 3 && d.length >= 1) { g.anuncios.push({ teste: 'C', ideia: 'escrito por inteligência artificial', titulos: t.slice(0, 12), descricoes: unicos([...d.slice(0, 3), HONESTA]).slice(0, 4) }); n++; comIA++ }
     }
   }
-  e.criativos = social(loja, e.ranking);
+  e.criativos = require('../organico.js').adicionar(loja, e.ranking, social(loja, e.ranking), e.ia.dia || undefined);
   if (n) diz('target', `Entreguei ${n} anúncios em pares A e B${comIA ? `, ${comIA} com ajuda da inteligência artificial` : ''}. O A mostra os produtos, o B ajuda a escolher. Todos passaram nas travas de texto.`, 'entrega');
   diz('atlas', `Deixei prontas ${e.criativos.legendas.length} legendas em duas versões${e.criativos.reels ? ' e um roteiro de Reels' : ''} para o Instagram.`, 'entrega');
   return `${n} anúncios de busca e ${e.criativos.legendas.length} legendas.`;

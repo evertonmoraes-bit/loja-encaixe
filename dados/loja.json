@@ -71,10 +71,11 @@
    "titulo": "Ferramentas e oficina",
    "seo": "Ferramentas manuais, elétricas e acessórios para oficina",
    "desc": "Ferramentas manuais, elétricas, itens de medição e acessórios para organizar a oficina.",
-   "abre": "Encontre o que falta para montar um móvel, medir um ambiente ou organizar a bancada.",
+   "abre": "Da primeira medida ao acabamento, escolha o que usar para montar um móvel, fazer reparos ou organizar a bancada.",
    "dicas": [
-    "Para uso em casa, leveza e bateria contam mais que potência.",
-    "Para furar concreto, a ferramenta precisa ter impacto.",
+    "Compare o encaixe e as medidas dos acessórios com a ferramenta que você já tem.",
+    "Nos kits a bateria, confira a compatibilidade com o carregador e quais peças estão incluídas.",
+    "Para ferramentas com fio, verifique a tensão do modelo selecionado.",
     "Antes de furar, descubra por onde passam os canos e os fios.",
     "Use óculos de proteção ao furar e cortar."
    ],
@@ -123,11 +124,12 @@
    "titulo": "Brinquedos e jogos",
    "seo": "Brinquedos por idade e por tipo de brincadeira",
    "desc": "Jogos de mesa, faz de conta e brincadeiras ao ar livre, com sugestões por idade.",
-   "abre": "Escolha pelo tipo de brincadeira ou explore as sugestões por idade. Confira a faixa etária na embalagem de cada brinquedo.",
+   "abre": "Escolha uma brincadeira para o quintal, uma história de faz de conta ou um jogo para reunir a família.",
    "dicas": [
     "Respeite a idade da embalagem: peça pequena é perigosa para menores de 3 anos.",
     "Procure o selo do Inmetro no brinquedo.",
-    "Olhe as medidas: a foto do anúncio engana no tamanho."
+    "Veja as medidas do brinquedo montado e o espaço para guardar as peças.",
+    "Confira quais acessórios fazem parte do conjunto e se há pilhas incluídas."
    ],
    "fotos": [
     "triciclo-com-pedais",
@@ -2159,8 +2161,8 @@
    "dep": "ferramentas",
    "asin": "B09V1SM8QB",
    "ml": "",
-   "resumo": "Monta móvel e fura madeira sem fio no caminho.",
-   "texto": "Vem em maleta com 13 acessórios, pronta para o primeiro conserto. O ajuste de força evita espanar o parafuso.",
+   "resumo": "Alterne entre apertar parafusos e fazer furos na madeira ao montar móveis.",
+   "texto": "Compare o modelo no anúncio com o código BPF-12K3 e confira se acompanha maleta, carregador e as 13 peças do kit.",
    "bom": [
     "18 níveis de força, mais a função furar",
     "Fura até 20 mm em madeira e 6 mm em aço",
@@ -2189,7 +2191,8 @@
    "ml_prova": "Mesma marca, código (BPF-12K3), 12 V e 13 acessórios.",
    "ml_nota": "",
    "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
-   "grupo": "Reparos e manutenção"
+   "grupo": "Reparos e manutenção",
+   "mudou": "2026-12-26"
   },
   {
    "id": "maleta-sparta-129",
@@ -2197,8 +2200,8 @@
    "dep": "ferramentas",
    "asin": "B076N2S8FV",
    "ml": "",
-   "resumo": "O básico para consertos de casa em uma maleta só.",
-   "texto": "Boa primeira maleta para quem se mudou ou vive pedindo ferramenta emprestada.",
+   "resumo": "Encontre a chave certa com as peças separadas por encaixe na maleta.",
+   "texto": "Veja a lista de medidas das chaves e dos soquetes. As pontas também entram na contagem de 129 peças.",
    "bom": [
     "129 peças em maleta com lugar marcado",
     "Para montar móvel, apertar parafuso solto e fazer pequenos reparos",
@@ -2226,7 +2229,8 @@
    "ml_pagina": "https://www.mercadolivre.com.br/kit-jogo-de-ferramentas-completa-com-129-pecas-sparta/p/MLB30244982",
    "ml_prova": "Mesma marca e kit (129 peças).",
    "ml_nota": "",
-   "grupo": "Reparos e manutenção"
+   "grupo": "Reparos e manutenção",
+   "mudou": "2026-12-26"
   },
   {
    "id": "fita-scotch-fixa-forte",
@@ -2234,8 +2238,8 @@
    "dep": "ferramentas",
    "asin": "B0779BRVVS",
    "ml": "",
-   "resumo": "Fixa sem prego e sem furadeira.",
-   "texto": "Para colar o que costuma cair com fita comum: porta-chaves, placa, canaleta e régua de tomada.",
+   "resumo": "Uma opção para prender placas e canaletas sem furar a parede.",
+   "texto": "Compare o peso do objeto e o acabamento da parede com as indicações da embalagem. A fita é permanente.",
    "bom": [
     "Segura até 5 kg a cada 20 cm, segundo a marca",
     "24 mm de largura por 2 m de comprimento",
@@ -2266,7 +2270,8 @@
    "ml_prova": "Mesma marca, linha (Fixa Forte Extrema), 24 mm x 2 m e 5 kg.",
    "ml_nota": "",
    "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
-   "grupo": "Reparos e manutenção"
+   "grupo": "Reparos e manutenção",
+   "mudou": "2026-12-26"
   },
   {
    "id": "extensao-force-line",
@@ -2274,8 +2279,8 @@
    "dep": "ferramentas",
    "asin": "B07JN19LDF",
    "ml": "",
-   "resumo": "Três tomadas a mais, a 3 metros da parede.",
-   "texto": "O formato slim cabe atrás do móvel e em canto apertado.",
+   "resumo": "O formato estreito ocupa pouco espaço entre a mesa e a parede.",
+   "texto": "Meça o caminho do cabo até a tomada e confira a corrente máxima da versão escolhida.",
    "bom": [
     "3 tomadas de 3 pinos e cabo de 3 metros",
     "Bivolt: funciona em 127 V e 220 V",
@@ -2304,7 +2309,8 @@
    "ml_prova": "",
    "ml_nota": "Candidato recusado: https://www.mercadolivre.com.br/extenso-3-tomadas-tripolar-10a-3m-branco-force-line-bivolt-127220v/p/MLB22763512. O título diz 10A, mas a ficha indica \"20a entrada grossa\", cabo de 2,5 mm² e 4400 W em 220 V. É a versão de 20A, com pino mais grosso, que não entra em tomada comum de 10A.",
    "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
-   "grupo": "Reparos e manutenção"
+   "grupo": "Reparos e manutenção",
+   "mudou": "2026-12-26"
   },
   {
    "id": "wd-40-300ml",
@@ -2312,8 +2318,8 @@
    "dep": "ferramentas",
    "asin": "B07CV2JXNH",
    "ml": "",
-   "resumo": "Solta parafuso travado e cala a dobradiça.",
-   "texto": "Um jato resolve porta que range, cadeado duro e peça enferrujada.",
+   "resumo": "Ajuda a soltar parafusos emperrados e a reduzir o rangido de dobradiças metálicas.",
+   "texto": "Confira se o material da peça é compatível com o produto e se o anúncio é da versão Multiuso de 300 ml.",
    "bom": [
     "Lubrifica e desemperra dobradiças, porcas e correntes",
     "Ajuda a prevenir ferrugem em metal",
@@ -2340,7 +2346,8 @@
    "ml_prova": "Mesma marca, fórmula original e lata de 300 ml.",
    "ml_nota": "",
    "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
-   "grupo": "Reparos e manutenção"
+   "grupo": "Reparos e manutenção",
+   "mudou": "2026-12-26"
   },
   {
    "id": "trena-vonder-5m",
@@ -2348,8 +2355,8 @@
    "dep": "ferramentas",
    "asin": "B0778XFVHN",
    "ml": "",
-   "resumo": "Meça antes de comprar o móvel, o pote ou a cortina.",
-   "texto": "Fita de aço com pintura fosca, que não reflete a luz, e botão para travar na medida certa.",
+   "resumo": "A trava mantém a fita na posição enquanto você anota a medida do móvel.",
+   "texto": "Confira se a escala da fita mostra milímetros e polegadas e se a trava fica ao alcance do polegar.",
    "bom": [
     "5 metros de fita, com 19 mm de largura",
     "Graduação em milímetros e polegadas",
@@ -2376,7 +2383,8 @@
    "ml_prova": "",
    "ml_nota": "Candidato para conferir à mão: https://www.mercadolivre.com.br/trena-fita-em-aco-5m-x-19mm-vonder/p/MLB23913665 (\"Trena Fita Em Aço 5m X 19mm Vonder\"). Marca e medida batem, mas o código não aparece, e um anúncio Vonder dessa medida, com trava por botão, constava como indisponível. O MLB23898770 é outro modelo (Plus, autotrava).",
    "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
-   "grupo": "Reparos e manutenção"
+   "grupo": "Reparos e manutenção",
+   "mudou": "2026-12-26"
   },
   {
    "id": "percarbonato-de-sodio",
@@ -2922,8 +2930,8 @@
    "dep": "infantil",
    "asin": "B00NHQFA1I",
    "ml": "",
-   "resumo": "Peças soltas para montar o que a criança inventar.",
-   "texto": "Sem modelo único: a mesma caixa vira casa, carro e bicho. Depois, tudo volta para a caixa plástica.",
+   "resumo": "Rodas, janelas e blocos para inventar casas, carros e bichos.",
+   "texto": "Confira se é a caixa 10696 com 484 peças. Para construir veículos, observe quantos eixos e rodas acompanham o conjunto.",
    "bom": [
     "484 peças em 35 cores",
     "Traz rodas, janela, olhos e uma base verde",
@@ -2948,7 +2956,8 @@
    "ml_prova": "Mesma marca, código (10696) e 484 peças.",
    "ml_nota": "",
    "grupo": "3 a 6 anos",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "play-doh-fabrica-divertida",
@@ -2956,8 +2965,8 @@
    "dep": "infantil",
    "asin": "B0CQTNQ58F",
    "ml": "",
-   "resumo": "Massinha com fábrica de formas para brincar na mesa.",
-   "texto": "A criança aperta, corta e começa de novo. Ocupa a tarde de chuva longe da tela.",
+   "resumo": "Troque o molde, aperte a prensa e descubra que forma a massinha ganha.",
+   "texto": "Veja se a prensa e os moldes estão incluídos. Compare quantos potes acompanham o kit e o peso de cada um.",
    "bom": [
     "3 potes de 56 g",
     "Até 10 formatos diferentes",
@@ -2983,7 +2992,8 @@
    "ml_prova": "Mesma marca, kit (Fábrica Divertida) e 3 potes.",
    "ml_nota": "",
    "grupo": "3 a 6 anos",
-   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe"
+   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
+   "mudou": "2026-12-26"
   },
   {
    "id": "uno-classico",
@@ -2991,8 +3001,8 @@
    "dep": "infantil",
    "asin": "B00CTH0A1Q",
    "ml": "",
-   "resumo": "Partida rápida para a família toda, de 2 a 10 pessoas.",
-   "texto": "Aprende-se em poucos minutos e cabe na bolsa. Salva dia de chuva, viagem e almoço de domingo.",
+   "resumo": "Combine cores e números para ser o primeiro a ficar sem cartas.",
+   "texto": "Confira a edição e o número de cartas. Há versões com 108 e com 112 cartas.",
    "bom": [
     "De 2 a 10 jogadores",
     "A partir de 7 anos",
@@ -3019,7 +3029,8 @@
    "ml_prova": "",
    "ml_nota": "Mesmo código, mas a quantidade não bate com o título: a Amazon diz 108 cartas, e os anúncios W2085 do Mercado Livre em geral dizem 112.",
    "grupo": "6 a 10 anos",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "piramide-de-argolas",
@@ -3027,8 +3038,8 @@
    "dep": "infantil",
    "asin": "B07M9233QG",
    "ml": "",
-   "resumo": "Primeiro brinquedo de empilhar, a partir dos 6 meses.",
-   "texto": "O bebê segura, encaixa, derruba e começa de novo.",
+   "resumo": "Cinco argolas de tamanhos diferentes para empilhar e encaixar outra vez.",
+   "texto": "Veja se o anúncio mostra a base com cinco argolas e confira a idade na embalagem. Há também uma versão gigante.",
    "bom": [
     "Base e 5 argolas coloridas",
     "Indicada a partir de 6 meses, segundo a marca",
@@ -3053,7 +3064,8 @@
    "ml_prova": "",
    "ml_nota": "Falta conferir na página a base com 5 argolas e a idade a partir de 6 meses. Um anúncio do mesmo brinquedo (código N8248, MLB-3352584281) descreve exatamente isso. Não usar a versão \"Gigante\" nem a edição de 80 anos (JGR50).",
    "grupo": "0 a 12 meses",
-   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe"
+   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
+   "mudou": "2026-12-26"
   },
   {
    "id": "algodao-bellacotton-baby",
@@ -5406,8 +5418,8 @@
    "grupo": "0 a 12 meses",
    "busca": "Cachorrinho Aprender e Brincar Fisher-Price",
    "ml": "",
-   "resumo": "Pelúcia que responde ao toque com músicas e frases.",
-   "texto": "O bebê aperta a pata, a barriga ou a orelha e o cachorrinho responde. É assim que ele descobre que uma ação provoca outra.",
+   "resumo": "Ao apertar a pata, a orelha ou a barriga da pelúcia, a criança ouve músicas e frases.",
+   "texto": "Confira o idioma das falas e veja se o brinquedo já vem com as pilhas.",
    "bom": [
     "Músicas e frases sobre cores, números e corpo",
     "Pelúcia macia de abraçar",
@@ -5423,7 +5435,8 @@
    "vitrines": [],
    "alt": "Cachorrinho de pelúcia marrom com orelha azul e botões coloridos na barriga",
    "palavras": "pelúcia musical fisher-price bebê presente brinquedo educativo",
-   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe"
+   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
+   "mudou": "2026-12-26"
   },
   {
    "id": "mordedores-silicone",
@@ -5432,8 +5445,8 @@
    "grupo": "0 a 12 meses",
    "busca": "kit mordedor silicone bebê sem BPA",
    "ml": "",
-   "resumo": "Alívio para a gengiva na fase dos dentes.",
-   "texto": "As texturas massageiam a gengiva e o formato é fácil de segurar. Lavam com água e sabão e cabem na bolsa.",
+   "resumo": "Formatos e texturas diferentes para o bebê explorar com as mãos e a boca.",
+   "texto": "Observe as dimensões da área de pega e confira na embalagem como higienizar cada peça.",
    "bom": [
     "Texturas que massageiam",
     "Fáceis de segurar",
@@ -5449,7 +5462,8 @@
    "vitrines": [],
    "alt": "Três mordedores: girafa, morango e ursinho",
    "palavras": "mordedor dentição bebê dentes kit bpa",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "mobile-musical-berco",
@@ -5458,8 +5472,8 @@
    "grupo": "0 a 12 meses",
    "busca": "móbile musical para berço",
    "ml": "",
-   "resumo": "Movimento e música suave para a hora de dormir.",
-   "texto": "O bebê acompanha as peças com os olhos e se acalma com a melodia. Ajuda a criar o ritual do sono.",
+   "resumo": "Figuras em movimento e melodias para o bebê acompanhar com os olhos e os ouvidos.",
+   "texto": "Compare o tipo de fixação com a grade do berço e veja se o modelo permite ajustar o volume.",
    "bom": [
     "Gira devagar",
     "Estimula a visão nos primeiros meses",
@@ -5475,7 +5489,8 @@
    "vitrines": [],
    "alt": "Móbile branco com elefante, nuvens e estrelas",
    "palavras": "mobile berço música quarto bebê enxoval",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "ginasio-atividades-bebe",
@@ -5484,8 +5499,8 @@
    "grupo": "0 a 12 meses",
    "busca": "ginásio de atividades tapete bebê",
    "ml": "",
-   "resumo": "Tapete com arco de brinquedos para brincar no chão.",
-   "texto": "Deitado, o bebê tenta alcançar as peças. De bruços, fortalece o pescoço e as costas. Depois, o tapete dobra para guardar.",
+   "resumo": "Um espaço para brincar no chão e tentar alcançar os brinquedos pendurados no arco.",
+   "texto": "Meça o espaço livre para o tapete aberto e veja se o tecido é removível para lavagem.",
    "bom": [
     "Ajuda a coordenar olhos e mãos",
     "Incentiva o tempo de bruços",
@@ -5501,7 +5516,8 @@
    "vitrines": [],
    "alt": "Tapete de atividades com arco e bichinhos pendurados",
    "palavras": "tapete atividades bebê arco academia fisher-price",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "chocalhos-sensoriais",
@@ -5510,8 +5526,8 @@
    "grupo": "0 a 12 meses",
    "busca": "kit chocalho bebê sensorial",
    "ml": "",
-   "resumo": "Os primeiros brinquedos de segurar e sacudir.",
-   "texto": "O som mostra ao bebê que o movimento da mão tem resultado. Os kits variam formas, cores e texturas.",
+   "resumo": "A cada movimento da mão, o bebê descobre como fazer o chocalho soar.",
+   "texto": "Compare o peso, o formato das alças e a idade indicada para cada chocalho do conjunto.",
    "bom": [
     "Leves para mãos pequenas",
     "Formas e cores variadas",
@@ -5527,7 +5543,8 @@
    "vitrines": [],
    "alt": "Três chocalhos coloridos para bebê",
    "palavras": "chocalho bebê sensorial kit brinquedo",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "brinquedos-de-banho",
@@ -5536,8 +5553,8 @@
    "grupo": "0 a 12 meses",
    "busca": "brinquedo de banho bebê",
    "ml": "",
-   "resumo": "Boiam, enchem e esvaziam: o banho fica mais tranquilo.",
-   "texto": "Distraem o bebê enquanto você lava e ensinam causa e efeito com a água.",
+   "resumo": "Copinhos para encher e esvaziar e bichinhos que boiam na banheira.",
+   "texto": "Verifique quais peças vêm no conjunto e se é possível esvaziá-las e secá-las por dentro.",
    "bom": [
     "Peças que boiam",
     "Copinhos de encher e empilhar",
@@ -5553,7 +5570,8 @@
    "vitrines": [],
    "alt": "Pato, baleia, tartaruga e estrela-do-mar de banho",
    "palavras": "banho bebê patinho banheira brinquedo",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "mega-bloks-sacola",
@@ -5562,8 +5580,8 @@
    "grupo": "1 a 3 anos",
    "busca": "Mega Bloks sacola blocos de montar",
    "ml": "",
-   "resumo": "Blocos grandes, fáceis de encaixar e soltar.",
-   "texto": "Feitos para mãos pequenas. Montar, derrubar e montar de novo trabalha a coordenação e a imaginação, e a sacola guarda tudo no fim.",
+   "resumo": "Blocos grandes para erguer torres, desmontar tudo e guardar as peças na própria sacola.",
+   "texto": "Confira quantos blocos vêm na sacola e compare a faixa etária indicada nas diferentes versões.",
    "bom": [
     "Peças grandes e leves",
     "Encaixe fácil",
@@ -5578,7 +5596,8 @@
    "vitrines": [],
    "alt": "Sacola transparente com blocos grandes coloridos",
    "palavras": "blocos montar fisher-price encaixe brinquedo educativo",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "andador-de-empurrar",
@@ -5587,8 +5606,8 @@
    "grupo": "1 a 3 anos",
    "busca": "andador de empurrar com atividades bebê",
    "ml": "",
-   "resumo": "Apoio para os primeiros passos, com painel de brincar.",
-   "texto": "No começo, a criança brinca sentada com o painel. Depois, apoia na barra e empurra. Não é o andador de sentar com rodinhas, que os pediatras não recomendam.",
+   "resumo": "Um painel para brincar no chão e uma barra de apoio para empurrar.",
+   "texto": "Confira a altura da barra, a faixa etária e se as rodas têm ajuste de velocidade.",
    "bom": [
     "Acompanha duas fases",
     "Painel com peças que giram e botões",
@@ -5604,7 +5623,8 @@
    "vitrines": [],
    "alt": "Andador de empurrar com painel de atividades",
    "palavras": "andador empurrar primeiros passos bebê",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "livro-de-pano",
@@ -5613,8 +5633,8 @@
    "grupo": "1 a 3 anos",
    "busca": "livro de pano sensorial bebê",
    "ml": "",
-   "resumo": "Pode amassar, morder e lavar.",
-   "texto": "A criança folheia sozinha, sem medo de rasgar. Texturas e barulhinhos nas páginas criam gosto por livro desde cedo.",
+   "resumo": "Páginas de tecido para folhear e descobrir texturas durante a leitura.",
+   "texto": "Veja fotos das páginas internas e confira as instruções de lavagem do tecido.",
    "bom": [
     "Páginas macias com texturas",
     "Leve para passeios",
@@ -5629,7 +5649,8 @@
    "vitrines": [],
    "alt": "Livro de pano com leão na capa",
    "palavras": "livro pano bebê leitura sensorial",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "pote-de-formas",
@@ -5638,8 +5659,8 @@
    "grupo": "1 a 3 anos",
    "busca": "pote de formas encaixar brinquedo bebê",
    "ml": "",
-   "resumo": "Cada peça só entra no buraco certo.",
-   "texto": "Um dos primeiros desafios de raciocínio. A criança tenta, erra, acerta e recomeça ao abrir a tampa.",
+   "resumo": "A brincadeira é girar cada peça até descobrir em qual abertura da tampa ela cabe.",
+   "texto": "Compare o tamanho das peças e veja como a tampa abre para recuperar os blocos.",
    "bom": [
     "Ensina formas e cores",
     "Treina a paciência",
@@ -5654,7 +5675,8 @@
    "vitrines": [],
    "alt": "Balde de encaixar com quatro formas coloridas",
    "palavras": "encaixe formas geométricas brinquedo educativo bebê",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "xilofone-infantil",
@@ -5663,8 +5685,8 @@
    "grupo": "1 a 3 anos",
    "busca": "xilofone infantil de madeira",
    "ml": "",
-   "resumo": "Primeiro instrumento: cada tecla, um som.",
-   "texto": "A criança descobre que bater em lugares diferentes muda a música. Trabalha ritmo, coordenação e atenção.",
+   "resumo": "A criança pode criar uma sequência de sons e desafiar outra pessoa a repetir o ritmo.",
+   "texto": "Se a ideia é tocar melodias, confira se o fabricante informa a afinação das teclas.",
    "bom": [
     "Teclas coloridas",
     "Trabalha ritmo e coordenação",
@@ -5679,7 +5701,8 @@
    "vitrines": [],
    "alt": "Xilofone de madeira com oito teclas e duas baquetas",
    "palavras": "instrumento musical madeira musicalização brinquedo",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "bolas-sensoriais",
@@ -5688,8 +5711,8 @@
    "grupo": "1 a 3 anos",
    "busca": "bolas sensoriais texturas kit bebê",
    "ml": "",
-   "resumo": "Macias, coloridas e com relevos para explorar.",
-   "texto": "Rolar, jogar e buscar movimenta o corpo todo. Por serem macias, servem para brincar dentro de casa.",
+   "resumo": "Ao passar a bola de mão em mão, a criança descobre relevos diferentes.",
+   "texto": "Veja o diâmetro de cada bola e se o conjunto chega pronto para brincar ou precisa de bomba.",
    "bom": [
     "Texturas diferentes em cada bola",
     "Boas para dentro de casa",
@@ -5704,7 +5727,8 @@
    "vitrines": [],
    "alt": "Cinco bolas coloridas com texturas",
    "palavras": "bola sensorial bebê textura kit",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "lego-duplo",
@@ -5713,8 +5737,8 @@
    "grupo": "3 a 6 anos",
    "busca": "LEGO DUPLO",
    "ml": "",
-   "resumo": "Peças com o dobro do tamanho, para quem está começando.",
-   "texto": "É o passo antes do LEGO comum. As peças são maiores e os conjuntos trazem bonecos, animais e veículos para inventar histórias.",
+   "resumo": "Blocos grandes para construir cenários e inventar histórias.",
+   "texto": "Escolha o tema pelas peças que acompanham a caixa e confira a idade indicada para o conjunto.",
    "bom": [
     "Peças grandes, fáceis de segurar",
     "Conjuntos que combinam entre si",
@@ -5729,7 +5753,8 @@
    "vitrines": [],
    "alt": "Blocos grandes com casa, árvore e girafa",
    "palavras": "lego blocos montar infantil construção",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "play-doh-potes",
@@ -5738,8 +5763,8 @@
    "grupo": "3 a 6 anos",
    "busca": "Play-Doh kit potes massinha",
    "ml": "",
-   "resumo": "Várias cores para modelar, sem precisar de mais nada.",
-   "texto": "Amassar e enrolar fortalece os dedos e prepara a mão para a escrita. Os potes com tampa guardam a massa para outro dia.",
+   "resumo": "Cores para modelar bichos e repor a massinha que acabou.",
+   "texto": "Compare o peso de cada pote e as cores incluídas. Para repor uma só cor, procure os conjuntos de refil.",
    "bom": [
     "Várias cores no mesmo kit",
     "Fortalece as mãos",
@@ -5754,7 +5779,8 @@
    "vitrines": [],
    "alt": "Seis potes de massinha com tampas coloridas",
    "palavras": "massinha modelar hasbro criativo",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "kit-medico-infantil",
@@ -5763,8 +5789,8 @@
    "grupo": "3 a 6 anos",
    "busca": "kit médico infantil faz de conta",
    "ml": "",
-   "resumo": "Brincar de cuidar ajuda a perder o medo da consulta.",
-   "texto": "A criança examina bonecos, pais e irmãos. A brincadeira desenvolve a fala e o cuidado com o outro.",
+   "resumo": "Bonecos e bichos de pelúcia viram pacientes em um consultório de brincadeira.",
+   "texto": "Confira os instrumentos de brinquedo incluídos e a idade indicada para as peças menores.",
    "bom": [
     "Maleta para guardar as peças",
     "Desenvolve fala e empatia",
@@ -5779,7 +5805,8 @@
    "vitrines": [],
    "alt": "Maleta branca com estetoscópio, seringa e termômetro de brinquedo",
    "palavras": "médico doutor maleta faz de conta profissão",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "quebra-cabeca-progressivo",
@@ -5788,8 +5815,8 @@
    "grupo": "3 a 6 anos",
    "busca": "quebra-cabeça progressivo Grow infantil",
    "ml": "",
-   "resumo": "Vários quebra-cabeças na caixa, do mais fácil ao desafio.",
-   "texto": "A criança começa com poucas peças e sobe de nível no próprio ritmo. Marcas como a Grow têm opções nesse formato.",
+   "resumo": "Comece pela imagem com menos peças e aumente o desafio aos poucos.",
+   "texto": "Procure a quantidade de peças de cada imagem, além do total indicado na caixa.",
    "bom": [
     "Níveis diferentes na mesma caixa",
     "Treina atenção e raciocínio",
@@ -5804,7 +5831,8 @@
    "vitrines": [],
    "alt": "Três quebra-cabeças: leão, elefante e girafa",
    "palavras": "quebra cabeça grow raciocínio educativo",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "pula-macaco",
@@ -5813,8 +5841,8 @@
    "grupo": "3 a 6 anos",
    "busca": "Jogo Pula Macaco Estrela",
    "ml": "",
-   "resumo": "Lance os macaquinhos e tente pendurar na palmeira.",
-   "texto": "Um clássico dos jogos infantis brasileiros. As partidas são rápidas e prendem a atenção dos menores.",
+   "resumo": "Acerte a mira para lançar os macaquinhos e pendurá-los nos galhos da palmeira.",
+   "texto": "Veja quantos jogadores podem participar da edição escolhida e confira a idade indicada na caixa.",
    "bom": [
     "Regras simples",
     "Treina mira e coordenação",
@@ -5829,7 +5857,8 @@
    "vitrines": [],
    "alt": "Palmeira de brinquedo, macaquinhos vermelhos e dois lançadores amarelos",
    "palavras": "jogo estrela tabuleiro família clássico",
-   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe"
+   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
+   "mudou": "2026-12-26"
   },
   {
    "id": "hot-wheels-carrinhos",
@@ -5838,8 +5867,8 @@
    "grupo": "3 a 6 anos",
    "busca": "Hot Wheels pacote carrinhos",
    "ml": "",
-   "resumo": "Vários carrinhos de uma vez, para brincar e colecionar.",
-   "texto": "Cabem na mão e rendem corrida no chão, na pista ou na cidade de faz de conta. Da Mattel.",
+   "resumo": "Carrinhos para criar pistas no chão ou ampliar a coleção.",
+   "texto": "Confira quantas unidades vêm no pacote e se é possível escolher os modelos ou se o envio é sortido.",
    "bom": [
     "Modelos variados",
     "Pequenos para levar no bolso",
@@ -5855,7 +5884,8 @@
    "vitrines": [],
    "alt": "Cartela azul com cinco carrinhos coloridos",
    "palavras": "carrinho mattel hotwheels coleção pista",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "lego-city",
@@ -5864,8 +5894,8 @@
    "grupo": "6 a 10 anos",
    "busca": "LEGO City",
    "ml": "",
-   "resumo": "Bombeiros, polícia e construção para montar a cidade.",
-   "texto": "O manual guia passo a passo, e depois a criança inventa as próprias histórias. Os conjuntos combinam entre si e a cidade cresce aos poucos.",
+   "resumo": "Monte uma cena da cidade, da obra em construção ao quartel dos bombeiros.",
+   "texto": "Compare o código do conjunto, os veículos incluídos e o espaço que a montagem ocupa.",
    "bom": [
     "Muitos temas e tamanhos",
     "Treina seguir instruções",
@@ -5880,7 +5910,8 @@
    "vitrines": [],
    "alt": "Caixa de blocos com delegacia, helicóptero e carro",
    "palavras": "lego blocos montar bombeiros polícia cidade",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "banco-imobiliario",
@@ -5889,8 +5920,8 @@
    "grupo": "6 a 10 anos",
    "busca": "Banco Imobiliário Estrela",
    "ml": "",
-   "resumo": "Comprar, construir e cobrar aluguel em família.",
-   "texto": "Um dos jogos de tabuleiro mais conhecidos do Brasil. Ensina a contar dinheiro, planejar e lidar com o azar.",
+   "resumo": "Negocie terrenos, construa imóveis e guarde dinheiro para o próximo aluguel.",
+   "texto": "Escolha entre as edições com notas ou cartão e veja quantas pessoas podem jogar.",
    "bom": [
     "Reúne a família por horas",
     "Treina contas e planejamento",
@@ -5905,7 +5936,8 @@
    "vitrines": [],
    "alt": "Caixa de jogo de tabuleiro com cidade, casinhas e dados",
    "palavras": "jogo tabuleiro estrela família dinheiro",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "kit-ciencias",
@@ -5914,8 +5946,8 @@
    "grupo": "6 a 10 anos",
    "busca": "kit experiências científicas infantil",
    "ml": "",
-   "resumo": "Um pequeno laboratório na mesa da cozinha.",
-   "texto": "Reações que mudam de cor, cristais e vulcão de espuma mostram na prática como a ciência funciona. Bom para férias e fins de semana.",
+   "resumo": "Façam uma previsão em família e comparem com o resultado da experiência.",
+   "texto": "Leia a lista de experiências, veja quais materiais vêm na caixa e confira a orientação sobre acompanhamento adulto.",
    "bom": [
     "Manual com passo a passo",
     "Desperta perguntas",
@@ -5931,7 +5963,8 @@
    "vitrines": [],
    "alt": "Caixa de experiências com tubos de ensaio e óculos de proteção",
    "palavras": "ciência experiências química stem educativo laboratório",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "kit-robotica-stem",
@@ -5940,8 +5973,8 @@
    "grupo": "6 a 10 anos",
    "busca": "kit robótica infantil STEM",
    "ml": "",
-   "resumo": "Montar, ligar e ver o projeto funcionar.",
-   "texto": "Junta peças, motor e luz em um projeto de verdade. Errar e consertar faz parte, e é aí que se aprende a lógica.",
+   "resumo": "Monte o projeto por etapas e descubra quais peças fazem o robô se mover.",
+   "texto": "Confira o idioma do manual, quantos projetos o kit permite montar e se as pilhas ou a bateria estão incluídas.",
    "bom": [
     "Ciência e tecnologia na prática",
     "Treina a persistência",
@@ -5957,7 +5990,8 @@
    "vitrines": [],
    "alt": "Caixa com robô de montar sobre esteiras",
    "palavras": "robô robótica stem circuitos educativo montar",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "detetive-jogo",
@@ -5966,8 +6000,8 @@
    "grupo": "6 a 10 anos",
    "busca": "Jogo Detetive Estrela",
    "ml": "",
-   "resumo": "Quem foi, com que arma e em que lugar?",
-   "texto": "A cada rodada, os jogadores eliminam suspeitos até alguém acertar a acusação. Bom para quem já lê e gosta de mistério.",
+   "resumo": "Cruze pistas para descobrir o responsável, o local e a arma do crime.",
+   "texto": "Compare as edições pelo número de participantes e pela quantidade de leitura exigida nas cartas.",
    "bom": [
     "Treina dedução e memória",
     "Partidas em família",
@@ -5982,7 +6016,8 @@
    "vitrines": [],
    "alt": "Caixa de jogo com detetive, mansão e lupa",
    "palavras": "jogo tabuleiro estrela mistério família",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "cubo-magico",
@@ -5991,8 +6026,8 @@
    "grupo": "6 a 10 anos",
    "busca": "cubo mágico 3x3",
    "ml": "",
-   "resumo": "Desafio de bolso, longe das telas.",
-   "texto": "Com um tutorial simples, muita criança aprende a montar e passa a cronometrar o próprio tempo.",
+   "resumo": "Um desafio de bolso para deixar cada face de uma só cor.",
+   "texto": "Compare o tamanho do cubo e veja se as cores são do próprio plástico ou de adesivos.",
    "bom": [
     "Cabe na mochila",
     "Treina memória e raciocínio",
@@ -6007,7 +6042,8 @@
    "vitrines": [],
    "alt": "Cubo mágico com faces amarela, azul e vermelha",
    "palavras": "cubo 3x3 raciocínio passatempo",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "lego-technic",
@@ -6016,8 +6052,8 @@
    "grupo": "10 anos ou mais",
    "busca": "LEGO Technic",
    "ml": "",
-   "resumo": "Engrenagens e mecanismos que funcionam de verdade.",
-   "texto": "A linha mais técnica da LEGO recria carros e máquinas. A montagem pode levar horas, e o modelo pronto vira decoração.",
+   "resumo": "Acompanhe a montagem das engrenagens para entender como as partes do modelo se movimentam.",
+   "texto": "Veja quais mecanismos funcionam manualmente e se o conjunto escolhido inclui motor.",
    "bom": [
     "Mostra como as máquinas se movem",
     "Montagem longa e detalhada",
@@ -6032,7 +6068,8 @@
    "vitrines": [],
    "alt": "Caixa com veículo amarelo e preto de montar",
    "palavras": "lego engenharia montar carro máquina",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "drone-iniciante",
@@ -6041,8 +6078,8 @@
    "grupo": "10 anos ou mais",
    "busca": "drone infantil iniciante",
    "ml": "",
-   "resumo": "Para aprender a voar com ajuda do próprio drone.",
-   "texto": "Procure modelos que mantêm a altura sozinhos e pousam com um botão. Voe com um adulto, em área aberta e longe de pessoas.",
+   "resumo": "Conheça os comandos de voo e os acessórios disponíveis para cada modelo.",
+   "texto": "Compare o tempo de voo por bateria, a proteção das hélices e a disponibilidade de peças de reposição.",
    "bom": [
     "Funções que facilitam o primeiro voo",
     "Hélices com proteção em vários modelos",
@@ -6058,7 +6095,8 @@
    "vitrines": [],
    "alt": "Drone cinza e preto com quatro hélices",
    "palavras": "drone voar controle remoto quadricóptero",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "war-jogo",
@@ -6067,8 +6105,8 @@
    "grupo": "10 anos ou mais",
    "busca": "War Grow jogo de tabuleiro",
    "ml": "",
-   "resumo": "Conquiste territórios e cumpra o objetivo secreto.",
-   "texto": "Jogo de estratégia da Grow. É preciso planejar, negociar e se adaptar às jogadas dos outros.",
+   "resumo": "Adapte sua estratégia à medida que o mapa muda de mãos.",
+   "texto": "Veja o número de jogadores e a duração estimada da edição escolhida para planejar a partida.",
    "bom": [
     "Objetivos secretos",
     "Horas de disputa em grupo",
@@ -6083,7 +6121,8 @@
    "vitrines": [],
    "alt": "Caixa de jogo com mapa do mundo e soldadinhos",
    "palavras": "jogo tabuleiro grow estratégia guerra",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "xadrez-jogo",
@@ -6092,8 +6131,8 @@
    "grupo": "10 anos ou mais",
    "busca": "tabuleiro de xadrez com peças",
    "ml": "",
-   "resumo": "Um clássico para a vida toda.",
-   "texto": "Cada partida pede concentração e planejamento. Um tabuleiro físico convida a família para jogar longe das telas.",
+   "resumo": "Para praticar aberturas, resolver desafios de xeque-mate e disputar partidas a dois.",
+   "texto": "Compare o tamanho do tabuleiro aberto e a altura do rei. Para levar em viagens, veja como as peças ficam guardadas.",
    "bom": [
     "Treina concentração",
     "Serve para qualquer idade",
@@ -6108,7 +6147,8 @@
    "vitrines": [],
    "alt": "Tabuleiro de xadrez de madeira com as peças",
    "palavras": "xadrez tabuleiro madeira estratégia",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "catan-jogo",
@@ -6117,8 +6157,8 @@
    "grupo": "10 anos ou mais",
    "busca": "Catan jogo de tabuleiro",
    "ml": "",
-   "resumo": "Construir, colher e negociar em um mapa que sempre muda.",
-   "texto": "Boa porta de entrada para os jogos de tabuleiro modernos. O mapa é montado de novo a cada partida.",
+   "resumo": "Negocie recursos e planeje onde construir estradas e vilas.",
+   "texto": "Para começar, procure o jogo base em português. Confira se a caixa anunciada é uma expansão.",
    "bom": [
     "Nenhuma partida é igual",
     "Treina negociação",
@@ -6133,7 +6173,8 @@
    "vitrines": [],
    "alt": "Caixa vermelha de jogo com sol, campos e vila",
    "palavras": "jogo tabuleiro moderno estratégia board game",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "quebra-cabeca-1000",
@@ -6142,8 +6183,8 @@
    "grupo": "10 anos ou mais",
    "busca": "quebra-cabeça 1000 peças Grow",
    "ml": "",
-   "resumo": "Um projeto longo e relaxante para a família.",
-   "texto": "Separar as bordas, agrupar as cores e montar aos poucos. No fim, dá para colar e emoldurar.",
+   "resumo": "Um projeto para a família montar aos poucos, das bordas até a última peça.",
+   "texto": "Compare as medidas da imagem pronta com o espaço da mesa e reserve uma área para separar as peças.",
    "bom": [
     "Bom para férias e fim de semana",
     "Muitas imagens para escolher",
@@ -6158,7 +6199,8 @@
    "vitrines": [],
    "alt": "Caixa de quebra-cabeça com montanhas e lago",
    "palavras": "quebra cabeça grow puzzle passatempo adulto",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-26"
   },
   {
    "id": "fralda-pampers-rn",
@@ -12195,8 +12237,8 @@
    "grupo": "Ferramentas manuais",
    "busca": "martelo de unha emborrachado",
    "ml": "",
-   "resumo": "Para pregar e retirar pregos em trabalhos com madeira.",
-   "texto": "A face plana serve para bater e a unha curva ajuda a tirar pregos. O peso da cabeça faz diferença em trabalhos demorados, como a montagem de caixotes.",
+   "resumo": "A face plana bate o prego e a unha curva ajuda a retirá-lo da madeira.",
+   "texto": "Na comparação, observe o peso da cabeça. Para pequenos reparos em molduras, uma cabeça leve facilita o controle.",
    "bom": [
     "Cabeça mais leve para pequenos reparos em molduras",
     "Cabo emborrachado para uma pegada mais confortável"
@@ -12252,8 +12294,8 @@
    "grupo": "Faz de conta",
    "busca": "cozinha infantil madeira",
    "ml": "",
-   "resumo": "Pia, fogão e forno para inventar o cardápio do dia.",
-   "texto": "Uma cozinha em miniatura pode virar restaurante, padaria ou a casa da família. Os modelos com armário também têm espaço para guardar as panelinhas.",
+   "resumo": "Hoje é dia de restaurante. A criança cria o cardápio e prepara os pedidos.",
+   "texto": "Meça do chão até o cotovelo da criança e compare com a altura da bancada. Veja se as panelinhas vêm junto.",
    "bom": [
     "Uma bancada larga dá espaço para brincar em dupla",
     "Ganchos deixam as colheres à vista"
@@ -12311,8 +12353,8 @@
    "grupo": "Ferramentas manuais",
    "busca": "alicate universal emborrachado",
    "ml": "",
-   "resumo": "Segura e dobra arames e peças pequenas.",
-   "texto": "O alicate universal reúne uma ponta com ranhuras, uma parte curva para peças redondas e uma área de corte junto à articulação. Os modelos variam na abertura e na capacidade de corte.",
+   "resumo": "Segure peças pequenas e faça dobras em arames com o mesmo alicate.",
+   "texto": "Compare o tipo e a espessura do arame com a capacidade de corte indicada para o modelo.",
    "bom": [
     "Ponta estriada para segurar chapas pequenas",
     "Parte curva para porcas e peças cilíndricas"
@@ -12368,8 +12410,8 @@
    "grupo": "Faz de conta",
    "busca": "jogo de chá infantil brinquedo",
    "ml": "",
-   "resumo": "Bule e xícaras em miniatura para um chá entre amigos.",
-   "texto": "O número de xícaras define quantos convidados cabem na mesa de faz de conta. Alguns conjuntos incluem ainda leiteira, açucareiro ou bandeja.",
+   "resumo": "Bule e xícaras em miniatura para um chá com os bichos de pelúcia.",
+   "texto": "Conte quantas xícaras vêm no conjunto. A foto pode mostrar bandeja e acessórios vendidos à parte.",
    "bom": [
     "Pires avulsos também viram pratinhos de sobremesa",
     "Uma bandeja ajuda a levar o conjunto de um cômodo ao outro"
@@ -12426,8 +12468,8 @@
    "grupo": "Ferramentas manuais",
    "busca": "chave inglesa ajustável",
    "ml": "",
-   "resumo": "Uma chave para porcas de várias medidas.",
-   "texto": "A abertura regulável permite atender medidas diferentes com uma única chave. Embaixo da pia ou atrás de móveis, o espaço disponível também influencia a escolha do cabo.",
+   "resumo": "A boca regulável se adapta a porcas de várias medidas e poupa espaço na maleta.",
+   "texto": "Compare a abertura máxima com a largura da porca. Embaixo da pia, veja também quanto espaço há para girar o cabo.",
    "bom": [
     "Abertura ajustável para porcas e parafusos sextavados",
     "Modelos de cabo curto ocupam menos espaço na bolsa"
@@ -12483,8 +12525,8 @@
    "grupo": "Faz de conta",
    "busca": "fantoches animais pelúcia",
    "ml": "",
-   "resumo": "Personagens de pelúcia para inventar histórias e diálogos.",
-   "texto": "Uma dupla de bichos já rende conversas e pequenas peças de teatro. A abertura da manga varia entre fantoches infantis e modelos para adultos.",
+   "resumo": "Dê voz a cada bicho e transforme o encosto do sofá em palco.",
+   "texto": "Se adultos e crianças vão brincar juntos, confira o tamanho da abertura para a mão.",
    "bom": [
     "Patas móveis dão mais expressão aos personagens",
     "Animais diferentes ajudam a distinguir as vozes da história"
@@ -12542,8 +12584,8 @@
    "grupo": "Ferramentas manuais",
    "busca": "jogo chaves allen métricas",
    "ml": "",
-   "resumo": "Chaves em L para parafusos de móveis e bicicletas.",
-   "texto": "Os jogos em milímetros atendem parafusos com encaixe hexagonal interno. Vale comparar a lista de medidas com os parafusos das suas cadeiras, mesas ou bicicletas.",
+   "resumo": "Chaves em L para apertar parafusos com sextavado interno em móveis e bicicletas.",
+   "texto": "Confira se as medidas são em milímetros ou polegadas. Uma medida parecida pode não encaixar direito.",
    "bom": [
     "Suporte por tamanho para localizar a chave certa",
     "Hastes de comprimentos diferentes para encaixes mais fundos"
@@ -12599,8 +12641,8 @@
    "grupo": "Faz de conta",
    "busca": "caixa ferramentas madeira brinquedo infantil",
    "ml": "",
-   "resumo": "Uma oficina em miniatura com caixa para guardar as peças.",
-   "texto": "Os conjuntos variam de réplicas simples a kits com porcas e parafusos que se encaixam de verdade. A caixa com alça acompanha a oficina de faz de conta.",
+   "resumo": "Uma oficina de faz de conta para consertar carrinhos e cadeiras de boneca.",
+   "texto": "Veja se as porcas e os parafusos de brinquedo se encaixam e quais ferramentas vêm na caixa.",
    "bom": [
     "Peças com rosca permitem montar e desmontar",
     "Uma caixa aberta facilita encontrar cada ferramenta"
@@ -12656,8 +12698,8 @@
    "grupo": "Ferramentas manuais",
    "busca": "grampo sargento aperto rápido",
    "ml": "",
-   "resumo": "Mantém peças de madeira alinhadas na bancada.",
-   "texto": "O grampo com gatilho ajuda a manter duas partes no lugar durante a colagem ou montagem. A abertura indica a espessura que cabe entre as garras e a profundidade define o alcance a partir da borda.",
+   "resumo": "Mantém duas peças de madeira juntas enquanto a cola seca ou você confere o alinhamento.",
+   "texto": "A abertura indica quanto cabe entre as garras. A profundidade mostra até onde elas alcançam a partir da borda.",
    "bom": [
     "Gatilho para aproximar as garras com uma mão",
     "Sapatas de apoio em modelos para superfícies acabadas"
@@ -12713,8 +12755,8 @@
    "grupo": "Faz de conta",
    "busca": "casa de bonecas madeira móveis",
    "ml": "",
-   "resumo": "Quartos e salas em miniatura para criar cenas do cotidiano.",
-   "texto": "A frente aberta deixa os cômodos à vista. Para aproveitar os bonecos que já tem em casa, vale comparar a altura deles com a distância entre os pisos.",
+   "resumo": "Cada cômodo vira um cenário para as histórias dos moradores.",
+   "texto": "Compare a altura das bonecas que a criança já tem com o espaço entre os andares.",
    "bom": [
     "Móveis soltos permitem mudar a decoração",
     "Aberturas amplas facilitam o acesso aos quartos"
@@ -12772,8 +12814,8 @@
    "grupo": "Ferramentas manuais",
    "busca": "jogo chaves fenda phillips",
    "ml": "",
-   "resumo": "Pontas retas e em cruz para os parafusos do dia a dia.",
-   "texto": "O que diferencia os jogos é a combinação de medidas e comprimentos. Uma haste curta pode ser útil dentro de uma gaveta, enquanto uma longa alcança parafusos recuados.",
+   "resumo": "Pontas retas e em cruz para ajustar puxadores, dobradiças e gavetas.",
+   "texto": "Para trabalhar dentro de uma gaveta, veja se o jogo inclui uma chave curta. Para parafusos fundos, compare as hastes.",
    "bom": [
     "Dois tipos de ponta no mesmo kit",
     "Cabos de cores ou tamanhos diferentes facilitam separar as chaves"
@@ -12830,8 +12872,8 @@
    "grupo": "Faz de conta",
    "busca": "sorveteria infantil madeira brinquedo",
    "ml": "",
-   "resumo": "Um balcão de sorvetes para brincar de vender e fazer pedidos.",
-   "texto": "As casquinhas coloridas dão o tema da brincadeira de loja. Em alguns kits, as bolas de sorvete são removíveis e permitem misturar os sabores.",
+   "resumo": "Um escolhe os sabores, outro monta a casquinha. Depois é só trocar de lado no balcão.",
+   "texto": "Veja se as bolas de sorvete são removíveis e quantas casquinhas vêm no conjunto.",
    "bom": [
     "Suportes deixam as casquinhas em pé no balcão",
     "Sabores removíveis ampliam as combinações"
@@ -12889,8 +12931,8 @@
    "grupo": "Elétricas e acessórios",
    "busca": "lixadeira roto orbital",
    "ml": "",
-   "resumo": "Para renovar tampos de mesa, portas e outras superfícies planas.",
-   "texto": "A base redonda faz dois movimentos ao mesmo tempo, de rotação e de órbita. Na comparação entre modelos, vale incluir no orçamento os discos de reposição compatíveis com a base.",
+   "resumo": "Prepare portas e tampos de madeira para a próxima pintura.",
+   "texto": "Ao comparar os discos de reposição, confira o diâmetro da base e a posição dos furos para saída do pó.",
    "bom": [
     "Base redonda para acabamento em áreas amplas",
     "Modelos com coletor ajudam a reunir parte do pó"
@@ -12947,8 +12989,8 @@
    "grupo": "Movimento e diversão",
    "busca": "jogo boliche infantil",
    "ml": "",
-   "resumo": "Pinos coloridos e bola para disputar partidas em família.",
-   "texto": "Há conjuntos compactos e outros com pinos grandes. O tamanho da base e o peso dos pinos fazem diferença na hora de organizar uma partida.",
+   "resumo": "Marque uma linha de saída no quintal e veja quem derruba mais pinos em duas jogadas.",
+   "texto": "Confira quantos pinos vêm no kit e compare o diâmetro da bola com o tamanho da mão da criança.",
    "bom": [
     "Pinos de cores diferentes rendem desafios por cor",
     "Uma bolsa ajuda a manter as peças juntas"
@@ -13006,8 +13048,8 @@
    "grupo": "Elétricas e acessórios",
    "busca": "soprador térmico elétrico",
    "ml": "",
-   "resumo": "Para projetos de restauração e aplicação de películas.",
-   "texto": "Os sopradores térmicos variam tanto na temperatura quanto no volume de ar. Alguns modelos têm duas faixas fixas e outros permitem regulagens intermediárias.",
+   "resumo": "Para aplicar calor localizado em trabalhos de restauração.",
+   "texto": "Compare a faixa de temperatura, as opções de regulagem e os bicos incluídos para o tipo de trabalho que pretende fazer.",
    "bom": [
     "Faixas de temperatura para projetos diferentes",
     "Bicos intercambiáveis em alguns kits"
@@ -13063,8 +13105,8 @@
    "grupo": "Movimento e diversão",
    "busca": "triciclo infantil com pedais",
    "ml": "",
-   "resumo": "Três rodas e pedais dianteiros para os passeios.",
-   "texto": "A distância entre o banco e os pedais varia bastante de um triciclo para outro. O banco regulável oferece mais de uma posição.",
+   "resumo": "A criança controla o ritmo das pedaladas e experimenta fazer curvas.",
+   "texto": "Compare a distância do banco até os pedais com o alcance das pernas da criança. Veja se o assento tem regulagem.",
    "bom": [
     "Rodas emborrachadas costumam fazer menos ruído",
     "Um modelo compacto ocupa menos espaço no porta-malas"
@@ -13120,8 +13162,8 @@
    "grupo": "Elétricas e acessórios",
    "busca": "microrretífica elétrica",
    "ml": "",
-   "resumo": "Para gravações, polimento e acabamento de peças pequenas.",
-   "texto": "O corpo estreito facilita os trabalhos de detalhe. A medida da pinça determina quais hastes de acessórios cabem na ferramenta, especialmente para quem já tem um kit de pontas.",
+   "resumo": "Para gravar detalhes, polir bordas e dar acabamento a peças pequenas.",
+   "texto": "Já tem um estojo de pontas? Compare o diâmetro das hastes com as medidas de pinça aceitas pela ferramenta.",
    "bom": [
     "Formato compacto para trabalhos de precisão",
     "Velocidade variável nos modelos com seletor de rotação"
@@ -13177,8 +13219,8 @@
    "grupo": "Movimento e diversão",
    "busca": "kit praia infantil castelo",
    "ml": "",
-   "resumo": "Balde, pá e forminhas para construir castelos na areia.",
-   "texto": "O formato do balde dá o contorno das torres. Pás, peneiras e moldes variam entre os kits e ajudam a criar os detalhes da construção.",
+   "resumo": "O balde vira a torre do castelo e as forminhas criam os detalhes de uma cidade de areia.",
+   "texto": "Confira se o conjunto inclui pá, peneira e os moldes que aparecem na foto.",
    "bom": [
     "Peças que cabem no balde ocupam menos espaço na bolsa",
     "Moldes de bichos combinam com cenários de praia"
@@ -13234,8 +13276,8 @@
    "grupo": "Elétricas e acessórios",
    "busca": "pistola cola quente com suporte",
    "ml": "",
-   "resumo": "Para montar enfeites, maquetes e lembrancinhas.",
-   "texto": "Pistolas compactas e grandes usam bastões com diâmetros diferentes. Para quem já tem refis, essa medida ajuda a filtrar a busca antes de comparar a potência.",
+   "resumo": "Para unir detalhes de maquetes, montar enfeites e dar acabamento a lembrancinhas.",
+   "texto": "Se já tem bastões de cola, confira o diâmetro antes de escolher a pistola. Há modelos para refis finos e grossos.",
    "bom": [
     "Corpo compacto para trabalhos de detalhe",
     "Alguns conjuntos incluem bastões para os primeiros projetos"
@@ -13291,8 +13333,8 @@
    "grupo": "Movimento e diversão",
    "busca": "kit frescobol infantil",
    "ml": "",
-   "resumo": "Duas raquetes e uma bolinha para jogar em dupla.",
-   "texto": "Para comparar os conjuntos, o peso de cada raquete é mais útil que o peso total da embalagem. O comprimento do cabo também muda a pegada.",
+   "resumo": "O desafio da dupla é contar quantas vezes consegue rebater a bolinha sem deixá-la cair.",
+   "texto": "Compare o peso de cada raquete, em vez do peso da caixa, e observe a espessura do cabo.",
    "bom": [
     "Uma face mais larga oferece maior área de contato",
     "Uma capa reúne as raquetes e as bolas na viagem"
@@ -13349,8 +13391,8 @@
    "grupo": "Elétricas e acessórios",
    "busca": "jogo brocas HSS para metal",
    "ml": "",
-   "resumo": "Brocas de medidas diferentes para peças de metal.",
-   "texto": "Os conjuntos de aço rápido, também chamado de HSS, reúnem brocas de vários diâmetros. Um jogo com menos peças pode atender melhor seu projeto se trouxer as medidas intermediárias necessárias.",
+   "resumo": "Um conjunto de diâmetros variados para fazer furos em peças de metal.",
+   "texto": "Confira se o jogo traz a medida exata do furo e se o fabricante indica as brocas para o metal do seu projeto.",
    "bom": [
     "Estojo com as brocas em ordem de tamanho",
     "Opções com diâmetros intermediários para trabalhos de precisão"
@@ -13406,8 +13448,8 @@
    "grupo": "Movimento e diversão",
    "busca": "mini trave futebol infantil",
    "ml": "",
-   "resumo": "Trave compacta para partidas de futebol em espaços menores.",
-   "texto": "Uma trave já permite uma disputa de pênaltis. Para quem busca um par de gols, a quantidade de traves no anúncio faz diferença no preço final.",
+   "resumo": "Monte uma disputa de pênaltis ou divida a turma em dois times para uma partida no quintal.",
+   "texto": "Uma trave basta para bater pênaltis. Para montar o campo inteiro, confira se o anúncio inclui o par de gols e as redes.",
    "bom": [
     "Modelos dobráveis ocupam menos espaço guardados",
     "Uma bolsa facilita levar o jogo ao parque"
@@ -13465,8 +13507,8 @@
    "grupo": "Elétricas e acessórios",
    "busca": "jogo bits parafusadeira torx phillips",
    "ml": "",
-   "resumo": "Pontas intercambiáveis em um estojo compacto.",
-   "texto": "Fenda, Phillips e Torx são perfis diferentes de ponta. A lista de perfis e medidas é mais útil na escolha do que o número total de peças, que pode incluir pontas repetidas.",
+   "resumo": "Troque a ponta de acordo com o encaixe do parafuso, da dobradiça ao puxador.",
+   "texto": "Compare os tamanhos e perfis das pontas com os parafusos que mais usa. Alguns kits repetem a mesma medida.",
    "bom": [
     "Vários encaixes sem precisar trocar de ferramenta",
     "Estojos com divisões para visualizar as pontas disponíveis"
@@ -13522,8 +13564,8 @@
    "grupo": "Movimento e diversão",
    "busca": "tabela basquete infantil parede",
    "ml": "",
-   "resumo": "Tabela compacta com aro e rede para desafios de arremesso.",
-   "texto": "As versões de porta e de parede têm suportes diferentes. O diâmetro do aro ajuda a comparar a tabela com o tamanho da bola disponível em casa.",
+   "resumo": "Marque uma linha no chão e desafie a família a acertar três arremessos seguidos.",
+   "texto": "Confira se o suporte serve para porta ou parede e compare o tamanho da bola com o diâmetro do aro.",
    "bom": [
     "Uma minibola incluída evita uma compra separada",
     "O aro dobrável reduz o volume da cesta guardada"
@@ -13581,8 +13623,8 @@
    "grupo": "Medição e oficina",
    "busca": "nível de bolha alumínio",
    "ml": "",
-   "resumo": "Ajuda a alinhar prateleiras, quadros e armários.",
-   "texto": "O nível de bolha permite conferir o alinhamento de uma peça em relação à horizontal ou à vertical. A escolha do comprimento depende do espaço em que ele precisa caber.",
+   "resumo": "Para conferir se a prateleira ficou reta ou se a lateral do armário está na vertical.",
+   "texto": "Veja se há ampolas para leitura horizontal e vertical e se o nível cabe no espaço em que será usado.",
    "bom": [
     "Versões curtas para nichos e espaços estreitos",
     "Corpo mais longo para comparar pontos afastados de uma prateleira"
@@ -13638,8 +13680,8 @@
    "grupo": "Jogos e criatividade",
    "busca": "mini pebolim de mesa",
    "ml": "",
-   "resumo": "Futebol de mesa em tamanho compacto para partidas em dupla.",
-   "texto": "O campo ocupa só parte da mesa. A largura do jogo com as hastes abertas é a medida que mais ajuda a escolher um modelo para casa.",
+   "resumo": "A mesa de casa vira campo de futebol para partidas rápidas entre dois jogadores.",
+   "texto": "Meça a mesa com espaço de sobra dos dois lados. As hastes se estendem além das bordas do campo.",
    "bom": [
     "Marcadores nas pontas ajudam a acompanhar o placar",
     "Bolinhas extras são úteis em jogos frequentes"
@@ -13697,8 +13739,8 @@
    "grupo": "Medição e oficina",
    "busca": "paquímetro digital aço",
    "ml": "",
-   "resumo": "Compara espessuras e diâmetros de peças pequenas.",
-   "texto": "As pontas de medição interna e externa permitem comparar um furo e a peça que vai nele. Na ficha técnica, a precisão declarada é uma informação diferente da quantidade de casas decimais do visor.",
+   "resumo": "Compare a espessura da peça e a medida da abertura onde ela vai entrar.",
+   "texto": "Confira a precisão na ficha técnica. Um visor com mais casas decimais, por si só, não garante uma medida mais exata.",
    "bom": [
     "Leitura direta da medida no visor",
     "Modelos com conversão entre milímetros e polegadas"
@@ -13754,8 +13796,8 @@
    "grupo": "Jogos e criatividade",
    "busca": "lousa infantil giz cavalete madeira",
    "ml": "",
-   "resumo": "Quadro de giz para desenhar ou brincar de escolinha.",
-   "texto": "Uma lousa também pode virar o cardápio de um restaurante de brinquedo ou o placar de um campeonato. Há modelos com uma ou duas faces.",
+   "resumo": "De manhã é quadro de escolinha. À tarde, vira o cardápio da lanchonete de faz de conta.",
+   "texto": "Confira se a superfície aceita giz ou marcador apagável e compare a altura da lousa com o alcance da criança.",
    "bom": [
     "A bandeja mantém giz e apagador por perto",
     "O cavalete dobrável facilita guardar o quadro"
@@ -13813,8 +13855,8 @@
    "grupo": "Medição e oficina",
    "busca": "esquadro carpinteiro 90 graus",
    "ml": "",
-   "resumo": "Para conferir cantos e marcar ângulos retos na madeira.",
-   "texto": "O esquadro fixo reúne uma régua e um cabo em ângulo reto. O comprimento da régua faz diferença entre a marcação de um sarrafo estreito e a de uma tábua larga.",
+   "resumo": "Ajuda a traçar linhas a 90° na madeira e conferir os cantos de portas, caixas e molduras.",
+   "texto": "Compare o comprimento útil da régua com a largura das tábuas que costuma marcar.",
    "bom": [
     "Cabo com face de apoio para a borda da peça",
     "Escala na régua para comparar distâncias durante a marcação"
@@ -13870,8 +13912,8 @@
    "grupo": "Jogos e criatividade",
    "busca": "dominó tradicional 28 peças",
    "ml": "",
-   "resumo": "Peças com pontos para partidas em família.",
-   "texto": "O dominó de duplo seis tem 28 peças. O contraste dos pontos e a espessura das pedras ajudam a diferenciar os conjuntos de mesa dos de viagem.",
+   "resumo": "Combine as pontas e planeje a próxima jogada antes que a mesa feche.",
+   "texto": "No dominó duplo seis, procure um jogo com 28 pedras. Pontos bem contrastados facilitam a leitura do outro lado da mesa.",
    "bom": [
     "Peças espessas ficam em pé com mais facilidade",
     "Um estojo rígido mantém o conjunto organizado"
@@ -13929,8 +13971,8 @@
    "grupo": "Medição e oficina",
    "busca": "bolsa ferramentas bolsos externos",
    "ml": "",
-   "resumo": "Leva chaves, alicates e acessórios de um cômodo a outro.",
-   "texto": "Os bolsos externos deixam as ferramentas menores à vista e o compartimento central acomoda peças maiores. Para escolher o tamanho, compare o espaço interno com a sua ferramenta mais comprida.",
+   "resumo": "Reúna as ferramentas do próximo reparo e deixe chaves e alicates à mão nos bolsos.",
+   "texto": "Meça a ferramenta mais comprida e compare com o espaço interno da bolsa, descontando o volume dos bolsos.",
    "bom": [
     "Bolsos separados para itens de uso frequente",
     "Abertura ampla para visualizar o que ficou no fundo"
@@ -13986,8 +14028,8 @@
    "grupo": "Jogos e criatividade",
    "busca": "espirógrafo infantil desenho",
    "ml": "",
-   "resumo": "Discos e réguas para desenhar espirais e formas geométricas.",
-   "texto": "Discos de diferentes tamanhos criam traçados que lembram flores, ondas e espirais. Os kits variam na quantidade de engrenagens e nas canetas que acompanham o desenho.",
+   "resumo": "Gire um disco dentro do aro e veja o traço se fechar em flores, ondas e espirais.",
+   "texto": "Confira quantos discos diferentes o kit traz e se as pontas das canetas cabem nos furos das engrenagens.",
    "bom": [
     "Discos transparentes deixam o traçado visível",
     "Mais posições para a ponta da caneta ampliam os padrões"
@@ -14043,8 +14085,8 @@
    "grupo": "Medição e oficina",
    "busca": "caixa organizadora parafusos divisórias",
    "ml": "",
-   "resumo": "Separa buchas, porcas e parafusos por medida.",
-   "texto": "A tampa transparente facilita localizar uma peça antes de abrir a caixa. Divisórias removíveis são interessantes para acomodar parafusos longos junto de itens pequenos.",
+   "resumo": "Separe buchas, porcas e parafusos por tamanho e ache a peça certa.",
+   "texto": "Para transportar a caixa, veja se a tampa encosta nas divisórias e mantém as peças pequenas em seus lugares.",
    "bom": [
     "Compartimentos para separar peças parecidas",
     "Tampa transparente para identificar o conteúdo na prateleira"
@@ -14100,8 +14142,8 @@
    "grupo": "Jogos e criatividade",
    "busca": "jogo quatro em linha",
    "ml": "",
-   "resumo": "Um duelo de estratégia com fichas em um painel vertical.",
-   "texto": "O desafio entre dois jogadores é formar uma sequência de quatro fichas da mesma cor. As versões de viagem variam no tamanho da grade e das fichas.",
+   "resumo": "Quem alinha quatro fichas primeiro? Vale na horizontal, vertical ou diagonal.",
+   "texto": "Compare as dimensões do painel e das fichas. As versões de viagem ocupam menos espaço na mesa.",
    "bom": [
     "Uma abertura na base agiliza a próxima rodada",
     "Um estojo ajuda a guardar as duas cores separadas"
@@ -14159,8 +14201,8 @@
    "grupo": "Medição e oficina",
    "busca": "refletor led portátil com suporte",
    "ml": "",
-   "resumo": "Iluminação extra para a bancada, a garagem ou a oficina.",
-   "texto": "O suporte articulado permite direcionar a iluminação sem ocupar as mãos. Para comparar modelos, vale observar o fluxo luminoso em lúmens e se a alimentação é por cabo ou bateria.",
+   "resumo": "Leve a luz até a bancada ou a garagem e deixe as duas mãos livres.",
+   "texto": "Compare o brilho em lúmens. Nos modelos a bateria, confira a autonomia na intensidade de luz que pretende usar.",
    "bom": [
     "Base de apoio para a bancada",
     "Inclinação regulável em modelos com suporte articulado"
@@ -14216,8 +14258,8 @@
    "grupo": "Jogos e criatividade",
    "busca": "jogo memória animais madeira",
    "ml": "",
-   "resumo": "Pares de bichinhos para um desafio de memória visual.",
-   "texto": "A quantidade de pares muda a duração da partida. Ilustrações bem diferentes entre si ajudam a reconhecer os animais mesmo em peças pequenas.",
+   "resumo": "Vire duas cartas por vez e tente lembrar onde está o par de cada bichinho.",
+   "texto": "Veja quantos pares há na caixa. Para uma primeira partida mais curta, escolha apenas alguns animais.",
    "bom": [
     "Peças grossas são mais fáceis de virar",
     "Um conjunto com muitos pares permite partidas de tamanhos diferentes"

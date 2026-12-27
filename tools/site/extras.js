@@ -33,11 +33,16 @@ module.exports = {
         ['imac-24-m6', '24 pol.', 'M6', '256 GB a 2 TB', 'usa tomada'], ['mac-mini-m6', 'sem tela', 'M6', '256 GB a 2 TB', 'usa tomada']] }],
   },
   infantil: {
-    destaque: { titulo: 'Ideias para o Natal e o Dia das Crianças', texto: 'Clássicos fáceis de acertar, do bebê às crianças de 10 anos.', itens: ['cachorrinho-aprender-brincar', 'mega-bloks-sacola', 'hot-wheels-carrinhos', 'lego-city', 'banco-imobiliario'] },
-    kits: { titulo: 'Kits de presente', texto: 'Combinações para comprar junto. Some os preços na loja antes de fechar.', lista: [
-      { nome: 'Primeiro Natal do bebê', texto: 'Um para abraçar, um para a fase dos dentes e um para folhear.', itens: ['cachorrinho-aprender-brincar', 'mordedores-silicone', 'livro-de-pano'] },
-      { nome: 'Presente para 3 anos', texto: 'Criar com as mãos, montar e correr pela casa.', itens: ['play-doh-potes', 'quebra-cabeca-progressivo', 'hot-wheels-carrinhos'] },
-      { nome: 'Pequeno cientista de 8 anos', texto: 'Experiência, robô e um desafio de bolso.', itens: ['kit-ciencias', 'kit-robotica-stem', 'cubo-magico'] }] },
+    kits: { titulo: 'Três ideias para brincar em família', texto: 'Monte sua seleção. Cada item tem uma ficha própria e é vendido separadamente.', lista: [
+      { nome: 'O restaurante da sala', texto: 'Convide os fantoches para o chá e crie o cardápio com o que houver na cozinha de brinquedo.', itens: ['cozinha-infantil-madeira','cha-de-brinquedo','fantoches-de-animais'] },
+      { nome: 'Circuito no quintal', texto: 'Alterne arremessos, chutes e boliche. Confira o espaço livre antes de escolher o tamanho de cada peça.', itens: ['cesta-basquete-infantil','mini-gol-infantil','boliche-infantil'] },
+      { nome:'Partida depois do jantar', texto:'Para duas pessoas, experimente quatro em linha. Se o grupo crescer, veja as opções de cartas e dominó.', itens:['quatro-em-linha','uno-classico','domino-tradicional'] }] },
+  },
+  ferramentas: {
+    kits: { titulo: 'Escolha pelo projeto', texto: 'Confira o que já tem em casa. Os produtos são sugestões individuais e podem ser vendidos separadamente.', lista: [
+      { nome: 'Montar uma estante', texto: 'Compare a medida da chave com a lista do manual e veja se há espaço para girar a haste entre as prateleiras.', itens: ['trena-vonder-5m','jogo-de-chaves-allen','nivel-de-bolha'] },
+      { nome: 'Deixar a bancada em ordem', texto: 'Divisórias para miudezas, uma bolsa para levar as ferramentas e iluminação para enxergar os detalhes.', itens: ['organizador-parafusos','bolsa-ferramentas','refletor-led-portatil'] },
+      { nome: 'Renovar um móvel', texto: 'Considere o tamanho das superfícies e compare as opções de apoio, aperto e acabamento.', itens: ['grampo-de-aperto-rapido','lixadeira-roto-orbital','jogo-fenda-phillips'] }] },
   },
   bebe: {
     lista: { id: 'enxoval', titulo: 'Lista do enxoval', texto: 'O básico para começar. As quantidades são sugestões nossas: ajuste ao tamanho do bebê e à sua rotina de lavar roupa.', itens: [

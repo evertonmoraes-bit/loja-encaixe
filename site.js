@@ -395,3 +395,52 @@
  if(current&&current.offsetLeft>nav.clientWidth-90)nav.scrollLeft=current.offsetLeft-nav.offsetLeft-20;
 })();
 
+
+/* Filtros locais. Os links de seção continuam disponíveis sem JavaScript. */
+(() => {
+  const bar=document.querySelector('[data-guia]');
+  if (!bar) return;
+  const campo=bar.querySelector('input'), contador=bar.querySelector('[role=status]');
+  const botoes=[...bar.querySelectorAll('[data-secao]')];
+  const limpar=bar.querySelector('.guia-rodape button');
+  const normalizar=t=>t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+  const indice=new Map((typeof CATALOGO!=='undefined'?CATALOGO:[]).map(p=>[p.id,p]));
+  const setores=[...document.querySelectorAll('.guia-lista')].map(ul=>{
+    const sec=ul.closest('section');
+    const itens=[...ul.children].map(li=>{
+      const key=li.querySelector('.corpo a').pathname.split('/').pop().slice(0,-5);
+      const p=indice.get(key)||{};
+      return [li,normalizar([li.querySelector('.corpo').textContent,p.busca,p.palavras].join(' '))];
+    });
+    return {sec,itens};
+  });
+  if(!setores.length)return;
+  const ancora=document.getElementById(location.hash.slice(1));
+  let grupo='';
+  function atualizar(){
+    const termos=normalizar(campo.value).split(/\s+/).filter(Boolean);
+    let n=0;
+    for(const b of botoes)b.setAttribute('aria-pressed',String(b.dataset.secao===grupo));
+    for(const {sec,itens} of setores){
+      let visiveis=0;
+      for(const [li,txt] of itens){
+        li.hidden=!!(grupo && sec.id!==grupo)||!termos.every(s=>txt.includes(s));
+        if(!li.hidden)visiveis++;
+      }
+      sec.hidden=!visiveis;
+      n+=visiveis;
+    }
+    limpar.hidden=!grupo&&!termos.length;
+    contador.textContent=n===1?'1 produto':n?n+' produtos':'Sem resultados. Tente outra palavra ou limpe os filtros.';
+  }
+  function reset(){grupo='';campo.value='';atualizar()}
+  campo.addEventListener('input',atualizar);
+  limpar.addEventListener('click',()=>{reset();campo.focus({preventScroll:true})});
+  for(const b of botoes)b.addEventListener('click',()=>{grupo=b.dataset.secao;atualizar()});
+  window.addEventListener('hashchange',()=>{if(location.hash.startsWith('#g-')) reset()});
+  bar.hidden=false;
+  const atalhos=bar.nextElementSibling;
+  if(atalhos?.querySelector('.saltos'))atalhos.hidden=true;
+  atualizar();
+  if(ancora && (ancora.id.startsWith('g-') || ancora.id==='kits'))ancora.scrollIntoView({behavior:'instant'});
+})();
