@@ -67,7 +67,7 @@ function cartao(r, p, { extra = '', h = 'h3', selo = '', so } = {}) {
   <div class="corpo">${selo || `<span class="cat">${esc((p.colecao==='selecao8' && p.categoria ? p.categoria+' · '+p.grupo : marcaDe(p) || p.grupo || p.cat))}</span>`}
   <${h}><a href="${r}produtos/${p.id}.html">${junto(p.nome)}</a></${h}>
   <p>${esc(p.resumo)}</p></div>
-  <div class="pe">${require("./versao7").faixa(p) || `<span class="tipo${p.asin ? ' exato' : ''}">${p.colecao==="selecao8" && !p.asin ? "Imagem ilustrativa" : tipoLink(p)}</span>`}${botoes(p, { peq: 1, so })}</div>
+  <div class="pe">${p.asin && ["achados","selecao8"].includes(p.colecao) && !p.ext && !p.foto ? '<span class="tipo exato">Link direto · Imagem ilustrativa</span>' : require("./versao7").faixa(p) || `<span class="tipo${p.asin ? ' exato' : ''}">${p.colecao==="selecao8" && !p.asin ? "Imagem ilustrativa" : tipoLink(p)}</span>`}${botoes(p, { peq: 1, so })}<small class="legenda-afiliado">Link de afiliado</small></div>
 </li>`;
 }
 const seloPos = p => { const q = posicao(p); return q ? `<span class="pos" data-ate="${q.ate}">Nº ${q.n} em ${esc(q.curto)}</span>` : `<span class="cat">${esc(marcaDe(p) || p.cat)}</span>` };
@@ -167,7 +167,7 @@ ${corpo.trim()}
     <div>
       <a class="logo" href="${ini}">${marca}encaixe</a>
       <p>Indicações de produtos e guias de organização para casa. A venda, a entrega e a devolução são feitas pela loja parceira.</p>
-      <p><b>Publicidade.</b> ${AVISO} Compras feitas pelos links do Mercado Livre também geram comissão.</p>
+      <p><b>Publicidade.</b> ${AVISO} Compras qualificadas pelos links do Mercado Livre também podem gerar comissão.</p>
     </div>
     <div><h2>Comprar</h2><ul>${VITRINES.map(v => `<li><a href="${r}${v.id}/">${v.nome}</a></li>`).join('')}<li><a href="${r}comparar/">Comparar lojas</a></li><li><a href="${r}produtos/">Todos os produtos</a></li></ul></div>
     <div><h2>Categorias</h2><ul>${DEPS.map(d => `<li><a href="${r}departamentos/${d.id}.html">${esc(d.nome)}</a></li>`).join('')}</ul></div>

@@ -29,10 +29,10 @@ V8.colecao({TODOS, pagina, cartao:require('./base.js').cartao, ATUALIZADO, ldMig
 /* ---------- página inicial ---------- */
 const FAQ = [
   ['A Encaixe vende os produtos?', 'Não. A Encaixe indica produtos e leva você até a loja parceira, que vende, cobra e entrega. Hoje são a Amazon e o Mercado Livre.'],
-  ['Pago mais por comprar pelos links da Encaixe?', 'Não. O preço é o mesmo de quem entra direto na loja. Quando você compra por um link nosso, a loja paga uma comissão à Encaixe. Os detalhes estão em <a href="transparencia.html">Como ganhamos dinheiro</a>.'],
+  ['Pago mais por comprar pelos links da Encaixe?', 'Não. O preço é o mesmo de quem entra direto na loja. Quando uma compra se qualifica, a Encaixe pode receber uma comissão. Os detalhes estão em <a href="transparencia.html">Como ganhamos dinheiro</a>.'],
   ['Por que não aparece o preço aqui?', 'Os preços mudam ao longo do dia. O valor certo é o que aparece no site da loja quando você abre o produto.'],
   ['De onde vem a lista de mais vendidos?', 'Das listas públicas de mais vendidos da Amazon. A página mostra a data da consulta e o caminho para a lista de agora, porque a posição muda o tempo todo.'],
-  ['O produto é igual ao da imagem?', 'As imagens são ilustrações nossas. Quando o produto tem marca e modelo, o botão abre a página exata dele. Nos organizadores, abre as opções da loja. Confira as fotos reais e a descrição antes de comprar.'],
+  ['O produto é igual ao da imagem?', 'As imagens são ilustrativas. “Ver oferta na Amazon” abre um produto específico. “Buscar na Amazon” mostra opções que podem variar em cor, tamanho e modelo. Confira as fotos e a descrição do anúncio antes de comprar.'],
   ['Como funcionam o frete e a devolução?', 'Seguem as regras da loja para cada produto. Prazo, frete e política de devolução aparecem na página do item antes de você pagar. Veja um resumo em <a href="comparar/#lojas">Comparar lojas</a>.'],
   ['Tenho uma dúvida sobre qual produto escolher. E agora?', `Chame no <a href="${CONTATO.whatsLink}" target="_blank" rel="noopener">WhatsApp ${CONTATO.whats}</a> e a gente ajuda a escolher.`],
 ];
@@ -160,7 +160,7 @@ ${faixaInsta('', 'Um canto da casa por vez, no seu feed', `Passo a passo, erros 
 
 <section class="sec junto" id="como-funciona"><div class="wrap">
   <div class="cab"><h2>Como funciona</h2></div>
-  <ol class="passos"><li><b>Escolha o que precisa</b><span>Procure por departamento, por cômodo ou pela busca e veja para que serve cada produto.</span></li><li><b>Confira antes de comprar</b><span>Medidas, material e voltagem: a lista de cada produto evita devolução.</span></li><li><b>Compre na loja parceira</b><span>O botão abre o produto na loja, com fotos reais, preço do dia e avaliações de quem comprou.</span></li></ol>
+  <ol class="passos"><li><b>Escolha o que precisa</b><span>Procure por departamento, por cômodo ou pela busca e veja para que serve cada produto.</span></li><li><b>Veja aonde o botão leva</b><span>Na Amazon, “Ver oferta” abre um produto e “Buscar” mostra uma lista de opções. “Ver vitrine” abre a seleção geral da Encaixe no Mercado Livre.</span></li><li><b>Confira o anúncio</b><span>Compare modelo, medidas, tensão, preço e frete na loja parceira. A Encaixe pode receber comissão pela compra, sem custo extra para você.</span></li></ol>
 </div></section>
 
 <section class="sec junto" id="duvidas"><div class="wrap"><div class="faq">
@@ -338,13 +338,13 @@ for (const p of TODOS) {
   const juntos = [...p.combina, ...mesmos, ...DESTAQUES].filter((x, i, l) => x !== p.id && existe(x) && l.indexOf(x) === i).slice(0, 4).map(prod);
   const desc = novo ? `${p.resumo} Veja os pontos fortes e o que conferir antes de comprar.` : `${p.resumo} Veja o que conferir antes de comprar e compare os preços na loja parceira.`;
   const buscaAlternativa = p.asin && p.busca ? amazon({ ...p, asin: undefined }) : null;
-  const t1 = `${p.nome}: ${novo ? 'o que conferir' : 'como escolher'} | Encaixe`, destino = ls.map(l => l.id === 'amazon' && !p.asin ? `a busca por “${esc(p.busca)}” na Amazon` : l.id === 'amazon' ? 'a página deste produto na Amazon' : l.id === 'ml' ? 'o anúncio no Mercado Livre' : `a busca ${l.nome}`);
+  const t1 = `${p.nome}: ${novo ? 'o que conferir' : 'como escolher'} | Encaixe`;
   pagina({
     arq: url, r: '../', og: ogDe('produto-' + p.id), categoria: c.id, classe: 'com-fixo', mudou: p.mudou || ATUALIZADO, titulo: t1.length > 70 ? `${p.nome} | Encaixe` : t1, desc,
     ld: [ldMigalhas([[c.nome, c.url], [p.nome, url]]), { '@type': 'WebPage', name: p.nome, description: desc, url: SITE + url, inLanguage: 'pt-BR', ...(p.foto ? {} : { primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${arqFoto(p.id, 1000)}`, width: V7.largura(arqFoto(p.id,1000)), height: V7.largura(arqFoto(p.id,1000),1) } }), isPartOf: { '@type': 'WebSite', name: 'Encaixe', url: SITE } }],
     corpo: `<div class="wrap">${migalhas('../', [[c.nome, c.url], [p.nome]])}
 <div class="ficha">
-  <figure class="fotona-caixa"><div class="fotona">${foto('../', p.id, '(max-width:860px) 92vw, 640px', { ja: 1 })}</div><figcaption>${p.foto ? 'Ainda não temos imagem deste produto. Veja as fotos reais na loja.' : p.origem ? `${esc(p.origem)}. Cor e detalhes podem mudar no anúncio da loja.` : novo ? 'Imagem ilustrativa criada pela Encaixe, sem vínculo com a marca. Veja as fotos reais na loja.' : 'Imagem ilustrativa do tipo de produto, feita pela Encaixe. Marca, cor, medida e quantidade mudam em cada anúncio.'}</figcaption></figure>
+  <figure class="fotona-caixa"><div class="fotona">${foto('../', p.id, '(max-width:860px) 92vw, 640px', { ja: 1 })}</div><figcaption>${p.foto ? 'Ainda não temos imagem deste produto. Veja as fotos reais na loja.' : p.origem ? `${esc(p.origem)}. Confira no anúncio o modelo, a cor e os itens incluídos.` : novo ? 'Imagem ilustrativa criada pela Encaixe, sem vínculo com a marca. Veja as fotos reais na loja.' : 'Imagem ilustrativa do tipo de produto, feita pela Encaixe. Marca, cor, medida e quantidade mudam em cada anúncio.'}</figcaption></figure>
   <div>
     <a class="cat" href="../${c.url}">${esc(c.nome)}</a>
     <h1>${junto(p.nome)}</h1>
@@ -352,9 +352,10 @@ for (const p of TODOS) {
     <p class="resumo">${esc(p.resumo)}</p>
     <p class="texto">${esc(p.texto)}</p>
     <ul class="bons">${p.bom.map(b => `<li>${I.certo}<span>${esc(b)}</span></li>`).join('')}</ul>
+    <p class="aviso-compra">${p.asin ? (buscaAlternativa ? 'O primeiro botão abre o produto. O segundo busca outras opções.' : 'O botão da Amazon abre a página do produto.') : 'A busca na Amazon mostra opções de diferentes modelos.'} <a href="../transparencia.html">Link de afiliado</a></p>
     <div class="comprar" id="comprar">${botoes(p)}${buscaAlternativa ? `<a class="btn outra" href="${buscaAlternativa}" ${fora}>Ver outras opções na Amazon<span class="so-leitor"> (abre em outra aba)</span></a>` : ''}</div>
     ${q ? `<p class="posicao" data-ate="${q.ate}">${I.podio}<span><b>Nº ${q.n} em ${esc(q.nome)}</b> entre os mais vendidos da Amazon em ${dataBR(q.data)}. ${listaOficial(q.lista, 'Ver a lista de agora')}</span></p>` : ''}
-    ${buscaAlternativa ? `<p class="destino"><b>Publicidade.</b> A imagem é ilustrativa. Confira a versão e o preço na loja parceira. Os links de afiliado abrem em outra aba e podem gerar comissão para a Encaixe. <a href="../transparencia.html">Entenda</a></p>` : `<p class="destino"><b>Publicidade.</b> ${nl > 1 ? `Os botões abrem, em outra aba, ${destino.slice(0, -1).join(', ')} e ${destino[nl - 1]}` : `O botão abre, em outra aba, ${destino[0] || 'a loja parceira'}`}, com ${p.asin ? 'fotos reais, preço do dia e avaliações' : 'modelos, preços do dia e avaliações'} de quem comprou. ${nl > 1 ? 'São links de afiliado' : 'É um link de afiliado'}: a Encaixe pode ganhar uma comissão, sem custo a mais para você. <a href="../transparencia.html">Entenda</a></p>`}
+    <p class="destino"><b>Publicidade.</b> A Encaixe pode receber comissão por compras qualificadas, sem custo extra para você. Confira a variante e o preço no anúncio.</p>
     ${comparavel(p) ? `<p class="destino">Mesmo modelo nas duas lojas. <a href="../comparar/#conta">Comparar preço, frete e devolução</a></p>` : ''}
     <section class="confira" aria-labelledby="confira"><h2 id="confira">Confira antes de comprar</h2><ul>${p.confira.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${p.asin ? `<p class="codigo">Código do produto na Amazon (ASIN): <b>${p.asin}</b></p>` : ''}</section>
   </div>

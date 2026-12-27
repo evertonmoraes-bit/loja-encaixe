@@ -15,7 +15,65 @@ for (const p of LOJA.produtos) {
   if (p.ml) { if (links.has(p.ml)) erro(`produto ${p.id}`, `o link do Mercado Livre é o mesmo de ${links.get(p.ml)}`); links.set(p.ml, p.id); if (p.ml === PERFIL_ML) erro(`produto ${p.id}`, 'o link é o da vitrine, não o de um produto') }
 }
 for (const o of LOJA.ofertas || []) for (const e of R.oferta(o, TAG)) erro(`oferta ${o.titulo || o.id}`, e.msg);
-for (const p of TODOS) for (const t of [320, 640, 1000]) if (!fs.existsSync(path.join(RAIZ, arqFoto(p.id, t)))) erro(`produto ${p.id}`, `falta a imagem ${arqFoto(p.id, t)}`);
+/* ---------- fotos dos produtos ativos ---------- */
+// Lê a estrutura do WebP estático, sem decodificar os pixels. Mesmo com VP8X
+// (metadados ou transparência), é preciso conferir o cabeçalho VP8 ou VP8L.
+function dimensoesWebP(b) {
+  const tipo = i => b.toString('latin1', i, i + 4);
+  if (b.length < 20 || tipo(0) !== 'RIFF' || tipo(8) !== 'WEBP' || b.readUInt32LE(4) !== b.length - 8)
+    throw Error('cabeçalho ou tamanho RIFF/WebP inválido');
+  let tela, quadro;
+  for (let i = 12; i < b.length;) {
+    if (i + 8 > b.length) throw Error('cabeçalho de bloco incompleto');
+    const nome = tipo(i), tam = b.readUInt32LE(i + 4), inicio = i + 8;
+    i = inicio + tam + (tam & 1);
+    if (i > b.length || ((tam & 1) && b[i - 1])) throw Error('bloco WebP incompleto ou com preenchimento inválido');
+    if (nome === 'VP8X') {
+      if (inicio !== 20 || tam !== 10 || (b[inicio] & 2)) throw Error('esperada uma imagem WebP estática');
+      tela = [1 + b.readUIntLE(inicio + 4, 3), 1 + b.readUIntLE(inicio + 7, 3)];
+    }
+    if (nome !== 'VP8 ' && nome !== 'VP8L') continue;
+    if (quadro) throw Error('mais de um quadro WebP');
+    if (nome === 'VP8 ') {
+      if (tam <= 10 || (b[inicio] & 1) || b.readUIntBE(inicio + 3, 3) !== 0x9d012a ||
+          (b.readUIntLE(inicio, 3) >>> 5) > tam - 10) throw Error('quadro VP8 inválido');
+      quadro = [b.readUInt16LE(inicio + 6) & 0x3fff, b.readUInt16LE(inicio + 8) & 0x3fff];
+    } else {
+      if (tam <= 5 || b[inicio] !== 0x2f || (b[inicio + 4] & 0xe0)) throw Error('quadro VP8L inválido');
+      const bits = b.readUInt32LE(inicio + 1);
+      quadro = [1 + (bits & 0x3fff), 1 + ((bits >>> 14) & 0x3fff)];
+    }
+  }
+  if (!quadro || !quadro[0] || !quadro[1]) throw Error('sem quadro WebP válido');
+  if (tela && (tela[0] !== quadro[0] || tela[1] !== quadro[1])) throw Error('dimensões VP8X divergentes');
+  return quadro;
+}
+const { dimensoes } = require('./versao7.js'), fotos = new Map(), webps = new Set(), larguras = [320, 640, 1000];
+n.compactas = 0;
+for (const p of TODOS) {
+  const onde = 'produto ' + p.id, arquivos = larguras.map(t => arqFoto(p.id, t));
+  const compacta = arquivos[0] === arquivos[1], tamanho = compacta ? dimensoes(p.id) : [640, 640];
+  fotos.set(p.id, { arquivos, compacta, tamanho });
+  if (compacta) {
+    n.compactas++;
+    if (fs.existsSync(path.join(RAIZ, 'img/produtos', p.id + '-1000.webp')))
+      erro(onde, 'há imagem de 1000 px sem a variante de 640 px');
+  }
+  for (const [i, arq] of arquivos.entries()) {
+    if (compacta && i > 0) continue;
+    const local = path.join(RAIZ, arq);
+    if (!fs.existsSync(local)) { erro(onde, 'falta a imagem ' + arq); continue }
+    // O painel também aceita JPG quando o navegador não consegue gravar WebP.
+    if (!arq.endsWith('.webp') || webps.has(arq)) continue;
+    webps.add(arq);
+    const t = larguras[i], [w, h] = compacta ? tamanho : [t, t];
+    try {
+      const [largura, altura] = dimensoesWebP(fs.readFileSync(local));
+      if (largura !== w || altura !== h) erro(onde, `${arq} mede ${largura}×${altura} px, esperado ${w}×${h} px`);
+    } catch (e) { erro(onde, arq + ' — ' + e.message) }
+  }
+}
+n.webp = webps.size;
 
 /* ---------- imagens da Apple: cada uma tem de ser do modelo anunciado ---------- */
 // dados/imagens-apple.json guarda, por produto: nome, marca, palavras do modelo e da geração, cores oficiais e a imagem aprovada (sha256 do arquivo de 1000 px).
@@ -43,6 +101,59 @@ const paginas = []; (function anda(d) { for (const e of fs.readdirSync(path.join
 const des = t => t.replace(/&quot;/g, '"').replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&#39;/g, "'").replace(/&amp;/g, '&');
 const ler = {}, html = f => ler[f] = ler[f] || fs.readFileSync(path.join(RAIZ, f), 'utf8'), ids = {}, idsDe = f => ids[f] = ids[f] || new Set([...html(f).matchAll(/\sid="([^"]+)"/g)].map(m => m[1]));
 const existe = f => fs.existsSync(path.join(RAIZ, f)), titulos = new Map();
+// Uma tag válida não basta se o botão aponta para outro produto.
+// Analisa a grade, o botão principal da ficha e o botão fixo do celular.
+function conferirDestino(p, bloco, origem, rotulo, fixo = false) {
+  const botoes = [...bloco.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)]
+    .filter(m => fixo ? m[1].startsWith('https://www.amazon.com.br/') : m[0].includes('data-loja="amazon"'));
+  if (botoes.length !== 1) return erro(origem, p.id + ': esperado um botão Amazon em ' + rotulo);
+  let alvo;
+  try { alvo = new URL(des(botoes[0][1])) } catch { return erro(origem, p.id + ': endereço inválido em ' + rotulo) }
+  const destino = p.asin ? alvo.pathname === '/dp/' + p.asin :
+    alvo.pathname === '/s' && alvo.searchParams.getAll('k').length === 1 && alvo.searchParams.get('k') === p.busca;
+  if (!destino || alvo.origin !== 'https://www.amazon.com.br' || alvo.searchParams.getAll('tag').join() !== TAG_DA_LOJA)
+    erro(origem, p.id + ': destino diferente do cadastro em ' + rotulo);
+}
+// A imagem precisa corresponder ao próprio produto na grade e na ficha.
+function conferirFoto(p, bloco, origem, ficha) {
+  const { arquivos, compacta, tamanho } = fotos.get(p.id);
+  const tag = ficha ? bloco.match(/class="fotona"[^>]*>\s*(<img\b[^>]*>)/)?.[1] : bloco.match(/<img\b[^>]*>/)?.[0];
+  if (!tag) return erro(origem, p.id + ': imagem ausente');
+  const a = Object.fromEntries([...tag.matchAll(/\s([\w-]+)="([^"]*)"/g)].map(m => [m[1], des(m[2])]));
+  if (a.src !== '../' + arquivos[1] || +a.width !== tamanho[0] || +a.height !== tamanho[1])
+    erro(origem, p.id + ': caminho ou dimensões da foto divergentes');
+  if (ficha && (!a.alt?.trim() || a.alt !== p.alt)) erro(origem, p.id + ': texto alternativo diferente do cadastro ou vazio');
+  if (compacta) {
+    if (a.srcset || a['data-original'] !== a.src) erro(origem, p.id + ': miniatura com ampliação ou variantes incorretas');
+  } else {
+    const esperado = arquivos.map((arq, i) => '../' + arq + ' ' + larguras[i] + 'w');
+    const lista = (a.srcset || '').split(',').map(s => s.trim());
+    if (!a.sizes?.trim() || lista.length !== esperado.length || !esperado.every(x => lista.includes(x)))
+      erro(origem, p.id + ': variantes responsivas incorretas');
+  }
+}
+const arqGrade = 'produtos/index.html', cartoes = new Map();
+if (existe(arqGrade)) {
+  const grade = html(arqGrade).match(/<ul\b[^>]*id="grade"[^>]*>([\s\S]*?)<\/ul>/)?.[1] || '';
+  for (const m of grade.matchAll(/<li\b[^>]*data-id="([^"]+)"[^>]*>[\s\S]*?<\/li>/g)) {
+    if (cartoes.has(m[1])) erro(arqGrade, 'cartão repetido: ' + m[1]);
+    cartoes.set(m[1], m[0]);
+  }
+}
+if (cartoes.size !== TODOS.length) erro(arqGrade, 'a quantidade de cartões difere do catálogo ativo');
+for (const p of TODOS) {
+  const ficha = 'produtos/' + p.id + '.html', cartao = cartoes.get(p.id) || '';
+  if (!cartao.includes('href="../' + ficha + '"')) erro(arqGrade, 'falta o caminho da ficha de ' + p.id);
+  conferirDestino(p, cartao, arqGrade, 'cartão');
+  conferirFoto(p, cartao, arqGrade, false);
+  if (!existe(ficha)) { erro(ficha, 'ficha ausente'); continue }
+  const pagina = html(ficha);
+  conferirFoto(p, pagina, ficha, true);
+  for (const id of ['comprar', 'fixo']) {
+    const area = pagina.split('id="' + id + '"')[1]?.split('</div>')[0] || '';
+    conferirDestino(p, area, ficha, id, id === 'fixo');
+  }
+}
 // sites de fora que não são loja: rede social, contato, leis e a privacidade do GitHub
 const OUTROS = /^https:\/\/((www\.)?instagram\.com\/loja\.encaixe\/?$|wa\.me\/|www\.gov\.br\/|docs\.github\.com\/)/;   // na página de créditos valem todos os sites das licenças
 for (const f of paginas) {
@@ -85,7 +196,7 @@ const noMapa = new Set();
 for (const m of fs.readFileSync(path.join(RAIZ, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) { let a = m[1].replace(SITE, ''); if (!a || a.endsWith('/')) a += 'index.html'; noMapa.add(a); if (!existe(a)) erro('sitemap.xml', `página que não existe: ${m[1]}`) }
 for (const f of paginas) if (!noMapa.has(f) && !/<meta name="robots" content="noindex/.test(fs.readFileSync(path.join(RAIZ, f), 'utf8'))) erro(f, 'página que sobrou: não faz mais parte da loja');
 
-const resumo = `${n.paginas} páginas, ${TODOS.length} produtos, ${n.amazon} links da Amazon com ${TAG_DA_LOJA}, ${n.ml} links do Mercado Livre, ${n.internos} links internos e ${n.imagens} arquivos conferidos`;
+const resumo = `${n.paginas} páginas, ${TODOS.length} produtos, ${n.webp} arquivos WebP de produtos, ${n.compactas} produtos só com miniatura, ${n.amazon} links da Amazon com ${TAG_DA_LOJA}, ${n.ml} links do Mercado Livre, ${n.internos} links internos e ${n.imagens} arquivos conferidos`;
 if (avisos.length && require.main === module) console.log(`Apple, ${avisos.length} para revisar (não impede a publicação):\n${avisos.map(a => ' - ' + a).join('\n')}`);
 if (erros.length) { console.log(`${resumo}.\n${erros.length} problema(s):\n${erros.slice(0, 60).map(e => ' - ' + e).join('\n')}${erros.length > 60 ? `\n … e mais ${erros.length - 60}` : ''}`); if (require.main === module) process.exit(1) }
 else console.log(`${resumo}: tudo certo.`);
