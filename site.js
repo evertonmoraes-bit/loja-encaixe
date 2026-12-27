@@ -11,22 +11,41 @@
 
   /* ---- busca ---- */
   const semAcento = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  const palavras = t => semAcento(t).replace(/(\d)[. ](?=\d{3}\b)/g,"$1").replace(/(\d)\s+(?=v\b)/g,"$1").split(/[^a-z0-9]+/).filter(Boolean);
+  // No celular é comum digitar "12mil", "12.000BTUs" ou "iphone17".
+  // Preserve a tensão informada. Uma busca por 127 V não deve indicar 220 V.
+  const palavras = t => semAcento(t)
+    .replace(/\b(\d{1,2})\s*mil(?=\b|btus?\b)/g,(_,n)=>n+"000")
+    .replace(/\b(\d{1,2})[. ](?=\d{3}(?:btus?)?\b(?!\s*v\b))/g,"$1")
+    .replace(/(\d)(?=btus?\b)/g,"$1 ")
+    .replace(/\b(btus?)\s*\/\s*h\b/g,"$1")
+    .replace(/(\d)\s+(?=v\b)/g,"$1")
+    .replace(/\b(iphone|ipad)(?=\d)/g,"$1 ")
+    .split(/[^a-z0-9]+/).filter(Boolean);
   const termoBase = x => {
-    if (/^feminin[oa]s?$/.test(x)) return "feminin";
-    if (/^masculin[oa]s?$/.test(x)) return "masculin";
+    if (/^(?:feminin[oa]s?|mulher(?:es)?)$/.test(x)) return "feminin";
+    if (/^(?:masculin[oa]s?|homem|homens)$/.test(x)) return "masculin";
     if (/^economic[oa]s?$/.test(x)) return "economic";
     if (/^intermediari[oa]s?$/.test(x)) return "intermediari";
     if (/^eletric[oa]s?$/.test(x)) return "eletric";
     return x.length > 3 && !/^(oculos|tenis|lapis)$/.test(x) ? x.replace(/s$/, "") : x;
   };
   let contextoBusca = null;
-  for (const p of P) { p._nome = " " + palavras(p.nome).join(" "); p._tudo = " " + palavras([p.nome, p.cat, p.resumo, p.busca, p.palavras, p.grupo, p.nivel, p.faixa].join(" ")).join(" ") }
   const LIGACAO = new Set(["de", "da", "do", "para", "pra", "com", "e", "o", "a", "os", "as", "em", "no", "na"]);
+  const termos = texto => palavras(texto).filter((x, i, l) => !(LIGACAO.has(x) && l.length > 1)).map(termoBase);
+  for (const p of P) {
+    p._nome = " " + palavras(p.nome).join(" ");
+    p._categoria = termos(p.cat || "").join(" ");
+    const tokens = palavras([p.nome, p.cat, p.resumo, p.busca, p.palavras, p.grupo, p.nivel, p.faixa].join(" "));
+    p._tudo = " " + tokens.join(" ");
+    if (tokens.some(x=>x==="homem" || x==="homens")) p._tudo += " masculin";
+    if (tokens.some(x=>x==="mulher" || x==="mulheres")) p._tudo += " feminin";
+  }
   function achar(texto) {
-    const t = palavras(texto).filter((x, i, l) => !(LIGACAO.has(x) && l.length > 1)).map(termoBase);
+    const t = termos(texto);
     if (!t.length) return [];
-    const nota = p => t.reduce((n, x) => n + (p._nome.includes(" " + x) ? 0 : 1), 0);
+    // Ao procurar "perfumes", priorize a categoria em vez de produtos "sem perfume".
+    const categoria = t.join(" ");
+    const nota = p => t.reduce((n, x) => n + (p._nome.includes(" " + x) ? 0 : 1), p._categoria===categoria ? 0 : t.length+1);
     return P.filter(p => t.every(x => p._tudo.includes(" " + x))).sort((a, b) => nota(a) - nota(b));
   }
   const naAmazon = texto => {
@@ -491,33 +510,105 @@
     abrirChat(); enviarChat(b.dataset.chatPergunta); b.closest(".chat-sugestoes").remove();
   }));
 })();
-/* Ampliação acessível das imagens de produto */
+/* Uma falha de rede só permite trocar o tamanho da foto do mesmo produto. */
 ;(() => {
-  const photo = document.querySelector('.ficha .fotona img');
-  if (!photo || (photo.dataset.original && !photo.closest(".v8-ficha")) || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
-  const open = document.createElement('button');
-  open.type='button';
-  open.className='abrir-foto';
-  open.innerHTML='<span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8M10 6v8"/></svg>Ampliar</span>';
-  const modal=document.createElement('dialog');
-  modal.className='zoom-vitrine';
-  modal.setAttribute('aria-label','Imagem ampliada');
-  modal.innerHTML='<header><strong></strong><button type="button" aria-label="Fechar imagem">×</button></header><img alt=""><p>Imagem ilustrativa. Confira os detalhes no anúncio da loja parceira.</p>';
-  modal.querySelector('strong').textContent=document.querySelector('h1')?.textContent || 'Produto';
-  const large=modal.querySelector('img');
-  large.alt=photo.alt;
-  photo.after(open);
-  document.body.append(modal);
-  open.onclick=()=>{
-    large.src=photo.dataset.original||photo.src.replace(/-(320|640)\./,'-1000.');
-    if(photo.closest(".v8-ficha"))modal.classList.add("zoom-v8");
-    modal.showModal();
-  };
-  modal.querySelector('button').onclick=()=>modal.close();
-  modal.onclick=e=>{if(e.target===modal)modal.close()};
-  large.onerror=()=>{if(large.src!==photo.currentSrc)large.src=photo.currentSrc};
-})();
+  const seletor = '.prod .moldura img, .ficha .fotona img';
+  const tentativas = new WeakSet();
+  function recuperar(img) {
+    if (!img.matches?.(seletor) || img.hidden || tentativas.has(img) || img.naturalWidth) return;
+    if (img.srcset) {
+      // Carregue a alternativa separadamente. Assim, um erro atrasado do
+      // primeiro pedido não esconde a miniatura que ainda está chegando.
+      tentativas.add(img);
+      const teste = new Image();
+      teste.onload = () => {
+        img.src = teste.src;
+        img.removeAttribute('sizes');
+        img.removeAttribute('srcset');
+        if (teste.naturalWidth <= 320) img.dataset.original = teste.src;
+        tentativas.delete(img);
+      };
+      teste.onerror = () => indisponivel(img);
+      teste.src = /-320\.(webp|jpg)$/.test(img.currentSrc)
+        ? img.src : img.src.replace(/-640\.(webp|jpg)$/, '-320.$1');
+      return;
+    }
+    indisponivel(img);
+  }
+  function indisponivel(img) {
+    if (!img.isConnected || img.hidden) return;
+    const aviso = document.createElement('span');
+    aviso.className = 'foto-indisponivel';
+    aviso.textContent = 'Imagem indisponível';
+    img.hidden = true;
+    img.parentNode.querySelector('.abrir-foto')?.remove();
+    img.after(aviso);
+  }
+  document.addEventListener('error',e=>recuperar(e.target),true);
+  for (const img of document.querySelectorAll(seletor)) {
+    if (img.complete && !img.naturalWidth) recuperar(img);
+  }
 
+  const foto = document.querySelector('.ficha .fotona img');
+  if (!foto || foto.hidden || !window.HTMLDialogElement || !HTMLDialogElement.prototype.showModal) return;
+  const abrir = document.createElement('button'), janela = document.createElement('dialog');
+  abrir.type = 'button';
+  abrir.className = 'abrir-foto';
+  abrir.setAttribute('aria-haspopup','dialog');
+  abrir.innerHTML = '<span><svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="M15 15l6 6M6 10h8M10 6v8"/></svg>' + (foto.dataset.original ? 'Ver imagem' : 'Ampliar') + '</span>';
+  janela.className = 'zoom-vitrine';
+  janela.setAttribute('aria-labelledby','titulo-foto');
+  janela.innerHTML = '<header><strong id="titulo-foto"></strong><button type="button" aria-label="Fechar imagem" autofocus>×</button></header>' +
+    '<div class="zoom-area" role="region" tabindex="0" aria-label="Imagem do produto. Use mais e menos para ampliar e as setas para mover."><img alt=""></div>' +
+    '<div class="zoom-controles"><button type="button" aria-label="Diminuir imagem">−</button><button type="button" aria-label="Restaurar tamanho" title="Restaurar tamanho"><output>100%</output></button><button type="button" aria-label="Ampliar imagem">+</button></div>' +
+    '<p>Imagem ilustrativa. Confira o modelo e os itens incluídos no anúncio.</p>';
+  janela.querySelector('strong').textContent = document.querySelector('h1')?.textContent || 'Produto';
+  const grande = janela.querySelector('img'), area = janela.querySelector('.zoom-area');
+  const [fechar,menos,restaurar,mais] = janela.querySelectorAll('button');
+  const nivel = janela.querySelector('output');
+  grande.alt = foto.alt;
+  foto.after(abrir);
+  document.body.append(janela);
+  let escala = 1;
+  function ajustar(valor, centro = false) {
+    if (!janela.open) return;
+    const x = (area.scrollLeft + area.clientWidth / 2) / area.scrollWidth;
+    const y = (area.scrollTop + area.clientHeight / 2) / area.scrollHeight;
+    escala = Math.min(3, Math.max(1,valor));
+    const base = Math.min(area.clientWidth, area.clientHeight, grande.naturalWidth || +foto.width);
+    grande.style.width = Math.round(base * escala) + 'px';
+    nivel.textContent = (100 * escala) + '%';
+    menos.disabled = escala === 1;
+    mais.disabled = escala === 3;
+    area.scrollLeft = (centro ? .5 : x) * area.scrollWidth - area.clientWidth / 2;
+    area.scrollTop = (centro ? .5 : y) * area.scrollHeight - area.clientHeight / 2;
+  }
+  abrir.onclick = () => {
+    janela.showModal();
+    grande.src = foto.dataset.original || foto.src.replace(/-(320|640)\.(webp|jpg)$/, '-1000.$2');
+    ajustar(1,true);
+  };
+  grande.onload = () => ajustar(escala,true);
+  grande.onerror = () => {
+    const atual = foto.currentSrc || foto.src;
+    if (grande.src !== atual && foto.naturalWidth) grande.src = atual;
+    else janela.close();
+  };
+  menos.onclick = () => ajustar(escala - .5);
+  mais.onclick = () => ajustar(escala + .5);
+  restaurar.onclick = () => ajustar(1,true);
+  fechar.onclick = () => janela.close();
+  janela.onclick = e => { if (e.target === janela) janela.close() };
+  janela.onkeydown = e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    if (e.key === '+' || e.key === '=') mais.click();
+    else if (e.key === '-') menos.click();
+    else if (e.key === '0') restaurar.click();
+    else return;
+    e.preventDefault();
+  };
+  window.addEventListener('resize', () => ajustar(escala));
+})();
 
 /* Vitrines de novidades e moda fitness. Os filtros viajam com o endereço. */
 ;(()=>{
