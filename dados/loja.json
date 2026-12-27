@@ -964,11 +964,11 @@
   },
   {
    "id": "ssd-nvme-com-dissipador",
-   "nome": "SSD NVMe com dissipador",
+   "nome": "SSD WD_BLACK SN850X de 1 TB com dissipador",
    "dep": "tecnologia",
    "busca": "SSD NVMe M.2 com dissipador de calor",
    "ml": "",
-   "resumo": "Armazenamento rápido, com uma peça que ajuda a espalhar o calor.",
+   "resumo": "SSD NVMe no formato M.2 2280, com dissipador de calor integrado.",
    "texto": "O dissipador é a peça de metal sobre a placa. Faz mais sentido em PC de mesa e console, onde há espaço para a altura extra.",
    "bom": [
     "Encaixa direto na placa-mãe, sem cabos",
@@ -976,10 +976,9 @@
     "Bem mais rápido que um HD comum"
    ],
    "confira": [
-    "Encaixe M.2 para NVMe no computador ou console",
-    "Altura com o dissipador: em notebook, quase sempre não cabe",
-    "Comprimento: 2280 é o mais comum",
-    "Capacidade e garantia do anúncio"
+    "Espaço para o dissipador no gabinete ou no console",
+    "Compatibilidade com SSD NVMe M.2 2280",
+    "Capacidade de 1 TB no anúncio"
    ],
    "combina": [
     "ssd-kingston-nv3-1tb",
@@ -989,7 +988,9 @@
    "alt": "Placa de SSD preta com dissipador de metal e contatos dourados, sobre uma mesa cinza",
    "palavras": "ssd m2 nvme heatsink armazenamento pc console hd",
    "vitrines": [],
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "asin": "B0B7CPSN2K",
+   "mudou": "2026-12-27"
   },
   {
    "id": "suporte-monitor-elg-f80n",
@@ -4831,7 +4832,7 @@
    "grupo": "iPhone",
    "busca": "iPhone 18 Pro Max",
    "ml": "",
-   "resumo": "A maior tela e a maior bateria da linha iPhone.",
+   "resumo": "Versão bordô com 512 GB de armazenamento e tela de 6,9 polegadas.",
    "texto": "Para quem usa o celular como computador: vídeos, fotos e trabalho em uma tela de 6,9 polegadas. O chip A20 Pro dá conta de jogos pesados e de edição de vídeo.",
    "bom": [
     "Tela OLED de 6,9 polegadas",
@@ -4853,7 +4854,9 @@
    "vitrines": [],
    "alt": "iPhone 18 Pro Max bordô de costas, com três câmeras em um módulo largo, ao lado de outro de frente",
    "palavras": "apple celular smartphone promax tela grande 256gb 512gb 1tb 2tb",
-   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe"
+   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
+   "asin": "B0HJB3LTS7",
+   "mudou": "2026-12-27"
   },
   {
    "id": "iphone-18-pro",
@@ -4862,7 +4865,7 @@
    "grupo": "iPhone",
    "busca": "iPhone 18 Pro",
    "ml": "",
-   "resumo": "O chip mais potente da linha em um tamanho que cabe no bolso.",
+   "resumo": "Versão prateada com 256 GB de armazenamento e tela de 6,3 polegadas.",
    "texto": "Mesmo chip do Pro Max, em um corpo menor. É a escolha de quem quer desempenho de ponta sem carregar um aparelho grande.",
    "bom": [
     "Tela OLED de 6,3 polegadas",
@@ -4883,7 +4886,9 @@
    "vitrines": [],
    "alt": "iPhone 18 Pro prateado de costas, com três câmeras em um módulo largo, ao lado de outro de frente",
    "palavras": "apple celular smartphone pro 256gb 512gb 1tb 2tb",
-   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe"
+   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
+   "asin": "B0HJ9YB5QN",
+   "mudou": "2026-12-27"
   },
   {
    "id": "iphone-air",
@@ -4892,7 +4897,7 @@
    "grupo": "iPhone",
    "busca": "iPhone Air",
    "ml": "",
-   "resumo": "Fino e leve, com tela grande de 6,5 polegadas.",
+   "resumo": "Modelo azul-céu com 256 GB e tela de 6,5 polegadas.",
    "texto": "Feito para quem se incomoda com o peso do celular no bolso. A tela é grande, o corpo é bem estreito e o chip A19 Pro acompanha o dia a dia e os jogos.",
    "bom": [
     "Tela OLED de 6,5 polegadas",
@@ -4914,7 +4919,9 @@
    "vitrines": [],
    "alt": "iPhone Air azul-céu de costas, com uma câmera em uma barra horizontal, ao lado de outro de frente",
    "palavras": "apple celular smartphone fino leve 256gb 512gb 1tb",
-   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe"
+   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
+   "asin": "B0FQHRD3MD",
+   "mudou": "2026-12-27"
   },
   {
    "id": "iphone-17",
@@ -4987,7 +4994,7 @@
    "grupo": "iPhone",
    "busca": "iPhone 16 128GB",
    "ml": "",
-   "resumo": "Geração anterior, ainda vendida pela Apple no Brasil.",
+   "resumo": "Versão ultramarino com 128 GB de armazenamento e chip A18.",
    "texto": "Uma alternativa para entrar no iPhone com um modelo recente. Os 128 GB atendem quem guarda as fotos na nuvem e não grava muitos vídeos longos.",
    "bom": [
     "Tela OLED de 6,1 polegadas",
@@ -5008,7 +5015,9 @@
    "vitrines": [],
    "alt": "iPhone 16 ultramarino de costas, com duas câmeras na vertical, ao lado de outro de frente",
    "palavras": "apple celular smartphone geração anterior barato 128gb",
-   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe"
+   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
+   "asin": "B0DJFRYWK8",
+   "mudou": "2026-12-27"
   },
   {
    "id": "macbook-neo",
@@ -5017,12 +5026,12 @@
    "grupo": "Mac",
    "busca": "MacBook Neo 13",
    "ml": "",
-   "resumo": "O caçula da linha: cores alegres e bateria para o dia de aula.",
+   "resumo": "Modelo amarelo-cítrico com chip A18 Pro, 8 GB de memória e SSD de 256 GB.",
    "texto": "Para estudar, navegar, editar textos e planilhas e assistir a séries. Usa o chip A18 Pro e tem corpo de alumínio, em quatro cores: prateado, blush, amarelo-cítrico e índigo.",
    "bom": [
     "Tela Liquid Retina de 13 polegadas",
-    "Chip A18 Pro, 8 GB de memória e SSD de 256 ou 512 GB",
-    "Até 16 horas de streaming de vídeo, segundo a Apple"
+    "Chip A18 Pro e 8 GB de memória",
+    "SSD de 256 GB"
    ],
    "confira": [
     "Touch ID: só vem em uma das versões, leia o anúncio",
@@ -5037,7 +5046,9 @@
    "vitrines": [],
    "alt": "MacBook Neo amarelo-claro aberto, com teclas claras, em fundo cinza-claro",
    "palavras": "apple notebook computador laptop mac estudo faculdade a18",
-   "origem": "Ilustração 3D feita pela Encaixe com base no modelo real, sem vínculo com a Apple"
+   "origem": "Ilustração 3D feita pela Encaixe com base no modelo real, sem vínculo com a Apple",
+   "asin": "B0GR6QYR4T",
+   "mudou": "2026-12-27"
   },
   {
    "id": "macbook-air-13-m5",
@@ -5076,7 +5087,7 @@
    "grupo": "Mac",
    "busca": "MacBook Air 15 M5",
    "ml": "",
-   "resumo": "Tela grande para trabalhar com duas janelas, sem perder a leveza.",
+   "resumo": "Modelo estelar com chip M5, 16 GB de memória e SSD de 1 TB.",
    "texto": "Planilhas e textos lado a lado ficam mais confortáveis em uma tela maior. O chip e a bateria são os mesmos do modelo de 13 polegadas.",
    "bom": [
     "Tela Liquid Retina de 15,3 polegadas",
@@ -5096,7 +5107,9 @@
    "vitrines": [],
    "alt": "MacBook Air de 15 polegadas estelar aberto, em fundo cinza-claro",
    "palavras": "apple notebook computador laptop mac tela grande",
-   "origem": "Ilustração 3D feita pela Encaixe com base no modelo real, sem vínculo com a Apple"
+   "origem": "Ilustração 3D feita pela Encaixe com base no modelo real, sem vínculo com a Apple",
+   "asin": "B0GR1T8K1B",
+   "mudou": "2026-12-27"
   },
   {
    "id": "macbook-pro-14-m6",
@@ -5105,7 +5118,7 @@
    "grupo": "Mac",
    "busca": "MacBook Pro 14 M6",
    "ml": "",
-   "resumo": "Para edição de vídeo, foto, música e programação.",
+   "resumo": "Modelo preto-espacial com chip M6, 24 GB de memória e SSD de 1 TB.",
    "texto": "A tela mostra cores e detalhes com precisão, e o armazenamento já começa em 1 TB. Há versões com M5 Pro e M5 Max para trabalhos ainda mais pesados.",
    "bom": [
     "Tela Liquid Retina XDR de 14,2 polegadas",
@@ -5125,7 +5138,9 @@
    "vitrines": [],
    "alt": "MacBook Pro de 14 polegadas preto-espacial aberto, em fundo cinza-claro",
    "palavras": "apple notebook computador laptop mac profissional edição",
-   "origem": "Ilustração 3D feita pela Encaixe com base no modelo real, sem vínculo com a Apple"
+   "origem": "Ilustração 3D feita pela Encaixe com base no modelo real, sem vínculo com a Apple",
+   "asin": "B0HPGNC77D",
+   "mudou": "2026-12-27"
   },
   {
    "id": "imac-24-m6",
@@ -5134,7 +5149,7 @@
    "grupo": "Mac",
    "busca": "iMac M6",
    "ml": "",
-   "resumo": "Computador de mesa completo, com poucos fios.",
+   "resumo": "Modelo azul com chip M6, 16 GB de memória e 256 GB de armazenamento.",
    "texto": "Tela, câmera e alto-falantes ficam em uma peça só. Vai bem no escritório em casa ou como computador da família.",
    "bom": [
     "Tela Retina 4.5K de 24 polegadas",
@@ -5154,7 +5169,9 @@
    "vitrines": [],
    "alt": "iMac azul de 24 polegadas de frente, com teclado e mouse brancos",
    "palavras": "apple computador desktop tudo em um mac",
-   "origem": "Ilustração 3D feita pela Encaixe com base no modelo real, sem vínculo com a Apple"
+   "origem": "Ilustração 3D feita pela Encaixe com base no modelo real, sem vínculo com a Apple",
+   "asin": "B0HPGYZZ9R",
+   "mudou": "2026-12-27"
   },
   {
    "id": "mac-mini-m6",
@@ -5163,7 +5180,7 @@
    "grupo": "Mac",
    "busca": "Mac mini M6",
    "ml": "",
-   "resumo": "Um Mac compacto para ligar no monitor que você já tem.",
+   "resumo": "Modelo prateado com chip M6, 16 GB de memória e 256 GB de armazenamento.",
    "texto": "A caixinha ocupa pouco espaço e usa o seu monitor, teclado e mouse. Também existe versão com o chip M5 Pro.",
    "bom": [
     "Chip M6",
@@ -5183,7 +5200,9 @@
    "vitrines": [],
    "alt": "Mac mini prateado visto de cima, com duas entradas USB-C e a de fone na frente",
    "palavras": "apple computador desktop compacto mac barato",
-   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe"
+   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
+   "asin": "B0HGMT5JT6",
+   "mudou": "2026-12-27"
   },
   {
    "id": "ipad-11-a16",
@@ -5192,7 +5211,7 @@
    "grupo": "iPad",
    "busca": "iPad 11 polegadas A16",
    "ml": "",
-   "resumo": "O iPad de entrada: estudo, leitura, filmes e videochamada.",
+   "resumo": "Versão azul com chip A16, Wi-Fi e 128 GB de armazenamento.",
    "texto": "Uma tela confortável para a escola e para o sofá. O chip A16 mantém os aplicativos rápidos no uso comum.",
    "bom": [
     "Tela de 11 polegadas",
@@ -5211,7 +5230,9 @@
    "vitrines": [],
    "alt": "iPad azul de costas, com uma câmera, ao lado de outro com a tela acesa",
    "palavras": "apple tablet estudo escola a16 barato",
-   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe"
+   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
+   "asin": "B0DZK1HM41",
+   "mudou": "2026-12-27"
   },
   {
    "id": "ipad-air-m4",
@@ -5342,7 +5363,7 @@
    "grupo": "Acessórios Apple",
    "busca": "carregador MagSafe Apple original",
    "ml": "",
-   "resumo": "Prende no iPhone por ímã e carrega sem fio.",
+   "resumo": "Carregador magnético da Apple com cabo de 1 metro e conector USB-C.",
    "texto": "Encosta e já está no lugar certo, sem procurar a posição. Prático na cabeceira e na mesa de trabalho.",
    "bom": [
     "Encaixe por ímã",
@@ -5364,7 +5385,9 @@
    "vitrines": [],
    "alt": "Carregador redondo branco com borda de metal e cabo trançado com ponta USB-C",
    "palavras": "apple magsafe carregador sem fio indução iphone",
-   "origem": "Ilustração 3D feita pela Encaixe com base no modelo real, sem vínculo com a Apple"
+   "origem": "Ilustração 3D feita pela Encaixe com base no modelo real, sem vínculo com a Apple",
+   "asin": "B0FQHPFDZL",
+   "mudou": "2026-12-27"
   },
   {
    "id": "capinha-magsafe-iphone",
@@ -5433,7 +5456,7 @@
    "grupo": "Acessórios Apple",
    "busca": "cabo USB-C Apple original",
    "ml": "",
-   "resumo": "Cabo trançado para iPhone, iPad e Mac com entrada USB-C.",
+   "resumo": "Cabo de 1 metro para recarga de até 60 W, com USB-C nas duas pontas.",
    "texto": "Carrega e passa arquivos. Um cabo extra no carro ou na mochila evita ficar sem bateria fora de casa.",
    "bom": [
     "Acabamento trançado",
@@ -5455,21 +5478,22 @@
    "vitrines": [],
    "alt": "Cabo branco trançado, enrolado, com duas pontas USB-C",
    "palavras": "apple cabo carregador usb-c iphone ipad mac original",
-   "origem": "Ilustração 3D feita pela Encaixe com base no modelo real, sem vínculo com a Apple"
+   "origem": "Ilustração 3D feita pela Encaixe com base no modelo real, sem vínculo com a Apple",
+   "asin": "B0DWVLWXLX",
+   "mudou": "2026-12-27"
   },
   {
    "id": "cachorrinho-aprender-brincar",
-   "nome": "Cachorrinho Aprender e Brincar Fisher-Price",
+   "nome": "Cachorrinho Aprende Comigo Fisher-Price JFD19",
    "dep": "infantil",
    "grupo": "0 a 12 meses",
    "busca": "Cachorrinho Aprender e Brincar Fisher-Price",
    "ml": "",
-   "resumo": "Ao apertar a pata, a orelha ou a barriga da pelúcia, a criança ouve músicas e frases.",
+   "resumo": "Os cinco botões na barriga do cachorrinho ativam músicas, sons e frases.",
    "texto": "Confira o idioma das falas e veja se o brinquedo já vem com as pilhas.",
    "bom": [
-    "Músicas e frases sobre cores, números e corpo",
-    "Pelúcia macia de abraçar",
-    "Presente clássico dos primeiros meses"
+    "Cinco botões na barriga",
+    "Músicas, sons e frases"
    ],
    "confira": [
     "Idade indicada na embalagem",
@@ -5482,7 +5506,8 @@
    "alt": "Cachorrinho de pelúcia marrom com orelha azul e botões coloridos na barriga",
    "palavras": "pelúcia musical fisher-price bebê presente brinquedo educativo",
    "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
-   "mudou": "2026-12-26"
+   "mudou": "2026-12-27",
+   "asin": "B0DR3PTGH3"
   },
   {
    "id": "mordedores-silicone",
@@ -5910,13 +5935,13 @@
   },
   {
    "id": "hot-wheels-carrinhos",
-   "nome": "Hot Wheels: pacote de carrinhos",
+   "nome": "Hot Wheels Mattel — 5 carrinhos sortidos",
    "dep": "infantil",
    "grupo": "3 a 6 anos",
    "busca": "Hot Wheels pacote carrinhos",
    "ml": "",
-   "resumo": "Carrinhos para criar pistas no chão ou ampliar a coleção.",
-   "texto": "Confira quantas unidades vêm no pacote e se é possível escolher os modelos ou se o envio é sortido.",
+   "resumo": "A partir de 3 anos. Os modelos e as cores variam entre os pacotes.",
+   "texto": "Os modelos são sortidos. Se a criança quiser um carrinho específico, procure uma oferta que identifique o modelo individualmente.",
    "bom": [
     "Modelos variados",
     "Pequenos para levar no bolso",
@@ -5933,7 +5958,8 @@
    "alt": "Cartela azul com cinco carrinhos coloridos",
    "palavras": "carrinho mattel hotwheels coleção pista",
    "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
-   "mudou": "2026-12-26"
+   "mudou": "2026-12-27",
+   "asin": "B000GKUEVE"
   },
   {
    "id": "lego-city",
@@ -6255,12 +6281,12 @@
   },
   {
    "id": "fralda-pampers-rn",
-   "nome": "Fralda Pampers RN",
+   "nome": "Fralda Pampers Primeiros Dias RN — 36 unidades",
    "dep": "bebe",
    "grupo": "Fraldas",
    "busca": "fralda Pampers RN recém-nascido",
    "ml": "",
-   "resumo": "Para os primeiros dias e a mala da maternidade.",
+   "resumo": "O pacote reúne 36 fraldas tamanho RN para a mala da maternidade ou o trocador.",
    "texto": "O bebê cresce rápido e logo passa para o P. Comece com um ou dois pacotes e complete depois do nascimento.",
    "bom": [
     "Tamanho para recém-nascidos",
@@ -6279,21 +6305,22 @@
    "vitrines": [],
    "alt": "Pacote verde e amarelo de fraldas com foto de recém-nascido",
    "palavras": "fralda descartável recém nascido pampers maternidade",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "asin": "B07GQB93FT",
+   "mudou": "2026-12-27"
   },
   {
    "id": "fralda-huggies-p",
-   "nome": "Fralda Huggies P",
+   "nome": "Fralda Huggies Máxima Proteção P — 48 unidades",
    "dep": "bebe",
    "grupo": "Fraldas",
    "busca": "fralda Huggies P pacote",
    "ml": "",
-   "resumo": "Para os primeiros meses, quando se troca mais.",
-   "texto": "A marca tem linhas diferentes, então leia o nome completo antes de fechar. Marca na cintura é sinal de subir de tamanho.",
+   "resumo": "Pacote com 48 fraldas descartáveis da linha Máxima Proteção em tamanho P.",
+   "texto": "Compare a faixa de peso indicada na embalagem com o tamanho usado pelo bebê. A modelagem varia por linha e marca.",
    "bom": [
-    "Boa ideia para chá de bebê",
-    "Várias linhas da marca",
-    "Pacotes de tamanhos diferentes"
+    "Tamanho P",
+    "48 unidades da linha Máxima Proteção"
    ],
    "confira": [
     "Faixa de peso indicada no pacote",
@@ -6307,16 +6334,18 @@
    "vitrines": [],
    "alt": "Pacote azul-turquesa e amarelo de fraldas tamanho P, com nuvens e um bebê desenhado",
    "palavras": "fralda descartável huggies chá de bebê",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "asin": "B07FN7VP5Y",
+   "mudou": "2026-12-27"
   },
   {
    "id": "fralda-pampers-confort-sec-m",
-   "nome": "Fralda Pampers Confort Sec M",
+   "nome": "Fralda Pampers Confort Sec M — 196 unidades",
    "dep": "bebe",
    "grupo": "Fraldas",
    "busca": "fralda Pampers Confort Sec M pacote econômico",
    "ml": "",
-   "resumo": "Tamanho usado por bastante tempo, bom para pacote grande.",
+   "resumo": "Pacote com 196 fraldas descartáveis em tamanho M para as trocas do dia a dia.",
    "texto": "Antes do pacote econômico, teste um pequeno para ver se veste bem e não vaza à noite.",
    "bom": [
     "Linha conhecida da Pampers",
@@ -6335,21 +6364,22 @@
    "vitrines": [],
    "alt": "Pacote verde e laranja de fraldas tamanho M, com nuvens e um bebê desenhado",
    "palavras": "fralda descartável pampers econômico",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "asin": "B09FFRMKNQ",
+   "mudou": "2026-12-27"
   },
   {
    "id": "fralda-huggies-g",
-   "nome": "Fralda Huggies G",
+   "nome": "Fralda Huggies Máxima Proteção G — 160 unidades",
    "dep": "bebe",
    "grupo": "Fraldas",
    "busca": "fralda Huggies G pacote econômico",
    "ml": "",
-   "resumo": "Para o bebê que rola, engatinha e não para.",
-   "texto": "Nesta fase, o ajuste na cintura e nas pernas é o que evita vazamento. Se a troca virou luta, veja a versão de vestir.",
+   "resumo": "Modelo aberto em tamanho G. A embalagem reúne 160 fraldas descartáveis.",
+   "texto": "Confira se o modelo aberto é o que você procura. Divida o preço final por 160 para comparar o custo de cada troca.",
    "bom": [
-    "Opções de fita e de vestir",
-    "Pacotes grandes para o mês",
-    "Ajuste para quem se mexe muito"
+    "Modelo aberto",
+    "160 unidades em tamanho G"
    ],
    "confira": [
     "Faixa de peso indicada no pacote",
@@ -6363,7 +6393,9 @@
    "vitrines": [],
    "alt": "Pacote amarelo e azul de fraldas tamanho G, com nuvens e um bebê desenhado",
    "palavras": "fralda descartável huggies econômico",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "asin": "B0BFXKZQ2Y",
+   "mudou": "2026-12-27"
   },
   {
    "id": "fralda-mamypoko-calca",
@@ -6396,12 +6428,12 @@
   },
   {
    "id": "fralda-turma-da-monica",
-   "nome": "Fralda Turma da Mônica",
+   "nome": "Fralda Turma da Mônica Baby Jumbo M — 28 unidades",
    "dep": "bebe",
    "grupo": "Fraldas",
    "busca": "fralda Turma da Mônica",
    "ml": "",
-   "resumo": "Mais uma marca conhecida para comparar no mês.",
+   "resumo": "Embalagem Jumbo com 28 fraldas descartáveis da linha Baby, tamanho M.",
    "texto": "O corte muda de uma marca para outra. Compre um pacote pequeno, veja o ajuste e depois parta para o maior.",
    "bom": [
     "Vários tamanhos",
@@ -6419,16 +6451,18 @@
    ],
    "vitrines": [],
    "alt": "Pacote verde de fraldas M com bola e argola amarela",
-   "palavras": "fralda descartável turma mônica"
+   "palavras": "fralda descartável turma mônica",
+   "asin": "B099KXW911",
+   "mudou": "2026-12-27"
   },
   {
    "id": "fralda-pampers-pants-xg",
-   "nome": "Fralda Pampers Pants XG",
+   "nome": "Fralda Pampers Premium Care Pants XG — 96 unidades",
    "dep": "bebe",
    "grupo": "Fraldas",
    "busca": "fralda Pampers Pants XG",
    "ml": "",
-   "resumo": "De vestir, para quem já anda e corre.",
+   "resumo": "Modelo de vestir com cintura elástica para trocar a criança em pé.",
    "texto": "Entra pelas pernas e tem elástico na cintura toda. Ajuda a criança a aprender o gesto de baixar e subir.",
    "bom": [
     "Elástico em toda a cintura",
@@ -6447,7 +6481,9 @@
    "vitrines": [],
    "alt": "Fralda de vestir branca com cintura elástica e estampa coral",
    "palavras": "fralda pants vestir pampers desfralde",
-   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe"
+   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
+   "asin": "B08K4JSQ2M",
+   "mudou": "2026-12-27"
   },
   {
    "id": "fralda-xxg-noturna",
@@ -6480,17 +6516,16 @@
   },
   {
    "id": "lenco-umedecido-combo",
-   "nome": "Lenço umedecido Huggies: combo",
+   "nome": "Lenços Huggies Rosto e Corpo — 4 pacotes de 48",
    "dep": "bebe",
    "grupo": "Lenços umedecidos",
    "busca": "lenço umedecido Huggies combo",
    "ml": "",
-   "resumo": "Vários pacotes: um no trocador, outro na bolsa.",
+   "resumo": "O combo traz 192 lenços para dividir entre a bolsa, o trocador e a creche.",
    "texto": "Serve na troca e também para mãos e rosto depois do lanche. Guarde bem fechado para não secar.",
    "bom": [
-    "Vários pacotes de uma vez",
-    "Bom para casa e passeio",
-    "Versões com e sem perfume"
+    "Quatro pacotes de 48 lenços",
+    "192 unidades ao todo"
    ],
    "confira": [
     "Total de lenços: divida o preço pela quantidade",
@@ -6504,21 +6539,22 @@
    "vitrines": [],
    "alt": "Dois pacotes vermelhos e brancos de lenços umedecidos",
    "palavras": "lenço umedecido huggies combo bebê",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "asin": "B07MJ251Z8",
+   "mudou": "2026-12-27"
   },
   {
    "id": "lenco-umedecido-pampers",
-   "nome": "Lenço umedecido Pampers",
+   "nome": "Lenços Pampers Cuidado de Bebê — 192 unidades",
    "dep": "bebe",
    "grupo": "Lenços umedecidos",
    "busca": "lenço umedecido Pampers pacote",
    "ml": "",
-   "resumo": "Entra no mesmo pedido das fraldas.",
-   "texto": "A tampa rígida abre com uma mão enquanto a outra segura o bebê. Não jogue no vaso: entope o encanamento.",
+   "resumo": "Conjunto com 192 lenços umedecidos da linha Cuidado de Bebê, da Pampers.",
+   "texto": "Feche a embalagem após cada uso para conservar a umidade dos lenços. Descarte o lenço usado no lixo.",
    "bom": [
-    "Tampa rígida em várias versões",
-    "Pacotes menores para a bolsa",
-    "Fácil de repor com as fraldas"
+    "192 unidades",
+    "Linha Cuidado de Bebê"
    ],
    "confira": [
     "Total de lenços: divida o preço pela quantidade",
@@ -6532,7 +6568,9 @@
    "vitrines": [],
    "alt": "Pacote verde de lenços umedecidos com tampa branca",
    "palavras": "lenço umedecido pampers bebê",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "asin": "B0CGY62F23",
+   "mudou": "2026-12-27"
   },
   {
    "id": "lenco-umedecido-sem-perfume",
@@ -7711,22 +7749,22 @@
   },
   {
    "id": "lapis-de-cor-24-cores",
-   "nome": "Lápis de cor 24 cores",
+   "nome": "Lápis de cor BIC Evolution sextavados, 24 cores",
    "dep": "volta-as-aulas",
    "grupo": "Lápis, canetas e borrachas",
    "busca": "lápis de cor 24 cores escolar",
    "ml": "",
-   "resumo": "Cores suficientes para o ano inteiro.",
-   "texto": "Com 24 cores já dá para fazer sombra e tom de pele sem misturar tanto. Para os menores, o lápis triangular ajuda a segurar.",
+   "resumo": "O formato sextavado ajuda a evitar que os lápis rolem pela mesa.",
+   "texto": "Separe os tons claros e escuros de uma mesma cor para criar sombras nos desenhos.",
    "bom": [
-    "Boa variedade para desenho e mapas",
-    "Dura mais que o jogo de 12 no uso diário",
-    "Pode dividir a caixa entre irmãos"
+    "Caixa com 24 cores",
+    "Corpo sextavado",
+    "Boa variedade para mapas e desenhos"
    ],
    "confira": [
-    "Se são 24 lápis ou 12 lápis de duas pontas",
-    "Formato: triangular ajuda quem está aprendendo",
-    "Selo do Inmetro"
+    "Quantidade e formato dos lápis",
+    "Compatibilidade com o apontador",
+    "Indicação de idade na embalagem"
    ],
    "combina": [
     "lapis-preto-borracha-e-apontador",
@@ -7736,7 +7774,9 @@
    "vitrines": [],
    "alt": "Vinte e quatro lápis de cor alinhados, do preto ao rosa",
    "palavras": "lapis colorido desenho pintar arte",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "asin": "B0778T3SRK",
+   "mudou": "2026-12-27"
   },
   {
    "id": "lapis-de-cor-jumbo",
@@ -7858,12 +7898,12 @@
   },
   {
    "id": "marca-texto-tons-pastel",
-   "nome": "Marca-texto em tons pastel",
+   "nome": "Marca-textos CIS Lumini Pastel, 6 cores",
    "dep": "volta-as-aulas",
    "grupo": "Lápis, canetas e borrachas",
    "busca": "marca texto tons pastel kit",
    "ml": "",
-   "resumo": "Destaca sem cansar a vista.",
+   "resumo": "Separe definições, exemplos e datas por cor na hora de revisar.",
    "texto": "Dê um sentido para cada cor: definição, data, exemplo. Na revisão, você acha o assunto antes de ler.",
    "bom": [
     "Cores suaves, que não escondem a letra",
@@ -7883,7 +7923,9 @@
    "vitrines": [],
    "alt": "Seis marca-textos lado a lado: lilás, rosa, pêssego, amarelo, verde e azul",
    "palavras": "marca texto pastel resumo lettering estudo",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "asin": "B07P371C7G",
+   "mudou": "2026-12-27"
   },
   {
    "id": "lapis-preto-borracha-e-apontador",
@@ -7916,17 +7958,16 @@
   },
   {
    "id": "apontador-com-deposito",
-   "nome": "Apontador com depósito",
+   "nome": "Apontador Maped Boogy com depósito e 2 furos",
    "dep": "volta-as-aulas",
    "grupo": "Lápis, canetas e borrachas",
    "busca": "apontador com depósito escolar",
    "ml": "",
-   "resumo": "A raspa fica dentro, não na carteira.",
-   "texto": "O depósito transparente mostra quando está cheio. Dá para apontar na carteira, sem ir até o lixo a cada ponta.",
+   "resumo": "Dois furos para lápis de espessuras diferentes e depósito para guardar as aparas.",
+   "texto": "Use o furo que se ajusta melhor ao diâmetro do lápis. O depósito guarda as aparas até a hora de esvaziar.",
    "bom": [
-    "Guarda a raspa do lápis",
-    "Transparente, mostra quando esvaziar",
-    "Fácil de limpar"
+    "Dois furos de tamanhos diferentes",
+    "Depósito para as aparas"
    ],
    "confira": [
     "Se tem furo para lápis jumbo",
@@ -7941,7 +7982,9 @@
    "vitrines": [],
    "alt": "Apontador azul com depósito transparente e lâmina de metal",
    "palavras": "apontador reservatorio lixeira azul",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "asin": "B0082C6K0M",
+   "mudou": "2026-12-27"
   },
   {
    "id": "apontador-e-borracha-neon",
@@ -8415,12 +8458,12 @@
   },
   {
    "id": "calculadora-cientifica",
-   "nome": "Calculadora científica",
+   "nome": "Calculadora científica Casio FX-82MS-2-S4-DH preta",
    "dep": "volta-as-aulas",
    "grupo": "Calculadoras",
    "busca": "calculadora científica escolar",
    "ml": "",
-   "resumo": "Para física, química e matemática do médio.",
+   "resumo": "Modelo com 240 funções para trabalhar com frações, potências e trigonometria.",
    "texto": "Faz seno, raiz, potência e fração. Aprenda a usar antes da prova: cada modelo põe as teclas em um lugar.",
    "bom": [
     "Funções do ensino médio e do começo da faculdade",
@@ -8442,7 +8485,9 @@
    ],
    "alt": "Calculadora científica preta com teclas de funções e direcional no centro",
    "palavras": "calculadora seno raiz engenharia ensino medio",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "asin": "B0D24MHSNN",
+   "mudou": "2026-12-27"
   },
   {
    "id": "calculadora-basica",
@@ -8883,13 +8928,13 @@
   },
   {
    "id": "caderno-de-desenho",
-   "nome": "Caderno de desenho",
+   "nome": "Caderno de desenho Tilibra Académie Sense A4, 150 g/m²",
    "dep": "volta-as-aulas",
    "grupo": "Cadernos e agendas",
    "busca": "caderno de desenho espiral grande escolar",
    "ml": "",
-   "resumo": "Folha lisa e firme para desenhar.",
-   "texto": "Papel mais grosso aguenta lápis de cor e canetinha sem marcar o outro lado. Costuma aparecer na lista do fundamental.",
+   "resumo": "Espiral e folhas sem pauta para esboços, ilustrações e estudos de desenho.",
+   "texto": "O formato A4 permite fazer esboços maiores. Ao usar canetinhas, teste a tinta em um canto antes de desenhar no verso.",
    "bom": [
     "Folhas sem pauta",
     "Papel mais firme que o do caderno comum",
@@ -8908,7 +8953,9 @@
    "vitrines": [],
    "alt": "Caderno de desenho em espiral com uma árvore a lápis",
    "palavras": "caderno cartografia folha lisa arte",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "asin": "B0788VXYPH",
+   "mudou": "2026-12-27"
   },
   {
    "id": "caderno-brochura",
@@ -9086,17 +9133,17 @@
   },
   {
    "id": "blocos-adesivos",
-   "nome": "Blocos adesivos",
+   "nome": "Blocos adesivos Post-it 3M multicor, 200 folhas",
    "dep": "volta-as-aulas",
    "grupo": "Lápis, canetas e borrachas",
    "busca": "bloco adesivo notas coloridas marcador de página",
    "ml": "",
-   "resumo": "Recado, resumo e página marcada.",
-   "texto": "Cole no livro emprestado em vez de riscar. Os marcadores estreitos separam os capítulos da prova.",
+   "resumo": "Quatro blocos de 50 folhas para marcar páginas e anotar lembretes.",
+   "texto": "Use uma cor para cada assunto. Deixe parte da folha para fora do livro se quiser localizar a página ao abrir o material.",
    "bom": [
-    "Não estraga o livro",
-    "Cores ajudam a separar assuntos",
-    "Marcadores finos em alguns kits"
+    "Quatro blocos de cores diferentes",
+    "50 folhas por bloco",
+    "Pode separar as anotações por matéria"
    ],
    "confira": [
     "Tamanho das folhas",
@@ -9111,21 +9158,22 @@
    "vitrines": [],
    "alt": "Blocos adesivos coloridos empilhados",
    "palavras": "post notas autoadesivas marcador pagina",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "asin": "B0778PL84X",
+   "mudou": "2026-12-27"
   },
   {
    "id": "canetinhas-hidrograficas-12-cores",
-   "nome": "Canetinhas hidrográficas 12 cores",
+   "nome": "Canetinhas Faber-Castell Vai e Vem, 12 cores",
    "dep": "volta-as-aulas",
    "grupo": "Arte e recorte",
    "busca": "canetinha hidrográfica 12 cores lavável",
    "ml": "",
-   "resumo": "Cor forte para cartaz e desenho.",
-   "texto": "A lavável sai da roupa com mais facilidade. Ensine a tampar até o clique, porque é isso que faz durar.",
+   "resumo": "Doze cores para desenhar, destacar títulos e fazer cartazes.",
+   "texto": "As doze cores ajudam a diferenciar os títulos nos cartazes. Tampe as canetas depois de usar para evitar que sequem.",
    "bom": [
-    "Cores vivas",
-    "Modelos laváveis para os pequenos",
-    "Boa para cartaz e capa de trabalho"
+    "Conjunto de 12 cores",
+    "Útil para desenhos e cartazes"
    ],
    "confira": [
     "Se é lavável",
@@ -9140,16 +9188,18 @@
    "vitrines": [],
    "alt": "Doze canetinhas coloridas lado a lado",
    "palavras": "canetinha colorir hidrocor pintar",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "asin": "B072M2YXVG",
+   "mudou": "2026-12-27"
   },
   {
    "id": "giz-de-cera",
-   "nome": "Giz de cera",
+   "nome": "Giz de cera jumbo Faber-Castell, 12 cores",
    "dep": "volta-as-aulas",
    "grupo": "Arte e recorte",
    "busca": "giz de cera jumbo 12 cores escolar",
    "ml": "",
-   "resumo": "Bom de segurar e difícil de quebrar.",
+   "resumo": "O formato grosso facilita a pegada para colorir áreas maiores.",
    "texto": "O jumbo é mais fácil para mãos pequenas. Não seca se ficar aberto, o que ajuda na educação infantil.",
    "bom": [
     "Não precisa de ponta",
@@ -9169,7 +9219,9 @@
    "vitrines": [],
    "alt": "Caixa amarela com giz de cera de doze cores",
    "palavras": "giz cera jumbo creche pintar",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "asin": "B0CGCDZRBL",
+   "mudou": "2026-12-27"
   },
   {
    "id": "tinta-guache-escolar",
@@ -9202,12 +9254,12 @@
   },
   {
    "id": "massinha-de-modelar-escolar",
-   "nome": "Massinha de modelar escolar",
+   "nome": "Massinha de modelar Acrilex Soft, 12 cores",
    "dep": "volta-as-aulas",
    "grupo": "Arte e recorte",
    "busca": "massinha de modelar escolar 12 cores",
    "ml": "",
-   "resumo": "Mão ocupada e coordenação em dia.",
+   "resumo": "Doze cores para modelar formas e criar novos tons misturando pequenas porções.",
    "texto": "Amassar e enrolar prepara a mão para escrever. Guarde bem fechada para não endurecer.",
    "bom": [
     "Trabalha a força dos dedos",
@@ -9227,26 +9279,27 @@
    "vitrines": [],
    "alt": "Bastões de massinha coloridos na embalagem",
    "palavras": "massa modelar criança creche",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "asin": "B077QC6TF4",
+   "mudou": "2026-12-27"
   },
   {
    "id": "tesoura-sem-ponta",
-   "nome": "Tesoura sem ponta",
+   "nome": "Tesoura sem ponta Faber-Castell Little Creatives",
    "dep": "volta-as-aulas",
    "grupo": "Arte e recorte",
    "busca": "tesoura escolar sem ponta",
    "ml": "",
-   "resumo": "Corta papel com mais segurança.",
+   "resumo": "Para recortes de papel na pré-escola, com a supervisão de um adulto.",
    "texto": "A ponta redonda diminui o risco de machucar, mas a criança pequena ainda precisa de um adulto por perto.",
    "bom": [
     "Ponta arredondada",
-    "Cabo de plástico confortável",
-    "Dura mais de um ano letivo"
+    "Cabo com espaço para os dedos"
    ],
    "confira": [
-    "Versão para canhoto, se for o caso",
-    "Tamanho para a mão da criança",
-    "Selo do Inmetro"
+    "A cor enviada pode variar",
+    "Indicação de idade na embalagem",
+    "Tamanho da tesoura para a mão da criança"
    ],
    "combina": [
     "cola-em-bastao",
@@ -9256,26 +9309,28 @@
    "vitrines": [],
    "alt": "Tesoura escolar de ponta redonda e cabo rosa",
    "palavras": "tesoura escolar recorte criança canhoto",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "asin": "B0D1H5B9QF",
+   "mudou": "2026-12-27"
   },
   {
    "id": "cola-em-bastao",
-   "nome": "Cola em bastão",
+   "nome": "Cola em bastão Pritt 20 g",
    "dep": "volta-as-aulas",
    "grupo": "Arte e recorte",
    "busca": "cola em bastão escolar 20g kit",
    "ml": "",
-   "resumo": "Cola sem enrugar a folha.",
-   "texto": "Suja menos que a líquida e seca rápido. Compre mais de uma, porque a tampa some e a cola resseca.",
+   "resumo": "Para colar recortes, fotos e folhas do caderno sem usar cola líquida.",
+   "texto": "Passe uma camada fina no verso do recorte, inclusive nas bordas. Tampe o bastão após o uso para evitar que resseque.",
    "bom": [
     "Não molha o papel",
     "Seca rápido",
     "Cabe no estojo"
    ],
    "confira": [
-    "Peso de cada bastão",
-    "Se é atóxica e lavável",
-    "Quantidade no kit"
+    "Quantidade de bastões no anúncio",
+    "Peso de 20 g por unidade",
+    "Indicação de uso na embalagem"
    ],
    "combina": [
     "tesoura-sem-ponta",
@@ -9285,7 +9340,9 @@
    "vitrines": [],
    "alt": "Cola em bastão vermelha com a tampa ao lado",
    "palavras": "cola bastao papel colagem",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "asin": "B07DJN8GLZ",
+   "mudou": "2026-12-27"
   },
   {
    "id": "estojo-completo-com-material",
@@ -9491,22 +9548,22 @@
   },
   {
    "id": "papel-sulfite-a4",
-   "nome": "Papel sulfite A4",
+   "nome": "Papel sulfite Chamex A4, 75 g/m², 500 folhas",
    "dep": "volta-as-aulas",
    "grupo": "Para a faculdade",
    "busca": "papel sulfite a4 75g 500 folhas",
    "ml": "",
-   "resumo": "Para trabalho, prova e rascunho.",
-   "texto": "Um pacote de 500 folhas costuma durar o semestre em casa. Use o verso como rascunho.",
+   "resumo": "Uma resma para imprimir trabalhos, fazer simulados e rascunhar.",
+   "texto": "Uma resma contém 500 folhas. Para comparar ofertas de pacotes diferentes, divida o valor pelo total de folhas.",
    "bom": [
     "Serve em jato de tinta e laser",
     "Usado em casa e na escola",
     "Bom para rascunho e simulado"
    ],
    "confira": [
-    "Gramatura: 75 g/m² é o comum",
-    "Número de folhas no pacote",
-    "Se a escola pediu por engano como material coletivo"
+    "Papel A4 de 75 g/m²",
+    "Quantidade de folhas por resma",
+    "Formato aceito pela impressora"
    ],
    "combina": [
     "epson-ecotank-l3250",
@@ -9516,7 +9573,9 @@
    "vitrines": [],
    "alt": "Pilha de papel sulfite branco",
    "palavras": "folha resma impressora oficio",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "asin": "B01CZXF4XW",
+   "mudou": "2026-12-27"
   },
   {
    "id": "prancheta-escolar",
@@ -12005,8 +12064,8 @@
    "dep": "casa-e-cozinha",
    "busca": "ar condicionado LG Dual Inverter Compact 9000 BTU Frio 220V",
    "ml": "",
-   "resumo": "Split inverter. 9.000 BTUs, 220 V; frio.",
-   "texto": "Opção de climatização de 9000 BTUs, 220 V. O botão abre uma busca na Amazon; confira o modelo, ciclo e voltagem na página do vendedor.",
+   "resumo": "Split LG Dual Inverter Compact de 9.000 BTUs, ciclo frio, 220 V.",
+   "texto": "Antes de comprar, confirme se a oferta inclui as unidades interna e externa. Confira também o espaço para instalar a condensadora.",
    "bom": [
     "Capacidade indicada: 9000 BTUs",
     "Tipo: Split inverter"
@@ -12020,7 +12079,9 @@
    "vitrines": [],
    "alt": "Ar-condicionado split branco visto de lado, com a tampa fechada",
    "palavras": "ar condicionado climatizacao verão 9000 btus 220v LG Dual Inverter Compact 9000 BTU Frio",
-   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe"
+   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
+   "asin": "B0CG6NK4V8",
+   "mudou": "2026-12-27"
   },
   {
    "id": "ar-condicionado-samsung-windfree-ai-pro-12000-btus-frio-220v",
@@ -12028,8 +12089,8 @@
    "dep": "casa-e-cozinha",
    "busca": "ar condicionado Samsung WindFree AI Pro 12000 BTU Frio 220V",
    "ml": "",
-   "resumo": "Split inverter. 12.000 BTUs, 220 V; frio.",
-   "texto": "Opção de climatização de 12000 BTUs, 220 V. O botão abre uma busca na Amazon; confira o modelo, ciclo e voltagem na página do vendedor.",
+   "resumo": "Split Samsung de 12.000 BTUs com Wi-Fi, ciclo frio, 220 V.",
+   "texto": "As referências do conjunto são AR60H12D1AWNAZ e AR60H12D1AWXAZ. Confira os dois códigos no anúncio e veja se a instalação está incluída.",
    "bom": [
     "Capacidade indicada: 12000 BTUs",
     "Tipo: Split inverter"
@@ -12043,7 +12104,9 @@
    "vitrines": [],
    "alt": "Ar-condicionado split com a parte frontal microperfurada",
    "palavras": "ar condicionado climatizacao verão 12000 btus 220v Samsung WindFree AI Pro 12000 BTU Frio",
-   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe"
+   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
+   "asin": "B0HJ38H4CC",
+   "mudou": "2026-12-27"
   },
   {
    "id": "ar-condicionado-midea-ecomaster-12000-btus-quente-frio-220v",
@@ -12212,8 +12275,8 @@
    "dep": "casa-e-cozinha",
    "busca": "ar condicionado Philco PAC12000QF5 portátil 12000 BTU 127V",
    "ml": "",
-   "resumo": "Portátil. 12.000 BTUs, 127 V; quente/frio.",
-   "texto": "Opção de climatização de 12000 BTUs, 127 V. O botão abre uma busca na Amazon; confira o modelo, ciclo e voltagem na página do vendedor.",
+   "resumo": "Philco PAC12000QF5 portátil de 12.000 BTUs, ciclo quente e frio, 127 V.",
+   "texto": "Antes da compra, meça a abertura da janela para a saída de ar e confira o kit de instalação que acompanha o aparelho.",
    "bom": [
     "Capacidade indicada: 12000 BTUs",
     "Tipo: Portátil"
@@ -12227,7 +12290,9 @@
    "vitrines": [],
    "alt": "Ar-condicionado portátil branco com grade preta superior",
    "palavras": "ar condicionado climatizacao verão 12000 btus 127v Philco PAC12000QF5 portátil 12000 BTU",
-   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe"
+   "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
+   "asin": "B0BBJVMF7B",
+   "mudou": "2026-12-27"
   },
   {
    "id": "ar-condicionado-consul-ccb07gb-janela-7500-btus-frio-127v",
@@ -14193,16 +14258,16 @@
   },
   {
    "id": "quatro-em-linha",
-   "nome": "Jogo quatro em linha",
+   "nome": "Hasbro Gaming Connect 4 Grab and Go portátil",
    "dep": "infantil",
    "grupo": "Jogos e criatividade",
    "busca": "jogo quatro em linha",
    "ml": "",
-   "resumo": "Quem alinha quatro fichas primeiro? Vale na horizontal, vertical ou diagonal.",
+   "resumo": "Dois jogadores a partir de 6 anos tentam alinhar quatro fichas da mesma cor.",
    "texto": "Compare as dimensões do painel e das fichas. As versões de viagem ocupam menos espaço na mesa.",
    "bom": [
-    "Uma abertura na base agiliza a próxima rodada",
-    "Um estojo ajuda a guardar as duas cores separadas"
+    "Versão portátil para duas pessoas",
+    "Partidas em linhas horizontais, verticais e diagonais"
    ],
    "confira": [
     "Faixa etária indicada na embalagem",
@@ -14218,7 +14283,8 @@
    "alt": "Painel azul perfurado com fichas vermelhas e amarelas e duas pilhas ao lado",
    "palavras": "quatro em linha 4 em linha quatro seguidos jogo de estratégia fichas",
    "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
-   "mudou": "2026-12-26"
+   "mudou": "2026-12-27",
+   "asin": "B0CTN49YD4"
   },
   {
    "id": "conjunto-agasalho-treino",
@@ -17275,13 +17341,13 @@
   },
   {
    "id": "mouse-vertical",
-   "nome": "Mouse vertical",
+   "nome": "Mouse vertical sem fio Logitech Lift",
    "dep": "tecnologia",
    "grupo": "Mesa de trabalho",
    "busca": "mouse vertical ergonômico",
    "ml": "",
-   "resumo": "O formato inclinado permite mover o mouse com a mão de lado.",
-   "texto": "Confira se o modelo é para destros ou canhotos e compare as medidas com o tamanho da sua mão.",
+   "resumo": "Modelo grafite com conexão por Bluetooth ou receptor USB Logi Bolt.",
+   "texto": "O Lift deixa a mão inclinada enquanto você usa o mouse. Verifique o lado de uso e as dimensões antes de escolher.",
    "bom": [
     "O formato inclinado permite mover o mouse com a mão de lado."
    ],
@@ -17298,9 +17364,10 @@
    "alt": "Mouse vertical em imagem ilustrativa",
    "palavras": "Mesa de trabalho Tecnologia Tecnologia achados",
    "origem": "Imagem ilustrativa da coleção de 123 produtos da Encaixe",
-   "mudou": "2026-12-26",
+   "mudou": "2026-12-27",
    "categoria": "Tecnologia",
-   "colecao": "achados"
+   "colecao": "achados",
+   "asin": "B09J1TB35S"
   },
   {
    "id": "mouse-pad-grande",
@@ -17333,13 +17400,13 @@
   },
   {
    "id": "webcam-para-computador",
-   "nome": "Webcam para computador",
+   "nome": "Webcam Full HD Logitech C920s",
    "dep": "tecnologia",
    "grupo": "Áudio e vídeo",
    "busca": "webcam usb para computador com clipe",
    "ml": "",
-   "resumo": "Permite ajustar o enquadramento das chamadas sem mudar a posição do notebook.",
-   "texto": "Confira a abertura do clipe e a taxa de quadros disponível na resolução que você pretende usar.",
+   "resumo": "Vídeo em 1080p a 30 quadros por segundo, microfone e tampa de privacidade.",
+   "texto": "Prenda a câmera na borda da tela para ajustar a altura das chamadas. A tampa cobre a lente quando você termina a reunião.",
    "bom": [
     "Permite ajustar o enquadramento das chamadas sem mudar a posição do notebook."
    ],
@@ -17355,9 +17422,10 @@
    "alt": "Webcam para computador em imagem ilustrativa",
    "palavras": "Áudio e vídeo Tecnologia Tecnologia achados",
    "origem": "Imagem ilustrativa da coleção de 123 produtos da Encaixe",
-   "mudou": "2026-12-26",
+   "mudou": "2026-12-27",
    "categoria": "Tecnologia",
-   "colecao": "achados"
+   "colecao": "achados",
+   "asin": "B07K986YLL"
   },
   {
    "id": "microfone-usb-com-tripe",
@@ -17445,13 +17513,13 @@
   },
   {
    "id": "roteador-wi-fi",
-   "nome": "Roteador Wi-Fi",
+   "nome": "Roteador Huawei AX2S AX1500",
    "dep": "tecnologia",
    "grupo": "Conectividade e dados",
    "busca": "roteador wifi dual band gigabit",
    "ml": "",
-   "resumo": "Distribui a conexão de internet entre os aparelhos da casa por Wi-Fi e cabo.",
-   "texto": "Compare a velocidade das portas de rede com seu plano e conte as saídas para os aparelhos com fio.",
+   "resumo": "Modelo branco com Wi-Fi 6 e quatro antenas, referência WS7000-42.",
+   "texto": "O AX2S permite conectar aparelhos por Wi-Fi ou cabo. Conte quantas saídas de rede você precisa antes de escolher o roteador.",
    "bom": [
     "Distribui a conexão de internet entre os aparelhos da casa por Wi-Fi e cabo."
    ],
@@ -17467,9 +17535,10 @@
    "alt": "Roteador Wi-Fi em imagem ilustrativa",
    "palavras": "Conectividade e dados Tecnologia Tecnologia achados",
    "origem": "Imagem ilustrativa da coleção de 123 produtos da Encaixe",
-   "mudou": "2026-12-26",
+   "mudou": "2026-12-27",
    "categoria": "Tecnologia",
-   "colecao": "achados"
+   "colecao": "achados",
+   "asin": "B0BP891NZZ"
   },
   {
    "id": "cabo-de-rede-ethernet",
@@ -22752,12 +22821,12 @@
   },
   {
    "id": "telefone-de-brinquedo",
-   "nome": "Telefone de brinquedo",
+   "nome": "Fisher-Price Novo Telefone Feliz",
    "dep": "infantil",
    "grupo": "Faz de conta",
    "busca": "telefone de brinquedo infantil com disco",
    "ml": "",
-   "resumo": "Um telefone de mesa para brincar de fazer ligações.",
+   "resumo": "A partir de 1 ano. O disco gira e os olhos se mexem quando a criança puxa o telefone.",
    "texto": "O disco permite escolher os números enquanto a criança inventa diálogos e recados.",
    "bom": [
     "O disco permite inventar sequências de números"
@@ -22779,7 +22848,8 @@
    "mudou": "2026-12-27",
    "nivel": "economica",
    "categoria": "Brinquedos",
-   "colecao": "selecao8"
+   "colecao": "selecao8",
+   "asin": "B01N7W4YLV"
   },
   {
    "id": "frutas-de-brinquedo-para-cortar",
@@ -23404,12 +23474,12 @@
   },
   {
    "id": "torre-de-equilibrio-de-madeira",
-   "nome": "Torre de equilíbrio de madeira",
+   "nome": "Jenga Clássico Hasbro Gaming — 54 blocos de madeira",
    "dep": "infantil",
    "grupo": "Jogos e criatividade",
    "busca": "jogo torre de equilíbrio blocos madeira empilhar",
    "ml": "",
-   "resumo": "Retire uma peça e devolva ao topo sem derrubar a torre.",
+   "resumo": "A partir de 6 anos. Retire um bloco e leve ao topo sem derrubar a torre.",
    "texto": "A espessura das peças influencia o tamanho da torre e o espaço necessário para brincar na mesa.",
    "bom": [
     "O mesmo conjunto de blocos rende torres de diferentes alturas"
@@ -23431,16 +23501,17 @@
    "mudou": "2026-12-27",
    "nivel": "intermediaria",
    "categoria": "Brinquedos",
-   "colecao": "selecao8"
+   "colecao": "selecao8",
+   "asin": "B00ABA0ZOA"
   },
   {
    "id": "jogo-de-batalha-naval",
-   "nome": "Jogo de batalha naval",
+   "nome": "Batalha Naval Grow — 2 jogadores",
    "dep": "infantil",
    "grupo": "Jogos e criatividade",
    "busca": "jogo batalha naval tabuleiros dois jogadores",
    "ml": "",
-   "resumo": "Encontre a frota adversária por coordenadas.",
+   "resumo": "A partir de 8 anos. Use coordenadas para descobrir onde está a frota adversária.",
    "texto": "Painéis na vertical escondem a posição dos navios e servem para marcar cada tentativa da partida.",
    "bom": [
     "Os painéis mantêm as posições da frota em segredo"
@@ -23462,7 +23533,8 @@
    "mudou": "2026-12-27",
    "nivel": "intermediaria",
    "categoria": "Brinquedos",
-   "colecao": "selecao8"
+   "colecao": "selecao8",
+   "asin": "B077PJBVWV"
   },
   {
    "id": "jogo-de-pescaria-magnetica",

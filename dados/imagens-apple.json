@@ -19,7 +19,9 @@
    "fonte": "Ilustração da Encaixe revisada com inteligência artificial",
    "sha256": "527730b7af95844da845aef6959ce69bc593d3fe1ac719f21e0d14057d94d301",
    "cor": "Bordô"
-  }
+  },
+  "asin": "B0HJB3LTS7",
+  "variante": "Versão bordô com 512 GB de armazenamento e tela de 6,9 polegadas."
  },
  "iphone-18-pro": {
   "nome": "iPhone 18 Pro",
@@ -40,7 +42,9 @@
    "fonte": "Ilustração da Encaixe revisada com inteligência artificial",
    "sha256": "bcbd74984ef4a1e97a6cb2e2f6c9f1d4b5cee506910f5e92ad3ee5989d6554b0",
    "cor": "Prateado"
-  }
+  },
+  "asin": "B0HJ9YB5QN",
+  "variante": "Versão prateada com 256 GB de armazenamento e tela de 6,3 polegadas."
  },
  "iphone-air": {
   "nome": "iPhone Air",
@@ -60,7 +64,9 @@
    "fonte": "Ilustração da Encaixe revisada com inteligência artificial",
    "sha256": "8b23162a87b922c947599ea572dfc7033593cbaaca31e8a7fffbec31ec66dd59",
    "cor": "Azul-céu"
-  }
+  },
+  "asin": "B0FQHRD3MD",
+  "variante": "Modelo azul-céu com 256 GB e tela de 6,5 polegadas."
  },
  "iphone-17": {
   "nome": "iPhone 17",
@@ -125,7 +131,9 @@
    "fonte": "Ilustração da Encaixe revisada com inteligência artificial",
    "sha256": "ccda83c77bc7e6361c78afae389f94a7d18de483a222c1c1dd16bface6ac28c2",
    "cor": "Ultramarino"
-  }
+  },
+  "asin": "B0DJFRYWK8",
+  "variante": "Versão ultramarino com 128 GB de armazenamento e chip A18."
  },
  "macbook-neo": {
   "nome": "MacBook Neo de 13 polegadas",
@@ -138,7 +146,9 @@
    "tipo": "ilustracao",
    "fonte": "3D próprio, com medidas e cores da ficha oficial",
    "sha256": "0b322742d379927c262fd3ec58404490dd47ee12ceea65eba0512615cb6ccca7"
-  }
+  },
+  "asin": "B0GR6QYR4T",
+  "variante": "Modelo amarelo-cítrico com chip A18 Pro, 8 GB de memória e SSD de 256 GB."
  },
  "macbook-air-13-m5": {
   "nome": "MacBook Air de 13 polegadas (M5)",
@@ -184,7 +194,9 @@
    "fonte": "3D próprio, com medidas e cores da ficha oficial",
    "sha256": "5e500df3294f876834a4eb7e698a77c53bdd0ae86c3a697a54d11cd16b943769",
    "cor": "Estelar"
-  }
+  },
+  "asin": "B0GR1T8K1B",
+  "variante": "Modelo estelar com chip M5, 16 GB de memória e SSD de 1 TB."
  },
  "macbook-pro-14-m6": {
   "nome": "MacBook Pro de 14 polegadas (M6)",
@@ -204,7 +216,9 @@
    "fonte": "3D próprio, com base no modelo real",
    "sha256": "202373a098f9d773b8dd598f73bbedef60bbde5fd843529d7f092aa791f4435b",
    "cor": "Preto-espacial"
-  }
+  },
+  "asin": "B0HPGNC77D",
+  "variante": "Modelo preto-espacial com chip M6, 24 GB de memória e SSD de 1 TB."
  },
  "imac-24-m6": {
   "nome": "iMac de 24 polegadas (M6)",
@@ -227,7 +241,9 @@
    "fonte": "3D próprio, com medidas e cores da ficha oficial",
    "sha256": "45bb5f3e7172b421723689b3204a79c175d11a6d84eb09bc0906266b5a5945df",
    "cor": "Azul"
-  }
+  },
+  "asin": "B0HPGYZZ9R",
+  "variante": "Modelo azul com chip M6, 16 GB de memória e 256 GB de armazenamento."
  },
  "mac-mini-m6": {
   "nome": "Mac mini (M6)",
@@ -245,7 +261,9 @@
    "fonte": "Ilustração da Encaixe revisada com inteligência artificial",
    "sha256": "6ac023857521f1598e1021be889fd08aa10e23f6d09d774cc9b5b29f78b2c45b",
    "cor": "Prateado"
-  }
+  },
+  "asin": "B0HGMT5JT6",
+  "variante": "Modelo prateado com chip M6, 16 GB de memória e 256 GB de armazenamento."
  },
  "ipad-11-a16": {
   "nome": "iPad de 11 polegadas (A16)",
@@ -266,7 +284,9 @@
    "fonte": "Ilustração da Encaixe revisada com inteligência artificial",
    "sha256": "9ea0b22e7122407f2772eb8bcee805feedede18b3290b76d78e460beba903ef9",
    "cor": "Azul"
-  }
+  },
+  "asin": "B0DZK1HM41",
+  "variante": "Versão azul com chip A16, Wi-Fi e 128 GB de armazenamento."
  },
  "ipad-air-m4": {
   "nome": "iPad Air (M4)",
@@ -351,7 +371,9 @@
    "tipo": "ilustracao",
    "fonte": "3D próprio, com medidas e cores da ficha oficial",
    "sha256": "5e8a51e33ff92876426e54d15225efe5d5dc20e0fe1f10ba7201d1e9c6fa1991"
-  }
+  },
+  "asin": "B0FQHPFDZL",
+  "variante": "Carregador magnético da Apple com cabo de 1 metro e conector USB-C."
  },
  "capinha-magsafe-iphone": {
   "nome": "Capinha com MagSafe para iPhone",
@@ -393,6 +415,8 @@
    "tipo": "ilustracao",
    "fonte": "3D próprio, com medidas e cores da ficha oficial",
    "sha256": "9a7e45f6f34502b8e789e78dbf313f8bba364ab04fe204133a38f5aa00ddcd73"
-  }
+  },
+  "asin": "B0DWVLWXLX",
+  "variante": "Cabo de 1 metro para recarga de até 60 W, com USB-C nas duas pontas."
  }
 }
