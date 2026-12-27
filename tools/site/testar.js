@@ -10,6 +10,7 @@ L.produtos.forEach((p, i) => {
   caso('link', p.id + ': outro ASIN', d => { const x = acha(d, p.id); delete x.busca; x.asin = 'B0TESTE' + String(100 + i) });
   caso('categoria', p.id + ' muda', d => { const x = acha(d, p.id); if (x.dep) { delete x.dep; x.comodo = d.comodos[0].id } else { delete x.comodo; x.dep = d.departamentos[0].id } });
 });
+caso('departamento','só organizadores',d=>{for(const p of d.produtos) if(p.dep) p.ativo=false});
 for (const o of L.departamentos) {
   caso('departamento', o.id + ' apagado', d => { const outro = d.departamentos.find(x => x.id !== o.id).id; for (const p of d.produtos) if (p.dep === o.id) p.dep = outro; d.departamentos = d.departamentos.filter(x => x.id !== o.id) });
   caso('departamento', o.id + ' vazio', d => { for (const p of d.produtos) if (p.dep === o.id) p.ativo = false });
@@ -31,6 +32,14 @@ const roda = (pasta, arq) => new Promise(r => { const p = spawn('node', ['tools/
     for (let c; (c = fila.shift());) {
       const d = JSON.parse(TEXTO); c.muda(d); fs.writeFileSync(path.join(C, 'dados', 'loja.json'), JSON.stringify(d));
       const barra = d.produtos.filter(p => p.ativo !== false).flatMap(p => REGRAS.produto(p, d))[0]; let r = await roda(C, 'gerar.js'); if (!r.c) r = await roda(C, 'conferir.js');
+      if (!r.c && c.grupo==='departamento') {
+        const deps = new Set(d.produtos.filter(p=>p.ativo!==false).map(p=>p.dep));
+        for (const f of ['index.html','404.html','produtos/index.html','selecao/index.html','climatizacao/index.html','novidades/index.html']) {
+          const html = fs.readFileSync(path.join(C,f),'utf8');
+          for (const [,dep] of html.matchAll(/href="(?:\.\.\/|\/)?departamentos\/([a-z0-9-]+)\.html/g))
+            if (!deps.has(dep)) quebras.push(c.nome + ' deixou link para ' + dep + ' em ' + f);
+        }
+      }
       if (r.c) quebras.push(`${c.grupo}, ${c.nome}${barra ? ` (o painel já barra: ${barra.msg})` : ''}: ${r.t.split('\n').filter(l => /Error:|^ - /.test(l)).slice(0, 2).join(' | ')}`);
     }
   }));

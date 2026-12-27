@@ -87,7 +87,7 @@ function montar(html,{arq,r,V,TODOS,esc,cartao,PERFIL_ML,temML,amazon,fora}) {
     }
   }
   if(arq==='departamentos/academia.html') html=html.replace(/(<section[^>]*id="g-outros"[\s\S]*?<h2>).*?<\/h2>/,(_,a)=>a+'Acessórios para o treino</h2>');
-  return versoes(V8.rodape(html,r),V);
+  return versoes(V8.destinos(V8.rodape(html,r),TODOS),V);
 }
 function colecoes({RAIZ,TODOS,mapa,SITE,ATUALIZADO,cartao,esc,amazon,temML}) {
   const V=Object.fromEntries(['site.css','site.js','catalogo.js','config.js'].map(f=>[f,f+'?v='+sha(fs.readFileSync(path.join(RAIZ,f))).slice(0,10)]));
@@ -95,7 +95,7 @@ function colecoes({RAIZ,TODOS,mapa,SITE,ATUALIZADO,cartao,esc,amazon,temML}) {
   function gravar(dir,html){
     const pasta=path.join(RAIZ,dir);
     fs.mkdirSync(pasta,{recursive:true});
-    fs.writeFileSync(path.join(pasta,'index.html'),versoes(V8.rodape(V8.menu(html,'../',TODOS),'../'),V));
+    fs.writeFileSync(path.join(pasta,'index.html'),versoes(V8.destinos(V8.rodape(V8.menu(html,'../',TODOS),'../'),TODOS),V));
     mapa.push([SITE+dir+'/',ATUALIZADO]);
   }
   const lista=modelos.novos.map(id=>dados.get(id)).filter(Boolean);

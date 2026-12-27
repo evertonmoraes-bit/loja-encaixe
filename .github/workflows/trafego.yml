@@ -21,6 +21,10 @@ jobs:
       - uses: actions/checkout@v7
         with:
           ref: Save
+      - name: Montar e conferir a vitrine usada pelos robôs
+        run: |
+          node tools/site/gerar.js
+          node tools/site/conferir.js
       - name: Abrir a memória
         run: |
           mkdir -p "$RUNNER_TEMP/memoria"

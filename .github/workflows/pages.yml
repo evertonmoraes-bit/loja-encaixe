@@ -26,6 +26,11 @@ jobs:
       entrada: ${{ steps.registro.outputs.entrada }}
     steps:
       - uses: actions/checkout@v7
+      - name: Gerar as imagens de compartilhamento dos produtos
+        run: |
+          npm install --prefix "$RUNNER_TEMP/og" --no-save --no-audit --no-fund --ignore-scripts playwright@1.62.1
+          export NODE_PATH="$RUNNER_TEMP/og/node_modules"
+          OG_CHROME="$(command -v google-chrome)" node tools/site/og.js produto-
       - name: Refazer as páginas
         run: node tools/site/gerar.js
       - name: Conferir links, avisos e imagens
@@ -52,6 +57,19 @@ jobs:
             curl -fsS -o /dev/null --retry 5 --retry-delay 6 --retry-all-errors "https://lojaencaixe.com.br/$p"
             echo "ok /$p"
           done
+          # Confere também a versão servida, aguardando a atualização dos caches.
+          for i in {1..10}; do
+            if curl -fsSL "https://lojaencaixe.com.br/produtos/?v=$GITHUB_SHA" -o "$RUNNER_TEMP/catalogo.html" &&
+              grep -q 'data-versao="8.1"' "$RUNNER_TEMP/catalogo.html" &&
+              curl -fsSL "https://lojaencaixe.com.br/site.js?v=$GITHUB_SHA" -o "$RUNNER_TEMP/site-publicado.js" &&
+              cmp -s site.js "$RUNNER_TEMP/site-publicado.js"; then
+              echo "Catálogo 8.1 e site.js confirmados no domínio oficial."
+              exit 0
+            fi
+            sleep 8
+          done
+          echo "A versão servida ainda difere do artefato publicado."
+          exit 1
   # Guarda o registro do dia no projeto. Só este passo pode gravar, e só mexe em dados/registro.json.
   registro:
     needs: deploy
