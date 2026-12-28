@@ -1707,6 +1707,35 @@
    "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe"
   },
   {
+   "id": "robo-aspirador",
+   "nome": "Robôs aspiradores",
+   "dep": "casa-e-cozinha",
+   "busca": "robô aspirador de pó",
+   "ml": "",
+   "resumo": "Aspira o chão sozinho enquanto você faz outra coisa.",
+   "texto": "Ajuda a manter o piso em dia entre uma faxina e outra. Cantos, escadas e sujeira pesada ainda pedem vassoura ou aspirador comum.",
+   "bom": [
+    "Trabalha sozinho no dia a dia",
+    "Por ser baixo, passa embaixo de muitos móveis",
+    "Há modelos que também passam pano"
+   ],
+   "confira": [
+    "Altura do robô e o vão embaixo dos seus móveis",
+    "Se volta sozinho para a base de carregamento",
+    "Tipo de piso indicado e altura de tapete que ele sobe",
+    "Preço e facilidade de achar filtros e escovas"
+   ],
+   "combina": [
+    "mop",
+    "aspirador-electrolux-stk15",
+    "rodo-de-piso-com-espuma"
+   ],
+   "vitrines": [],
+   "alt": "Robô aspirador branco redondo no piso de madeira, com a base de carregamento atrás",
+   "palavras": "robo limpeza chão piso automático passa pano pelos",
+   "origem": "Ilustração 3D feita pela Encaixe, sem vínculo com marcas"
+  },
+  {
    "id": "tapete-diatomita-lyor",
    "nome": "Tapete de pedra diatomita Lyor",
    "dep": "casa-e-cozinha",
@@ -3805,6 +3834,36 @@
    "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
   },
   {
+   "id": "mini-processador-de-alimentos",
+   "nome": "Mini processadores de alimentos",
+   "comodo": "cozinha",
+   "busca": "mini processador de alimentos",
+   "ml": "",
+   "guia": "",
+   "resumo": "Alho, cebola e temperos picados sem tábua e sem faca.",
+   "texto": "Bom para porções pequenas do dia a dia. Para massas ou grandes quantidades, um processador maior dá mais conta.",
+   "bom": [
+    "Pica alho, cebola e ervas em porções pequenas",
+    "Ocupa pouco espaço no armário",
+    "Há modelos de tomada, recarregáveis e manuais"
+   ],
+   "confira": [
+    "Capacidade do copo, em ml",
+    "Tomada, bateria ou manual; se for de tomada, a voltagem",
+    "Se o copo e a lâmina podem ir à lava-louças",
+    "Trava de segurança: a lâmina corta, guarde longe de crianças"
+   ],
+   "combina": [
+    "liquidificador",
+    "potes",
+    "temperos"
+   ],
+   "vitrines": [],
+   "alt": "Mini processador branco com alimentos picados no copo transparente, tomates e dentes de alho ao lado",
+   "palavras": "triturador picador alho cebola tempero elétrico",
+   "origem": "Ilustração 3D feita pela Encaixe, sem vínculo com marcas"
+  },
+  {
    "id": "sanduicheira",
    "nome": "Sanduicheiras elétricas",
    "comodo": "cozinha",
@@ -3895,6 +3954,38 @@
    "alt": "Ventilador de mesa preto",
    "palavras": "calor vento",
    "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+  },
+  {
+   "id": "ventilador-de-teto",
+   "nome": "Ventiladores de teto",
+   "comodo": "verao",
+   "busca": "ventilador de teto",
+   "ml": "",
+   "guia": "verao",
+   "resumo": "Vento no cômodo inteiro, sem ocupar espaço no chão.",
+   "texto": "Fica preso no teto e deixa o piso e os móveis livres. Muitos modelos também trazem luminária, então dá para trocar o lustre por ele.",
+   "bom": [
+    "Não ocupa lugar no chão nem na mesa",
+    "Espalha o vento pelo cômodo",
+    "Há modelos com luminária"
+   ],
+   "confira": [
+    "Voltagem: 127 V ou 220 V, igual à da sua casa",
+    "Altura do teto e distância das paredes pedidas no manual",
+    "Tipo de comando: parede ou controle remoto",
+    "Se a instalação está inclusa; chame um eletricista"
+   ],
+   "combina": [
+    "ventilador",
+    "cortina-blackout",
+    "plafon-de-sobrepor"
+   ],
+   "vitrines": [
+    "tendencias"
+   ],
+   "alt": "Ventilador de teto branco com três pás de madeira e luminária redonda",
+   "palavras": "calor vento teto luminária quarto sala",
+   "origem": "Ilustração 3D feita pela Encaixe, sem vínculo com marcas"
   },
   {
    "id": "copo",
