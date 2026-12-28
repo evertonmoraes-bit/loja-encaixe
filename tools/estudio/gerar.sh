@@ -12,7 +12,7 @@ um() {   # um <subpasta> <módulo> <cena> <amostras> <limiar> [larga]
 }
 
 for i in banner banner_cel; do um produtos cenas4 $i 56 .035; done
-for c in cenas1 cenas2 cenas3 cenas5 cenas6 cenas7 cenas8 cenas9 cenas10 cenas11 cenas13 cenas14 cenas15 cenas16; do for i in $("$P" "$D/roda.py" $c lista); do um produtos $c "$i" 48 .035; done; done
+for c in cenas1 cenas2 cenas3 cenas5 cenas6 cenas7 cenas8 cenas9 cenas10 cenas11 cenas13 cenas14 cenas15 cenas16 cenas17; do for i in $("$P" "$D/roda.py" $c lista); do um produtos $c "$i" 48 .035; done; done
 um produtos cenas12 padrao 48 .035
 for i in potes geladeira torneira; do um largas cenas1 $i 40 .04 larga; done
 for i in colmeia cabides copo lencois; do um largas cenas2 $i 40 .04 larga; done
