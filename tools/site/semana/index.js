@@ -30,12 +30,19 @@ function faixa(todos) {
 }
 function publicar() {
   const {pagina,esc,ldMigalhas,ldLista,ogDe,RAIZ,botoes}=require('../base');
-  const {TODOS}=require('../dados');
+  const {TODOS,CONTATO,SITE}=require('../dados');
   const lista=dias(TODOS), pasta=path.join(RAIZ,'img/7-dias');
   fs.mkdirSync(pasta,{recursive:true});
+  const telefone=new URL(CONTATO.whatsLink).pathname.slice(1);
+  if(!/^55\d{10,11}$/.test(telefone))throw Error('Confira o WhatsApp da loja');
+  const contato=['BEGIN:VCARD','VERSION:3.0','N:Encaixe;Loja;;;','FN:Loja Encaixe','ORG:Loja Encaixe',
+    'TEL;TYPE=CELL:+'+telefone,'URL:'+SITE,'END:VCARD',''].join('\r\n');
+  fs.writeFileSync(path.join(RAIZ,'loja-encaixe.vcf'),contato);
+  const pedirDicas=CONTATO.whatsLink+'?text='+encodeURIComponent('Oi, Encaixe! Quero acompanhar as dicas de organização no Status. Pode salvar meu contato?');
   const cards=lista.map(({dia,data,p,titulo,dica,acao})=>{
     const nome='0'+dia+'-'+p.id;
     const par=require('./dia-'+dia+'.json');
+    const compartilhar='https://wa.me/?text='+encodeURIComponent(titulo+' '+dica+'\n\n'+SITE+'7-dias/#dia-'+dia+'\nPublicidade · A Encaixe pode receber comissão por compras qualificadas.');
     for(const tipo of ['feed','story']){
       const arquivo=nome+'-'+tipo+'.jpg';
       const b=Buffer.from(par[arquivo],'base64');
@@ -46,7 +53,8 @@ function publicar() {
       <a class="arte-dia" href="../produtos/${p.id}.html" aria-label="${esc(acao)}"><img src="../img/7-dias/${nome}-feed.jpg" width="1080" height="1350" alt="${esc(p.alt)}"${dia===1?' fetchpriority="high"':' loading="lazy"'}></a>
       <div><span>Dia ${dia} de 7 · ${esc(p.nome)}</span><h2>${esc(titulo)}</h2><p>${esc(dica)}</p>
       <div class="acoes"><a class="btn escura" href="../produtos/${p.id}.html">Ver detalhes</a>${botoes(p)}</div>
-      <small>Publicidade · Imagem ilustrativa. Confira o preço e o frete na loja parceira.</small></div>
+      <small>Publicidade · Imagem ilustrativa. Confira o preço e o frete na loja parceira.</small>
+      <a class="compartilhar-dica" href="${esc(compartilhar)}" target="_blank" rel="noopener">Compartilhar a dica ${dia} no WhatsApp ↗</a></div>
     </article>`;
   });
   const titulo='Cada coisa no seu lugar',desc='Sete dias de organização com a Encaixe. Da gaveta à geladeira, veja o que medir e como escolher um produto para cada canto.';
@@ -54,6 +62,13 @@ function publicar() {
     ld:[ldMigalhas([[titulo,'7-dias/']]),ldLista(titulo,desc,'7-dias/',lista.map(d=>d.p))],
     corpo:`<section class="wrap semana-en"><header><span>7 dias com a Encaixe</span><h1>${titulo}</h1>
     <p>Uma ideia por dia. Comece pelo canto que mais atrapalha a sua rotina.</p>
+    <details class="acompanhar-dicas" id="acompanhar">
+      <summary>Acompanhar as dicas no WhatsApp</summary>
+      <p>Salve a Encaixe nos contatos e peça para a loja salvar seu número. No WhatsApp, abra Atualizações e procure a Encaixe no Status.</p>
+      <div class="acoes"><a class="btn escura" href="../loja-encaixe.vcf" download="Loja Encaixe.vcf">Salvar contato</a>
+        <a class="btn linha" href="${esc(pedirDicas)}" target="_blank" rel="noopener">Abrir WhatsApp ↗</a></div>
+      <small>Você pode revisar a mensagem antes de enviar.</small>
+    </details>
     <nav aria-label="Escolha o dia">${lista.map(d=>`<a href="#dia-${d.dia}" data-calendario="${d.data}">Dia ${d.dia}</a>`).join('')}</nav></header>
     ${cards.join('')}<a class="seta" href="../produtos/">Explorar o catálogo completo →</a></section>`});
 }
