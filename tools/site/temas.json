@@ -1,0 +1,202 @@
+{
+  "cafe": {
+    "nome": "Café e chá",
+    "dica": "Conte quantas xícaras você costuma servir de uma vez."
+  },
+  "confeitaria": {
+    "nome": "Confeitaria",
+    "dica": "Considere a altura do bolo já recheado e o espaço livre na geladeira."
+  },
+  "pizza": {
+    "nome": "Pães e pizzas",
+    "dica": "Meça o forno por dentro e reserve espaço para manobrar a assadeira."
+  },
+  "preparo": {
+    "nome": "Preparo dos alimentos",
+    "dica": "Pense na porção que prepara por vez e em como vai lavar cada peça."
+  },
+  "panelas": {
+    "nome": "Fogão e forno",
+    "dica": "Confira as indicações para o seu tipo de fogão ou forno antes de escolher."
+  },
+  "mesa": {
+    "nome": "Mesa posta",
+    "dica": "Conte os lugares à mesa e veja se sobra espaço para as travessas no centro."
+  },
+  "bar": {
+    "nome": "Bar em casa",
+    "dica": "Veja se as peças cabem no armário em pé e se podem ser lavadas na máquina."
+  },
+  "despensa": {
+    "nome": "Despensa",
+    "dica": "Meça a prateleira com a porta fechada e desconte o espaço das dobradiças."
+  },
+  "churrasco": {
+    "nome": "Churrasco",
+    "dica": "Compare as medidas com a largura da churrasqueira e o espaço de serviço ao lado."
+  },
+  "cozinha": {
+    "nome": "Bancada e pia",
+    "dica": "Meça o trecho livre da bancada e simule a abertura da torneira e das portas."
+  },
+  "quarto": {
+    "nome": "Cama e descanso",
+    "dica": "Meça o colchão incluindo a altura e confira a tabela de medidas do anúncio."
+  },
+  "decoracao": {
+    "nome": "Decoração da sala",
+    "dica": "Marque o contorno da peça com fita de papel para visualizar o tamanho no ambiente."
+  },
+  "banheiro": {
+    "nome": "Banheiro",
+    "dica": "Considere a umidade do ambiente e a facilidade de secar cada peça."
+  },
+  "lavanderia": {
+    "nome": "Cuidados com as roupas",
+    "dica": "Considere o volume de roupas de uma lavagem e onde guardar o acessório depois."
+  },
+  "limpeza": {
+    "nome": "Limpeza doméstica",
+    "dica": "Compare o tipo de superfície com os materiais indicados pelo fabricante."
+  },
+  "armario": {
+    "nome": "Guarda-roupa",
+    "dica": "Confira a profundidade do armário e o curso livre das gavetas e portas."
+  },
+  "escritorio": {
+    "nome": "Escritório",
+    "dica": "Meça a mesa com o teclado e o monitor no lugar e reserve espaço para movimentar a cadeira."
+  },
+  "papelaria": {
+    "nome": "Para a faculdade",
+    "dica": "Confira o formato do papel usado no curso e quanto espaço há na mochila."
+  },
+  "arte": {
+    "nome": "Desenho e pintura",
+    "dica": "Faça a escolha considerando o tipo de papel e a técnica que pretende praticar."
+  },
+  "costura": {
+    "nome": "Costura e bordado",
+    "dica": "Considere a espessura do tecido e o tamanho dos projetos que faz com frequência."
+  },
+  "jardim": {
+    "nome": "Jardinagem",
+    "dica": "Observe a largura dos canteiros e a distância até o ponto de água."
+  },
+  "plantas": {
+    "nome": "Horta e varanda",
+    "dica": "Considere quanto sol chega à varanda e para onde escoa o excesso de água."
+  },
+  "viagem": {
+    "nome": "Viagem",
+    "dica": "Compare as dimensões externas com o espaço disponível na bagagem."
+  },
+  "camping": {
+    "nome": "Camping e lazer",
+    "dica": "Considere o percurso a pé e compare o peso e o volume de cada item guardado."
+  },
+  "caes": {
+    "nome": "Passeio e cuidados com cães",
+    "dica": "Considere o porte do cão e o espaço necessário para ele se movimentar."
+  },
+  "gatos": {
+    "nome": "Casa dos gatos",
+    "dica": "Meça os espaços de circulação e reserve uma área para o gato entrar e sair à vontade."
+  },
+  "carro": {
+    "nome": "Organização do carro",
+    "dica": "Consulte o ano e a versão do veículo antes de escolher acessórios com encaixe."
+  },
+  "bicicleta": {
+    "nome": "Ciclismo",
+    "dica": "Confira o quadro e as medidas dos pontos de fixação da sua bicicleta."
+  },
+  "audio": {
+    "nome": "Som e gravação",
+    "dica": "Compare os conectores de entrada e saída dos equipamentos que pretende ligar."
+  },
+  "fotografia": {
+    "nome": "Foto e vídeo",
+    "dica": "Compare os encaixes com a ficha técnica da sua câmera ou celular."
+  },
+  "informatica": {
+    "nome": "Informática",
+    "dica": "Confira as portas disponíveis e o sistema operacional do equipamento."
+  },
+  "jogos": {
+    "nome": "Jogos e criatividade",
+    "dica": "Confira a idade indicada na embalagem e quantas pessoas podem jogar juntas."
+  },
+  "cabelo": {
+    "nome": "Penteados",
+    "dica": "Leve em conta o comprimento e o volume do cabelo na escolha."
+  },
+  "maquiagem": {
+    "nome": "Acessórios de maquiagem",
+    "dica": "Considere o espaço na bancada e como higienizar as superfícies após o uso."
+  },
+  "treino": {
+    "nome": "Acessórios de treino",
+    "dica": "Compare as medidas do acessório com o espaço disponível para praticar e guardar."
+  },
+  "musica": {
+    "nome": "Instrumentos musicais",
+    "dica": "Confira se a versão inclui estojo e acessórios para começar a praticar."
+  },
+  "televisao": {
+    "nome": "Cinema em casa",
+    "dica": "Meça a distância entre os equipamentos e reserve passagem para os cabos."
+  },
+  "impressao": {
+    "nome": "Impressão e arquivo",
+    "dica": "Verifique os formatos de papel ou suprimentos compatíveis e onde encontrar reposição."
+  },
+  "mesaartistica": {
+    "nome": "Artesanato em papel",
+    "dica": "Considere a espessura do material que pretende usar e a área livre na bancada."
+  },
+  "trico": {
+    "nome": "Tricô e crochê",
+    "dica": "Confira a recomendação de agulhas no rótulo do fio escolhido para o projeto."
+  },
+  "ferragens": {
+    "nome": "Ferramentas manuais",
+    "dica": "Considere o material que vai trabalhar e a abertura necessária para alcançar a peça."
+  },
+  "pintura": {
+    "nome": "Pintura e acabamento",
+    "dica": "Confira a compatibilidade com a superfície e o acabamento esperado."
+  },
+  "iluminacao": {
+    "nome": "Iluminação",
+    "dica": "Observe o tipo de instalação e a alimentação elétrica indicados na ficha."
+  },
+  "moveis": {
+    "nome": "Móveis para casa",
+    "dica": "Meça as portas e os corredores por onde os volumes terão de passar."
+  },
+  "malas": {
+    "nome": "Bolsas e deslocamentos",
+    "dica": "Compare as dimensões do compartimento principal com o maior objeto que leva no dia a dia."
+  },
+  "calcados": {
+    "nome": "Calçados femininos",
+    "dica": "Meça os dois pés e compare o maior comprimento com a tabela de cada marca."
+  },
+  "acessorios": {
+    "nome": "Acessórios masculinos",
+    "dica": "Confira o ajuste no corpo e as instruções de conservação do material."
+  },
+  "banho": {
+    "nome": "Banho e cuidados pessoais",
+    "dica": "Considere como a peça será limpa e onde vai secar após o uso."
+  },
+  "esportes": {
+    "nome": "Esportes de quadra",
+    "dica": "Escolha o material de acordo com o piso e o tipo de prática."
+  },
+  "praia": {
+    "nome": "Praia e piscina",
+    "dica": "Considere o trajeto até a praia e o espaço disponível no porta-malas."
+  }
+}
