@@ -11,28 +11,48 @@
 
   /* ---- busca ---- */
   const semAcento = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
-  // No celular é comum digitar "12mil", "12.000BTUs" ou "iphone17".
-  // Preserve a tensão informada. Uma busca por 127 V não deve indicar 220 V.
+  // Unidades e códigos de modelo precisam coincidir por inteiro.
   const palavras = t => semAcento(t)
     .replace(/\b(\d{1,2})\s*mil(?=\b|btus?\b)/g,(_,n)=>n+"000")
-    .replace(/\b(\d{1,2})[. ](?=\d{3}(?:btus?)?\b(?!\s*v\b))/g,"$1")
+    .replace(/\b(\d{1,2})[. ](?=\d{3}(?:btus?)?\b(?!\s*(?:v|volts?|gb|tb|mb|ml|kg|cm|mm|l)\b))/g,"$1")
     .replace(/(\d)(?=btus?\b)/g,"$1 ")
     .replace(/\b(btus?)\s*\/\s*h\b/g,"$1")
-    .replace(/(\d)\s+(?=v\b)/g,"$1")
-    .replace(/\b(iphone|ipad)(?=\d)/g,"$1 ")
-    .replace(/\bairfryers?\b/g,"air fryer")
+    .replace(/(\d)\s*v(?:olts?)?\b/g,"$1v")
+    .replace(/\b(\d+)[,.](\d+)(?=\b|(?:ml|kg|cm|mm|litros?|l)\b)/g,"$1decimal$2")
+    .replace(/(\d)\s*litros?\b/g,"$1l")
+    .replace(/(\d)\s*(gb|tb|mb|ml|kg|cm|mm|l)\b/g,"$1$2")
+    .replace(/\b(iphone|ipad|fit|airpods?)(?=\d)/g,"$1 ")
+    .replace(/\b(iphone \d+)(?=pro\b|promax\b)/g,"$1 ")
+    .replace(/\b(iphone \d+) e$/g,"$1e")
+    .replace(/\bpromax\b/g,"pro max")
+    .replace(/\b(galaxy )a (\d+)\b/g,"$1a$2")
+    .replace(/\b(sn|nv|stk|pac|ccb) (\d+[a-z0-9]*)\b/g,"$1$2")
+    .replace(/\bwi[ -]?fi\b/g,"wifi")
+    .replace(/\b(com|sem) fios?\b/g,"$1fio")
+    .replace(/\bair[ -]?frye?rs?\b/g,"air fryer")
+    .replace(/\b(?:fritadeiras? sem oleo|fritadeiras? a ar)\b/g,"air fryer")
+    .replace(/\bfones? (?:de )?ouvidos?\b/g,"fone")
     .split(/[^a-z0-9]+/).filter(Boolean);
+  const sinonimos = new Map([
+    ["mulher","feminino"],["mulheres","feminino"],["homem","masculino"],["homens","masculino"],
+    ["smartphone","celular"],["headphone","fone"],["laptop","notebook"],["pc","computador"],
+    ["fragrancia","perfume"],["wireless","semfio"],["litro","l"],["fritadeira","air fryer"],
+    ["lencois","lencol"],["paes","pao"],["caes","cao"],["portateis","portatil"],
+    ["celulares","celular"],["infantis","infantil"],["pinceis","pincel"],["papeis","papel"],["moveis","movel"]
+  ]);
   const termoBase = x => {
-    if (/^(?:feminin[oa]s?|mulher(?:es)?)$/.test(x)) return "feminin";
-    if (/^(?:masculin[oa]s?|homem|homens)$/.test(x)) return "masculin";
-    if (/^economic[oa]s?$/.test(x)) return "economic";
-    if (/^intermediari[oa]s?$/.test(x)) return "intermediari";
-    if (/^eletric[oa]s?$/.test(x)) return "eletric";
-    return x.length > 3 && !/^(oculos|tenis|lapis)$/.test(x) ? x.replace(/s$/, "") : x;
+    if (/\d/.test(x)) return x;
+    if (sinonimos.has(x)) return sinonimos.get(x);
+    if (/^(feminin|masculin|economic|intermediari|eletric|hermetic|termic|automatic)[oa]s?$/.test(x)) return x.replace(/[oa]s?$/, "o");
+    if (/^(oculos|tenis|lapis|pires|inox|gas|mais|fitness|parabens)$/.test(x)) return x;
+    if (/ores$/.test(x) && x.length > 4) return x.slice(0,-2);
+    if (/oes$/.test(x)) return x.slice(0,-3)+"ao";
+    if (x.length>3) x=x.replace(/s$/, "");
+    return sinonimos.get(x) || x;
   };
   let contextoBusca = null;
-  const LIGACAO = new Set(["de", "da", "do", "para", "pra", "com", "e", "o", "a", "os", "as", "em", "no", "na"]);
-  const termos = texto => palavras(texto).filter((x, i, l) => !(LIGACAO.has(x) && l.length > 1)).map(termoBase);
+  const LIGACAO = new Set(["de", "da", "do", "das", "dos", "para", "pra", "com", "e", "o", "a", "os", "as", "em", "no", "na", "nos", "nas"]);
+  const termos = texto => palavras(texto).filter(x => !LIGACAO.has(x)).map(termoBase).join(" ").split(" ").filter(Boolean);
   // Categorias complementares. O ID "geladeira" corresponde a organizadores.
   const eletros = new Set([
     "airfryer", "airfryer-philips-walita", "air-fryer-oven-mondial", "mixer-elgin",
@@ -44,31 +64,83 @@
     (cat === "Climatização" && /^(ar-condicionado|ventilador)(-|$)/.test(p.id)) ||
     (cat === "Eletrodomésticos" && eletros.has(p.id));
   const categoriasDeBusca = new Map([["climatizacao","Climatização"],["eletrodomestico","Eletrodomésticos"]]);
-  for (const p of P) {
-    p._nome = " " + palavras(p.nome).join(" ");
-    p._categoria = termos(p.cat || "").join(" ");
-    const tokens = palavras([p.nome, p.cat, p.resumo, p.busca, p.palavras, p.grupo, p.nivel, p.faixa].join(" "));
-    p._tudo = " " + tokens.join(" ");
-    if (tokens.some(x=>x==="homem" || x==="homens")) p._tudo += " masculin";
-    if (tokens.some(x=>x==="mulher" || x==="mulheres")) p._tudo += " feminin";
+  // Índice sob demanda. Várias ocorrências em um mesmo anúncio não aumentam sua nota.
+  const indice = new Map(), fichas = new Map();
+  function indexar() {
+    for (const p of P) {
+      const nome = termos(p.nome), cat = termos(p.cat || "");
+      fichas.set(p, { titulo: palavras(p.nome).join(" "), nome:nome.join(" "), categoria:cat.join(" ") });
+      const incluir = (lista, peso) => {
+        for (const x of lista) {
+          if (!indice.has(x)) indice.set(x,new Map());
+          const produtos = indice.get(x);
+          if (!produtos.has(p)) produtos.set(p,peso);
+        }
+      };
+      incluir(nome,12);
+      incluir(cat,8);
+      incluir(termos([p.busca,p.grupo,p.nivel,p.faixa].join(" ")),6);
+      incluir(termos(p.palavras || ""),4);
+      incluir(termos(p.resumo || ""),1);
+    }
+    for (const [x,cat] of categoriasDeBusca) {
+      indice.set(x,new Map(P.filter(p=>filtrarCat(p,cat)).map(p=>[p,8])));
+    }
+  }
+  // Uma inserção, remoção, troca ou inversão adjacente. Nunca aproximar números.
+  function erroSimples(a,b) {
+    if (Math.abs(a.length-b.length)>1 || /\d/.test(b)) return false;
+    if (a.length>b.length) return erroSimples(b,a);
+    let i=0;
+    while(i<a.length && a[i]===b[i]) i++;
+    if(a.length!==b.length) return a.slice(i)===b.slice(i+1);
+    return (a.length>=5 && a.slice(i+1)===b.slice(i+1)) ||
+      (a[i]===b[i+1] && a[i+1]===b[i] && a.slice(i+2)===b.slice(i+2));
   }
   function achar(texto) {
     const t = termos(texto);
-    if (!t.length) return [];
-    // Ao procurar "perfumes", priorize a categoria em vez de produtos "sem perfume".
-    const categoria = t.join(" ");
-    const nota = p => t.reduce((n, x) => n + (p._nome.includes(" " + x) ? 0 : 1), p._categoria===categoria ? 0 : t.length+1);
-    return P.filter(p => t.every(x => categoriasDeBusca.has(x) ? filtrarCat(p,categoriasDeBusca.get(x)) : p._tudo.includes(" " + x))).sort((a, b) => nota(a) - nota(b));
+    if (!t.length || t.length>50) return [];
+    if (!fichas.size) indexar();
+    const titulo=palavras(texto).join(" "), frase=t.join(" ");
+    const modelo = frase.match(/(?:^| )(iphone|ipad) (\d+e?)(?: |$)/);
+    const listas=t.map(x=>indice.get(x));
+    const faltando=listas.findIndex(m=>!m);
+    if (faltando!==-1) {
+      const x=t[faltando];
+      if (x.length<3 || /\d/.test(x) || listas.lastIndexOf(undefined)!==faltando) return [];
+      const candidatos=new Map();
+      const juntar = aceitar => {
+        for (const [chave,mapa] of indice) if (aceitar(chave)) {
+          for (const [p,peso] of mapa) candidatos.set(p, Math.max(peso,candidatos.get(p)||0));
+        }
+      };
+      if (faltando===t.length-1) juntar(chave=>chave.startsWith(x) && !/\d/.test(chave));
+      if (!candidatos.size && x.length>=4) juntar(chave=>erroSimples(x,chave));
+      listas[faltando]=candidatos;
+    }
+    // Percorra primeiro a lista mais curta. A ordem original desempata notas iguais.
+    listas.sort((a,b)=>a.size-b.size);
+    const resultados=[];
+    for (const p of listas[0].keys()) {
+      if (!listas.every(l=>l.has(p))) continue;
+      const f=fichas.get(p);
+      if (modelo && !(" "+f.nome+" ").includes(" "+modelo[1]+" "+modelo[2]+" ")) continue;
+      const prioridade = f.titulo===titulo ? 5 : f.nome===frase ? 4 : f.categoria===frase ? 3 :
+        f.nome.startsWith(frase+" ") ? 2 : (" "+f.nome+" ").includes(" "+frase+" ") ? 1 : 0;
+      resultados.push({p, prioridade, nota:listas.reduce((s,l)=>s+l.get(p),0)});
+    }
+    return resultados.sort((a,b)=>b.prioridade-a.prioridade || b.nota-a.nota).map(x=>x.p);
   }
   const naAmazon = texto => {
     const a = document.createElement("a"); a.href = amazon ? amazon.url(texto) : "https://www.amazon.com.br/"; a.target = "_blank"; a.rel = "noopener sponsored"; a.textContent = `Procurar “${texto}” na Amazon`; return a;
   };
   const campo = $("busca"), caixa = $("sugestoes"), forma = campo && campo.form;
   function sugerir() {
-    const texto = campo.value.trim(), todos = achar(texto);
-    const achados = contextoBusca ? todos.filter(contextoBusca.filtro) : todos;
+    const texto = campo.value.trim();
     caixa.textContent = "";
     if (texto.length < 2) { fechar(); $("busca-aviso").textContent = ""; return }
+    const todos = achar(texto);
+    const achados = contextoBusca ? todos.filter(contextoBusca.filtro) : todos;
     for (const p of achados.slice(0, 6)) {
       const a = document.createElement("a"), img = new Image(52, 52), s = document.createElement("span"), b = document.createElement("b"), m = document.createElement("small");
       a.href = `${raiz}produtos/${p.id}.html`; img.src = `${raiz}img/produtos/${p.foto || p.id}-320.${p.ext || "webp"}`; img.alt = ""; b.textContent = p.nome; m.textContent = p.cat; s.append(b, m); a.append(img, s); caixa.append(a);
@@ -84,7 +156,8 @@
     } else {
       const q = document.createElement("p"); q.append("Nenhum produto encontrado. ", naAmazon(texto)); caixa.append(q);
     }
-    $("busca-aviso").textContent = achados.length ? `${achados.length} ${achados.length > 1 ? "produtos encontrados" : "produto encontrado"}` : "Nenhum produto encontrado";
+    $("busca-aviso").textContent = achados.length ? `${achados.length} ${achados.length > 1 ? "produtos encontrados" : "produto encontrado"}` :
+      todos.length ? "Há resultados no catálogo inteiro, mas nenhum com os filtros atuais." : "Nenhum produto encontrado";
     caixa.hidden = false;
   }
   const fechar = () => { caixa.hidden = true };
