@@ -1210,6 +1210,14 @@ nav.abas a{position:relative;font-size:clamp(10px,2.85vw,12px);min-width:0}
 .semana-item h2{font-size:clamp(28px,3.4vw,44px);margin:12px 0}
 .semana-item .acoes{margin-block:22px 14px}
 .semana-item small{display:block;color:var(--tinta-2)}
+.acompanhar-dicas{margin-top:20px;max-width:620px;border:1px solid #bee6d6;background:#f0fbf6;border-radius:16px;padding:0 20px;color:var(--verde-escuro)}
+.acompanhar-dicas summary{cursor:pointer;font-weight:700;padding-block:14px;line-height:1.4}
+.acompanhar-dicas summary::marker{color:var(--verde)}
+.acompanhar-dicas[open]{padding-bottom:18px}
+.acompanhar-dicas p{font-size:1rem;color:var(--tinta)}
+.acompanhar-dicas .acoes{margin:16px 0 10px}
+.acompanhar-dicas small{display:block;color:var(--tinta-2)}
+.compartilhar-dica{display:inline-block;margin-top:12px;padding-block:7px;color:var(--verde-escuro);font-weight:600;text-underline-offset:4px}
 @media(max-width:860px){
  .dica-hoje{display:grid;grid-template-columns:76px 1fr;padding:16px;gap:14px}
  .dica-links{grid-column:1/-1;margin:0;justify-content:space-between;font-size:.94rem}
