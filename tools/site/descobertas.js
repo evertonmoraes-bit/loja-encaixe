@@ -25,6 +25,15 @@ function publicar(){
   const {pagina,cartao,esc,ldLista,ldMigalhas,ogDe,foto}=require('./base');
   const {TODOS,ATUALIZADO}=require('./dados');
   const linhas=grupos(TODOS);
+  // Uma nova geração pode reutilizar a pasta de uma vitrine anterior.
+  // Remova apenas as páginas dos temas cadastrados que ficaram sem produtos.
+  const ativos=new Set(linhas.map(g=>g.id));
+  const destino=path.resolve(__dirname,'../../descobertas');
+  for(const id of Object.keys(temas)){
+    if(!ativos.has(id)&&/^[a-z0-9-]+$/.test(id))
+      fs.rmSync(path.join(destino,id+'.html'),{force:true});
+  }
+  if(!linhas.length)fs.rmSync(path.join(destino,'index.html'),{force:true});
   if(!linhas.length)return;
   const total=linhas.reduce((s,g)=>s+g.lista.length,0);
   const links=linhas.map(({id,nome,lista})=>`<a href="${id}.html">${foto('../',lista[0].id,'128px',{alt:''})}<strong>${esc(nome)}</strong><span>${lista.length} opções →</span></a>`);
