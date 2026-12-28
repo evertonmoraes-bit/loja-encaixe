@@ -416,7 +416,7 @@
     chatFechar.addEventListener("click", fecharChat);
     document.addEventListener("keydown", e => { if (e.key === "Escape" && !chatPainel.hidden) fecharChat() });
   }
-  const remoto = typeof CHAT_IA !== "undefined" && CHAT_IA === true;
+  const remoto = typeof CHAT_IA !== "undefined" && (CHAT_IA === true || (typeof CHAT_IA === "string" && /^https:\/\/[a-z0-9.-]+\/api\/chat$/.test(CHAT_IA)));
   if (chatPainel && chatAbrir) {
     const texto = chatPainel.querySelector(".chat-privacidade");
     if(texto) texto.replaceChildren(remoto ? "A OpenAI processa suas mensagens. Não envie dados pessoais. " : "Esta ajuda consulta o catálogo no seu aparelho. ", texto.querySelector("a"));
@@ -479,7 +479,7 @@
       const sobra = match ? match[2] : "";
       try {
         const url = new URL(urlTexto);
-        if (!["http:", "https:"].includes(url.protocol)) throw new Error("url_invalida");
+        if (url.origin !== "https://lojaencaixe.com.br" || url.username || url.password || !/^\/produtos\/[a-z0-9_-]+\.html$/.test(url.pathname) || url.search || url.hash) throw new Error("url_invalida");
         const link = document.createElement("a");
         link.href = url.href; link.target = "_blank"; link.rel = "noopener noreferrer"; link.textContent = urlTexto;
         elemento.append(link);
@@ -502,12 +502,15 @@
     const botao = chatForm.querySelector('button[type="submit"]'); botao.disabled = true;
     adicionarMensagem("Pensando…", "bot"); const aguardando = chatMensagens.lastElementChild;
     try {
-      const resposta = await fetch("/api/chat", { signal:controle.signal, method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: chatHistorico.slice(-8), page: location.pathname }) });
+      const resposta = await fetch(CHAT_IA === true ? "/api/chat" : CHAT_IA, { signal:controle.signal, method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ messages: chatHistorico.slice(-8), page: location.pathname }) });
       if (!resposta.ok) throw new Error(`chat_${resposta.status}`);
       const dados = await resposta.json(); if (!dados.message) throw new Error("chat_empty");
       aguardando.remove(); adicionarMensagem(dados.message, "bot"); chatHistorico.push({ role: "assistant", content: dados.message });
+      if(chatHistorico.length>8) chatHistorico.splice(0,chatHistorico.length-8);
     } catch (_) {
-      aguardando.remove(); ajudaLocal(mensagem);
+      aguardando.remove(); chatHistorico.pop();
+      adicionarMensagem("A IA está indisponível. Consultei a ajuda local da loja.", "bot");
+      ajudaLocal(mensagem);
     } finally { clearTimeout(tempo); botao.disabled = false; if(!chatPainel.hidden)chatInput.focus() }
   };
   if (chatForm) {
