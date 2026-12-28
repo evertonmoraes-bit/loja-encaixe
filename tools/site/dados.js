@@ -1,6 +1,12 @@
 // Conteúdo fixo da loja: contato, combinações, guias e destaques. Produtos, categorias e links ficam em dados/loja.json, o arquivo que o painel edita.
 // Depois de mudar algo aqui, rode: node tools/site/gerar.js (o GitHub também refaz as páginas a cada publicação).
 const LOJA = JSON.parse(require("fs").readFileSync(require("path").join(__dirname, "..", "..", "dados", "loja.json"), "utf8"));
+for (const p of LOJA.produtos) {
+  if (p.colecao === 'descobertas' && !p.ext && !require('fs').existsSync(require('path').join(__dirname, '../../img/produtos', p.id+'-320.webp'))) {
+    p.foto = 'indisponivel';
+    p.alt = 'Consulte as imagens de ' + p.nome + ' na loja parceira';
+  }
+}
 const SITE = "https://lojaencaixe.com.br/";
 const CONTATO = { whats: "(14) 99653-4053", whatsLink: "https://wa.me/5514996534053", email: "everton_merchioli@hotmail.com", insta: "https://www.instagram.com/loja.encaixe/", instaNome: "@loja.encaixe", cnpj: "44.766.480/0001-71" };
 
