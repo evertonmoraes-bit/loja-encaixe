@@ -42,7 +42,11 @@ const faixa = p => {
 };
 const comCards = (t,lista) => t.replace('@cards@',()=>lista.join('\n'));
 const incluir = (html,conteudo) => html.replace(/(<main id="conteudo">)[\s\S]*?(<\/main>)/,(_,a,b)=>a+conteudo+b);
+const versaoVisitas=sha(fs.readFileSync(path.join(__dirname,'visitas.js'))).slice(0,10);
 function versoes(t,V) {
+  t=t.replace("connect-src 'self'", "connect-src 'self' https://injmeagkpmkhxdttlzet.supabase.co")
+     .replace('</footer>', '<div class="wrap"><p id="visitas-encaixe" hidden></p></div></footer>')
+     .replace('</head>', '<script defer src="/tools/site/visitas.js?v='+versaoVisitas+'"></script></head>');
   return t.replace(/(site\.css|site\.js|catalogo\.js|config\.js)\?v=[0-9a-f]+/g,(_,f)=>V[f]);
 }
 function montar(html,{arq,r,V,TODOS,esc,cartao,PERFIL_ML,temML,amazon,fora}) {
