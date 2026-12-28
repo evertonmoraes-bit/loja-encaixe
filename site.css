@@ -1187,3 +1187,40 @@ nav.abas a{position:relative;font-size:clamp(10px,2.85vw,12px);min-width:0}
 .mapa-temas img{width:128px;max-width:100%;height:auto;aspect-ratio:1;object-fit:contain}
 .mapa-temas span{margin-top:auto;color:#086047;font-weight:600;font-size:.9rem}
 @media(max-width:560px){.mapa-temas{grid-template-columns:1fr 1fr;gap:10px}.mapa-temas strong{font-size:15px;overflow-wrap:anywhere}}
+
+/* Cada coisa no seu lugar */
+.dica-hoje{display:flex;align-items:center;gap:24px;color:white;background:var(--azul);padding:16px 28px 16px 16px;border-radius:20px;margin-top:18px}
+.dica-hoje img{border-radius:13px;width:96px;aspect-ratio:1;object-fit:cover}
+.dica-hoje span,.semana-en span{font-weight:700;font-size:.83rem;color:#80e5be;letter-spacing:.04em}
+.dica-hoje h2{font-size:clamp(24px,2.4vw,34px);margin-top:5px;color:white}
+.dica-links{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin-left:auto;font-weight:600}
+.dica-links .btn{background:#99f1cd;color:var(--azul)}
+.dica-links .btn:hover{background:white}
+.dica-links a:focus-visible{outline-color:white}
+.semana-en{max-width:1020px;padding-block:40px 74px}
+.semana-en span{color:var(--verde-escuro)}
+.semana-en header{margin-bottom:32px}
+.semana-en h1{font-size:clamp(34px,5vw,64px);margin:10px 0}
+.semana-en p{max-width:58ch;color:var(--tinta-2);font-size:1.12rem}
+.semana-en nav{display:flex;flex-wrap:wrap;gap:8px;margin:24px 0}
+.semana-en nav a{padding:10px 18px;border-radius:12px;background:var(--cinza);text-decoration:none;font-weight:600}
+.semana-en nav a:is(:hover,[aria-current]){background:var(--verde-escuro);color:white}
+.semana-item{display:grid;grid-template-columns:minmax(180px,34%) 1fr;gap:clamp(24px,4vw,60px);align-items:center;border-top:1px solid var(--linha);padding:32px 0;scroll-margin-top:60px}
+.semana-item img{border:1px solid var(--linha);border-radius:18px}
+.semana-item h2{font-size:clamp(28px,3.4vw,44px);margin:12px 0}
+.semana-item .acoes{margin-block:22px 14px}
+.semana-item small{display:block;color:var(--tinta-2)}
+@media(max-width:860px){
+ .dica-hoje{display:grid;grid-template-columns:76px 1fr;padding:16px;gap:14px}
+ .dica-links{grid-column:1/-1;margin:0;justify-content:space-between;font-size:.94rem}
+ .dica-links .btn{padding-inline:14px}
+}
+@media(max-width:630px){
+ .semana-item{grid-template-columns:1fr;gap:16px;padding-block:22px}
+ .semana-item .arte-dia{max-width:340px;margin:auto}
+ .semana-item .btn{width:100%}
+ .semana-en nav a{padding:10px 14px}
+ .dica-hoje span{font-size:.75rem}
+ .dica-hoje h2{font-size:21px}
+ .dica-links .btn{font-size:.94rem}
+}
