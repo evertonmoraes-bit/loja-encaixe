@@ -1,0 +1,60 @@
+'use strict';
+const fs = require('node:fs');
+const path = require('node:path');
+const inicio = '2026-12-28';
+const serie = [
+  ['colmeia', 'Cadê a outra meia?', 'Antes de escolher uma colmeia, meça a largura, a profundidade e a altura da gaveta. Deixe espaço para fechar sem prender as meias.', 'Ver colmeias'],
+  ['cabos', 'O cabo caiu de novo?', 'Conecte o celular no lugar onde você costuma carregar. Marque onde o cabo precisa parar e confira se o fio cabe na abertura do suporte.', 'Ver organizadores de cabos'],
+  ['escorredor', 'A bancada voltou.', 'Meça a área ao lado da cuba e o lugar onde pretende guardar o escorredor. Compare com as dimensões dele aberto e dobrado.', 'Ver escorredores'],
+  ['temperos', 'Um giro e lá está a páprica.', 'Recorte um círculo de papel do tamanho da base. Teste na prateleira e confira se dá para tirar os potes sem bater na de cima.', 'Ver porta-temperos'],
+  ['cabides', 'Chega de blusa no chão.', 'Compare a largura do cabide com os ombros da peça. Para blusas de alça, procure encaixes nas pontas.', 'Ver cabides de veludo'],
+  ['organizador-porta-malas', 'Onde foi parar a maçã?', 'Separe as frutas das embalagens pesadas. Meça o porta-malas e reserve espaço para a bagagem antes de escolher o organizador.', 'Ver organizador de porta-malas'],
+  ['geladeira', 'O que ficou no fundo?', 'Puxe os alimentos mais antigos para a frente. Confira se a caixa sai inteira com a porta aberta antes de reorganizar a prateleira.', 'Ver organizadores de geladeira']
+];
+function dias(todos) {
+  const {soma}=require('../base');
+  return serie.map(([id,titulo,dica,acao],i)=>({
+    p:todos.find(p=>p.id===id), dia:i+1, data:soma(inicio,i), titulo,dica,acao
+  })).filter(d=>d.p);
+}
+function faixa(todos) {
+  const {HOJE,esc,arqFoto,soma}=require('../base');
+  if(HOJE<inicio || HOJE>soma(inicio,6))return '';
+  const paineis=dias(todos).map(({dia,data,p,titulo,acao})=>
+    `<article class="dica-hoje" data-dica="${data}"${data===HOJE?'':' hidden'}>
+      <img src="${arqFoto(p.id,320)}" alt="" width="112" height="112" loading="lazy">
+      <div><span>Dia ${dia} de 7 · Cada coisa no seu lugar</span><h2>${esc(titulo)}</h2></div>
+      <div class="dica-links"><a class="btn" href="produtos/${p.id}.html">${esc(acao)}</a><a href="7-dias/">Ver as 7 dicas</a></div>
+    </article>`).join('');
+  return `<section class="wrap dica-semana" aria-label="Cada coisa no seu lugar" data-ate="${soma(inicio,6)}">${paineis}</section>`;
+}
+function publicar() {
+  const {pagina,esc,ldMigalhas,ldLista,ogDe,RAIZ,botoes}=require('../base');
+  const {TODOS}=require('../dados');
+  const lista=dias(TODOS), pasta=path.join(RAIZ,'img/7-dias');
+  fs.mkdirSync(pasta,{recursive:true});
+  const cards=lista.map(({dia,data,p,titulo,dica,acao})=>{
+    const nome='0'+dia+'-'+p.id;
+    const par=require('./dia-'+dia+'.json');
+    for(const tipo of ['feed','story']){
+      const arquivo=nome+'-'+tipo+'.jpg';
+      const b=Buffer.from(par[arquivo],'base64');
+      if(b.readUInt16BE(0)!==0xffd8 || b.readUInt16BE(b.length-2)!==0xffd9)throw Error(arquivo);
+      fs.writeFileSync(path.join(pasta,arquivo),b);
+    }
+    return `<article class="semana-item" id="dia-${dia}" data-serie="${data}">
+      <a class="arte-dia" href="../produtos/${p.id}.html" aria-label="${esc(acao)}"><img src="../img/7-dias/${nome}-feed.jpg" width="1080" height="1350" alt="${esc(p.alt)}"${dia===1?' fetchpriority="high"':' loading="lazy"'}></a>
+      <div><span>Dia ${dia} de 7 · ${esc(p.nome)}</span><h2>${esc(titulo)}</h2><p>${esc(dica)}</p>
+      <div class="acoes"><a class="btn escura" href="../produtos/${p.id}.html">Ver detalhes</a>${botoes(p)}</div>
+      <small>Publicidade · Imagem ilustrativa. Confira o preço e o frete na loja parceira.</small></div>
+    </article>`;
+  });
+  const titulo='Cada coisa no seu lugar',desc='Sete dias de organização com a Encaixe. Da gaveta à geladeira, veja o que medir e como escolher um produto para cada canto.';
+  pagina({arq:'7-dias/index.html',r:'../',titulo:titulo+' | 7 dias com a Encaixe',desc,og:ogDe('produto-colmeia'),mudou:inicio,
+    ld:[ldMigalhas([[titulo,'7-dias/']]),ldLista(titulo,desc,'7-dias/',lista.map(d=>d.p))],
+    corpo:`<section class="wrap semana-en"><header><span>7 dias com a Encaixe</span><h1>${titulo}</h1>
+    <p>Uma ideia por dia. Comece pelo canto que mais atrapalha a sua rotina.</p>
+    <nav aria-label="Escolha o dia">${lista.map(d=>`<a href="#dia-${d.dia}" data-calendario="${d.data}">Dia ${d.dia}</a>`).join('')}</nav></header>
+    ${cards.join('')}<a class="seta" href="../produtos/">Explorar o catálogo completo →</a></section>`});
+}
+module.exports={faixa,publicar};
