@@ -4,9 +4,9 @@ const V7 = require('./versao7.js');
 V7.preparar();
 const V8 = require('./versao8.js');
 V8.preparar();
-const { fs, path, RAIZ, OFERTAS, PERFIL_ML, erro, esc, prod, existe, guia, catDe, HOJE, dataBR, gira, lojasDe, amazon, temML, comparavel, fora, posicao, maisVendidos, CONSULTA, I, arqFoto, junto, DEPS, foto, larga, ogDe, botoes, marcaDe, tipoLink, vitrineDe, seloPos, grade, prateleira, cartaoGuia, temFoto, fotosDe, tijolosDep, tijolosComodo, siga, faixaInsta, migalhas, ldMigalhas, ldLista, ORG, atalho, vitrines, capaVitrine, AVISO, pagina, mapa } = require('./base.js');
+const { CONTATO, fs, path, RAIZ, OFERTAS, PERFIL_ML, erro, esc, prod, existe, guia, catDe, HOJE, dataBR, gira, lojasDe, amazon, temML, comparavel, fora, posicao, maisVendidos, CONSULTA, I, arqFoto, junto, DEPS, foto, larga, ogDe, botoes, marcaDe, tipoLink, vitrineDe, seloPos, grade, prateleira, cartaoGuia, temFoto, fotosDe, tijolosDep, tijolosComodo, siga, faixaInsta, migalhas, ldMigalhas, ldLista, ORG, atalho, vitrines, capaVitrine, AVISO, pagina, mapa } = require('./base.js');
 const REGRAS = require('../../painel/regras.js');
-const { LOJA, SITE, CONTATO, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, PRODUTOS, NOVOS, DESTAQUES, KITS, GUIAS, PUBLICADO, ATUALIZADO } = require('./dados.js');
+const { LOJA, SITE, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, PRODUTOS, NOVOS, DESTAQUES, KITS, GUIAS, PUBLICADO, ATUALIZADO } = require('./dados.js');
 
 /* ---------- dados para a busca do site ---------- */
 fs.writeFileSync(path.join(RAIZ, 'catalogo.js'), `// Gerado por tools/site/gerar.js. Não edite aqui: os produtos ficam em dados/loja.json.\nconst CATALOGO = ${JSON.stringify(TODOS.map(p => ({ id: p.id, nome: p.nome, cat: p.categoria || p.cat, grupo: p.grupo, faixa: p.faixa, colecao: p.colecao, nivel: p.nivel, ...(V7.novo(p.id) ? {novo:1} : {}), resumo: p.resumo, ...(p.asin ? { asin: p.asin } : {}), ...(p.busca ? { busca: p.busca } : {}), palavras: p.palavras, ...(temML(p) ? { ml: lojasDe(p).find(l => l.id === 'ml').href } : {}), ...(p.foto ? { foto: p.foto } : p.ext ? { ext: p.ext } : {}), ...(DESTAQUES.includes(p.id) ? { sel: 1 } : {}) }))).replace(/\},\{/g, '},\n{')};\n`);

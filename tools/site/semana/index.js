@@ -11,6 +11,15 @@ const serie = [
   ['organizador-porta-malas', 'Onde foi parar a maçã?', 'Separe as frutas das embalagens pesadas. Meça o porta-malas e reserve espaço para a bagagem antes de escolher o organizador.', 'Ver organizador de porta-malas'],
   ['geladeira', 'O que ficou no fundo?', 'Puxe os alimentos mais antigos para a frente. Confira se a caixa sai inteira com a porta aberta antes de reorganizar a prateleira.', 'Ver organizadores de geladeira']
 ];
+const guia = {
+  colmeia: 'Meça a gaveta por dentro. Use tiras de papel para separar os pares e teste se a gaveta fecha sem raspar nas meias.',
+  cabos: 'Ligue o carregador, deixe folga para puxar o celular e compare a espessura do fio com o vão do suporte.',
+  escorredor: 'Meça a área ao lado da cuba, teste se o maior prato cabe sem bater na torneira e confira onde guardar o escorredor dobrado.',
+  temperos: 'Faça um disco de papel do tamanho da base, teste o giro na prateleira e deixe espaço para retirar cada pote.',
+  cabides: 'Escolha uma blusa que veste bem, compare a largura do cabide com os ombros e teste se as alças ficam nos encaixes.',
+  'organizador-porta-malas': 'Deixe espaço para a bagagem, separe as frutas das embalagens pesadas e teste se as duas alças ficam ao alcance.',
+  geladeira: 'Coloque os alimentos que vencem primeiro à frente, agrupe os itens em caixas transparentes e só então faça a lista de compras.'
+};
 function dias(todos) {
   const {soma}=require('../base');
   return serie.map(([id,titulo,dica,acao],i)=>({
@@ -52,6 +61,13 @@ function publicar() {
     return `<article class="semana-item" id="dia-${dia}" data-serie="${data}">
       <a class="arte-dia" href="../produtos/${p.id}.html" aria-label="${esc(acao)}"><img src="../img/7-dias/${nome}-feed.jpg" width="1080" height="1350" alt="${esc(p.alt)}"${dia===1?' fetchpriority="high"':' loading="lazy"'}></a>
       <div><span>Dia ${dia} de 7 · ${esc(p.nome)}</span><h2>${esc(titulo)}</h2><p>${esc(dica)}</p>
+      <details class="guia-semana">
+        <summary>Ver os 3 passos<span class="so-leitor"> do dia ${dia}</span></summary>
+        <a href="../img/7-dias/${nome}-guia.jpg" target="_blank" rel="noopener">
+          <img loading="lazy" width="1080" height="1350" src="../img/7-dias/${nome}-guia.jpg" alt="${esc(guia[p.id])}">
+          Ampliar o guia do dia ${dia} ↗
+        </a>
+      </details>
       <div class="acoes"><a class="btn escura" href="../produtos/${p.id}.html">Ver detalhes</a>${botoes(p)}</div>
       <small>Publicidade · Imagem ilustrativa. Confira o preço e o frete na loja parceira.</small>
       <a class="compartilhar-dica" href="${esc(compartilhar)}" target="_blank" rel="noopener">Compartilhar a dica ${dia} no WhatsApp ↗</a></div>

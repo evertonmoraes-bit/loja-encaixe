@@ -2,7 +2,10 @@
 const fs = require('fs'); const path = require('path');
 const RAIZ = path.resolve(__dirname, '..', '..');
 const { LOJAS, OFERTAS, PERFIL_ML, CHAT_IA } = require('../../config.js');
-const { SITE, CONTATO, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, FOTO, GUIAS } = require('./dados.js');
+const { SITE, CONTATO: dadosDeContato, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, FOTO, GUIAS } = require('./dados.js');
+// O site e as artes usam o mesmo perfil do Instagram.
+const { PERFIL } = require('../posts.js');
+const CONTATO = { ...dadosDeContato, instaNome: PERFIL, insta: 'https://www.instagram.com/' + PERFIL.slice(1) + '/' };
 
 const erro = m => { throw new Error(m) };
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -214,4 +217,4 @@ ${/com-fixo/.test(classe) ? '' : `<nav class="abas" aria-label="Atalhos">${abas.
   if (!semIndice) mapa.push([url, mudou]);
 }
 
-module.exports = { fs, path, RAIZ, LOJAS, OFERTAS, PERFIL_ML, erro, esc, prod, existe, guia, catDe, HOJE, NDIA, VALE, soma, dataBR, gira, lojasDe, amazon, temML, comparavel, acao, fora, posicao, maisVendidos, CONSULTA, svg, I, marca, arqFoto, junto, DEPS, foto, larga, ogDe, botoes, marcaDe, tipoLink, vitrineDe, cartao, seloPos, grade, prateleira, cartaoGuia, tijolo, temFoto, fotosDe, tijolosDep, tijolosComodo, siga, mural, faixaInsta, migalhas, ldMigalhas, ldLista, ORG, atalho, VITRINES, vitrines, capaVitrine, AVISO, pagina, mapa };
+module.exports = { CONTATO, fs, path, RAIZ, LOJAS, OFERTAS, PERFIL_ML, erro, esc, prod, existe, guia, catDe, HOJE, NDIA, VALE, soma, dataBR, gira, lojasDe, amazon, temML, comparavel, acao, fora, posicao, maisVendidos, CONSULTA, svg, I, marca, arqFoto, junto, DEPS, foto, larga, ogDe, botoes, marcaDe, tipoLink, vitrineDe, cartao, seloPos, grade, prateleira, cartaoGuia, tijolo, temFoto, fotosDe, tijolosDep, tijolosComodo, siga, mural, faixaInsta, migalhas, ldMigalhas, ldLista, ORG, atalho, VITRINES, vitrines, capaVitrine, AVISO, pagina, mapa };

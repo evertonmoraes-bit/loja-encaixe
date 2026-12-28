@@ -155,7 +155,7 @@ for (const p of TODOS) {
   }
 }
 // sites de fora que não são loja: rede social, contato, leis e a privacidade do GitHub
-const OUTROS = /^https:\/\/((www\.)?instagram\.com\/loja\.encaixe\/?$|wa\.me\/|www\.gov\.br\/|docs\.github\.com\/)/;   // na página de créditos valem todos os sites das licenças
+const OUTROS = /^https:\/\/((www\.)?instagram\.com\/loja\.encaixe\.br\/?$|wa\.me\/|www\.gov\.br\/|docs\.github\.com\/)/;   // na página de créditos valem todos os sites das licenças
 for (const f of paginas) {
   n.paginas++; const t = html(f), painel = f.startsWith('painel/'), dir = path.posix.dirname(f), absoluta = f === '404.html';
   const tit = (t.match(/<title>([^<]+)<\/title>/) || [])[1]; if (!tit) erro(f, 'sem título'); else if (titulos.has(tit)) erro(f, `mesmo título de ${titulos.get(tit)}`); titulos.set(tit, f);
