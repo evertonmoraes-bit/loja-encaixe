@@ -72,7 +72,21 @@ async function testar(){
     await p.locator('#grade .prod:visible .corpo a').first().click();
     assert((await p.getAttribute('#comprar a[data-loja=amazon]','href')).includes('amazon.com.br/dp/'));
     await visita('/produtos/?loja=ml');
-    assert(await p.isVisible('#vazio a[href^="https://meli.la/"]'));
+    const {TODOS}=require('./dados'), {temML,lojasDe}=require('./base');
+    const parceiros=TODOS.filter(temML);
+    if(parceiros.length){
+      assert.equal(await itens(),Math.min(24,parceiros.length));
+      assert(!(await p.isVisible('#vazio')));
+      const esperados=new Map(parceiros.map(item=>[item.id,lojasDe(item).find(l=>l.id==='ml').href]));
+      const cards=await p.locator('#grade .prod:visible').evaluateAll(els=>els.map(el=>[
+        el.dataset.id,el.querySelector('a[data-loja="ml"][rel~="sponsored"]')?.href
+      ]));
+      assert.equal(cards.length,await itens());
+      for(const [id,link] of cards)assert(esperados.has(id)&&esperados.get(id)===link,id);
+    }else{
+      assert.equal(await itens(),0);
+      assert(await p.isVisible('#vazio a[href^="https://meli.la/"]'));
+    }
     await visita('/selecao/?linha=perfumes&nivel=premium');
     assert.equal(await selecionar(),10);
     await visita('/selecao/');
