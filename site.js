@@ -9,6 +9,12 @@
   const hoje = new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
   document.querySelectorAll("[data-ate]").forEach(e => { if (hoje > e.dataset.ate) e.remove() });
 
+  // A data da loja segue Brasília mesmo em páginas em cache.
+  document.querySelectorAll("[data-dica]").forEach(el=>{el.hidden=el.dataset.dica!==hoje});
+  document.querySelectorAll("[data-calendario]").forEach(el=>{
+    if(el.dataset.calendario===hoje)el.setAttribute("aria-current","date");
+  });
+
   /* ---- busca ---- */
   const semAcento = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   // Unidades e códigos de modelo precisam coincidir por inteiro.
