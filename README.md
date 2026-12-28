@@ -53,13 +53,18 @@ Mais detalhes dos geradores em `tools/LEIA.md`.
 
 O cliente pode guardar favoritos neste navegador, escolher grade ou lista e voltar à mesma consulta com os filtros e a quantidade de produtos que já carregou. Os links da loja continuam vindo de `dados/loja.json` e de `config.js`.
 
-A ajuda consulta o catálogo no navegador e responde a perguntas de compra, entrega e favoritos. A opção `CHAT_IA` fica desligada no GitHub Pages. Só mude para `true` em `config.js` quando houver um servidor com `POST /api/chat` na mesma origem. Nessa modalidade a OpenAI recebe as perguntas e a ajuda local continua disponível em caso de falha.
+A ajuda consulta o catálogo no navegador. Para testar o chat com IA no computador, mantenha `OPENAI_API_KEY` no arquivo `.env.local` da pasta acima do repositório e use Node 24.
 
 ```sh
-OPENAI_API_KEY=... OPENAI_MODEL=gpt-4o-mini PORT=8787 node tools/chat/server.js
+node --test tools/chat/server.test.js
+node --env-file=../.env.local tools/chat/server.js --preview
 ```
 
-Mantenha a chave apenas no ambiente do servidor. Se usar um proxy reverso, só habilite `CHAT_TRUST_PROXY=1` se ele sobrescrever `X-Forwarded-For` com o IP real do visitante.
+Abra http://127.0.0.1:8787/ e selecione Ajuda. A prévia ativa a IA apenas no servidor local. Para atualizar as páginas da prévia, rode o gerador em uma cópia da loja.
+
+O GitHub Pages serve apenas os arquivos públicos. No Railway, use o Dockerfile e cadastre `OPENAI_API_KEY` como segredo no serviço do chat. A origem permitida é https://lojaencaixe.com.br. A rota `GET /health` verifica se a variável existe. Confirme uma resposta real de `POST /api/chat` antes de definir `CHAT_IA` em config.js com a URL HTTPS completa do serviço terminada em /api/chat. Use `true` apenas para servidor na mesma origem e `false` para ajuda local.
+
+O navegador envia até oito mensagens à IA via servidor. Em caso de falha, a página avisa e consulta o catálogo local. Após erro de saldo o servidor pausa as chamadas por um minuto. O limite é de 20 pedidos a cada dez minutos por endereço de conexão. Só habilite `CHAT_TRUST_PROXY=1` se o proxy substituir X-Forwarded-For pelo IP real do visitante.
 
 ## Verificação
 
