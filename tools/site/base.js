@@ -1,7 +1,7 @@
 // Peças usadas por todas as páginas: moldura, cartões, botões das lojas, vitrines. Quem monta as páginas é gerar.js.
 const fs = require('fs'); const path = require('path');
 const RAIZ = path.resolve(__dirname, '..', '..');
-const { LOJAS, OFERTAS, PERFIL_ML } = require('../../config.js');
+const { LOJAS, OFERTAS, PERFIL_ML, CHAT_IA } = require('../../config.js');
 const { SITE, CONTATO, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, FOTO, GUIAS } = require('./dados.js');
 
 const erro = m => { throw new Error(m) };
@@ -25,7 +25,7 @@ const amazon = p => { const l = lojasDe(p).find(x => x.id === 'amazon'); return 
 const temML = p => lojasDe(p).some(l => l.id === 'ml');
 const comparavel = p => p.asin && p.ml_igual === 'sim' && temML(p);
 const acaoCurta = (l, p) => l.id === 'ml' ? 'Ver no Mercado Livre' : acao(l, p);
-const acao = (l, p) => l.id === 'amazon' && !p.asin ? 'Buscar na Amazon' : `Ver oferta${l.id === 'ml' || (l.id === 'amazon' && p.asin) ? '' : 's'} ${l.nome}`;
+const acao = (l, p) => l.id === 'amazon' && !p.asin ? 'Buscar na Amazon' : l.id === 'amazon' ? 'Ver preço na Amazon' : `Ver oferta${l.id === 'ml' || (l.id === 'amazon' && p.asin) ? '' : 's'} ${l.nome}`;
 const fora = 'target="_blank" rel="noopener sponsored"';
 
 /* ---------- posição na lista oficial ---------- */
@@ -43,7 +43,7 @@ const I = {
   casa: svg('<path d="M4 11.5 12 5l8 6.500V20h-5.500v-5h-5v5H4v-8.500Z"/>'), podio: svg('<path d="M9 20V6h6v14M9 11H3.500v9h17v-6H15"/>'), grade: svg('<rect x="4" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="4" width="6.500" height="6.500" rx="1.500"/><rect x="4" y="13.500" width="6.500" height="6.500" rx="1.500"/><rect x="13.500" y="13.500" width="6.500" height="6.500" rx="1.500"/>'),
 };
 const marca = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6.5" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="11" y="11" width="10" height="10" rx="1.8" fill="#059669"/></svg>';
-const fotoCompacta = p => !!p && ['achados', 'selecao8'].includes(p.colecao) && !p.foto && !p.ext && !fs.existsSync(path.join(RAIZ, 'img/produtos', p.id + '-640.webp'));
+const fotoCompacta = p => !!p && ['achados', 'selecao8', 'descobertas'].includes(p.colecao) && !p.foto && !p.ext && !fs.existsSync(path.join(RAIZ, 'img/produtos', p.id + '-640.webp'));
 const arqFoto = (id, t) => { const p = TUDO.find(p => p.id === id) || {}; if (fotoCompacta(p)) t = 320; return `img/produtos/${p.foto || id}-${t}.${!p.foto && p.ext || 'webp'}` };   // "foto": imagem padrão da loja; "ext": foto enviada pelo painel em aparelho que não grava WebP
 const junto = t => esc(t).replace(/\bWi-Fi\b/g, '<span class="nq">Wi-Fi</span>');
 const foto = (r, id, sizes, { alt, ja } = {}) => fotoCompacta(TUDO.find(p => p.id === id)) ? `<img src="${r}${arqFoto(id,320)}" data-original="${r}${arqFoto(id,320)}" width="${require("./versao7").dimensoes(id)[0]}" height="${require("./versao7").dimensoes(id)[1]}" alt="${esc(alt === undefined ? (FOTO[id] || '') : alt)}" ${ja ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">` : `<img src="${r}${arqFoto(id, 640)}" srcset="${[320, 640, 1000].map(t => `${r}${arqFoto(id, t)} ${t}w`).join(', ')}" sizes="${sizes}" width="640" height="640" alt="${esc(alt === undefined ? (FOTO[id] || '') : alt)}"${ja ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
@@ -67,7 +67,7 @@ function cartao(r, p, { extra = '', h = 'h3', selo = '', so } = {}) {
   <div class="corpo">${selo || `<span class="cat">${esc((p.colecao==='selecao8' && p.categoria ? p.categoria+' · '+p.grupo : marcaDe(p) || p.grupo || p.cat))}</span>`}
   <${h}><a href="${r}produtos/${p.id}.html">${junto(p.nome)}</a></${h}>
   <p>${esc(p.resumo)}</p></div>
-  <div class="pe">${p.asin && ["achados","selecao8"].includes(p.colecao) && !p.ext && !p.foto ? '<span class="tipo exato">Link direto · Imagem ilustrativa</span>' : require("./versao7").faixa(p) || `<span class="tipo${p.asin ? ' exato' : ''}">${p.colecao==="selecao8" && !p.asin ? "Imagem ilustrativa" : tipoLink(p)}</span>`}${botoes(p, { peq: 1, so })}<small class="legenda-afiliado">Link de afiliado</small></div>
+  <div class="pe">${p.asin && ["achados","selecao8"].includes(p.colecao) && !p.ext && !p.foto ? '<span class="tipo exato">Link direto · Imagem ilustrativa</span>' : require("./versao7").faixa(p) || `<span class="tipo${p.asin ? ' exato' : ''}">${["selecao8","descobertas"].includes(p.colecao) && !p.asin ? "Imagem ilustrativa" : tipoLink(p)}</span>`}${botoes(p, { peq: 1, so })}<small class="legenda-afiliado">Link de afiliado</small></div>
 </li>`;
 }
 const seloPos = p => { const q = posicao(p); return q ? `<span class="pos" data-ate="${q.ate}">Nº ${q.n} em ${esc(q.curto)}</span>` : `<span class="cat">${esc(marcaDe(p) || p.cat)}</span>` };
@@ -117,7 +117,7 @@ function pagina({ arq, r = '', titulo, desc, og, tipo = 'website', ld, corpo, ab
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(desc)}">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'self'${typeof CHAT_IA==='string' && /^https:\/\/[a-z0-9.-]+\/api\/chat$/.test(CHAT_IA) ? ' '+new URL(CHAT_IA).origin : ''}; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 ${semIndice ? '<meta name="robots" content="noindex">' : `<link rel="canonical" href="${url}">`}${busca ? `\n<meta name="claude:search" content="${esc(busca)}">` : ''}
 <meta property="og:type" content="${tipo}">
