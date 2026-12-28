@@ -9,6 +9,7 @@ const posicao=new Map(modelo.ordem.map((id,i)=>[id,i]));
 const novo=p=>p.colecao==='selecao8';
 const selecao=lista=>lista.filter(novo).sort((a,b)=>(posicao.get(a.id)??1e6)-(posicao.get(b.id)??1e6));
 function preparar(){
+  require('./descobertas').preparar();
   const pacote=fs.readFileSync(path.join(__dirname,'v8-imagens.json.gz'));
   if(createHash('sha256').update(pacote).digest('hex')!=='629885a271cae98a5b8477df1188958ebb33ed596237abd2bd2da49259b5f968')
     throw Error('O pacote de imagens da versão 8 está incompleto.');
@@ -36,6 +37,7 @@ function menu(t,r,todos){
      .replace('class="nova-aba" href="'+r+'produtos/?colecao=achados"','class="nova-aba" href="'+r+'selecao/"')
      .replace(link('produtos/?colecao=achados','123 novidades'),link('selecao/',n+' novidades')+link('produtos/?colecao=achados','Achados'))
      .replace('Escolha uma categoria ou veja as 72 novas opções.',link('selecao/','Veja as novidades')+' ou explore as coleções anteriores.');
+  if(todos.some(p=>p.temaEncaixe))t=t.replace(link('climatizacao/','Ar-condicionado'),link('descobertas/','Descobertas')+link('climatizacao/','Ar-condicionado'));
   if(todos.some(p=>p.dep==='perfumes')){
     t=t.replace(link('departamentos/beleza.html','Beleza'),link('departamentos/perfumes.html','Perfumes')+link('departamentos/beleza.html','Beleza'))
        .replace(link('produtos/?categoria=Ferramentas','Ferramentas'),link('produtos/?categoria=Perfumes','Perfumes')+link('produtos/?categoria=Ferramentas','Ferramentas'));
@@ -57,6 +59,7 @@ function catalogo(t,todos){
   const n=todos.filter(novo).length;
   const diretos=todos.filter(p=>p.asin).length;
   const atalhos=[
+    todos.some(p=>p.temaEncaixe) ? '<a href="../descobertas/">Explorar por tema</a>' : '',
     diretos ? '<a href="?colecao=direto">Links diretos ('+diretos+')</a>' : '',
     todos.some(p=>p.categoria==='Eletrodomésticos') ? '<a href="?categoria=Eletrodom%C3%A9sticos">Eletrodomésticos</a>' : ''
   ].join('');
@@ -67,7 +70,13 @@ function catalogo(t,todos){
 function inicio(t,todos,card){
   const itens=selecao(todos);
   if(!itens.length)return t;
-  const capa=modelo.capa.replace('200 escolhas',itens.length+' escolhas').replace('700 itens',todos.length+' itens')
+  const linhas=require('./descobertas').grupos(todos);
+  const total=linhas.reduce((n,g)=>n+g.lista.length,0);
+  const campanha=total?modelo.capa.replace('Novidades da Encaixe','Descobertas da Encaixe')
+    .replace('200 escolhas <br>para explorar',total+' novidades <br>em '+linhas.length+' temas')
+    .replace('Perfumes, ferramentas, roupas e brinquedos. Salve os favoritos e compare as opções.','Do café da manhã à próxima viagem. Escolha um tema e veja o que vale comparar.')
+    .replace('href="selecao/">Ver novidades','href="descobertas/">Explorar temas'):modelo.capa;
+  const capa=campanha.replace('200 escolhas',itens.length+' escolhas').replace('700 itens',todos.length+' itens')
     .replace(/<a class="atalho-([a-z]+)"[^>]*>[\s\S]*?<\/a>/g,(m,k)=>{
       const n=itens.filter(p=>p.dep===k).length;
       return n ? m.replace('Ver os 50','Ver os '+n) : '';
@@ -87,7 +96,9 @@ function inicio(t,todos,card){
   const prateleira=modelo.novos.replace('Ver os 200','Ver os '+itens.length)+recentes.map(p=>card(p,'h3')).join('\n')+'</ul></div></section>\n';
   const inicio=t.indexOf('<div class="wrap rapido">'), fim=t.indexOf('<section class="wrap lancamentos"');
   if(inicio<0||fim<inicio)throw Error('Confira o modelo da capa antes de publicar.');
-  return capa+t.slice(inicio,fim)+atalhos+prateleira+t.slice(fim).replaceAll('Novos na vitrine','Outros achados');
+  const amostra=['cafe','viagem','confeitaria','jardim','fotografia','churrasco','gatos','treino','musica','decoracao','jogos','praia'].map(id=>linhas.find(g=>g.id===id)).filter(Boolean);
+  const vitrine=amostra.length?`<section class="wrap lancamentos" aria-labelledby="destaques-temas"><div class="cab junto"><div><h2 id="destaques-temas">Achados para o seu dia</h2><p>Escolha um produto e veja o que conferir antes de comprar.</p></div><a class="seta" href="descobertas/">Ver os ${linhas.length} temas</a></div><div class="rola-caixa"><ul class="grade rola" data-rola="Achados para o seu dia">${amostra.map(g=>card(g.lista[0],'h3')).join('')}</ul></div></section>`:'';
+  return capa+vitrine+t.slice(inicio,fim)+atalhos+prateleira+t.slice(fim).replaceAll('Novos na vitrine','Outros achados');
 }
 function colecao({TODOS,pagina,cartao,ATUALIZADO,ldMigalhas}){
   const itens=selecao(TODOS), arq='selecao/index.html';

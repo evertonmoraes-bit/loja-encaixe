@@ -32,7 +32,7 @@ const FAQ = [
   ['Pago mais por comprar pelos links da Encaixe?', 'Não. O preço é o mesmo de quem entra direto na loja. Quando uma compra se qualifica, a Encaixe pode receber uma comissão. Os detalhes estão em <a href="transparencia.html">Como ganhamos dinheiro</a>.'],
   ['Por que não aparece o preço aqui?', 'Os preços mudam ao longo do dia. O valor certo é o que aparece no site da loja quando você abre o produto.'],
   ['De onde vem a lista de mais vendidos?', 'Das listas públicas de mais vendidos da Amazon. A página mostra a data da consulta e o caminho para a lista de agora, porque a posição muda o tempo todo.'],
-  ['O produto é igual ao da imagem?', 'As imagens são ilustrativas. “Ver oferta na Amazon” abre um produto específico. “Buscar na Amazon” mostra opções que podem variar em cor, tamanho e modelo. Confira as fotos e a descrição do anúncio antes de comprar.'],
+  ['O produto é igual ao da imagem?', 'As imagens são ilustrativas. “Ver preço na Amazon” abre um produto específico. “Buscar na Amazon” mostra opções que podem variar em cor, tamanho e modelo. Confira as fotos e a descrição do anúncio antes de comprar.'],
   ['Como funcionam o frete e a devolução?', 'Seguem as regras da loja para cada produto. Prazo, frete e política de devolução aparecem na página do item antes de você pagar. Veja um resumo em <a href="comparar/#lojas">Comparar lojas</a>.'],
   ['Tenho uma dúvida sobre qual produto escolher. E agora?', `Chame no <a href="${CONTATO.whatsLink}" target="_blank" rel="noopener">WhatsApp ${CONTATO.whats}</a> e a gente ajuda a escolher.`],
 ];
@@ -352,7 +352,7 @@ for (const p of TODOS) {
     <p class="resumo">${esc(p.resumo)}</p>
     <p class="texto">${esc(p.texto)}</p>
     <ul class="bons">${p.bom.map(b => `<li>${I.certo}<span>${esc(b)}</span></li>`).join('')}</ul>
-    <p class="aviso-compra">${p.asin ? (buscaAlternativa ? 'O primeiro botão abre o produto. O segundo busca outras opções.' : 'O botão da Amazon abre a página do produto.') : 'A busca na Amazon mostra opções de diferentes modelos.'} <a href="../transparencia.html">Link de afiliado</a></p>
+    <p class="aviso-compra">Preço e frete no anúncio. ${p.asin ? (buscaAlternativa ? 'O primeiro botão abre o produto. O segundo busca outras opções.' : 'O botão da Amazon abre a página do produto.') : 'A busca na Amazon mostra opções de diferentes modelos.'} <a href="../transparencia.html">Link de afiliado</a></p>
     <div class="comprar" id="comprar">${botoes(p)}${buscaAlternativa ? `<a class="btn outra" href="${buscaAlternativa}" ${fora}>Ver outras opções na Amazon<span class="so-leitor"> (abre em outra aba)</span></a>` : ''}</div>
     ${q ? `<p class="posicao" data-ate="${q.ate}">${I.podio}<span><b>Nº ${q.n} em ${esc(q.nome)}</b> entre os mais vendidos da Amazon em ${dataBR(q.data)}. ${listaOficial(q.lista, 'Ver a lista de agora')}</span></p>` : ''}
     <p class="destino"><b>Publicidade.</b> A Encaixe pode receber comissão por compras qualificadas, sem custo extra para você. Confira a variante e o preço no anúncio.</p>
@@ -447,6 +447,7 @@ pagina({
 <div class="respiro"></div><div class="cab"><h2>Comece por aqui</h2></div>${grade('/', [...maisVendidos.slice(0, 2), ...sel.slice(0, 2)])}<div class="respiro"></div></div>`,
 });
 
+require('./descobertas').publicar();
 V7.colecoes({RAIZ, TODOS, mapa, SITE, ATUALIZADO, esc, cartao:require('./base.js').cartao, amazon, temML});
 /* ---------- mapa para os buscadores ---------- */
 fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${mapa.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d || ATUALIZADO}</lastmod></url>`).join('\n')}\n</urlset>\n`);

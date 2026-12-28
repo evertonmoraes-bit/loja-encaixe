@@ -23,5 +23,6 @@ const OFERTAS = {
 
 if (typeof module !== "undefined") module.exports = {TAG, ID_SHOPEE, ID_MAGALU, LINKS_ML, PERFIL_ML, LOJAS, OFERTAS};
 
-// Ative apenas em hospedagem que disponibilize POST /api/chat na mesma origem.
+// false para ajuda local, true para mesma origem ou URL HTTPS completa de /api/chat.
 const CHAT_IA = false;
+if (typeof module !== "undefined") module.exports.CHAT_IA = CHAT_IA;

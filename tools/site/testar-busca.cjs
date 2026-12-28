@@ -1,0 +1,64 @@
+// Teste os dados ativos ou o arquivo gerado: node tools/site/testar-busca.cjs [caminho/para/catalogo.js]
+const assert = require("node:assert/strict");
+const fs = require("node:fs");
+const path = require("node:path");
+const vm = require("node:vm");
+const raiz = path.resolve(__dirname, "../..");
+const P = process.argv[2] ?
+  vm.runInNewContext(fs.readFileSync(process.argv[2],"utf8")+"; CATALOGO") :
+  require("./dados.js").TODOS.map(p=>({...p,cat:p.categoria||p.cat}));
+const js = fs.readFileSync(path.join(raiz,"site.js"),"utf8");
+const inicio = js.indexOf("/* ---- busca ---- */"), fim = js.indexOf("  if (campo) {",inicio);
+assert(inicio>=0 && fim>inicio,"Bloco de busca ausente");
+const elemento = () => ({
+  children:[], set textContent(v){this.text=v; this.children=[]},
+  append(...itens){this.children.push(...itens)}
+});
+const ui = {busca:elemento(), sugestoes:elemento(), "busca-aviso":elemento()};
+const location = {search:"?categoria=Perfumes&ordem=az&colecao=selecao8"};
+const teste = vm.runInNewContext(js.slice(inicio,fim)+
+  "; ({ achar, filtrarCat, sugerir, filtrar: filtro => contextoBusca={filtro,ativo:true} })",{
+  P, $:id=>ui[id], location, URLSearchParams, Image:class {}, raiz:"../",
+  document:{createElement:elemento}
+});
+const ids = q=>Array.from(teste.achar(q),p=>p.id);
+const primeiro = (q,id)=>assert.equal(ids(q)[0],id,q);
+const mesmos = (a,b)=>{
+  assert(ids(a).length>0,a);
+  assert.deepEqual(ids(a).sort(),ids(b).sort(),a+" / "+b);
+};
+for(const p of P) assert.equal(teste.achar(p.nome)[0].nome,p.nome,p.nome);
+for(const [q,id] of [
+  ["iphone17","iphone-17"],["iphone 17 e","iphone-17e"],["iphone 17 256 GB","iphone-17"],
+  ["iPhone 18 Pro","iphone-18-pro"],["iphone18promax","iphone-18-pro-max"],
+  ["Galaxy A 17","galaxy-a17"],["Galaxy Fit3","galaxy-fit3"],["ssd sn 850x 1TB","ssd-nvme-com-dissipador"],
+  ["airfryer 6,2L","airfryer-philips-walita"],["air fryer 6.2 litros","airfryer-philips-walita"],
+  ["iphnoe 17","iphone-17"],["impresora","epson-ecotank-l3250"],["fone com fio","headset-jbl-quantum-100"]
+]) primeiro(q,id);
+for(const q of ["iphone 1","iphone 17 128gb","ar condicionado 12000btus 110 V","ssd sn850z","zzzzzzzzz",""]) assert.equal(ids(q).length,0,q);
+for(const [a,b] of [
+  ["fones de ouvido sem fio","headphone wireless"],["smartphones","celulares"],
+  ["organizador","organizadores"],["fragrâncias","perfumes"],["perfume homem","perfumes masculinos"],
+  ["ventlador","ventiladores"],["fritadeira sem óleo","air fryer"],["ar condicionado 12mil 220v","ar condicionado 12.000 220 volts"]
+]) mesmos(a,b);
+for(const [q,categoria] of [["eletrodomesticos","Eletrodomésticos"],["climatização","Climatização"]]){
+  assert.deepEqual(ids(q).sort(),Array.from(P.filter(p=>teste.filtrarCat(p,categoria)),p=>p.id).sort());
+}
+assert(!ids("iphone 17").includes("iphone-17e"));
+assert(!ids("fone sem fio").includes("headset-jbl-quantum-100"));
+assert(ids("ar condicionado 9.000 BTUs 127 V").every(id=>id.includes("127v")));
+assert(ids("ar condicionado 9.000 BTUs 127 V").length);
+assert(ids("perf").some(id=>id.startsWith("perfume-")));
+teste.filtrar(p=>p.cat==="Perfumes" && p.colecao==="selecao8");
+ui.busca.value="perfume premium";
+teste.sugerir();
+const links=ui.sugestoes.children;
+assert(links.length>=2 && links.length<=7);
+assert.equal(links[0].href,"../produtos/"+ids("perfume premium")[0]+".html");
+assert.equal(links.at(-1).href,"../produtos/?categoria=Perfumes&ordem=az&colecao=selecao8&busca=perfume+premium");
+ui.busca.value="iphone17";
+teste.sugerir();
+assert.equal(ui.sugestoes.children.length,1);
+assert.equal(ui.sugestoes.children[0].href,"../produtos/?busca=iphone17");
+assert.match(ui["busca-aviso"].text,/filtros atuais/);
+console.log(P.length,"títulos conferidos. Modelos, tensões, grafias, sugestões e filtros aprovados.");
