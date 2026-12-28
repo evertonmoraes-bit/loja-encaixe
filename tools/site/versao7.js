@@ -71,11 +71,12 @@ function montar(html,{arq,r,V,TODOS,esc,cartao,PERFIL_ML,temML,amazon,fora}) {
   } else if(arq.startsWith('produtos/')){
     const p=dados(path.basename(arq,'.html'));
     if(p && !p.asin) html=html.replaceAll('Ver ofertas na Amazon','Buscar na Amazon');
-    if(p && p.colecao==='selecao8')html=html.replace('class="ficha"','class="ficha v8-ficha"');
-    if(p && ['achados','selecao8'].includes(p.colecao)){
+    if(p && ['selecao8','descobertas'].includes(p.colecao))html=html.replace('class="ficha"','class="ficha v8-ficha"');
+    if(p && ['achados','selecao8','descobertas'].includes(p.colecao)){
       if (p.texto===p.confira[0]) html=html.replace(/<p class="texto">.*?<\/p>/,'');
       if (p.bom.length===1 && p.bom[0]===p.resumo) html=html.replace(/<ul class="bons">.*?<\/ul>/,'');
-      if(p.categoria) html=html.replace(/<a class="cat"[^>]*>.*?<\/a>/,()=>'<a class="cat" href="../produtos/?categoria='+encodeURIComponent(p.categoria)+'">'+esc(p.categoria)+'</a>');
+      if(p.temaEncaixe && Object.hasOwn(require('./temas.json'),p.temaEncaixe))html=html.replace(/<a class="cat"[^>]*>.*?<\/a>/,()=>'<a class="cat" href="../descobertas/'+p.temaEncaixe+'.html">'+esc(require('./temas.json')[p.temaEncaixe].nome)+'</a>');
+      else if(p.categoria) html=html.replace(/<a class="cat"[^>]*>.*?<\/a>/,()=>'<a class="cat" href="../produtos/?categoria='+encodeURIComponent(p.categoria)+'">'+esc(p.categoria)+'</a>');
     }
     if(p && faixa(p) && !p.asin) {
       const extras='<div class="faixa-item">'+faixa(p)+'<small>Faixa sugerida. Confirme o preço no anúncio. <a href="'+amazon({...p,faixa:undefined})+'" '+fora+'>Ver todas as faixas na Amazon</a></small></div>';
