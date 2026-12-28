@@ -1,7 +1,7 @@
 {
  "sobre": "Dados da loja: produtos, categorias e links. Editado pelo painel (lojaencaixe.com.br/painel/) ou à mão. As páginas são refeitas a cada publicação.",
- "versao": 1,
- "atualizado": "2026-12-27",
+ "versao": 2,
+ "atualizado": "2026-12-28",
  "listas": {
   "eletronicos": {
    "nome": "Eletrônicos",
@@ -3320,7 +3320,7 @@
    "nome": "Porta-temperos giratório",
    "comodo": "cozinha",
    "busca": "porta temperos giratório",
-   "ml": "",
+   "ml": "https://meli.la/2EYi7Yn",
    "guia": "despensa",
    "resumo": "Um giro, e o tempero certo está na sua mão.",
    "texto": "Frasco no fundo do armário é frasco esquecido. Na base giratória todos ficam na frente, sem tirar nada do lugar.",
@@ -3343,14 +3343,16 @@
    "vitrines": [],
    "alt": "Porta-temperos giratório de inox com frascos de páprica, cominho e cúrcuma",
    "palavras": "condimento especiaria pimenta",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "ml_pagina": "https://www.mercadolivre.com.br/porta-temperos-condimentos-12-unidades-potes-vidro-base-giratoria-preto-organizador-cozinha-dosador-solar/p/MLB71570644",
+   "mudou": "2026-12-28"
   },
   {
    "id": "geladeira",
    "nome": "Organizadores de geladeira",
    "comodo": "cozinha",
    "busca": "organizador de geladeira acrílico",
-   "ml": "",
+   "ml": "https://meli.la/1YU1wdo",
    "guia": "geladeira",
    "resumo": "Abriu a porta, viu tudo. Menos comida esquecida no fundo.",
    "texto": "Cada grupo de alimento ganha a sua caixa transparente. Você puxa pela alça, pega o que precisa e devolve, como se fosse uma gaveta.",
@@ -3373,14 +3375,16 @@
    "vitrines": [],
    "alt": "Duas caixas transparentes com alça, uma com frutas e outra com latas e garrafas",
    "palavras": "refrigerador fruta lata",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "ml_pagina": "https://www.mercadolivre.com.br/kit-4-cestos-organizadores-de-geladeira-40l-acrilico-plastico-transparente-para-frutas-e-verduras-conservar-alimentos/p/MLB54488178",
+   "mudou": "2026-12-28"
   },
   {
    "id": "escorredor",
    "nome": "Escorredores dobráveis",
    "comodo": "cozinha",
    "busca": "escorredor de louça dobrável silicone",
-   "ml": "",
+   "ml": "https://meli.la/2JHS5XJ",
    "guia": "pia",
    "resumo": "Seca a louça e some da pia quando não está em uso.",
    "texto": "Escorredor fixo vira móvel da bancada. O dobrável faz o serviço e depois cabe na gaveta ou no vão ao lado do fogão.",
@@ -3403,7 +3407,9 @@
    "vitrines": [],
    "alt": "Escorredor dobrável branco e cinza com pratos, copos e talheres",
    "palavras": "louca prato pia",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "ml_pagina": "https://www.mercadolivre.com.br/escorredor-de-louca-dobravel-silicone-retratil-compacto/up/MLBU4152478568",
+   "mudou": "2026-12-28"
   },
   {
    "id": "garrafa",
@@ -3991,7 +3997,7 @@
    "nome": "Cabides de veludo",
    "comodo": "guarda-roupa",
    "busca": "kit cabides de veludo",
-   "ml": "",
+   "ml": "https://meli.la/2eFfvZf",
    "guia": "guarda-roupa",
    "resumo": "Mais roupa na mesma arara, e nada escorrega.",
    "texto": "Cabide grosso come espaço. O de veludo é fino, segura alça e tecido liso e deixa o armário inteiro alinhado.",
@@ -4014,7 +4020,9 @@
    "vitrines": [],
    "alt": "Cabide preto de veludo com barra para calça",
    "palavras": "arara roupa camisa",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "ml_pagina": "https://www.mercadolivre.com.br/kit-cabides-veludo-de-roupa-antideslizante-slim-adulto-50-un/p/MLB25860165",
+   "mudou": "2026-12-28"
   },
   {
    "id": "cabides-de-madeira",
@@ -4081,7 +4089,7 @@
    "nome": "Colmeias para gaveta",
    "comodo": "guarda-roupa",
    "busca": "colmeia organizadora de gaveta",
-   "ml": "",
+   "ml": "https://meli.la/1M5a6k4",
    "guia": "gaveta",
    "resumo": "Cada par de meias na sua casinha.",
    "texto": "Meia, cueca e lingerie são pequenas, parecidas e ficam soltas. Com um compartimento para cada, a gaveta para de virar bagunça.",
@@ -4106,7 +4114,9 @@
    ],
    "alt": "Gaveta azul aberta com colmeia de tecido e meias e gravatas enroladas em cada divisória",
    "palavras": "meia cueca calcinha lingerie gaveta",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "ml_pagina": "https://www.mercadolivre.com.br/5-colmeia-organizadora-para-gavetas-organizador-de-calcinhas-porta-meia-p-guarda-roupas-bebe-kit-stobaza/p/MLB45119494",
+   "mudou": "2026-12-28"
   },
   {
    "id": "vacuo",
@@ -4355,7 +4365,7 @@
    "nome": "Organizadores de cabos",
    "comodo": "sala-e-escritorio",
    "busca": "organizador de cabos adesivo",
-   "ml": "",
+   "ml": "https://meli.la/2gwu9BJ",
    "guia": "",
    "resumo": "O carregador sempre no mesmo lugar, e nunca no chão.",
    "texto": "Cada cabo encaixado no seu vão, na beira da mesa ou da cabeceira. Você puxa quando precisa e ele não some atrás do móvel.",
@@ -4379,7 +4389,9 @@
     "achadinhos"
    ],
    "alt": "Suporte de mesa com quatro cabos encaixados e um cabo enrolado",
-   "palavras": "fio carregador usb"
+   "palavras": "fio carregador usb",
+   "ml_pagina": "https://www.mercadolivre.com.br/organizador-fios-mesa-adesivo-7-cabos-escritorio-office-preto/p/MLB38838533",
+   "mudou": "2026-12-28"
   },
   {
    "id": "mesa",
