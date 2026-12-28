@@ -448,6 +448,7 @@ pagina({
 });
 
 require('./descobertas').publicar();
+require('./semana').publicar();
 V7.colecoes({RAIZ, TODOS, mapa, SITE, ATUALIZADO, esc, cartao:require('./base.js').cartao, amazon, temML});
 /* ---------- mapa para os buscadores ---------- */
 fs.writeFileSync(path.join(RAIZ, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${mapa.map(([u, d]) => `  <url><loc>${u}</loc><lastmod>${d || ATUALIZADO}</lastmod></url>`).join('\n')}\n</urlset>\n`);
