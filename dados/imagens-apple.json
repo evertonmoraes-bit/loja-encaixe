@@ -418,5 +418,23 @@
   },
   "asin": "B0DWVLWXLX",
   "variante": "Cabo de 1 metro para recarga de até 60 W, com USB-C nas duas pontas."
+ },
+ "airtag-2-kit-4": {
+  "nome": "Apple AirTag de 2ª geração, kit com 4",
+  "marca": "Apple",
+  "termos": [
+   "apple",
+   "airtag",
+   "2",
+   "geracao",
+   "4"
+  ],
+  "asin": "B0GJTKDT4J",
+  "variante": "Segunda geração, pacote com quatro unidades.",
+  "foto": {
+   "tipo": "ilustracao",
+   "fonte": "Ilustração da Loja Encaixe para identificar a categoria",
+   "sha256": "5f6a23f975933349b285043b850a0f237c86b383f018ba5c6e522fbeda2d7d8e"
+  }
  }
 }

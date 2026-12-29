@@ -1,0 +1,95 @@
+{
+ "consulta": "2026-12-29",
+ "nota": "Trechos indexados de páginas da Amazon Brasil. A data da classificação não é conhecida. Usar somente para seleção editorial. Os nove itens escolares têm sinais registrados na pesquisa de 24/12.",
+ "produtos": [
+  {
+   "asin": "B0DVMQVVDY",
+   "url": "https://amazon.com.br/PHILIPS-TAT1109BK-00-Bluetooth-Microfone/dp/B0DVMQVVDY",
+   "sinal": "Nº 1 em Fones de Ouvido",
+   "id": "philips-tat1109bk"
+  },
+  {
+   "asin": "B0C7DQL29T",
+   "url": "https://amazon.com.br/dp/B0C7DQL29T",
+   "sinal": "Nº 1 em Fritadeiras e Frigideiras",
+   "id": "lyor-granilite-20"
+  },
+  {
+   "asin": "B0DCHD2SLZ",
+   "url": "https://amazon.com.br/dp/B0DCHD2SLZ",
+   "sinal": "Nº 1 em Pincéis para Base de Maquiagem",
+   "id": "niina-secrets-duo-fiber"
+  },
+  {
+   "asin": "B099KV2733",
+   "url": "https://amazon.com.br/Fralda-Turma-Baby-Unidades-M%C3%B4nica/dp/B099KV2733",
+   "sinal": "Nº 1 em Bebês / Nº 1 em Fraldas de Bebê Descartáveis",
+   "id": "monica-mega-xg-42"
+  },
+  {
+   "asin": "B076ZQ476P",
+   "url": "https://amazon.com.br/Eda-1WT-Chaves-Combinadas-Bolsa/dp/B076ZQ476P",
+   "sinal": "Nº 1 em Conjuntos de Chaves",
+   "id": "eda-excellent-12"
+  },
+  {
+   "asin": "B07VLT716C",
+   "url": "https://amazon.com.br/Rodabrill-7898275014630-Limpa-Parabrisas/dp/B07VLT716C",
+   "sinal": "Nº 5 em Cuidados com Vidros",
+   "id": "rodabrill-100"
+  },
+  {
+   "asin": "B07KQMVYKL",
+   "url": "https://amazon.com.br/Alongamento-Exerc%C3%ADcios-Condicionamento-Relaxamento-Fisioterapia/dp/B07KQMVYKL",
+   "sinal": "Nº 1 em Elásticos para Exercício",
+   "id": "mini-bands-cinco"
+  },
+  {
+   "asin": "B01I54ITP0",
+   "url": "https://amazon.com.br/Nautica-Toilette-Spray-Voyage-homens/dp/B01I54ITP0",
+   "sinal": "Nº 1 em Eau de Toilette Masculino",
+   "id": "nautica-voyage-100"
+  },
+  {
+   "asin": "B0G4RZSH5S",
+   "url": "https://amazon.com.br/dp/B0G4RZSH5S",
+   "sinal": "Nº 1 em Cestos de Roupa Suja",
+   "id": "arqplast-cesto-49"
+  },
+  {
+   "asin": "B0FHCHBRGF",
+   "url": "https://amazon.com.br/dp/B0FHCHBRGF",
+   "sinal": "Nº 1 em Laptops Tradicionais",
+   "id": "dell-inspiron-i15-i1300-a30p"
+  },
+  {
+   "asin": "B09885SZ52",
+   "url": "https://amazon.com.br/Fisher-Price-fun-Barraca-com-Bolinha/dp/B09885SZ52",
+   "sinal": "Nº 1 em Piscinas de Bolinhas Infantis",
+   "id": "piscina-fisher-price-25"
+  },
+  {
+   "asin": "B0GJTKDT4J",
+   "url": "https://amazon.com.br/Apple-AirTag-pack-2%C2%AA-gera%C3%A7%C3%A3o/dp/B0GJTKDT4J",
+   "sinal": "Nº 1 em GPS e Acessórios",
+   "id": "airtag-2-kit-4"
+  },
+  {
+   "asin": "B07RTB6JBG",
+   "url": "https://www.amazon.com.br/Lupo-Meia-Cano-M%C3%A9dio-Atoalhado/dp/B07RTB6JBG",
+   "sinal": "Nº 11 em Meias Esportivas Femininas",
+   "id": "lupo-cano-medio-6"
+  }
+ ],
+ "escolares": [
+  "lancheira-termica-buba-zoo-unicornio",
+  "lancheira-termica-buba-magic-dino",
+  "kit-lapis-bicolor-faber-castell-24-cores",
+  "caneta-gel-pentel-energel-makkuro-azul",
+  "caneta-gel-pentel-energel-x-0-7-azul",
+  "caneta-gel-pentel-energel-x-azul-petroleo",
+  "caneta-gel-pentel-energel-0-5-bln25-azul",
+  "apontador-minibox-faber-castell",
+  "calculadora-casio-mx-12b-w4-preta"
+ ]
+}
