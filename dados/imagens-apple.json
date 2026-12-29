@@ -432,9 +432,9 @@
   "asin": "B0GJTKDT4J",
   "variante": "Segunda geração, pacote com quatro unidades.",
   "foto": {
-   "tipo": "ilustracao",
-   "fonte": "Ilustração da Loja Encaixe para identificar a categoria",
-   "sha256": "5f6a23f975933349b285043b850a0f237c86b383f018ba5c6e522fbeda2d7d8e"
+   "tipo": "referencia",
+   "fonte": "Foto de referência de KKPCW (CC BY-SA 4.0)",
+   "sha256": "18131e222fffe1843bd6240ef07855c44a8cc5b7d4cd92b8bfa33f936dcda765"
   }
  }
 }

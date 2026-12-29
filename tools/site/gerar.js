@@ -4,7 +4,7 @@ const V7 = require('./versao7.js');
 V7.preparar();
 const V8 = require('./versao8.js');
 V8.preparar();
-const { CONTATO, fs, path, RAIZ, OFERTAS, PERFIL_ML, erro, esc, prod, existe, guia, catDe, HOJE, dataBR, gira, lojasDe, amazon, temML, comparavel, fora, posicao, maisVendidos, CONSULTA, I, arqFoto, junto, DEPS, foto, larga, ogDe, botoes, marcaDe, tipoLink, vitrineDe, seloPos, grade, prateleira, cartaoGuia, temFoto, fotosDe, tijolosDep, tijolosComodo, siga, faixaInsta, migalhas, ldMigalhas, ldLista, ORG, atalho, vitrines, capaVitrine, AVISO, pagina, mapa } = require('./base.js');
+const { CONTATO, fs, path, RAIZ, OFERTAS, PERFIL_ML, erro, esc, prod, existe, guia, catDe, HOJE, dataBR, gira, lojasDe, amazon, temML, comparavel, fora, posicao, maisVendidos, CONSULTA, I, arqFoto, junto, DEPS, fotoReferencia, foto, larga, ogDe, botoes, marcaDe, tipoLink, vitrineDe, seloPos, grade, prateleira, cartaoGuia, temFoto, fotosDe, tijolosDep, tijolosComodo, siga, faixaInsta, migalhas, ldMigalhas, ldLista, ORG, atalho, vitrines, capaVitrine, AVISO, pagina, mapa } = require('./base.js');
 const REGRAS = require('../../painel/regras.js');
 const { LOJA, SITE, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, PRODUTOS, NOVOS, DESTAQUES, KITS, GUIAS, PUBLICADO, ATUALIZADO } = require('./dados.js');
 
@@ -354,7 +354,7 @@ for (const p of TODOS) {
     ld: [ldMigalhas([[c.nome, c.url], [p.nome, url]]), { '@type': 'WebPage', name: p.nome, description: desc, url: SITE + url, inLanguage: 'pt-BR', ...(p.foto ? {} : { primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${arqFoto(p.id, 1000)}`, width: V7.largura(arqFoto(p.id,1000)), height: V7.largura(arqFoto(p.id,1000),1) } }), isPartOf: { '@type': 'WebSite', name: 'Encaixe', url: SITE } }],
     corpo: `<div class="wrap">${migalhas('../', [[c.nome, c.url], [p.nome]])}
 <div class="ficha">
-  <figure class="fotona-caixa"><div class="fotona">${foto('../', p.id, '(max-width:860px) 92vw, 640px', { ja: 1 })}</div><figcaption>${p.foto ? 'Ainda não temos imagem deste produto. Veja as fotos reais na loja.' : p.origem ? `${esc(p.origem)}. Confira no anúncio o modelo, a cor e os itens incluídos.` : novo ? 'Imagem ilustrativa criada pela Encaixe, sem vínculo com a marca. Veja as fotos reais na loja.' : 'Imagem ilustrativa do tipo de produto, feita pela Encaixe. Marca, cor, medida e quantidade mudam em cada anúncio.'}</figcaption></figure>
+  <figure class="fotona-caixa"><div class="fotona">${foto('../', p.id, '(max-width:860px) 92vw, 640px', { ja: 1 })}</div><figcaption>${fotoReferencia(p) ? `<a href="../creditos.html#foto-${p.id}">${esc(p.origem)}</a>. A cena ilustra o uso. Confira o modelo, a cor e o conteúdo da embalagem no anúncio.` : p.foto ? 'Ainda não temos imagem deste produto. Veja as fotos reais na loja.' : p.origem ? `${esc(p.origem)}. Confira no anúncio o modelo, a cor e os itens incluídos.` : novo ? 'Imagem ilustrativa criada pela Encaixe, sem vínculo com a marca. Veja as fotos reais na loja.' : 'Imagem ilustrativa do tipo de produto, feita pela Encaixe. Marca, cor, medida e quantidade mudam em cada anúncio.'}</figcaption></figure>
   <div>
     <a class="cat" href="../${c.url}">${esc(c.nome)}</a>
     <h1>${junto(p.nome)}</h1>
@@ -450,7 +450,7 @@ const PAGINAS = [
   ['sobre', 'Sobre a Encaixe', 'Quem é a Encaixe, como escolhemos o que indicar e como falar com a gente.', 'sobre'],
   ['transparencia', 'Como ganhamos dinheiro', 'Como a Encaixe ganha com links de afiliado da Amazon e do Mercado Livre, e o que isso muda para você.'],
   ['privacidade', 'Privacidade', 'Veja como a Encaixe trata os dados de navegação, os links de lojas parceiras e os favoritos salvos neste navegador.'],
-  ['creditos', 'Créditos das imagens', 'De quem são as imagens do site da Encaixe e a licença das fotos usadas em versões anteriores.'],
+  ['creditos', 'Créditos das imagens', 'Conheça os autores e as licenças das fotos de referência e a origem das ilustrações da Loja Encaixe.'],
 ];
 for (const [arq, h1, desc, aba] of PAGINAS) {
   const campos = { ...CONTATO, aviso: AVISO }, t = fs.readFileSync(path.join(__dirname, 'conteudo', 'paginas', arq + '.html'), 'utf8').replace(/\{\{(\w+)\}\}/g, (_, k) => campos[k] || erro('Campo desconhecido: ' + k));
