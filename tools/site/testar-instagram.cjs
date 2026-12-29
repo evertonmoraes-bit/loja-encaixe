@@ -3,7 +3,8 @@ const fs=require('node:fs'), path=require('node:path'), assert=require('node:ass
 const {chromium}=require('playwright');
 const {atalhos}=require('./instagram'), {TODOS}=require('./dados');
 const raiz=path.resolve(__dirname,'../..'), origem='https://lojaencaixe.com.br';
-const itens=['aspirador-wap-car','mini-aspirador-sem-fio','compressor-de-ar-mibee','luminaria-de-armario-com-sensor',
+const itens=['aspirador-wap-car','mini-aspirador-sem-fio','cabos','xicaras-de-cafe','liquidificador',
+ 'compressor-de-ar-mibee','luminaria-de-armario-com-sensor',
  'suporte-com-carregamento-sem-fio','robo-aspirador','geladeira','temperos','talheres'];
 const inativos=TODOS.map(p=>itens.includes(p.id)?{...p,ativo:false}:p);
 assert.equal(atalhos(inativos),'');
@@ -52,10 +53,12 @@ async function main(){
    assert(await p.locator('.destino').first().isVisible());
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
   }
-  await abrir('?utm_source=ig');await painel.locator('a[href="7-dias/"]').click();
+  await abrir('?utm_source=ig');
+  assert.match(await painel.locator('a[href="7-dias/"]').innerText(), /Ver as 7 dicas/);
+  await painel.locator('a[href="7-dias/"]').click();
   await p.waitForURL(origem+'/7-dias/');assert.equal(await p.locator('article.semana-item').count(),7);
   assert.deepEqual(erros,[]);
-  console.log('OK • 4 larguras, teclado, origem, 9 fichas com afiliado, 7 guias, sem tráfego externo.');
+  console.log('OK • 4 larguras, teclado, origem, 12 fichas com afiliado, 7 guias, sem tráfego externo.');
  } finally {await b.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1});

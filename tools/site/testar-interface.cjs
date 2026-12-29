@@ -60,6 +60,13 @@ async function testar(){
     console.log('Histórico, filtros, lista e favoritos conferidos');
     // Reproduzir a chegada pelo Instagram sem abrir links de afiliados.
     const {TODOS}=require('./dados'), {temML,lojasDe}=require('./base');
+    const diretos=new Set(TODOS.filter(item=>item.asin).map(item=>item.id));
+    const conferirDiretos=async()=>{
+      const ids=await p.locator('#grade .prod:visible').evaluateAll(els=>els.map(el=>el.dataset.id));
+      assert.equal(ids.length,Math.min(24,diretos.size));
+      assert(ids.length && ids.every(id=>diretos.has(id)));
+      assert.match(await p.innerText('#sub-grade'),new RegExp('^'+ids.length+' de '+diretos.size+' produtos'));
+    };
     const cabos=TODOS.find(x=>x.id==='cabos');
     await visita('/?utm_source=instagram&utm_medium=bio');
     await p.fill('#busca','presilha para cabos');
@@ -77,7 +84,7 @@ async function testar(){
     assert.equal(await p.locator('#grade .prod:visible').first().getAttribute('data-id'),'colmeia');
     console.log('Busca da campanha, sugestão no celular e destinos dos parceiros conferidos.');
     await visita('/produtos/?colecao=direto');
-    assert.match(await p.innerText('#sub-grade'),/24 de 136 produtos/);
+    await conferirDiretos();
     await p.selectOption('#ordem-catalogo','az');
     await p.click('.modo-lista');
     for(const w of [320,390,768,1366]){
@@ -179,16 +186,21 @@ async function testar(){
     assert.equal(await p.locator('.abrir-foto').count(),0);
     console.log('Falhas simuladas de fotos, miniatura e acesso à compra conferidos.');
     await visita('/produtos/');
-    for(const [q,n] of [['ar condicionado 12000btus',4],['ar condicionado 12 mil 220 V',3],['ar condicionado 12000btus 127 V',1],['ar condicionado 12000btus 110 V',0],['perfume homem',10]]){
+    for(const [q,n] of [['ar condicionado 12000btus',4],['ar condicionado 12 mil 220 V',3],['ar condicionado 12000btus 127 V',1],['ar condicionado 12000btus 110 V',0]]){
       await busca(q); assert.equal(await itens(),n,q);
     }
+    const masculinos=TODOS.filter(item=>item.dep==='perfumes' && item.grupo==='Masculinos').map(item=>item.id).sort();
+    await busca('perfume homem');
+    const perfumes=await p.locator('#grade .prod:visible').evaluateAll(els=>els.map(e=>e.dataset.id).sort());
+    assert.equal(perfumes.length,Math.min(24,masculinos.length));
+    assert(perfumes.length && perfumes.every(id=>masculinos.includes(id)));
     await busca('iphone17');assert(await itens()>0);
     console.log('Buscas com BTU, tensão, público e iPhone sem espaço conferidas.');
     assert.deepEqual(erros,[]);
     await visita('/produtos/');
     await p.click('.acessos a[href="?colecao=direto"]');
     await p.waitForURL('**/produtos/?colecao=direto');
-    assert.match(await p.innerText('#sub-grade'),/24 de 136 produtos/);
+    await conferirDiretos();
     await p.click('.acessos a[href*="categoria=Eletrodom"]');
     await p.waitForFunction(()=>document.querySelector('#categoria-catalogo').value==='Eletrodomésticos');
     const idsVisiveis=()=>p.locator('#grade .prod:not([hidden])').evaluateAll(els=>els.map(e=>e.dataset.id).sort());
