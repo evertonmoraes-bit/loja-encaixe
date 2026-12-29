@@ -121,5 +121,24 @@
    "posicoes": 61,
    "versao": 1
   }
+ },
+ {
+  "quando": "29/12/2026 às 07:12",
+  "titulo": "Tudo certo",
+  "itens": [
+   "1203 produtos, 1303 páginas e 12295 links de loja conferidos; os da Amazon estão todos com lojaencaixe-20.",
+   "Mais 3 produtos desde a última conferência.",
+   "Mais 6 produtos com botão do Mercado Livre desde a última conferência.",
+   "Para conferir o preço hoje: Mixer Elgin Lunar 3 em 1; Cicaplast Baume B5+ La Roche-Posay; Extratora portátil WAP Spot Cleaner W3; Cadeira de praia Mor alta; Garrafa térmica Stanley Quick Flip 710 ml; Sabonete Dove Original, 6 barras; Caixa térmica Mor 34 L; Extensão Force Line slim, 3 m."
+  ],
+  "n": {
+   "produtos": 1203,
+   "amazon": 10999,
+   "ml": 6,
+   "comparador": 0,
+   "ofertas": [],
+   "posicoes": 61,
+   "versao": 2
+  }
  }
 ]
