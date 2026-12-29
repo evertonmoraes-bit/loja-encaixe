@@ -1372,7 +1372,7 @@
    "nome": "Liquidificador Oster 1400 Full",
    "dep": "casa-e-cozinha",
    "asin": "B08DFCF9HW",
-   "ml": "",
+   "ml": "https://meli.la/1oohNH8",
    "resumo": "Jarra grande e 15 velocidades, do suco à massa de panqueca.",
    "texto": "Um liquidificador de 1.400 W para quem usa quase todo dia. A tampa medidora deixa acrescentar ingrediente aos poucos.",
    "bom": [
@@ -1381,7 +1381,7 @@
     "Garantia de 12 meses, segundo a marca"
    ],
    "confira": [
-    "Voltagem: este anúncio é 127 V. A de 220 V é outro modelo",
+    "Tensão compatível com a sua tomada e código do modelo na opção selecionada",
     "A jarra é de plástico SAN, não de vidro",
     "Altura com a jarra, para caber embaixo do armário"
    ],
@@ -1398,18 +1398,20 @@
    },
    "alt": "Liquidificador preto com vitamina roxa, ao lado de morangos, mirtilos e banana",
    "palavras": "liquidificador oster vitamina suco jarra",
-   "ml_igual": "sim",
+   "ml_igual": "quase",
    "ml_pagina": "https://www.mercadolivre.com.br/liquidificador-oliq610-1400w-full-32l-cor-preto-oster-127v/p/MLB16602518",
-   "ml_prova": "Mesma marca, código (OLIQ610), cor preta e voltagem (127 V).",
+   "ml_prova": "",
    "ml_nota": "",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas. A jarra do anúncio é de plástico, e não de vidro"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas. A jarra do anúncio é de plástico, e não de vidro",
+   "mudou": "2026-12-29",
+   "avisoVariante": "A Amazon mostra o Oster 127 V. No Mercado Livre, escolha entre 127 V e 220 V e compare a mesma tensão."
   },
   {
    "id": "faqueiro-tramontina-buzios",
    "nome": "Faqueiro Tramontina Búzios, 24 peças",
    "dep": "casa-e-cozinha",
    "asin": "B0789M146B",
-   "ml": "",
+   "ml": "https://meli.la/1MkcaTL",
    "resumo": "Mesa completa para seis pessoas, toda em inox.",
    "texto": "Garfo, faca, colher de mesa e colher de chá para seis. Cada peça é inteira de aço inox.",
    "bom": [
@@ -1437,9 +1439,10 @@
    "palavras": "faqueiro talheres garfo faca colher inox tramontina",
    "ml_igual": "sim",
    "ml_pagina": "https://www.mercadolivre.com.br/faqueiro-tramontina-buzios-cem-aco-inox-com-detalhe-24-pecas/p/MLB29913761",
-   "ml_prova": "Mesma marca, linha (Búzios), 24 peças e referência da Tramontina.",
+   "ml_prova": "Tramontina Búzios com detalhe, em aço inox, conjunto com 24 peças.",
    "ml_nota": "",
-   "origem": "Detalhe ilustrativo de parte do conjunto, criado com inteligência artificial"
+   "origem": "Detalhe ilustrativo de parte do conjunto, criado com inteligência artificial",
+   "mudou": "2026-12-29"
   },
   {
    "id": "panela-pressao-tramontina",
@@ -2226,7 +2229,7 @@
    "nome": "Parafusadeira e furadeira WAP 12 V",
    "dep": "ferramentas",
    "asin": "B09V1SM8QB",
-   "ml": "",
+   "ml": "https://meli.la/2Fkmqff",
    "resumo": "Alterne entre apertar parafusos e fazer furos na madeira ao montar móveis.",
    "texto": "Compare o modelo no anúncio com o código BPF-12K3 e confira se acompanha maleta, carregador e as 13 peças do kit.",
    "bom": [
@@ -2252,20 +2255,21 @@
    },
    "alt": "Parafusadeira amarela e preta com bateria na empunhadura",
    "palavras": "furadeira parafusadeira bateria sem fio wap",
-   "ml_igual": "sim",
+   "ml_igual": "quase",
    "ml_pagina": "https://www.mercadolivre.com.br/parafusadeira-e-furadeira-a-bateria-sem-fio-wap-bpf-12k3-12v-com-maleta-e-kit-de-13-acessorios-bivolt/p/MLB19141467",
-   "ml_prova": "Mesma marca, código (BPF-12K3), 12 V e 13 acessórios.",
+   "ml_prova": "",
    "ml_nota": "",
    "origem": "Imagem ilustrativa criada com inteligência artificial pela Encaixe",
    "grupo": "Reparos e manutenção",
-   "mudou": "2026-12-26"
+   "mudou": "2026-12-29",
+   "avisoVariante": "Confira o código BPF-12K3, os acessórios da maleta e a tensão do carregador em cada anúncio."
   },
   {
    "id": "maleta-sparta-129",
    "nome": "Maleta de ferramentas Sparta, 129 peças",
    "dep": "ferramentas",
    "asin": "B076N2S8FV",
-   "ml": "",
+   "ml": "https://meli.la/1PoqsDh",
    "resumo": "Encontre a chave certa com as peças separadas por encaixe na maleta.",
    "texto": "Veja a lista de medidas das chaves e dos soquetes. As pontas também entram na contagem de 129 peças.",
    "bom": [
@@ -2293,10 +2297,10 @@
    "palavras": "kit ferramentas jogo chaves maleta sparta",
    "ml_igual": "sim",
    "ml_pagina": "https://www.mercadolivre.com.br/kit-jogo-de-ferramentas-completa-com-129-pecas-sparta/p/MLB30244982",
-   "ml_prova": "Mesma marca e kit (129 peças).",
+   "ml_prova": "Kit Sparta com 129 peças em maleta. Confira as medidas das chaves que você mais usa.",
    "ml_nota": "",
    "grupo": "Reparos e manutenção",
-   "mudou": "2026-12-26"
+   "mudou": "2026-12-29"
   },
   {
    "id": "fita-scotch-fixa-forte",
@@ -2917,7 +2921,7 @@
    "nome": "Pano reutilizável Scott Duramax, 3 rolos",
    "dep": "utilidades",
    "asin": "B07V7H5VHK",
-   "ml": "",
+   "ml": "https://meli.la/23qeJEe",
    "resumo": "Mais resistente que papel, mais prático que pano de prato.",
    "texto": "Destaca, usa, enxágua e usa de novo. Quando não der mais, descarta.",
    "bom": [
@@ -2946,10 +2950,11 @@
    "alt": "Três rolos de pano branco picotado, dois em pé e um deitado",
    "palavras": "pano multiuso rolo reutilizavel limpeza scott duramax",
    "ml_igual": "sim",
-   "ml_pagina": "https://www.mercadolivre.com.br/kit-3-pano-reutilizavel-multiuso-scott-duramax-com-174-panos-cor-branco/p/MLB28012638",
-   "ml_prova": "Mesma marca, cor (branco), 3 rolos e 174 panos.",
+   "ml_pagina": "https://www.mercadolivre.com.br/pano-reutilizavel-duramax-com-3-rolos-de-58-unidades-cada-branco-scott/p/MLB40492240",
+   "ml_prova": "Scott Duramax branco com três rolos de 58 folhas, 174 no total.",
    "ml_nota": "",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-29"
   },
   {
    "id": "pato-gel-adesivo",
@@ -3215,9 +3220,9 @@
    "nome": "Aspirador automotivo WAP Car 12 V",
    "dep": "automotivos",
    "asin": "B0CLDRS18S",
-   "ml": "",
-   "resumo": "Tira areia e migalha do carro, ligado no próprio veículo.",
-   "texto": "Com o carro parado, passe um barbante pelo caminho que o cabo faria da tomada de 12 V até o porta-malas. Compare o comprimento com o cabo do aparelho. Confira também se o bico entra no vão entre o banco e o console.",
+   "ml": "https://meli.la/22JYTvX",
+   "resumo": "O WAP Car 12V2 usa a tomada do carro para limpar os bancos e o porta-malas.",
+   "texto": "Com o carro parado, passe um barbante da tomada de 12 V até o ponto mais distante que você quer limpar. O cabo de 3,7 m chega com folga? Se ficar curto, confira a opção sem fio abaixo. Meça também o vão entre o banco e o console e compare com a parte mais larga do bico.",
    "bom": [
     "Cabo de 3,7 m para limpar diferentes pontos do carro",
     "180 W, com filtro HEPA",
@@ -3237,10 +3242,10 @@
    "vitrines": [],
    "posicao": null,
    "alt": "Aspirador automotivo preto com cabo de 12 V",
-   "palavras": "aspirador carro portatil 12v automotivo wap aspirador de pó com fio banco bico",
+   "palavras": "aspirador carro portatil 12v automotivo wap aspirador de pó com fio banco bico 12v2 180w",
    "ml_igual": "sim",
    "ml_pagina": "https://www.mercadolivre.com.br/aspirador-automotivo-portatil-wap-car-filtro-hepa-cabo-de-37m-180w-12v2/p/MLB26814317",
-   "ml_prova": "Mesma marca, modelo (Car 12V2) e potência (180 W).",
+   "ml_prova": "WAP Car 12V2 de 180 W com cabo de 3,7 m. Confira o código 12V2 antes de fechar a compra.",
    "ml_nota": "",
    "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
    "mudou": "2026-12-29"
@@ -3250,7 +3255,7 @@
    "nome": "Glaco repelente de chuva para vidro",
    "dep": "automotivos",
    "asin": "B07YCLFHQW",
-   "ml": "",
+   "ml": "https://meli.la/2BKtDvw",
    "resumo": "A água escorre e a visão melhora na estrada.",
    "texto": "Passe no para-brisa limpo e seco. Com o carro andando, o vento empurra as gotas.",
    "bom": [
@@ -3277,9 +3282,10 @@
    "palavras": "cristalizador para-brisa chuva vidro carro soft99 glaco",
    "ml_igual": "sim",
    "ml_pagina": "https://www.mercadolivre.com.br/glaco-big-120ml-cristalizador-vidros-repele-agua-soft99/p/MLB45755712",
-   "ml_prova": "Mesma marca (Soft99), produto (Glaco Big) e volume (120 ml).",
+   "ml_prova": "Soft99 Glaco Big para vidros, no frasco de 120 ml.",
    "ml_nota": "",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-29"
   },
   {
    "id": "organizador-porta-malas",
@@ -4093,7 +4099,7 @@
    "ml": "https://meli.la/2eFfvZf",
    "guia": "guarda-roupa",
    "resumo": "Mais roupa na mesma arara, e nada escorrega.",
-   "texto": "Cabide grosso come espaço. O de veludo é fino, segura alça e tecido liso e deixa o armário inteiro alinhado.",
+   "texto": "Conte as peças que ficam no cabide e meça a largura dos ombros de uma camisa. Na Amazon, a opção selecionada é um kit SONGMICS com 50 cabides pretos de veludo. No Mercado Livre, confira o tamanho do conjunto antes de comparar o preço por cabide.",
    "bom": [
     "Cabem mais peças no mesmo espaço",
     "O veludo segura alças e tecidos lisos",
@@ -4112,10 +4118,13 @@
    ],
    "vitrines": [],
    "alt": "Cabide preto de veludo com barra para calça",
-   "palavras": "arara camisa aveludado fino alça armário guarda roupa",
+   "palavras": "arara camisa aveludado fino alça armário guarda roupa songmics 50 cabides pretos",
    "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
    "ml_pagina": "https://www.mercadolivre.com.br/kit-cabides-veludo-de-roupa-antideslizante-slim-adulto-50-un/p/MLB25860165",
-   "mudou": "2026-12-28"
+   "mudou": "2026-12-29",
+   "asin": "B015MSY08W",
+   "ml_nota": "",
+   "avisoVariante": "Compare a largura e a quantidade dos kits. Divida o total com frete pelo número de cabides."
   },
   {
    "id": "cabides-de-madeira",
@@ -9334,14 +9343,13 @@
    "nome": "Tinta guache escolar",
    "dep": "volta-as-aulas",
    "grupo": "Arte e recorte",
-   "busca": "tinta guache 6 cores escolar lavável",
+   "busca": "tinta guache escolar 6 cores",
    "ml": "",
-   "resumo": "Seis potes que misturam todas as cores.",
-   "texto": "À base de água, sai do pincel na torneira. Proteja a mesa e use uma camiseta velha como avental.",
+   "resumo": "Seis cores de guache para misturar e criar novas combinações no papel.",
+   "texto": "A lista da escola pede seis cores? O estojo Acrilex 020060000 tem seis potes de 15 ml. Confira o volume pedido pela escola e se é preciso levar pincel. Para experimentar outras cores, misture pequenas porções num prato só para pintura.",
    "bom": [
-    "Limpa com água",
-    "As cores se misturam",
-    "Potes com tampa"
+    "Seis potes de 15 ml",
+    "As cores podem ser misturadas em pequenas porções"
    ],
    "confira": [
     "Volume de cada pote",
@@ -9355,8 +9363,10 @@
    ],
    "vitrines": [],
    "alt": "Seis potes de tinta guache com tampa amarela",
-   "palavras": "tinta guache pincel pintura arte",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "palavras": "tinta guache pincel pintura arte acrilex tempera 020060000",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-29",
+   "asin": "B077PZZTCN"
   },
   {
    "id": "massinha-de-modelar-escolar",
@@ -10231,7 +10241,7 @@
    "dep": "volta-as-aulas",
    "grupo": "Lancheiras e garrafas",
    "asin": "B0DVD3N4GM",
-   "ml": "",
+   "ml": "https://meli.la/2vRD43S",
    "resumo": "Uma opção com dinossauros para o recreio.",
    "texto": "Verifique se a lancheira acomoda o pote na horizontal e se a criança consegue abrir e fechar o zíper.",
    "bom": [
@@ -10252,8 +10262,10 @@
    "palavras": "unissex 3 a 5 anos bichinhos",
    "mudou": "2026-12-29",
    "ml_pagina": "https://www.mercadolivre.com.br/lancheira-infantil-buba-magic-escolar-passeio-termica-verde-dino/p/MLB75040255",
-   "ml_nota": "Conferir modelo, variante e quantidade antes de gerar o link de afiliado.",
-   "origem": "Ilustração da Loja Encaixe para identificar a categoria"
+   "ml_nota": "",
+   "origem": "Ilustração da Loja Encaixe para identificar a categoria",
+   "ml_igual": "sim",
+   "ml_prova": "A lancheira térmica Buba Magic Dino aparece nas duas lojas. Confira as medidas para levar o pote deitado."
   },
   {
    "id": "kit-lanche-skip-hop-zoo-unicornio",
@@ -11697,29 +11709,32 @@
    "dep": "volta-as-aulas",
    "grupo": "Lápis, canetas e borrachas",
    "asin": "B07FMRC7N7",
-   "ml": "",
+   "ml": "https://meli.la/2egKMFD",
    "resumo": "Apontador compacto com depósito para o estojo.",
    "texto": "Meça a largura dos lápis, principalmente os de corpo grosso. O depósito permite guardar as aparas até chegar à lixeira.",
    "bom": [
     "Depósito para aparas",
-    "Modelo identificado na página da Amazon"
+    "Formato compacto para guardar no estojo"
    ],
    "confira": [
     "Diâmetro de entrada",
     "Cor fixa ou sortida"
    ],
    "combina": [
-    "mochila-escolar-feminina",
-    "mochila-feminina-para-notebook",
-    "mochila-escolar-masculina"
+    "kit-lapis-bicolor-faber-castell-24-cores",
+    "caneta-gel-pentel-energel-makkuro-azul",
+    "tinta-guache-escolar"
    ],
    "vitrines": [],
    "alt": "Ilustração de referência para Apontador Minibox Faber-Castell",
    "palavras": "unissex 6 a 10 anos básico",
    "mudou": "2026-12-29",
    "ml_pagina": "https://www.mercadolivre.com.br/apontador-com-deposito-faber-castell-minibox-pequeno-escolar-lilas/p/MLB75398097",
-   "ml_nota": "Conferir modelo, variante e quantidade antes de gerar o link de afiliado.",
-   "origem": "Ilustração da Loja Encaixe para identificar a categoria"
+   "ml_nota": "",
+   "origem": "Ilustração da Loja Encaixe para identificar a categoria",
+   "ml_igual": "quase",
+   "ml_prova": "",
+   "avisoVariante": "O Minibox aparece como multicor na Amazon e lilás no Mercado Livre. Confira a cor antes de pedir."
   },
   {
    "id": "apontador-substituivel-faber-castell-123plzf",
@@ -37729,10 +37744,10 @@
    "busca": "mini aspirador de pó portátil sem fio para carro e mesa",
    "ml": "",
    "resumo": "Para retirar migalhas da mesa e dos vãos do carro sem depender da tomada de 12 V.",
-   "texto": "Meça a abertura entre o banco e o console do carro. Compare com a largura do bico, inclusive na parte em que ele engrossa. Para limpar uma gaveta ou uma mesa, veja se o kit inclui uma escova macia e se o reservatório é fácil de esvaziar.",
+   "texto": "Se o cabo não chega ao porta-malas, vale conferir um modelo a bateria. O link da Amazon abre o BLACK+DECKER APB3600 de 3,6 V, vermelho. Meça a fresta entre o banco e o console e confira se o bocal entra até o fundo. Para usar todos os dias, compare a autonomia e o tempo de recarga.",
    "bom": [
-    "A bateria permite levar o aparelho do carro para a mesa",
-    "Um bico estreito ajuda a alcançar as costuras do banco"
+    "O aspirador a bateria vai da mesa ao carro sem depender da tomada de 12 V",
+    "A busca permite comparar outros formatos de bico e tamanhos de coletor"
    ],
    "confira": [
     "Autonomia na potência que você pretende usar e tempo de recarga",
@@ -37747,9 +37762,10 @@
    ],
    "vitrines": [],
    "alt": "Ilustração de mini aspirador sem fio com reservatório transparente e bico estreito.",
-   "palavras": "aspirador automotivo carro portátil de mão bateria recarregável mesa migalhas teclado aspiradorzinho",
+   "palavras": "aspirador automotivo carro portátil de mão bateria recarregável mesa migalhas teclado aspiradorzinho black decker apb3600",
    "origem": "Imagem ilustrativa feita com inteligência artificial para a Loja Encaixe, sem vínculo com marcas",
-   "mudou": "2026-12-29"
+   "mudou": "2026-12-29",
+   "asin": "B07QBR4BTN"
   },
   {
    "id": "suporte-com-carregamento-sem-fio",
@@ -37871,7 +37887,7 @@
    "dep": "bebe",
    "grupo": "Fraldas",
    "asin": "B099KV2733",
-   "ml": "",
+   "ml": "https://meli.la/2rUPo65",
    "combina": [
     "algodao-bellacotton-baby",
     "fralda-pampers-rn",
@@ -37892,8 +37908,11 @@
    "alt": "Ilustração de referência para Fralda Turma da Mônica Baby Mega XG, 42 unidades",
    "mudou": "2026-12-29",
    "ml_pagina": "https://www.mercadolivre.com.br/fralda-descartavel-turma-da-monica-baby-xg-pacote-42-unidades/p/MLB18392651",
-   "ml_nota": "Conferir modelo, variante e quantidade antes de gerar o link de afiliado.",
-   "origem": "Ilustração da Loja Encaixe para identificar a categoria"
+   "ml_nota": "",
+   "origem": "Ilustração da Loja Encaixe para identificar a categoria",
+   "ml_igual": "quase",
+   "ml_prova": "",
+   "avisoVariante": "As duas opções são XG com 42 unidades. A Amazon especifica a versão Mega. Confira a linha na embalagem do Mercado Livre."
   },
   {
    "id": "eda-excellent-12",
@@ -37950,7 +37969,7 @@
    "alt": "Ilustração de referência para Limpa para-brisas Rodabrill 100 ml",
    "mudou": "2026-12-29",
    "ml_pagina": "https://www.mercadolivre.com.br/limpa-parabrisas-rodabrill-100ml/p/MLB66800793",
-   "ml_nota": "Conferir modelo, variante e quantidade antes de gerar o link de afiliado.",
+   "ml_nota": "Anúncio recusado pelo gerador do Mercado Livre em 29/12/2026. Procurar outra oferta do mesmo modelo e volume.",
    "origem": "Ilustração da Loja Encaixe para identificar a categoria"
   },
   {
@@ -37987,7 +38006,7 @@
    "dep": "perfumes",
    "grupo": "Masculinos",
    "asin": "B01I54ITP0",
-   "ml": "",
+   "ml": "https://meli.la/1nNeMvf",
    "combina": [
     "body-splash-de-pitanga",
     "body-splash-de-baunilha",
@@ -38008,8 +38027,10 @@
    "alt": "Ilustração de referência para Nautica Voyage Eau de Toilette 100 ml",
    "mudou": "2026-12-29",
    "ml_pagina": "https://www.mercadolivre.com.br/perfume-nautica-voyage-eau-de-toilette-masculino-100ml/p/MLB81746603",
-   "ml_nota": "Conferir modelo, variante e quantidade antes de gerar o link de afiliado.",
-   "origem": "Ilustração da Loja Encaixe para identificar a categoria"
+   "ml_nota": "",
+   "origem": "Ilustração da Loja Encaixe para identificar a categoria",
+   "ml_igual": "sim",
+   "ml_prova": "Nautica Voyage masculino, versão Eau de Toilette em frasco de 100 ml."
   },
   {
    "id": "arqplast-cesto-49",
@@ -38101,7 +38122,7 @@
    "dep": "apple",
    "grupo": "Acessórios Apple",
    "asin": "B0GJTKDT4J",
-   "ml": "",
+   "ml": "https://meli.la/2d2iPzY",
    "combina": [
     "iphone-18-pro-max",
     "iphone-18-pro",
@@ -38122,8 +38143,10 @@
    "alt": "Ilustração de referência para Apple AirTag de 2ª geração, kit com 4",
    "mudou": "2026-12-29",
    "ml_pagina": "https://www.mercadolivre.com.br/airtag-apple-geracao-2-novo-modelo-2026-pacote-4-unidade-branco/p/MLB66697580",
-   "ml_nota": "Conferir modelo, variante e quantidade antes de gerar o link de afiliado.",
-   "origem": "Ilustração da Loja Encaixe para identificar a categoria"
+   "ml_nota": "",
+   "origem": "Ilustração da Loja Encaixe para identificar a categoria",
+   "ml_igual": "sim",
+   "ml_prova": "Kit com quatro localizadores Apple AirTag de segunda geração nas duas lojas."
   },
   {
    "id": "lupo-cano-medio-6",

@@ -227,8 +227,9 @@ ${grade('../', fila)}</div></section>
 });
 
 /* ---------- comparador ---------- */
-const campo = (loja, k, t, ex) => `<label><span>${t}</span><span class="reais"><i aria-hidden="true">R$</i><input type="text" inputmode="decimal" autocomplete="off" data-loja="${loja}" data-campo="${k}" placeholder="${ex}"></span></label>`;
+const campo = (loja, k, t, ex) => `<label><span>${t}</span><span class="reais"><i aria-hidden="true">R$</i><input type="text" inputmode="decimal" autocomplete="off" data-loja="${loja}" data-campo="${k}" placeholder="${ex}" maxlength="16"></span></label>`;
 const quadro = (loja, t) => `<fieldset class="quadro"><legend>${t}</legend>${campo(loja, 'preco', 'Preço do produto', '0,00')}${campo(loja, 'frete', 'Frete', '0,00')}${campo(loja, 'cupom', 'Cupom ou desconto no pagamento', '0,00')}<p class="total">Total: <output data-total="${loja}">digite o preço</output></p></fieldset>`;
+const formularioConta = () => `<form class="conta" id="form-conta">${quadro('amazon', 'Oferta na Amazon')}${quadro('ml', 'Oferta no Mercado Livre')}<div class="fim"><button class="btn escura" type="submit">Ver qual sai melhor</button><button class="btn linha" type="reset">Limpar</button></div><div class="resultado" id="resultado" role="status">Preencha o preço nas duas lojas para ver a diferença.</div></form>`;
 const AJUDA = 'https://www.amazon.com.br/gp/help/customer/display.html?nodeId=', ext = (u, t) => `<a href="${esc(u)}" target="_blank" rel="noopener">${t}</a>`;
 const descCM = 'Compare o mesmo produto na Amazon e no Mercado Livre: some preço, frete e cupom e veja as regras de devolução de cada loja.';
 pagina({
@@ -240,7 +241,7 @@ ${comparaveis.length ? `<section class="sec" id="mesmo-modelo"><div class="wrap"
 <label class="escolha"><span>Procurar nesta lista</span><input type="search" id="cmp-busca" autocomplete="off" placeholder="Ex.: garrafa"></label>
 <ul class="pares">${comparaveis.map(p => `<li id="${p.id}" data-nome="${esc(p.nome + ' ' + p.palavras)}">${foto('../', p.id, '96px', { alt: '' })}<div><b><a href="../produtos/${p.id}.html">${esc(p.nome)}</a></b><p>${esc(p.ml_prova)}</p></div><div class="par">${botoes(p, { peq: 1 })}</div></li>`).join('\n')}</ul><p class="vazio" id="cmp-vazio" hidden>Nenhum produto com esse nome nesta lista.</p></div></section>` : ''}
 <section class="sec${comparaveis.length ? ' cinza' : ''}" id="conta"><div class="wrap"><div class="cab"><div><h2>Faça a conta</h2><p>Digite o que você viu em cada loja. Os números ficam no seu aparelho e não são enviados.</p></div></div>
-<form class="conta" id="form-conta">${quadro('amazon', 'Oferta na Amazon')}${quadro('ml', 'Oferta no Mercado Livre')}<div class="fim"><button class="btn escura" type="submit">Ver qual sai melhor</button><button class="btn linha" type="reset">Limpar</button></div><div class="resultado" id="resultado" role="status">Preencha o preço nas duas lojas para ver a diferença.</div></form></div></section>
+${formularioConta()}</div></section>
 <section class="sec${comparaveis.length ? '' : ' cinza'}" id="lojas"><div class="wrap"><div class="cab"><div><h2>O que muda de uma loja para a outra</h2><p>Resumo das páginas de ajuda, consultadas em 23/12/2026. As regras podem mudar: confirme no carrinho antes de pagar.</p></div></div>
 <div class="tab-caixa" tabindex="0" role="region" aria-label="Tabela de comparação entre as lojas"><table class="tab"><thead><tr><th scope="col">O que olhar</th><th scope="col">Amazon</th><th scope="col">Mercado Livre</th></tr></thead><tbody>
 <tr><th scope="row">Quem vende</th><td data-l="Amazon">A própria Amazon ou um vendedor parceiro. O nome aparece na página do produto.</td><td data-l="Mercado Livre">Vendedores cadastrados e lojas oficiais de marcas. O nome aparece na página do produto.</td></tr>
@@ -349,7 +350,7 @@ for (const p of TODOS) {
   const buscaAlternativa = p.asin && p.busca ? amazon({ ...p, asin: undefined }) : null;
   const t1 = `${p.nome}: ${novo ? 'o que conferir' : 'como escolher'} | Encaixe`;
   pagina({
-    arq: url, r: '../', og: ogDe('produto-' + p.id), categoria: c.id, classe: 'com-fixo', mudou: p.mudou || ATUALIZADO, titulo: t1.length > 70 ? `${p.nome} | Encaixe` : t1, desc,
+    arq: url, r: '../', og: ogDe('produto-' + p.id), categoria: c.id, classe: 'com-fixo', scripts: comparavel(p) ? ['comparar.js'] : [], mudou: p.mudou || ATUALIZADO, titulo: t1.length > 70 ? `${p.nome} | Encaixe` : t1, desc,
     ld: [ldMigalhas([[c.nome, c.url], [p.nome, url]]), { '@type': 'WebPage', name: p.nome, description: desc, url: SITE + url, inLanguage: 'pt-BR', ...(p.foto ? {} : { primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${arqFoto(p.id, 1000)}`, width: V7.largura(arqFoto(p.id,1000)), height: V7.largura(arqFoto(p.id,1000),1) } }), isPartOf: { '@type': 'WebSite', name: 'Encaixe', url: SITE } }],
     corpo: `<div class="wrap">${migalhas('../', [[c.nome, c.url], [p.nome]])}
 <div class="ficha">
@@ -361,11 +362,17 @@ for (const p of TODOS) {
     <p class="resumo">${esc(p.resumo)}</p>
     <p class="texto">${esc(p.texto)}</p>
     <ul class="bons">${p.bom.map(b => `<li>${I.certo}<span>${esc(b)}</span></li>`).join('')}</ul>
+    ${temML(p) && p.avisoVariante ? `<p class="aviso-variante"><strong>Antes de escolher</strong> ${esc(p.avisoVariante)}</p>` : ''}
     <p class="aviso-compra">Preço e frete no anúncio. ${temML(p) ? 'Veja as fotos do anúncio no Mercado Livre e confirme a quantidade antes de comprar.' : p.asin ? (buscaAlternativa ? 'O primeiro botão abre o produto. O segundo busca outras opções.' : 'O botão da Amazon abre a página do produto.') : 'A busca na Amazon mostra opções de diferentes modelos.'} <a href="../transparencia.html">Link de afiliado</a></p>
     <div class="comprar" id="comprar">${botoes(p)}${buscaAlternativa ? `<a class="btn outra" href="${buscaAlternativa}" ${fora}>Ver outras opções na Amazon<span class="so-leitor"> (abre em outra aba)</span></a>` : ''}</div>
     ${q ? `<p class="posicao" data-ate="${q.ate}">${I.podio}<span><b>Nº ${q.n} em ${esc(q.nome)}</b> entre os mais vendidos da Amazon em ${dataBR(q.data)}. ${listaOficial(q.lista, 'Ver a lista de agora')}</span></p>` : ''}
     <p class="destino"><b>Publicidade.</b> A Encaixe pode receber comissão por compras qualificadas, sem custo extra para você. Confira a variante e o preço no anúncio.</p>
-    ${comparavel(p) ? `<p class="destino">Mesmo modelo nas duas lojas. <a href="../comparar/#conta">Comparar preço, frete e devolução</a></p>` : ''}
+    ${comparavel(p) ? `<details class="conta-ficha" id="comparar-ofertas">
+      <summary>Qual loja sai mais em conta?</summary>
+      <p>${esc(p.ml_prova)} Insira os preços, o frete e os descontos das duas lojas. Os valores ficam só nesta página.</p>
+      ${formularioConta()}
+      <a href="../comparar/#lojas">Ver regras de entrega e devolução</a>
+    </details>` : ''}
     <section class="confira" aria-labelledby="confira"><h2 id="confira">Confira antes de comprar</h2><ul>${p.confira.map(x => `<li>${esc(x)}</li>`).join('')}</ul>${p.asin ? `<p class="codigo">Código do produto na Amazon (ASIN): <b>${p.asin}</b></p>` : ''}</section>
   </div>
 </div></div>

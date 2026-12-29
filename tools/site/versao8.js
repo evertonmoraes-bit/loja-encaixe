@@ -102,7 +102,7 @@ function inicio(t,todos,card){
   const vitrine=amostra.length?`<section class="wrap lancamentos" aria-labelledby="destaques-temas"><div class="cab junto"><div><h2 id="destaques-temas">Achados para o seu dia</h2><p>Escolha um produto e veja o que conferir antes de comprar.</p></div><a class="seta" href="descobertas/">Ver os ${linhas.length} temas</a></div><div class="rola-caixa"><ul class="grade rola" data-rola="Achados para o seu dia">${amostra.map(g=>card(g.lista[0],'h3')).join('')}</ul></div></section>`:'';
   const destaque=require('./mercado-livre').capaML(todos);
   const capaAtiva=(destaque ? capa.replace(/<section class="colecao wrap"[\s\S]*?<\/section>/,()=>destaque) : capa).replace('</section>',()=>'</section>'+require('./semana').faixa(todos));
-  return require('./instagram').atalhos(todos)+capaAtiva+vitrine+t.slice(inicio,fim)+atalhos+prateleira+t.slice(fim).replaceAll('Novos na vitrine','Outros achados');
+  return require('./instagram').atalhos(todos)+capaAtiva+require('./mercado-livre').guiaDeEscolha(todos)+vitrine+t.slice(inicio,fim)+atalhos+prateleira+t.slice(fim).replaceAll('Novos na vitrine','Outros achados');
 }
 function colecao({TODOS,pagina,cartao,ATUALIZADO,ldMigalhas}){
   const itens=selecao(TODOS), arq='selecao/index.html';

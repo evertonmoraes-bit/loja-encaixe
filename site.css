@@ -1301,3 +1301,37 @@ nav.abas a{position:relative;font-size:clamp(10px,2.85vw,12px);min-width:0}
 .ml-cab a{font-size:.91rem}
 .ml-explorar{font-size:.92rem;gap:12px}
 }
+/* Comparação lado a lado nas fichas do mesmo modelo. */
+.ficha .aviso-variante,.conta-ficha{background:#f1f5f9;color:var(--tinta);border-radius:16px;margin-top:18px;line-height:1.5}
+.ficha .aviso-variante{padding:14px 17px;font-size:15px}
+.aviso-variante strong{display:block;margin-bottom:3px}
+.conta-ficha{container-type:inline-size;max-width:100%;padding:0 16px}
+.conta-ficha summary{cursor:pointer;font-weight:700;min-height:48px;line-height:1.35;padding:16px 0}
+.conta-ficha p,.conta-ficha>a{font-size:15px}
+.conta-ficha>a{display:inline-block;padding:15px 0;text-underline-offset:3px}
+.conta-ficha .conta{margin-top:16px;grid-template-columns:minmax(0,1fr);gap:12px}
+.conta-ficha .quadro{gap:10px;padding:12px;border-radius:14px}
+.conta-ficha .quadro legend{font-size:17px}
+.conta-ficha .quadro label{font-size:14px}
+.conta-ficha .quadro input{min-width:0;height:44px}
+.conta-ficha .resultado{padding:16px;font-size:17px;overflow-wrap:anywhere}
+.conta-ficha .fim .btn{min-width:0;max-width:100%;white-space:normal}
+.conta-ficha .quadro .total{display:grid;gap:3px;overflow-wrap:anywhere}
+.conta .reais input[aria-invalid=true]{border-color:#b91c1c}
+@container (min-width:448px){.conta-ficha .conta{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+.ajuda-escolha{margin-block:22px 32px}
+.ajuda-escolha>h2{font-size:clamp(1.32rem,2vw,1.65rem);margin:0 0 12px}
+.tarefas{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:12px;align-items:start}
+.por-tarefa{border:1px solid var(--linha);border-radius:18px;overflow:hidden;background:#fff}
+.por-tarefa summary{list-style:none;cursor:pointer;font-weight:650;font-size:1.05rem;line-height:1.35;padding:16px 48px 16px 18px;position:relative;background:#f1f5f9}
+.por-tarefa summary::-webkit-details-marker{display:none}
+.por-tarefa summary span{display:block;font-weight:600;color:#145a54;font-size:.86rem;margin-bottom:3px}
+.por-tarefa summary:after{content:'+';position:absolute;right:16px;top:50%;transform:translateY(-50%);font-size:1.45rem}
+.por-tarefa[open] summary:after{content:'−'}
+.por-tarefa summary:hover,.por-tarefa a:hover{background:#e1f4ed}
+.por-tarefa summary:focus-visible,.por-tarefa a:focus-visible{outline:3px solid #047857;outline-offset:-4px}
+.por-tarefa p{font-size:1rem;margin:14px 18px;color:var(--tinta-2)}
+.por-tarefa a{display:flex;align-items:center;gap:12px;padding:12px;border-top:1px solid var(--linha);text-decoration:none;color:var(--tinta);font-size:.91rem}
+.por-tarefa img{flex:none;object-fit:contain;border-radius:10px;background:white}
+.por-tarefa a b{display:block;color:#07574c;text-decoration:underline;text-underline-offset:3px;margin-top:2px}

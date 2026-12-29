@@ -43,7 +43,11 @@ const mesmos = (a,b)=>{
   assert(ids(a).length>0,a);
   assert.deepEqual(ids(a).sort(),ids(b).sort(),a+" / "+b);
 };
-for(const p of P) assert.equal(teste.achar(p.nome)[0].nome,p.nome,p.nome);
+for(const p of P) assert.equal(teste.achar(p.nome)[0]?.id,p.id,p.nome);
+if (process.argv.includes('--catalogo-ativo')) {
+  console.log(P.length,"produtos ativos encontrados em primeiro lugar pelo título.");
+  process.exit(0);
+}
 for(const [q,id] of [
   ["iphone17","iphone-17"],["iphone 17 e","iphone-17e"],["iphone 17 256 GB","iphone-17"],
   ["iPhone 18 Pro","iphone-18-pro"],["iphone18promax","iphone-18-pro-max"],

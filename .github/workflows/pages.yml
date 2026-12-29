@@ -35,6 +35,12 @@ jobs:
         run: node tools/site/gerar.js
       - name: Conferir links, avisos e imagens
         run: node tools/site/conferir.js
+      - name: Testar busca, parceiros, filtros, favoritos e comparação antes de publicar
+        run: |
+          node tools/site/testar-busca.cjs catalogo.js --catalogo-ativo
+          node tools/site/testar-parceiros.cjs
+          export NODE_PATH="$RUNNER_TEMP/og/node_modules"
+          OG_CHROME="$(command -v google-chrome)" node tools/site/testar-compra.cjs
       - name: Anotar no registro
         id: registro
         if: github.event_name != 'push'
