@@ -37,6 +37,14 @@ function botoes(p, bloco, area) {
 
 for (const p of ativos) {
   const html = ler('produtos/' + p.id + '.html');
+  const legenda = html.match(/<figcaption>([\s\S]*?)<\/figcaption>/)?.[1] || '';
+  const fotos = legenda.match(/<a class="fotos-anuncio" data-loja="(ml|amazon)" href="([^"]+)" target="_blank" rel="noopener sponsored">/);
+  assert.equal(!!fotos, !!(p.ml || p.asin), p.id + ': fotos do anúncio');
+  if (fotos) {
+    assert.equal(fotos[1], p.ml ? 'ml' : 'amazon', p.id + ': prioridade das fotos');
+    if (p.ml) assert.equal(fotos[2], p.ml, p.id + ': link das fotos no Mercado Livre');
+    else amazon(fotos[2].replaceAll('&amp;', '&'), p.asin, null, p.id + ': fotos na Amazon');
+  }
   if (p.ml) {
     assert.equal(lerML(p.ml, PERFIL_ML).link, p.ml, p.id + ': link de afiliado ML inválido ou de perfil');
     assert.notEqual(p.ml.split(/[?#]/)[0].replace(/\/$/, ''), PERFIL_ML, p.id + ': link de perfil ML');

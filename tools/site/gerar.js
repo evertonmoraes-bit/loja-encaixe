@@ -347,6 +347,9 @@ for (const p of TODOS) {
   const vizinhos = TODOS.filter(x => novo ? x.dep === p.dep : x.comodo === p.comodo), mesmos = [...(p.grupo ? vizinhos.filter(x => x.grupo === p.grupo) : []), ...vizinhos].map(x => x.id);
   const juntos = [...p.combina, ...mesmos, ...DESTAQUES].filter((x, i, l) => x !== p.id && existe(x) && l.indexOf(x) === i).slice(0, 4).map(prod);
   const desc = novo ? `${p.resumo} Veja os pontos fortes e o que conferir antes de comprar.` : `${p.resumo} Veja o que conferir antes de comprar e compare os preços na loja parceira.`;
+  // A legenda abre as fotos do anúncio apenas quando há um destino individual.
+  const anuncio = ls.find(l => l.id === 'ml') || (p.asin && ls.find(l => l.id === 'amazon'));
+  const verFotos = anuncio ? `<a class="fotos-anuncio" data-loja="${anuncio.id}" href="${esc(anuncio.href)}" ${fora}>Ver fotos ${anuncio.id === 'ml' ? 'no Mercado Livre' : 'na Amazon'}<span class="so-leitor"> (link de afiliado, abre em outra aba)</span></a> · Link de afiliado` : '';
   const buscaAlternativa = p.asin && p.busca ? amazon({ ...p, asin: undefined }) : null;
   const t1 = `${p.nome}: ${novo ? 'o que conferir' : 'como escolher'} | Encaixe`;
   pagina({
@@ -354,7 +357,7 @@ for (const p of TODOS) {
     ld: [ldMigalhas([[c.nome, c.url], [p.nome, url]]), { '@type': 'WebPage', name: p.nome, description: desc, url: SITE + url, inLanguage: 'pt-BR', ...(p.foto ? {} : { primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${arqFoto(p.id, 1000)}`, width: V7.largura(arqFoto(p.id,1000)), height: V7.largura(arqFoto(p.id,1000),1) } }), isPartOf: { '@type': 'WebSite', name: 'Encaixe', url: SITE } }],
     corpo: `<div class="wrap">${migalhas('../', [[c.nome, c.url], [p.nome]])}
 <div class="ficha">
-  <figure class="fotona-caixa"><div class="fotona">${foto('../', p.id, '(max-width:860px) 92vw, 640px', { ja: 1 })}</div><figcaption>${fotoReferencia(p) ? `<a href="../creditos.html#foto-${p.id}">${esc(p.origem)}</a>. A cena ilustra o uso. Confira o modelo, a cor e o conteúdo da embalagem no anúncio.` : p.foto ? 'Ainda não temos imagem deste produto. Veja as fotos reais na loja.' : p.origem ? `${esc(p.origem)}. Confira no anúncio o modelo, a cor e os itens incluídos.` : novo ? 'Imagem ilustrativa criada pela Encaixe, sem vínculo com a marca. Veja as fotos reais na loja.' : 'Imagem ilustrativa do tipo de produto, feita pela Encaixe. Marca, cor, medida e quantidade mudam em cada anúncio.'}</figcaption></figure>
+  <figure class="fotona-caixa"><div class="fotona">${foto('../', p.id, '(max-width:860px) 92vw, 640px', { ja: 1 })}</div><figcaption>${fotoReferencia(p) ? `<a href="../creditos.html#foto-${p.id}">${esc(p.origem)}</a>. Confira o modelo, a cor e os itens incluídos no anúncio.` : p.foto ? 'Ainda não temos imagem deste produto.' : p.origem ? `${esc(p.origem)}. Confira no anúncio o modelo, a cor e os itens incluídos.` : novo ? 'Imagem ilustrativa criada pela Encaixe, sem vínculo com a marca.' : 'Imagem ilustrativa do tipo de produto, feita pela Encaixe. Marca, cor, medida e quantidade mudam em cada anúncio.'}${verFotos ? '<br>' + verFotos : ''}</figcaption></figure>
   <div>
     <a class="cat" href="../${c.url}">${esc(c.nome)}</a>
     <h1>${junto(p.nome)}</h1>
