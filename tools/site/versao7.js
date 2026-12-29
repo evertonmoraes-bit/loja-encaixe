@@ -94,10 +94,11 @@ function montar(html,{arq,r,V,TODOS,esc,cartao,PERFIL_ML,temML,amazon,fora}) {
   if(arq==='departamentos/academia.html') html=html.replace(/(<section[^>]*id="g-outros"[\s\S]*?<h2>).*?<\/h2>/,(_,a)=>a+'Acessórios para o treino</h2>');
   return versoes(V8.destinos(V8.rodape(html,r),TODOS),V);
 }
-function colecoes({RAIZ,TODOS,mapa,SITE,ATUALIZADO,cartao,esc,amazon,temML}) {
+function colecoes({RAIZ,TODOS,mapa,CONTATO,SITE,ATUALIZADO,cartao,esc,amazon,temML}) {
   const V=Object.fromEntries(['site.css','site.js','catalogo.js','config.js'].map(f=>[f,f+'?v='+sha(fs.readFileSync(path.join(RAIZ,f))).slice(0,10)]));
   const dados=new Map(TODOS.map(p=>[p.id,p]));
   function gravar(dir,html){
+    html = html.replaceAll('@instagramUrl@', CONTATO.insta).replaceAll('@instagramNome@', CONTATO.instaNome);
     const pasta=path.join(RAIZ,dir);
     fs.mkdirSync(pasta,{recursive:true});
     fs.writeFileSync(path.join(pasta,'index.html'),versoes(V8.destinos(V8.rodape(V8.menu(html,'../',TODOS),'../'),TODOS),V));

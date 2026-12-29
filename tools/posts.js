@@ -1,9 +1,9 @@
-// Conteúdo dos posts do Instagram (@loja.encaixe.br): carrosséis e Reels.
+// Conteúdo dos posts do Instagram da Encaixe: carrosséis e Reels.
 // Os geradores tools/carrossel.js, tools/reels.js e tools/kit.js leem este arquivo.
 // O cenário de cada carrossel é a bancada com o nome do guia (tools/estudio/bancadas.py): a parada 0 é a capa e a parada N é o passo N.
 // "ajuda[].id" são ids de produtos da loja: a foto vem de img/produtos/<id>-640.webp.
 
-const PERFIL = "@loja.encaixe.br";
+const PERFIL = "@loja_encaixe";
 const SITE = "lojaencaixe.com.br";
 // A primeira frase identifica a publicidade; a segunda é a declaração do programa de associados, que deve ser usada palavra por palavra.
 const AVISO = "Publicidade: os links da bio são de afiliado. Como participante do Programa de Associados da Amazon, sou remunerado pelas compras qualificadas efetuadas.";

@@ -2,10 +2,7 @@
 const fs = require('fs'); const path = require('path');
 const RAIZ = path.resolve(__dirname, '..', '..');
 const { LOJAS, OFERTAS, PERFIL_ML, CHAT_IA } = require('../../config.js');
-const { SITE, CONTATO: dadosDeContato, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, FOTO, GUIAS } = require('./dados.js');
-// O site e as artes usam o mesmo perfil do Instagram.
-const { PERFIL } = require('../posts.js');
-const CONTATO = { ...dadosDeContato, instaNome: PERFIL, insta: 'https://www.instagram.com/' + PERFIL.slice(1) + '/' };
+const { SITE, CONTATO, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, FOTO, GUIAS } = require('./dados.js');
 
 const erro = m => { throw new Error(m) };
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');

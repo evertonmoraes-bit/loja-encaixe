@@ -8,7 +8,9 @@ for (const p of LOJA.produtos) {
   }
 }
 const SITE = "https://lojaencaixe.com.br/";
-const CONTATO = { whats: "(14) 99653-4053", whatsLink: "https://wa.me/5514996534053", email: "everton_merchioli@hotmail.com", insta: "https://www.instagram.com/loja.encaixe/", instaNome: "@loja.encaixe", cnpj: "44.766.480/0001-71" };
+const { PERFIL } = require('../posts.js');
+if (!/^@[a-z0-9._]{1,30}$/i.test(PERFIL)) throw Error('Confira o perfil do Instagram em tools/posts.js');
+const CONTATO = { whats: "(14) 99653-4053", whatsLink: "https://wa.me/5514996534053", email: "everton_merchioli@hotmail.com", insta: 'https://www.instagram.com/' + PERFIL.slice(1) + '/', instaNome: PERFIL, cnpj: "44.766.480/0001-71" };
 
 /* Produtos: "dep" é o departamento (tecnologia, beleza…) e "comodo" é o cômodo dos organizadores. Quem tem "asin" abre a página exata na Amazon; quem tem "busca" abre uma busca.
    "ativo": false tira o produto da loja sem apagar nada. */

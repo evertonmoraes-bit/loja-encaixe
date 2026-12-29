@@ -1,7 +1,7 @@
 // Confere a loja inteira sem abrir a internet: dados, links de afiliado, avisos, páginas e imagens. Se algo estiver errado, termina com erro e a publicação não acontece.
 // Uso: node tools/site/conferir.js        (depois de gerar.js; usado também em .github/workflows/pages.yml)
 const fs = require('fs'), path = require('path'), RAIZ = path.resolve(__dirname, '..', '..');
-const { TAG, PERFIL_ML } = require('../../config.js'), R = require('../../painel/regras.js'), { AVISO, HOJE, arqFoto } = require('./base.js'), { LOJA, TODOS, SITE } = require('./dados.js');
+const { TAG, PERFIL_ML } = require('../../config.js'), R = require('../../painel/regras.js'), { AVISO, HOJE, arqFoto } = require('./base.js'), { LOJA, TODOS, SITE, CONTATO } = require('./dados.js');
 const TAG_DA_LOJA = 'lojaencaixe-20';   // ID de Associado da loja. Se um dia ele mudar de propósito, mude aqui e em config.js
 
 const erros = [], n = { paginas: 0, amazon: 0, ml: 0, internos: 0, imagens: 0 }, erro = (onde, m) => { const t = `${onde}: ${m}`; if (!erros.includes(t)) erros.push(t) };
@@ -155,9 +155,14 @@ for (const p of TODOS) {
   }
 }
 // sites de fora que não são loja: rede social, contato, leis e a privacidade do GitHub
-const OUTROS = /^https:\/\/((www\.)?instagram\.com\/loja\.encaixe\.br\/?$|wa\.me\/|www\.gov\.br\/|docs\.github\.com\/)/;   // na página de créditos valem todos os sites das licenças
+const OUTROS = /^https:\/\/(wa\.me\/|www\.gov\.br\/|docs\.github\.com\/)/;   // na página de créditos valem todos os sites das licenças
 for (const f of paginas) {
   n.paginas++; const t = html(f), painel = f.startsWith('painel/'), dir = path.posix.dirname(f), absoluta = f === '404.html';
+  if (!painel && (!t.includes('href="' + CONTATO.insta + '"') || !t.includes(CONTATO.instaNome))) erro(f, 'falta o link ou nome do Instagram da loja');
+  if (/@instagram(Url|Nome)@/.test(t)) erro(f, 'campo do Instagram sem preencher');
+  for (const [destino] of t.matchAll(/https?:\/\/(?:www\.)?instagram\.com\/[^"<>\s]*/gi)) {
+    if (destino !== CONTATO.insta) erro(f, 'perfil divergente do Instagram: ' + destino);
+  }
   const tit = (t.match(/<title>([^<]+)<\/title>/) || [])[1]; if (!tit) erro(f, 'sem título'); else if (titulos.has(tit)) erro(f, `mesmo título de ${titulos.get(tit)}`); titulos.set(tit, f);
   if (!/<meta name="description" content="[^"]{20,}"/.test(t)) erro(f, 'sem descrição');
   if (painel) { if (!/name="robots" content="noindex/.test(t)) erro(f, 'o painel não pode aparecer nos buscadores') }
@@ -178,7 +183,7 @@ for (const f of paginas) {
         const m = u.pathname.match(/^\/dp\/(.+)$/); if (m && !R.ASIN.test(m[1])) erro(f, `ASIN errado: ${h}`);
       } else if (/(^|\.)(mercadoli(vre|bre)\.[a-z.]+|meli\.la)$/.test(u.hostname)) {
         if (/^www\.mercadolivre\.com\.br$/.test(u.hostname) && /^\/(ajuda|l)\//.test(u.pathname)) continue; n.ml++; pago(); if (h !== PERFIL_ML && R.lerML(h).link !== h) erro(f, `link do Mercado Livre sem o seu código: ${h}`);
-      } else if (h.startsWith(SITE)) erro(f, `use o endereço interno: ${h}`); else if (!OUTROS.test(h) && !(f === 'creditos.html' && u.protocol === 'https:')) erro(f, `site de fora não previsto: ${h}`);
+      } else if (h.startsWith(SITE)) erro(f, `use o endereço interno: ${h}`); else if (h !== CONTATO.insta && !OUTROS.test(h) && !(f === 'creditos.html' && u.protocol === 'https:')) erro(f, `site de fora não previsto: ${h}`);
     } else if (/^(mailto|tel):/.test(h)) continue;
     else if (painel && h.startsWith('#')) continue;
     else {

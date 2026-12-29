@@ -46,7 +46,7 @@ Os textos ficam no começo de `pecas.js`; as imagens são as mesmas da loja. As 
 
 # Posts do Instagram
 
-O conteúdo dos posts de @loja.encaixe (textos, ordem e datas) fica em `posts.js`. Estes geradores leem esse arquivo:
+A constante `PERFIL` em `posts.js` define o Instagram da loja nas páginas, nos metadados e nas legendas. O mesmo arquivo contém os textos, a ordem e as datas dos posts. Os geradores abaixo usam esse conteúdo.
 
 - `estudio/bancadas.py` cria os cenários no Blender: uma bancada contínua por guia, com uma parada para cada slide.
 - `estudio/perfil.py` cria a foto de perfil, que também aparece no fim dos carrosséis e dos Reels.
