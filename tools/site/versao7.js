@@ -68,7 +68,7 @@ function montar(html,{arq,r,V,TODOS,esc,cartao,PERFIL_ML,temML,amazon,fora}) {
     html=html.replace(/<section class="hero escuro">[\s\S]*?<\/section>/,()=>topo);
   } else if(arq==='produtos/index.html'){
     const ordem=selecionar(modelos.ordem), inclusoes=TODOS.filter(p=>!ordem.includes(p));
-    html=incluir(html,contagem(comCards(V8.catalogo(modelos.catalogo,TODOS),V8.intercalar([...inclusoes,...ordem]).map(p=>card(p,'h2')))));
+    html=incluir(html,contagem(comCards(V8.catalogo(modelos.catalogo,TODOS),V8.intercalar([...inclusoes,...ordem]).sort((a,b)=>Number(temML(b))-Number(temML(a))).map(p=>card(p,'h2')))));
   } else if(arq==='departamentos/academia.html'){
     const academia=modelos.academia.replace('18 opções',TODOS.filter(p=>p.dep==='academia' && ['Feminino','Masculino'].includes(p.grupo)).length+' opções');
     html=html.replace(/(<main id="conteudo">)[\s\S]*?(?=<section class="sec curta" id="g-(?:feminino|masculino)")/,(_,a)=>a+academia);

@@ -396,7 +396,7 @@
       if(!visiveis.every((el,i)=>el===grade.children[i])) grade.prepend(...visiveis);
       const n=selecionados.length, exibidos=visiveis.length, vazio=$("vazio"), mais=$("ver-mais");
       const nomes={favoritos:"Meus favoritos",achados:"Achados da Encaixe",selecao8:"Novidades da Encaixe",direto:"Produtos com link direto",buscas:"Sugestões de busca"};
-      titulo.textContent=soVitrine?"Vitrine no Mercado Livre":termo?'Resultados para “'+termo+'”':nomes[colecao]||cat||"Todos os produtos";
+      titulo.textContent=loja==="ml"&&!termo&&!cat&&!colecao&&temML?"Seleção do Mercado Livre":soVitrine?"Vitrine no Mercado Livre":termo?'Resultados para “'+termo+'”':nomes[colecao]||cat||"Todos os produtos";
       const detalhe=soFavoritos?"Os favoritos ficam salvos neste navegador.":colecao==="selecao8"||colecao==="achados"||colecao==="buscas"?"Imagens ilustrativas. Confira os modelos na loja parceira.":colecao==="direto"?"Os links abrem a página do produto na Amazon.":"Confira o preço e o modelo na loja parceira.";
       const quantidade=(exibidos<n?exibidos+" de ":"")+n+(n===1?" produto":" produtos");
       sub.textContent=soVitrine?"Confira a vitrine geral da Encaixe no Mercado Livre.":quantidade+" · "+detalhe;
@@ -420,7 +420,10 @@
             link.textContent="Ver "+base.length+(base.length===1?" resultado":" resultados")+" sem filtros";
             vazio.append("Nenhum produto com esses filtros. ",link);
           }else vazio.append("Nenhum item para essa combinação. Experimente limpar os filtros. ");
-          if(termo&&!base.length)vazio.append(naAmazon(termo));
+          if(loja==="ml"){
+            const link=document.createElement("a");link.href="?loja=ml";
+            link.textContent="Ver toda a seleção do Mercado Livre";vazio.append(" ",link);
+          }else if(termo&&!base.length)vazio.append(naAmazon(termo));
         }
       }
       mais.hidden=n<=limite;

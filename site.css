@@ -1274,3 +1274,30 @@ nav.abas a{position:relative;font-size:clamp(10px,2.85vw,12px);min-width:0}
  .do-feed nav small{font-size:.8rem}
  .do-feed img{width:54px}
 }
+
+/* Seleção com links individuais do Mercado Livre */
+#selecao-mercado-livre{margin-block:22px 28px}
+.ml-cab,.ml-explorar,.ml-cab a,.ml-ambiente a{display:flex;align-items:center;justify-content:space-between;gap:8px}
+.ml-cab{flex-wrap:wrap}
+.ml-cab strong{display:inline-block;padding:4px 12px;background:#fff159;color:#202745;border-radius:8px;font-size:.91rem}
+.ml-cab h1{font-size:clamp(2rem,4vw,3.2rem);margin:8px 0 0;line-height:1.08}
+.ml-cab a,.ml-explorar a{font-weight:650;color:var(--verde-escuro);text-decoration:underline;text-underline-offset:4px}
+.ml-cab svg,.ml-ambiente svg{width:18px;height:18px;flex:none}
+#selecao-mercado-livre p{margin:9px 0 16px}
+.ml-ambientes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;align-items:start}
+.ml-ambiente{border:1px solid var(--linha);border-radius:18px;overflow:hidden;background:white}
+.ml-ambiente>div{position:relative}
+.ml-ambiente img{width:100%;height:clamp(138px,14vw,210px);object-fit:cover;display:block}
+.ml-ambiente h2{position:absolute;inset:auto 0 0;margin:0;color:white;background:linear-gradient(transparent,#101c25eb);padding:40px 16px 14px;font-size:1.3rem}
+.ml-ambiente a{padding:13px 16px;min-height:48px;font-weight:650;border-top:1px solid var(--linha);color:#173964}
+.ml-ambiente a:hover,.ml-ambiente a:focus-visible{background:#fffa97}
+#selecao-mercado-livre small{display:block;margin:12px 0;color:#525f61}
+.ml-explorar{justify-content:flex-start;gap:20px;flex-wrap:wrap}
+.btn.compra[data-loja=ml]{background:#fff159;color:#182848}
+.btn.compra[data-loja=ml]:hover{background:#ffe343}
+@media(max-width:740px){
+.ml-ambientes{grid-template-columns:1fr;gap:12px}
+.ml-ambiente img{height:118px}
+.ml-cab a{font-size:.91rem}
+.ml-explorar{font-size:.92rem;gap:12px}
+}

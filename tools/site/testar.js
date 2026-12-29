@@ -28,7 +28,7 @@ const roda = (pasta, arq) => new Promise(r => { const p = spawn('node', ['tools/
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'encaixe-')), fila = [...casos], quebras = [];
   await Promise.all(Array.from({ length: Math.max(1, Math.min(4, os.cpus().length - 1)) }, async (_, k) => {
     const C = path.join(tmp, String(k)); fs.mkdirSync(C);
-    for (const e of fs.readdirSync(RAIZ)) { if (/^(\.|fotos$|posts$|node_modules$)/.test(e)) continue; if (['img', 'og', 'fontes', 'painel'].includes(e)) fs.symlinkSync(path.join(RAIZ, e), path.join(C, e)); else fs.cpSync(path.join(RAIZ, e), path.join(C, e), { recursive: true, filter: s => !/tools[\\/](3d|estudio)/.test(s) }) }
+    for (const e of fs.readdirSync(RAIZ)) { if (/^(\.|posts$|node_modules$)/.test(e)) continue; if (['img', 'og', 'fontes', 'painel', 'fotos'].includes(e)) fs.symlinkSync(path.join(RAIZ, e), path.join(C, e)); else fs.cpSync(path.join(RAIZ, e), path.join(C, e), { recursive: true, filter: s => !/tools[\\/](3d|estudio)/.test(s) }) }
     for (let c; (c = fila.shift());) {
       const d = JSON.parse(TEXTO); c.muda(d); fs.writeFileSync(path.join(C, 'dados', 'loja.json'), JSON.stringify(d));
       const barra = d.produtos.filter(p => p.ativo !== false).flatMap(p => REGRAS.produto(p, d))[0]; let r = await roda(C, 'gerar.js'); if (!r.c) r = await roda(C, 'conferir.js');

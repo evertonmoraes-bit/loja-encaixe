@@ -20,7 +20,7 @@ const dataBR = d => d.split('-').reverse().join('/');
 const gira = (l, n) => { const k = l.length ? (NDIA * n) % l.length : 0; return [...l.slice(k), ...l.slice(0, k)] };   // muda a ordem a cada dia
 
 /* ---------- links das lojas ---------- */
-const lojasDe = p => LOJAS.map(l => ({ id: l.id, nome: l.nome, href: l.url(l.id === 'amazon' ? p.busca : p.busca || p.nome, p.id, p) })).filter(l => l.href);
+const lojasDe = p => LOJAS.map(l => ({ id: l.id, nome: l.nome, href: l.url(l.id === 'amazon' ? p.busca : p.busca || p.nome, p.id, p) })).filter(l => l.href).sort((a,b) => Number(b.id === 'ml') - Number(a.id === 'ml'));
 const amazon = p => { const l = lojasDe(p).find(x => x.id === 'amazon'); return l ? esc(l.href) : '' };
 const temML = p => lojasDe(p).some(l => l.id === 'ml');
 const comparavel = p => p.asin && p.ml_igual === 'sim' && temML(p);
@@ -57,7 +57,7 @@ const botoes = (p, { peq, so } = {}) => lojasDe(p).filter(l => !so || l.id === s
 // marca: só a que está escrita no nome do produto. Acessório "para iPhone" não é da Apple, então fica sem marca.
 const MARCAS = ['MTX', 'NIG Brinquedos', 'Devir', 'Grow', 'Samsung', 'JBL', 'Logitech', 'Tapo', 'Soundcore', 'Roku', 'Epson', 'Kingston', 'ELG', 'Philips Walita', 'Stanley', 'Electrolux', 'Mondial', 'Elgin', 'Oster', 'Tramontina', 'Lyor', 'Nivea', 'Elseve', 'Dove', 'La Roche-Posay', 'CeraVe', 'Lola', 'Cetaphil', 'Neutrogena', 'Clear Men', 'WAP', 'Sparta', 'Scotch', 'Force Line', 'WD-40', 'Vonder', 'Clamper', 'Mor', 'Duracell', 'Sanremo', 'Cif', 'Finish', 'Lysoform', 'Scott', 'Pato', 'LEGO', 'Play-Doh', 'UNO', 'Fisher-Price', 'Bellacotton', 'Mibee', 'Glaco', 'Honey-Can-Do', 'Mega Bloks', 'Hot Wheels', 'Pampers', 'Huggies', 'MamyPoko', 'Turma da Mônica'];
 const marcaDe = p => { const n = ` ${p.nome.replace(/[:,]/g, ' ')} `; return /^Echo /.test(p.nome) ? 'Amazon' : p.dep === 'apple' ? (/ para iPhone /.test(n) ? '' : 'Apple') : MARCAS.find(m => n.includes(` ${m} `)) || '' };
-const tipoLink = p => p.asin ? (p.busca ? 'Link direto' : 'Modelo exato') : 'Busca na Amazon';   // com ASIN o botão abre a página do produto; sem ele, uma busca
+const tipoLink = p => temML(p) ? 'Anúncio no Mercado Livre' : p.asin ? (p.busca ? 'Link direto' : 'Modelo exato') : 'Busca na Amazon';   // com ASIN o botão abre a página do produto; sem ele, uma busca
 // ordem da vitrine: primeiro quem abre o modelo exato; depois, as fotos realistas antes dos desenhos 3D. Fraldas ficam na ordem de tamanho.
 const vitrineDe = ps => ps.some(p => p.grupo === 'Fraldas') ? ps : ps.map((p, i) => [(p.asin ? 0 : /inteligência artificial/.test(p.origem || '') || p.dep === 'apple' ? 1 : 2), i, p]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
 

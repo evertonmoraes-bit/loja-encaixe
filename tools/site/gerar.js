@@ -93,7 +93,7 @@ ${destaquesAmazon.length ? `<section class="sec junto" id="mais-vendidos"><div c
   ${prateleira('', destaquesAmazon, 'Mais vendidos', { selo: seloPos, so: 'amazon' })}
 </div></section>` : ''}
 
-${comML.length ? `<section class="sec junto" id="selecao-mercado-livre"><div class="wrap">
+${comML.length && !require('./mercado-livre').capaML(TODOS) ? `<section class="sec junto" id="selecao-mercado-livre"><div class="wrap">
   <div class="cab junto"><div><h2>Seleção do Mercado Livre</h2><p>Confira as opções e compare o frete para o seu CEP.</p></div><a class="seta" href="produtos/?loja=ml">Ver todos ${I.seta}</a></div>
   ${prateleira('', gira(comML, 1).slice(0, 14), 'Seleção do Mercado Livre', { so: 'ml' })}
 </div></section>` : ''}
@@ -361,7 +361,7 @@ for (const p of TODOS) {
     <p class="resumo">${esc(p.resumo)}</p>
     <p class="texto">${esc(p.texto)}</p>
     <ul class="bons">${p.bom.map(b => `<li>${I.certo}<span>${esc(b)}</span></li>`).join('')}</ul>
-    <p class="aviso-compra">Preço e frete no anúncio. ${p.asin ? (buscaAlternativa ? 'O primeiro botão abre o produto. O segundo busca outras opções.' : 'O botão da Amazon abre a página do produto.') : 'A busca na Amazon mostra opções de diferentes modelos.'} <a href="../transparencia.html">Link de afiliado</a></p>
+    <p class="aviso-compra">Preço e frete no anúncio. ${temML(p) ? 'Veja as fotos do anúncio no Mercado Livre e confirme a quantidade antes de comprar.' : p.asin ? (buscaAlternativa ? 'O primeiro botão abre o produto. O segundo busca outras opções.' : 'O botão da Amazon abre a página do produto.') : 'A busca na Amazon mostra opções de diferentes modelos.'} <a href="../transparencia.html">Link de afiliado</a></p>
     <div class="comprar" id="comprar">${botoes(p)}${buscaAlternativa ? `<a class="btn outra" href="${buscaAlternativa}" ${fora}>Ver outras opções na Amazon<span class="so-leitor"> (abre em outra aba)</span></a>` : ''}</div>
     ${q ? `<p class="posicao" data-ate="${q.ate}">${I.podio}<span><b>Nº ${q.n} em ${esc(q.nome)}</b> entre os mais vendidos da Amazon em ${dataBR(q.data)}. ${listaOficial(q.lista, 'Ver a lista de agora')}</span></p>` : ''}
     <p class="destino"><b>Publicidade.</b> A Encaixe pode receber comissão por compras qualificadas, sem custo extra para você. Confira a variante e o preço no anúncio.</p>
@@ -372,7 +372,7 @@ for (const p of TODOS) {
 ${g ? `<section class="sec junto"><div class="wrap"><div class="faixa"><div class="txt"><h2>${esc(g.h1)}</h2><p>${esc(g.desc)}</p><a class="btn escura" href="../guias/${g.id}.html">Ler o guia</a></div><div class="foto">${larga('../', g.foto, '(max-width:860px) 92vw, 700px', { alt: '' })}</div></div></div></section>` : ''}
 <section class="sec junto"><div class="wrap"><div class="cab"><h2>Combina com</h2><a class="seta" href="../${c.url}">Ver tudo de ${esc(c.id === 'apple' ? c.nome : c.nome.toLowerCase())}</a></div>
 ${grade('../', juntos)}</div></section>
-<div class="fixo${nl > 1 ? ' dupla' : ''}" id="fixo">${ls.slice(0, 2).map((l, i) => `<a class="btn ${i ? 'outra' : 'compra'}" href="${esc(l.href)}" ${fora}>${nl > 1 ? `Ver ${l.nome}` : `Ver oferta${l.id === 'ml' || p.asin ? '' : 's'} ${l.nome} ${I.fora}`}<span class="so-leitor"> (abre em outra aba)</span></a>`).join('')}</div>`,
+<div class="fixo${nl > 1 ? ' dupla' : ''}" id="fixo">${ls.slice(0, 2).map((l, i) => `<a class="btn ${i ? 'outra' : 'compra'}" data-loja="${l.id}" href="${esc(l.href)}" ${fora}>${nl > 1 ? (l.id === "amazon" && !p.asin ? "Buscar na Amazon" : `Ver ${l.nome}`) : `Ver oferta${l.id === 'ml' || p.asin ? '' : 's'} ${l.nome} ${I.fora}`}<span class="so-leitor"> (abre em outra aba)</span></a>`).join('')}</div>`,
   });
 }
 // página de produto, departamento ou cômodo que saiu da loja não fica para trás

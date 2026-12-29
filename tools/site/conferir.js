@@ -1,7 +1,7 @@
 // Confere a loja inteira sem abrir a internet: dados, links de afiliado, avisos, páginas e imagens. Se algo estiver errado, termina com erro e a publicação não acontece.
 // Uso: node tools/site/conferir.js        (depois de gerar.js; usado também em .github/workflows/pages.yml)
 const fs = require('fs'), path = require('path'), RAIZ = path.resolve(__dirname, '..', '..');
-const { TAG, PERFIL_ML } = require('../../config.js'), R = require('../../painel/regras.js'), { AVISO, HOJE, arqFoto } = require('./base.js'), { LOJA, TODOS, SITE, CONTATO } = require('./dados.js');
+const { TAG, PERFIL_ML } = require('../../config.js'), R = require('../../painel/regras.js'), { AVISO, HOJE, arqFoto, lojasDe } = require('./base.js'), { LOJA, TODOS, SITE, CONTATO } = require('./dados.js');
 const TAG_DA_LOJA = 'lojaencaixe-20';   // ID de Associado da loja. Se um dia ele mudar de propósito, mude aqui e em config.js
 
 const erros = [], n = { paginas: 0, amazon: 0, ml: 0, internos: 0, imagens: 0 }, erro = (onde, m) => { const t = `${onde}: ${m}`; if (!erros.includes(t)) erros.push(t) };
@@ -104,6 +104,11 @@ const existe = f => fs.existsSync(path.join(RAIZ, f)), titulos = new Map();
 // Uma tag válida não basta se o botão aponta para outro produto.
 // Analisa a grade, o botão principal da ficha e o botão fixo do celular.
 function conferirDestino(p, bloco, origem, rotulo, fixo = false) {
+  const ml = lojasDe(p).find(l => l.id === 'ml');
+  const parceiros = [...bloco.matchAll(/<a\b[^>]*data-loja="(ml|amazon)"[^>]*href="([^"]+)"[^>]*>/g)];
+  const linksML = parceiros.filter(m => m[1] === 'ml');
+  if (ml ? linksML.length !== 1 || parceiros[0] !== linksML[0] || des(linksML[0][2]) !== ml.href : linksML.length)
+    erro(origem, p.id + ': confira o destino e a prioridade do Mercado Livre em ' + rotulo);
   const botoes = [...bloco.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)]
     .filter(m => fixo ? m[1].startsWith('https://www.amazon.com.br/') : m[0].includes('data-loja="amazon"'));
   if (botoes.length !== 1) return erro(origem, p.id + ': esperado um botão Amazon em ' + rotulo);

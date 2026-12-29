@@ -37,6 +37,7 @@ function menu(t,r,todos){
      .replace('class="nova-aba" href="'+r+'produtos/?colecao=achados"','class="nova-aba" href="'+r+'selecao/"')
      .replace(link('produtos/?colecao=achados','123 novidades'),link('selecao/',n+' novidades')+link('produtos/?colecao=achados','Achados'))
      .replace('Escolha uma categoria ou veja as 72 novas opções.',link('selecao/','Veja as novidades')+' ou explore as coleções anteriores.');
+  if(todos.some(require('./base').temML))t=t.replace('<a class="nova-aba"',link('produtos/?loja=ml','Mercado Livre')+'<a class="nova-aba"');
   if(todos.some(p=>p.temaEncaixe))t=t.replace(link('climatizacao/','Ar-condicionado'),link('descobertas/','Descobertas')+link('climatizacao/','Ar-condicionado'));
   if(todos.some(p=>p.dep==='perfumes')){
     t=t.replace(link('departamentos/beleza.html','Beleza'),link('departamentos/perfumes.html','Perfumes')+link('departamentos/beleza.html','Beleza'))
@@ -59,6 +60,7 @@ function catalogo(t,todos){
   const n=todos.filter(novo).length;
   const diretos=todos.filter(p=>p.asin).length;
   const atalhos=[
+    todos.some(require('./base').temML) ? '<a href="?loja=ml">Mercado Livre</a>' : '',
     todos.some(p=>p.temaEncaixe) ? '<a href="../descobertas/">Explorar por tema</a>' : '',
     diretos ? '<a href="?colecao=direto">Links diretos ('+diretos+')</a>' : '',
     todos.some(p=>p.categoria==='Eletrodomésticos') ? '<a href="?categoria=Eletrodom%C3%A9sticos">Eletrodomésticos</a>' : ''
@@ -98,7 +100,8 @@ function inicio(t,todos,card){
   if(inicio<0||fim<inicio)throw Error('Confira o modelo da capa antes de publicar.');
   const amostra=['cafe','viagem','confeitaria','jardim','fotografia','churrasco','gatos','treino','musica','decoracao','jogos','praia'].map(id=>linhas.find(g=>g.id===id)).filter(Boolean);
   const vitrine=amostra.length?`<section class="wrap lancamentos" aria-labelledby="destaques-temas"><div class="cab junto"><div><h2 id="destaques-temas">Achados para o seu dia</h2><p>Escolha um produto e veja o que conferir antes de comprar.</p></div><a class="seta" href="descobertas/">Ver os ${linhas.length} temas</a></div><div class="rola-caixa"><ul class="grade rola" data-rola="Achados para o seu dia">${amostra.map(g=>card(g.lista[0],'h3')).join('')}</ul></div></section>`:'';
-  const capaAtiva=capa.replace('</section>',()=>'</section>'+require('./semana').faixa(todos));
+  const destaque=require('./mercado-livre').capaML(todos);
+  const capaAtiva=(destaque ? capa.replace(/<section class="colecao wrap"[\s\S]*?<\/section>/,()=>destaque) : capa).replace('</section>',()=>'</section>'+require('./semana').faixa(todos));
   return require('./instagram').atalhos(todos)+capaAtiva+vitrine+t.slice(inicio,fim)+atalhos+prateleira+t.slice(fim).replaceAll('Novos na vitrine','Outros achados');
 }
 function colecao({TODOS,pagina,cartao,ATUALIZADO,ldMigalhas}){
