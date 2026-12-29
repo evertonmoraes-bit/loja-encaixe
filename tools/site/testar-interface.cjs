@@ -186,14 +186,14 @@ async function testar(){
     await busca('airfryer');assert.deepEqual(await idsVisiveis(),fritadeiras);
     await busca('climatizacao');const clima=await idsVisiveis();
     await visita('/produtos/?categoria=Climatiza%C3%A7%C3%A3o');
-    assert.equal(clima.length,15);assert.deepEqual(await idsVisiveis(),clima);
+    assert.equal(clima.length,16);assert(clima.includes('ventilador-de-teto'));assert.deepEqual(await idsVisiveis(),clima);
     assert(clima.includes('ventilador-mondial')&&clima.includes('umidificador-de-ar'));
     await visita('/produtos/chaleira-eletrica.html');
     await p.click('.abrir-foto');
     await p.waitForFunction(()=>document.querySelector('dialog[open] .zoom-area img')?.naturalWidth===1000);
     await p.keyboard.press('Escape');
     assert.deepEqual(erros,[]);
-    console.log('Atalhos, 17 eletrodomésticos, 15 itens de climatização e zoom da chaleira conferidos.');
+    console.log('Atalhos, 17 eletrodomésticos, 16 itens de climatização e zoom da chaleira conferidos.');
     await p.route('**/config.js*',r=>r.fulfill({contentType:'application/javascript',body:fs.readFileSync('config.js','utf8').replace('CHAT_IA = false','CHAT_IA = true')}));
     await p.route('**/api/chat',r=>r.fulfill({status:405,body:''}));
     await visita('/');
@@ -201,6 +201,16 @@ async function testar(){
     assert.match(await p.locator('.ajuda-local').last().innerText(),/CEP/);
     assert.deepEqual(erros,[]);
     console.log('Falha de IA simulada, ajuda local disponível.');
+    const buscaVazia = '/produtos/?busca=zzzzzzzzz';
+    await visita(buscaVazia);
+    const destinoBusca = new URL(await p.locator('#vazio a[href*="amazon.com.br"]').getAttribute('href'));
+    assert.equal(destinoBusca.searchParams.get('tag'),'lojaencaixe-20');
+    await p.route('**/config.js*',r=>r.fulfill({contentType:'application/javascript',body:''}));
+    await visita(buscaVazia);
+    assert.equal(await p.locator('#vazio a[href*="amazon.com.br"]').count(),0);
+    assert(await p.locator('#vazio').getByText('Explorar o catálogo da Encaixe').isVisible());
+    assert.deepEqual(erros,[]);
+    console.log('Busca sem resultados preserva a tag e não envia o cliente à Amazon se faltar a configuração.');
   }finally{await b.close()}
 }
 testar().catch(e=>{console.error(e);process.exitCode=1});

@@ -18,7 +18,11 @@ const LOJAS = [
 const OFERTAS = {
   dia:  `https://www.amazon.com.br/gp/goldbox?tag=${TAG}`,
   casa: `https://www.amazon.com.br/s?rh=n%3A17326888011%2Cp_n_deal_type%3A23565492011&tag=${TAG}`,   // utilidades domésticas, só "Ofertas do Dia"
-  listas: url => `${url}?tag=${TAG}`,   // listas oficiais de mais vendidos
+  listas: url => {
+    const lista = new URL(url);
+    lista.searchParams.set("tag", TAG);
+    return lista.href;
+  },
 };
 
 if (typeof module !== "undefined") module.exports = {TAG, ID_SHOPEE, ID_MAGALU, LINKS_ML, PERFIL_ML, LOJAS, OFERTAS};

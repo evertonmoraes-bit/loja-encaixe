@@ -11,6 +11,10 @@ const serie = [
   ['organizador-porta-malas', 'Onde foi parar a maçã?', 'Separe as frutas das embalagens pesadas. Meça o porta-malas e reserve espaço para a bagagem antes de escolher o organizador.', 'Ver organizador de porta-malas'],
   ['geladeira', 'O que ficou no fundo?', 'Puxe os alimentos mais antigos para a frente. Confira se a caixa sai inteira com a porta aberta antes de reorganizar a prateleira.', 'Ver organizadores de geladeira']
 ];
+const assuntos = {
+  colmeia: 'Gaveta', cabos: 'Cabos', escorredor: 'Pia', temperos: 'Temperos',
+  cabides: 'Cabides', 'organizador-porta-malas': 'Porta-malas', geladeira: 'Geladeira'
+};
 const guia = {
   colmeia: 'Meça a gaveta por dentro. Use tiras de papel para separar os pares e teste se a gaveta fecha sem raspar nas meias.',
   cabos: 'Ligue o carregador, deixe folga para puxar o celular e compare a espessura do fio com o vão do suporte.',
@@ -28,7 +32,8 @@ function dias(todos) {
 }
 function faixa(todos) {
   const {HOJE,esc,arqFoto,soma}=require('../base');
-  if(HOJE<inicio || HOJE>soma(inicio,6))return '';
+  if (HOJE < inicio) return '';
+  if (HOJE > soma(inicio,6)) return '<div class="wrap dicas-fixas"><a class="seta" href="7-dias/">Ver as 7 dicas</a> de organização da casa e do carro</div>';
   const paineis=dias(todos).map(({dia,data,p,titulo,acao})=>
     `<article class="dica-hoje" data-dica="${data}"${data===HOJE?'':' hidden'}>
       <img src="${arqFoto(p.id,320)}" alt="" width="112" height="112" loading="lazy">
@@ -77,15 +82,16 @@ function publicar() {
   pagina({arq:'7-dias/index.html',r:'../',titulo:titulo+' | 7 dias com a Encaixe',desc,og:ogDe('produto-colmeia'),mudou:inicio,
     ld:[ldMigalhas([[titulo,'7-dias/']]),ldLista(titulo,desc,'7-dias/',lista.map(d=>d.p))],
     corpo:`<section class="wrap semana-en"><header><span>7 dias com a Encaixe</span><h1>${titulo}</h1>
-    <p>Uma ideia por dia. Comece pelo canto que mais atrapalha a sua rotina.</p>
+    <p>Escolha um canto da casa ou do carro. Veja o que medir antes de comprar e compare as opções nas lojas parceiras.</p>
+    <nav aria-label="Escolha o dia">${lista.map(d=>`<a href="#dia-${d.dia}" data-calendario="${d.data}">Dia ${d.dia} · ${assuntos[d.p.id]}</a>`).join('')}</nav>
+    <a class="acompanhar-insta" href="${esc(CONTATO.insta)}" target="_blank" rel="noopener">Seguir ${esc(CONTATO.instaNome)} no Instagram ↗</a>
     <details class="acompanhar-dicas" id="acompanhar">
       <summary>Acompanhar as dicas no WhatsApp</summary>
       <p>Salve a Encaixe nos contatos e peça para a loja salvar seu número. No WhatsApp, abra Atualizações e procure a Encaixe no Status.</p>
       <div class="acoes"><a class="btn escura" href="../loja-encaixe.vcf" download="Loja Encaixe.vcf">Salvar contato</a>
         <a class="btn linha" href="${esc(pedirDicas)}" target="_blank" rel="noopener">Abrir WhatsApp ↗</a></div>
       <small>Você pode revisar a mensagem antes de enviar.</small>
-    </details>
-    <nav aria-label="Escolha o dia">${lista.map(d=>`<a href="#dia-${d.dia}" data-calendario="${d.data}">Dia ${d.dia}</a>`).join('')}</nav></header>
+    </details></header>
     ${cards.join('')}<a class="seta" href="../produtos/">Explorar o catálogo completo →</a></section>`});
 }
 module.exports={faixa,publicar};

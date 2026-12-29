@@ -138,7 +138,22 @@
     return resultados.sort((a,b)=>b.prioridade-a.prioridade || b.nota-a.nota).map(x=>x.p);
   }
   const naAmazon = texto => {
-    const a = document.createElement("a"); a.href = amazon ? amazon.url(texto) : "https://www.amazon.com.br/"; a.target = "_blank"; a.rel = "noopener sponsored"; a.textContent = `Procurar “${texto}” na Amazon`; return a;
+    const a = document.createElement("a");
+    // Uma falha no carregamento da configuração não deve abrir uma busca sem atribuição.
+    a.href = raiz + "produtos/";
+    a.textContent = "Explorar o catálogo da Encaixe";
+    if (!texto.trim() || typeof amazon?.url !== "function" || typeof TAG !== "string" || !TAG) return a;
+    const link = amazon.url(texto);
+    if (!link) return a;
+    let destino;
+    try { destino = new URL(link) } catch { return a }
+    const tags = destino.searchParams.getAll("tag");
+    if (destino.origin !== "https://www.amazon.com.br" || tags.length !== 1 || tags[0] !== TAG) return a;
+    a.href = destino.href;
+    a.target = "_blank";
+    a.rel = "noopener sponsored";
+    a.textContent = `Procurar “${texto}” na Amazon`;
+    return a;
   };
   const campo = $("busca"), caixa = $("sugestoes"), forma = campo && campo.form;
   function sugerir() {

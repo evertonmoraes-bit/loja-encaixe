@@ -16,11 +16,27 @@ const elemento = () => ({
 });
 const ui = {busca:elemento(), sugestoes:elemento(), "busca-aviso":elemento()};
 const location = {search:"?categoria=Perfumes&ordem=az&colecao=selecao8"};
+const cfg = require('../../config.js');
+const contexto = {
+  P, $:id=>ui[id], location, URL, URLSearchParams, Image:class {}, raiz:"../",
+  document:{createElement:elemento}, amazon:cfg.LOJAS.find(l=>l.id==='amazon'), TAG:cfg.TAG
+};
 const teste = vm.runInNewContext(js.slice(inicio,fim)+
-  "; ({ achar, filtrarCat, sugerir, filtrar: filtro => contextoBusca={filtro,ativo:true} })",{
-  P, $:id=>ui[id], location, URLSearchParams, Image:class {}, raiz:"../",
-  document:{createElement:elemento}
-});
+  "; ({ achar, filtrarCat, sugerir, naAmazon, filtrar: filtro => contextoBusca={filtro,ativo:true} })",contexto);
+const termo = "filtro de chá & café + inox";
+const procura = new URL(teste.naAmazon(termo).href);
+assert.equal(procura.searchParams.get('k'),termo);
+assert.deepEqual(procura.searchParams.getAll('tag'),['lojaencaixe-20']);
+const lista = new URL(cfg.OFERTAS.listas('https://www.amazon.com.br/gp/bestsellers?ref=abc&tag=antiga#casa'));
+assert.deepEqual(lista.searchParams.getAll('tag'),['lojaencaixe-20']);
+assert.equal(lista.searchParams.get('ref'),'abc');
+assert.equal(lista.hash,'#casa');
+const lojaOriginal=contexto.amazon;
+for(const defeito of [undefined, {url:()=>''}, {url:()=>'link inválido'}, {url:()=>'https://www.amazon.com.br/s?k=x'}, {url:()=>procura.href+'&tag=outra'}]) {
+  contexto.amazon=defeito;
+  assert.equal(teste.naAmazon(termo).href,'../produtos/');
+}
+contexto.amazon=lojaOriginal;
 const ids = q=>Array.from(teste.achar(q),p=>p.id);
 const primeiro = (q,id)=>assert.equal(ids(q)[0],id,q);
 const mesmos = (a,b)=>{
