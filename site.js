@@ -49,7 +49,9 @@
   const termoBase = x => {
     if (/\d/.test(x)) return x;
     if (sinonimos.has(x)) return sinonimos.get(x);
-    if (/^(feminin|masculin|economic|intermediari|eletric|hermetic|termic|automatic)[oa]s?$/.test(x)) return x.replace(/[oa]s?$/, "o");
+    if (/^organizador(as?|es)?$/.test(x)) return "organizador";
+    if (/[ai]veis$/.test(x)) return x.slice(0,-3)+"el";
+    if (/^(feminin|masculin|economic|intermediari|eletric|hermetic|termic|automatic|giratori|aveludad)[oa]s?$/.test(x)) return x.replace(/[oa]s?$/, "o");
     if (/^(oculos|tenis|lapis|pires|inox|gas|mais|fitness|parabens)$/.test(x)) return x;
     if (/ores$/.test(x) && x.length > 4) return x.slice(0,-2);
     if (/oes$/.test(x)) return x.slice(0,-3)+"ao";

@@ -49,8 +49,18 @@ for(const [q,id] of [
   ["iPhone 18 Pro","iphone-18-pro"],["iphone18promax","iphone-18-pro-max"],
   ["Galaxy A 17","galaxy-a17"],["Galaxy Fit3","galaxy-fit3"],["ssd sn 850x 1TB","ssd-nvme-com-dissipador"],
   ["airfryer 6,2L","airfryer-philips-walita"],["air fryer 6.2 litros","airfryer-philips-walita"],
-  ["iphnoe 17","iphone-17"],["impresora","epson-ecotank-l3250"],["fone com fio","headset-jbl-quantum-100"]
+  ["iphnoe 17","iphone-17"],["impresora","epson-ecotank-l3250"],["fone com fio","headset-jbl-quantum-100"],
+  ["presilha para cabos","cabos"],["prendedor de fios","cabos"],["suporte para fio do carregador","cabos"],
+  ["organizador de meias","colmeia"],["colmeia organizadora para roupas íntimas","colmeia"],
+  ["secador de louça dobrável","escorredor"],["escorredores de pratos dobráveis","escorredor"],
+  ["organizador giratório de temperos","temperos"],["base giratória para condimentos","temperos"],
+  ["cabides aveludados","cabides"],["cabide de veludo fino","cabides"],
+  ["organizador de compras para o carro","organizador-porta-malas"],
+  ["caixa organizadora para geladeira","geladeira"],["caixas transparentes para refrigerador","geladeira"],
+  ["potes de geladeira","potes-de-vidro-640ml"],["potinhos para geladeira","potes-de-vidro-640ml"],
+  ["suporte de vassoura","organizador-de-vassouras-de-parede"]
 ]) primeiro(q,id);
+assert(!ids("presilhas de cabo").includes("organizador-de-vassouras-de-parede"));
 for(const q of ["iphone 1","iphone 17 128gb","ar condicionado 12000btus 110 V","ssd sn850z","zzzzzzzzz",""]) assert.equal(ids(q).length,0,q);
 for(const [a,b] of [
   ["fones de ouvido sem fio","headphone wireless"],["smartphones","celulares"],

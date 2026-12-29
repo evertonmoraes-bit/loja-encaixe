@@ -58,6 +58,24 @@ async function testar(){
     await p.waitForURL('**/produtos/?favoritos=1');
     assert.equal(await itens(),1);await p.click('#grade .prod:visible .salvar-item');assert.equal(await itens(),0);
     console.log('Histórico, filtros, lista e favoritos conferidos');
+    // Reproduzir a chegada pelo Instagram sem abrir links de afiliados.
+    const {TODOS}=require('./dados'), {temML,lojasDe}=require('./base');
+    const cabos=TODOS.find(x=>x.id==='cabos');
+    await visita('/?utm_source=instagram&utm_medium=bio');
+    await p.fill('#busca','presilha para cabos');
+    const sugestao=p.locator('#sugestoes a').first();
+    await sugestao.waitFor({state:'visible'});
+    assert.equal(new URL(await sugestao.getAttribute('href'),p.url()).pathname,'/produtos/cabos.html');
+    await sugestao.click();
+    await p.waitForURL('**/produtos/cabos.html');
+    const destino=new URL(await p.getAttribute('#comprar a[data-loja=amazon]','href'));
+    assert.deepEqual(destino.searchParams.getAll('tag'),['lojaencaixe-20']);
+    assert.equal(destino.searchParams.get('k'),cabos.busca);
+    assert.equal(await p.getAttribute('#comprar a[data-loja=ml]','href'),lojasDe(cabos).find(l=>l.id==='ml').href);
+    await busca('organizador de meias');
+    await p.waitForURL('**/produtos/?busca=organizador+de+meias');
+    assert.equal(await p.locator('#grade .prod:visible').first().getAttribute('data-id'),'colmeia');
+    console.log('Busca da campanha, sugestão no celular e destinos dos parceiros conferidos.');
     await visita('/produtos/?colecao=direto');
     assert.match(await p.innerText('#sub-grade'),/24 de 136 produtos/);
     await p.selectOption('#ordem-catalogo','az');
@@ -72,7 +90,6 @@ async function testar(){
     await p.locator('#grade .prod:visible .corpo a').first().click();
     assert((await p.getAttribute('#comprar a[data-loja=amazon]','href')).includes('amazon.com.br/dp/'));
     await visita('/produtos/?loja=ml');
-    const {TODOS}=require('./dados'), {temML,lojasDe}=require('./base');
     const parceiros=TODOS.filter(temML);
     if(parceiros.length){
       assert.equal(await itens(),Math.min(24,parceiros.length));
