@@ -384,9 +384,9 @@
    "magsafe"
   ],
   "foto": {
-   "tipo": "ilustracao",
-   "fonte": "Ilustração criada com IA para a Loja Encaixe",
-   "sha256": "0639036f8ec2bae173ab09c78002199df1bc2d2a87a22e9862f38c31e526a7ec"
+   "tipo": "referencia",
+   "fonte": "Foto de referência de Mitya Parker (Pexels)",
+   "sha256": "542d38375c4ea512a52e764b2a481f767550b27736002db03f6a32cbfbef291a"
   }
  },
  "pelicula-iphone": {
@@ -397,9 +397,9 @@
    "iphone"
   ],
   "foto": {
-   "tipo": "ilustracao",
-   "fonte": "Ilustração criada com IA para a Loja Encaixe",
-   "sha256": "46689584da6734a6eea76d8ce53c6a435ad18fab3279d71240e930cf5ce04f81"
+   "tipo": "referencia",
+   "fonte": "Foto de referência de Rann Vijay (Pexels)",
+   "sha256": "0045a6c1d24b7af35ceb8a2c43a16b5ec8c8869591b007f8c2901ba168558e45"
   }
  },
  "cabo-usb-c-apple": {
