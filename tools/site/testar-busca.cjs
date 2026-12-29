@@ -60,6 +60,65 @@ for(const [q,id] of [
   ["potes de geladeira","potes-de-vidro-640ml"],["potinhos para geladeira","potes-de-vidro-640ml"],
   ["suporte de vassoura","organizador-de-vassouras-de-parede"]
 ]) primeiro(q,id);
+// Termos nas legendas da loja. Há duas opções equivalentes para tigelas de inox.
+const buscasFeed = [
+  ["Potes herméticos","potes"],
+  ["Organizadores de mesa","mesa"],
+  ["Robô aspirador","robo-aspirador"],
+  ["Organizadores de mala","bolsas-organizadoras-de-mala"],
+  ["Organizador de tampas","tampas-de-panela"],
+  ["Varal de chão","varal-de-chao"],
+  ["Etiquetas para potes","etiquetas"],
+  ["Suporte para notebook","suporte-notebook-aluminio"],
+  ["Dispenser de parede","dispenser"],
+  ["Divisórias ajustáveis","divisorias"],
+  ["Air fryer","airfryer"],
+  ["Sacos a vácuo","vacuo"],
+  ["Organizador embaixo da pia","organizador-embaixo-da-pia"],
+  ["Garrafa térmica de mesa","garrafa-termica-de-mesa"],
+  ["Prateleira adesiva","prateleira"],
+  ["Organizador de talheres","talheres"],
+  ["Bolsa térmica","bolsa"],
+  ["Mop giratório","mop"],
+  ["Caixas empilháveis","empilhaveis"],
+  ["Torneira flexível","torneira"],
+  ["Lençol com elástico","lencois"],
+  ["Prato giratório","prato-giratorio-organizador"],
+  ["Aspirador vertical","aspirador-electrolux-stk15"],
+  ["Tigelas de inox","tigelas"],
+  ["Forma de gelo","gelo"],
+  ["Porta-detergente","porta-detergente"],
+  ["Ventilador de mesa","ventilador"],
+  ["Lixeira com pedal","lixeira"],
+  ["Mini processador","mini-processador-de-alimentos"],
+  ["Sapateira de porta","portasapatos"],
+  ["Cafeteira elétrica","cafeteira-eletrica"],
+  ["Balde com bico","balde-com-bico"],
+  ["Sanduicheira","sanduicheira"],
+  ["Organizador de maquiagem","maquiagem"],
+  ["Garrafa térmica","garrafa"],
+  ["Potes de vidro","potes-de-vidro-com-tampa-de-bambu"],
+  ["Trena","trena-vonder-5m"],
+  ["Xícaras de café","xicaras-de-cafe"],
+  ["Aspirador automotivo","aspirador-wap-car"],
+  ["Liquidificador","liquidificador"],
+  ["mini aspirador sem fio","mini-aspirador-sem-fio"],
+  ["luminária LED com sensor","luminaria-de-armario-com-sensor"],
+  ["suporte com carregamento sem fio","suporte-com-carregamento-sem-fio"],
+  ["compressor portátil sem fio","compressor-de-ar-mibee"],
+  ["organizadores de geladeira","geladeira"],
+  ["porta-temperos giratório","temperos"],
+  ["organizadores de talheres","talheres"]
+];
+for (const [q,id] of buscasFeed) {
+  if (id==="tigelas") assert(ids(q).slice(0,2).includes(id),q);
+  else primeiro(q,id);
+}
+primeiro('aspirador de carro com fio','aspirador-wap-car');
+primeiro('aspirador de carro sem fio','mini-aspirador-sem-fio');
+primeiro('protetor de colchão','protetor-de-colchao-com-elastico');
+primeiro('base de carregamento sem fio','base-de-carregamento-sem-fio');
+console.log(buscasFeed.length,"buscas das publicações conferidas.");
 assert(!ids("presilhas de cabo").includes("organizador-de-vassouras-de-parede"));
 for(const q of ["iphone 1","iphone 17 128gb","ar condicionado 12000btus 110 V","ssd sn850z","zzzzzzzzz",""]) assert.equal(ids(q).length,0,q);
 for(const [a,b] of [

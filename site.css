@@ -1241,3 +1241,36 @@ nav.abas a{position:relative;font-size:clamp(10px,2.85vw,12px);min-width:0}
  .dica-hoje h2{font-size:21px}
  .dica-links .btn{font-size:.94rem}
 }
+
+/* A seleção usa o link já cadastrado no perfil e abre sem depender de JavaScript. */
+.do-feed{margin-top:14px;background:#eff9f5;border:1px solid #c3e7d8;border-radius:16px;color:#114b40}
+.do-feed summary{cursor:pointer;display:flex;align-items:center;gap:12px;padding:12px 18px;min-height:52px;list-style:none}
+.do-feed summary::-webkit-details-marker{display:none}
+.do-feed summary strong{font:700 1.16rem/1.15 var(--titulo)}
+.do-feed summary span{margin-left:auto;font-size:.93rem}
+.do-feed summary:after{content:"";width:9px;height:9px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin:-4px 3px 0 4px}
+.do-feed[open] summary:after{transform:rotate(225deg);margin-top:4px}
+.do-feed nav{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:0 14px 14px}
+.do-feed nav a{display:flex;align-items:center;gap:14px;min-width:0;padding:8px 12px;border:1px solid #d8e9e2;border-radius:11px;background:white;color:var(--azul);font-weight:700;text-decoration:none;line-height:1.24}
+.do-feed nav a:hover{border-color:var(--verde);color:var(--verde-escuro)}
+.do-feed img{width:60px;border-radius:7px;flex:none;aspect-ratio:1;object-fit:contain}
+.do-feed nav small{display:block;font-size:.85rem;color:var(--tinta-2);font-weight:500;margin-top:3px}
+.feed-info{display:flex;justify-content:space-between;align-items:center;gap:4px 18px;flex-wrap:wrap;margin:-4px 18px 12px}
+.feed-info small{font-size:.81rem;color:#3a5852}
+.feed-info a{font-weight:650;text-underline-offset:3px}
+@media(max-width:860px){
+ .do-feed nav{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .do-feed nav a:last-child:nth-child(odd){grid-column:1/-1;flex-direction:row;gap:14px}
+}
+@media(max-width:580px){
+ .do-feed{margin-top:10px}
+ .do-feed summary{padding:10px 12px;gap:9px}
+ .do-feed summary:after{margin-left:auto}
+ .do-feed summary span{display:none}
+ .feed-info{margin:0 12px 10px;line-height:1.35}
+ .feed-info small{font-size:.75rem}
+ .do-feed nav{padding:0 8px 8px;gap:6px}
+ .do-feed nav a{flex-direction:column;gap:4px;justify-content:center;text-align:center;padding:8px 3px;font-size:.9rem;overflow-wrap:anywhere}
+ .do-feed nav small{font-size:.8rem}
+ .do-feed img{width:54px}
+}

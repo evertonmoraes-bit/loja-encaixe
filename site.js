@@ -15,6 +15,17 @@
     if(el.dataset.calendario===hoje)el.setAttribute("aria-current","date");
   });
 
+  // O link do perfil abre a seleção na própria página, sem redirecionar o visitante.
+  const feed = $("vi-no-instagram");
+  if (feed) {
+    const origem = new URLSearchParams(location.search).get("utm_source");
+    const noPerfil = () => location.hash === "#vi-no-instagram";
+    if (noPerfil() || (!location.hash && (/^(ig|instagram)$/i.test(origem) ||
+        /^https:\/\/([a-z0-9-]+\.)*instagram\.com(\/|$)/i.test(document.referrer) ||
+        /Instagram/i.test(navigator.userAgent)))) feed.open=true;
+    window.addEventListener("hashchange",()=>{ if (noPerfil()) feed.open=true });
+  }
+
   /* ---- busca ---- */
   const semAcento = t => t.normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
   // Unidades e códigos de modelo precisam coincidir por inteiro.

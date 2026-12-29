@@ -3217,9 +3217,9 @@
    "asin": "B0CLDRS18S",
    "ml": "",
    "resumo": "Tira areia e migalha do carro, ligado no próprio veículo.",
-   "texto": "Fica no porta-malas e resolve o dia de praia ou de lanche no banco de trás.",
+   "texto": "Com o carro parado, passe um barbante pelo caminho que o cabo faria da tomada de 12 V até o porta-malas. Compare o comprimento com o cabo do aparelho. Confira também se o bico entra no vão entre o banco e o console.",
    "bom": [
-    "Cabo de 3,7 m, que alcança o porta-malas",
+    "Cabo de 3,7 m para limpar diferentes pontos do carro",
     "180 W, com filtro HEPA",
     "Compacto: reservatório de 420 ml"
    ],
@@ -3229,6 +3229,7 @@
     "Confira os bicos que acompanham"
    ],
    "combina": [
+    "mini-aspirador-sem-fio",
     "organizador-porta-malas",
     "compressor-de-ar-mibee",
     "extratora-wap-spot-cleaner"
@@ -3236,12 +3237,13 @@
    "vitrines": [],
    "posicao": null,
    "alt": "Aspirador automotivo preto com cabo de 12 V",
-   "palavras": "aspirador carro portatil 12v automotivo wap",
+   "palavras": "aspirador carro portatil 12v automotivo wap aspirador de pó com fio banco bico",
    "ml_igual": "sim",
    "ml_pagina": "https://www.mercadolivre.com.br/aspirador-automotivo-portatil-wap-car-filtro-hepa-cabo-de-37m-180w-12v2/p/MLB26814317",
    "ml_prova": "Mesma marca, modelo (Car 12V2) e potência (180 W).",
    "ml_nota": "",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-29"
   },
   {
    "id": "glaco-repelente-de-chuva",
@@ -4395,11 +4397,11 @@
    "id": "lencois",
    "nome": "Jogos de lençóis",
    "comodo": "quarto",
-   "busca": "jogo de lençol casal 4 peças",
+   "busca": "jogo de lençol casal com elástico 4 peças",
    "ml": "",
    "guia": "",
    "resumo": "Cama arrumada depressa, com tudo combinando.",
-   "texto": "Lençol e fronhas do mesmo jogo deixam a cama com cara de hotel sem esforço. Dois jogos por cama resolvem a semana.",
+   "texto": "Meça a largura, o comprimento e a altura do colchão com o protetor que você usa. Para o lençol com elástico, confira a altura máxima indicada pelo fabricante. Veja também se o jogo inclui o lençol de cima e quantas fronhas vêm na embalagem.",
    "bom": [
     "Lençol e fronhas no mesmo padrão",
     "Um jogo em uso e outro lavando",
@@ -4418,8 +4420,9 @@
    ],
    "vitrines": [],
    "alt": "Jogo de lençóis azul dobrado em três peças",
-   "palavras": "cama fronha travesseiro",
-   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas"
+   "palavras": "cama fronha travesseiro lençol com elástico colchão",
+   "origem": "Imagem ilustrativa feita com inteligência artificial, sem vínculo com marcas",
+   "mudou": "2026-12-29"
   },
   {
    "id": "maquiagem",
@@ -17344,6 +17347,7 @@
     "Confira o padrão de recarga do aparelho, a potência da base e se o adaptador de tomada vem no kit."
    ],
    "combina": [
+    "suporte-com-carregamento-sem-fio",
     "carregador-portatil",
     "suporte-dobravel-para-celular",
     "hub-usb-c"
@@ -35685,17 +35689,20 @@
   },
   {
    "id": "luminaria-de-armario-com-sensor",
-   "nome": "Luminária de armário com sensor",
+   "nome": "Luminária LED de armário com sensor",
    "dep": "casa-e-cozinha",
-   "busca": "Luminária de armário com sensor",
+   "busca": "luminária LED para armário com sensor de movimento",
    "ml": "",
-   "resumo": "Acende ao detectar a abertura ou o movimento.",
-   "texto": "Observe o tipo de instalação e a alimentação elétrica indicados na ficha. Na comparação entre modelos de luminária de armário com sensor, observe este detalhe no anúncio — tipo de sensor.",
+   "resumo": "Ilumine o interior do armário ao abrir a porta ou aproximar a mão, conforme o sensor.",
+   "texto": "Abra a porta e marque onde a luz faz falta. Meça a faixa livre sob a prateleira e confira se a porta fecha com a luminária no lugar. Para usar no corredor, procure um sensor de movimento com alcance adequado ao espaço.",
    "bom": [
-    "Acende ao detectar a abertura ou o movimento"
+    "A luz sob a prateleira ajuda a enxergar objetos no fundo",
+    "Há opções recarregáveis para locais sem tomada por perto"
    ],
    "confira": [
-    "Tipo de sensor"
+    "Se o sensor responde ao movimento ou à abertura da porta",
+    "Se a luz acende de dia ou somente no escuro e quanto tempo fica ligada",
+    "Comprimento, espessura, tipo de fixação e acesso para recarga"
    ],
    "combina": [
     "cordao-de-luzes-para-varanda",
@@ -35704,11 +35711,12 @@
     "plafon-de-sobrepor"
    ],
    "vitrines": [],
-   "alt": "Ilustração de Luminária de armário com sensor",
-   "palavras": "Iluminação tipo de sensor",
-   "origem": "Imagem ilustrativa criada pela Encaixe",
+   "alt": "Ilustração de luminária LED em barra com sensor redondo na extremidade.",
+   "palavras": "iluminação led luz automática guarda roupa corredor sensor de presença movimento armário",
+   "origem": "Imagem ilustrativa feita com inteligência artificial para a Loja Encaixe, sem vínculo com marcas",
    "colecao": "descobertas",
-   "temaEncaixe": "iluminacao"
+   "temaEncaixe": "iluminacao",
+   "mudou": "2026-12-29"
   },
   {
    "id": "cordao-de-luzes-para-varanda",
@@ -37673,6 +37681,65 @@
    "origem": "Imagem ilustrativa criada pela Encaixe",
    "colecao": "descobertas",
    "temaEncaixe": "praia"
+  },
+  {
+   "id": "mini-aspirador-sem-fio",
+   "nome": "Mini aspirador sem fio",
+   "dep": "automotivos",
+   "busca": "mini aspirador de pó portátil sem fio para carro e mesa",
+   "ml": "",
+   "resumo": "Para retirar migalhas da mesa e dos vãos do carro sem depender da tomada de 12 V.",
+   "texto": "Meça a abertura entre o banco e o console do carro. Compare com a largura do bico, inclusive na parte em que ele engrossa. Para limpar uma gaveta ou uma mesa, veja se o kit inclui uma escova macia e se o reservatório é fácil de esvaziar.",
+   "bom": [
+    "A bateria permite levar o aparelho do carro para a mesa",
+    "Um bico estreito ajuda a alcançar as costuras do banco"
+   ],
+   "confira": [
+    "Autonomia na potência que você pretende usar e tempo de recarga",
+    "Medidas do bico e acessórios incluídos no modelo escolhido",
+    "Capacidade do coletor e disponibilidade de filtros de reposição"
+   ],
+   "combina": [
+    "aspirador-wap-car",
+    "compressor-de-ar-mibee",
+    "organizador-porta-malas",
+    "robo-aspirador"
+   ],
+   "vitrines": [],
+   "alt": "Ilustração de mini aspirador sem fio com reservatório transparente e bico estreito.",
+   "palavras": "aspirador automotivo carro portátil de mão bateria recarregável mesa migalhas teclado aspiradorzinho",
+   "origem": "Imagem ilustrativa feita com inteligência artificial para a Loja Encaixe, sem vínculo com marcas",
+   "mudou": "2026-12-29"
+  },
+  {
+   "id": "suporte-com-carregamento-sem-fio",
+   "nome": "Suporte com carregamento sem fio",
+   "dep": "tecnologia",
+   "grupo": "Celular e acessórios",
+   "busca": "suporte vertical de mesa carregador por indução sem fio celular",
+   "ml": "",
+   "resumo": "Deixe a tela à vista enquanto recarrega um celular compatível por indução.",
+   "texto": "Antes de escolher, confira se o celular aceita recarga sem fio. Veja se a posição da bobina coincide com o apoio do suporte, especialmente se você usa uma capa mais grossa. A base precisa de energia mesmo quando o celular fica sem cabo.",
+   "bom": [
+    "Mantém a tela inclinada para consultar a hora ou uma receita",
+    "Permite retirar o celular sem soltar um conector do aparelho"
+   ],
+   "confira": [
+    "Compatibilidade com o modelo do celular e com a capa",
+    "Posições de uso aceitas pelo suporte e potência de recarga compatível",
+    "Se o kit inclui cabo e adaptador de tomada"
+   ],
+   "combina": [
+    "base-de-carregamento-sem-fio",
+    "suporte-dobravel-para-celular",
+    "carregador-portatil",
+    "suporte-notebook-aluminio"
+   ],
+   "vitrines": [],
+   "alt": "Ilustração de suporte vertical de mesa com base e área de recarga sem fio.",
+   "palavras": "carregador vertical celular recarga indução qi mesa base smartphone suporte carregamento wireless",
+   "origem": "Imagem ilustrativa feita com inteligência artificial para a Loja Encaixe, sem vínculo com marcas",
+   "mudou": "2026-12-29"
   }
  ]
 }
