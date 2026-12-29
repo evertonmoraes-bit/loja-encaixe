@@ -29,7 +29,7 @@ const acao = (l, p) => l.id === 'amazon' && !p.asin ? 'Buscar na Amazon' : l.id 
 const fora = 'target="_blank" rel="noopener sponsored"';
 
 /* ---------- posição na lista oficial ---------- */
-const posicao = p => p.posicao && LISTAS[p.posicao.lista] && NDIA - Math.floor(Date.parse(p.posicao.data) / 864e5) <= VALE ? { ...p.posicao, nome: LISTAS[p.posicao.lista].nome, curto: LISTAS[p.posicao.lista].curto || LISTAS[p.posicao.lista].nome, ate: soma(p.posicao.data, VALE) } : null;
+const posicao = p => p.posicao && LISTAS[p.posicao.lista] && p.posicao.data <= HOJE && NDIA - Math.floor(Date.parse(p.posicao.data) / 864e5) <= VALE ? { ...p.posicao, nome: LISTAS[p.posicao.lista].nome, curto: LISTAS[p.posicao.lista].curto || LISTAS[p.posicao.lista].nome, ate: soma(p.posicao.data, VALE) } : null;
 const maisVendidos = TODOS.filter(p => p.posicao && LISTAS[p.posicao.lista]).sort((a, b) => a.posicao.n - b.posicao.n || Object.keys(LISTAS).indexOf(a.posicao.lista) - Object.keys(LISTAS).indexOf(b.posicao.lista));
 const CONSULTA = maisVendidos.map(p => p.posicao.data).sort().pop() || '';
 
@@ -67,7 +67,7 @@ function cartao(r, p, { extra = '', h = 'h3', selo = '', so } = {}) {
   <div class="corpo">${selo || `<span class="cat">${esc((p.colecao==='selecao8' && p.categoria ? p.categoria+' · '+p.grupo : marcaDe(p) || p.grupo || p.cat))}</span>`}
   <${h}><a href="${r}produtos/${p.id}.html">${junto(p.nome)}</a></${h}>
   <p>${esc(p.resumo)}</p></div>
-  <div class="pe">${p.asin && ["achados","selecao8"].includes(p.colecao) && !p.ext && !p.foto ? '<span class="tipo exato">Link direto · Imagem ilustrativa</span>' : require("./versao7").faixa(p) || `<span class="tipo${p.asin ? ' exato' : ''}">${["selecao8","descobertas"].includes(p.colecao) && !p.asin ? "Imagem ilustrativa" : tipoLink(p)}</span>`}${botoes(p, { peq: 1, so })}<small class="legenda-afiliado">Link de afiliado</small></div>
+  <div class="pe">${so === 'ml' ? '<span class="tipo">Mercado Livre</span>' : p.asin && ["achados","selecao8"].includes(p.colecao) && !p.ext && !p.foto ? '<span class="tipo exato">Link direto · Imagem ilustrativa</span>' : require("./versao7").faixa(p) || `<span class="tipo${p.asin ? ' exato' : ''}">${["selecao8","descobertas"].includes(p.colecao) && !p.asin ? "Imagem ilustrativa" : tipoLink(p)}</span>`}${botoes(p, { peq: 1, so })}<small class="legenda-afiliado">Link de afiliado</small></div>
 </li>`;
 }
 const seloPos = p => { const q = posicao(p); return q ? `<span class="pos" data-ate="${q.ate}">Nº ${q.n} em ${esc(q.curto)}</span>` : `<span class="cat">${esc(marcaDe(p) || p.cat)}</span>` };

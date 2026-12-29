@@ -12,6 +12,10 @@ const { LOJA, SITE, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, PRODUTOS, NOVOS
 fs.writeFileSync(path.join(RAIZ, 'catalogo.js'), `// Gerado por tools/site/gerar.js. Não edite aqui: os produtos ficam em dados/loja.json.\nconst CATALOGO = ${JSON.stringify(TODOS.map(p => ({ id: p.id, nome: p.nome, cat: p.categoria || p.cat, grupo: p.grupo, faixa: p.faixa, colecao: p.colecao, nivel: p.nivel, ...(V7.novo(p.id) ? {novo:1} : {}), resumo: p.resumo, ...(p.asin ? { asin: p.asin } : {}), ...(p.busca ? { busca: p.busca } : {}), palavras: p.palavras, ...(temML(p) ? { ml: lojasDe(p).find(l => l.id === 'ml').href } : {}), ...(p.foto ? { foto: p.foto } : p.ext ? { ext: p.ext } : {}), ...(DESTAQUES.includes(p.id) ? { sel: 1 } : {}) }))).replace(/\},\{/g, '},\n{')};\n`);
 
 const DATA = CONSULTA && dataBR(CONSULTA), ativas = maisVendidos.filter(posicao);
+// Uma vaga para o primeiro de cada lista e rodízio diário das vagas restantes.
+const lideres = [...new Set(ativas.map(p => p.posicao.lista))]
+  .map(id => ativas.find(p => p.posicao.lista === id));
+const destaquesAmazon = [...lideres, ...gira(ativas.filter(p => !lideres.includes(p)), Math.max(1, 14 - lideres.length))].slice(0, 14);
 const AULAS = DEPS.find(d => d.id === 'volta-as-aulas');   // categoria de temporada: some da página inicial quando os produtos dela forem escondidos
 const gruposAulas = new Set(AULAS ? TODOS.filter(p => p.dep === AULAS.id && (AULAS.grupos || []).includes(p.grupo)).map(p => p.grupo) : []), KITS_AULAS = gruposAulas.size > 1 && gruposAulas.has('Kits escolares');
 const achadinhos = TODOS.filter(p => p.vitrines.includes('achadinhos')), verao = TODOS.filter(p => p.vitrines.includes('tendencias')), aulas = TODOS.filter(p => p.vitrines.includes('aulas'));
@@ -84,9 +88,14 @@ ${maca}<section class="sec ${maca ? 'junto' : 'primeira'}" aria-labelledby="t-vi
   ${vitrines('')}
 </div></section>
 
-${maisVendidos.length ? `<section class="sec junto" id="mais-vendidos"><div class="wrap">
-  <div class="cab junto"><div><h2>Mais vendidos</h2><p>${ativas.length ? `Posição na lista oficial da Amazon em ${DATA}. Ela muda o tempo todo.` : `Produtos que estavam nas listas oficiais da Amazon em ${DATA}.`}</p></div><a class="seta" href="mais-vendidos/">Ver todos</a></div>
-  ${prateleira('', maisVendidos.slice(0, 14), 'Mais vendidos', { selo: seloPos, so: 'amazon' })}
+${destaquesAmazon.length ? `<section class="sec junto" id="mais-vendidos"><div class="wrap">
+  <div class="cab junto"><div><h2>Mais vendidos na Amazon</h2><p>Posições registradas em ${[...new Set(destaquesAmazon.map(p => dataBR(p.posicao.data)))].join(', ')}. A classificação pode mudar.</p></div><a class="seta" href="mais-vendidos/">Ver todos ${I.seta}</a></div>
+  ${prateleira('', destaquesAmazon, 'Mais vendidos', { selo: seloPos, so: 'amazon' })}
+</div></section>` : ''}
+
+${comML.length ? `<section class="sec junto" id="selecao-mercado-livre"><div class="wrap">
+  <div class="cab junto"><div><h2>Seleção do Mercado Livre</h2><p>Confira as opções e compare o frete para o seu CEP.</p></div><a class="seta" href="produtos/?loja=ml">Ver todos ${I.seta}</a></div>
+  ${prateleira('', gira(comML, 1).slice(0, 14), 'Seleção do Mercado Livre', { so: 'ml' })}
 </div></section>` : ''}
 
 ${premium.length > 5 ? `<section class="sec junto" id="premium"><div class="wrap">
@@ -171,7 +180,7 @@ ${faixaInsta('', 'Um canto da casa por vez, no seu feed', `Passo a passo, erros 
 
 /* ---------- vitrines: mais vendidos, achadinhos, tendências e ofertas ---------- */
 const porLista = Object.keys(LISTAS).map(id => [id, maisVendidos.filter(p => p.posicao.lista === id)]).filter(([, l]) => l.length);
-const descMV = `Produtos das listas oficiais de mais vendidos da Amazon, consultadas em ${DATA}: eletrônicos, cozinha, casa, beleza, informática e ferramentas.`;
+const descMV = `Produtos das listas oficiais de mais vendidos da Amazon, consultadas em ${DATA}: ${porLista.map(([id]) => LISTAS[id].curto || LISTAS[id].nome).join(', ')}.`;
 pagina({
   arq: 'mais-vendidos/index.html', r: '../', og: ogDe('mais-vendidos'), aba: 'mais-vendidos', titulo: 'Mais vendidos na Amazon: seleção da Encaixe | Encaixe', desc: descMV, mudou: CONSULTA,
   ld: [ldMigalhas([['Mais vendidos', 'mais-vendidos/']]), ldLista('Mais vendidos', descMV, 'mais-vendidos/', maisVendidos)],
