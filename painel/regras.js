@@ -48,11 +48,6 @@ const REGRAS = (() => {
   const DATA = /^\d{4}-\d{2}-\d{2}$/;
 
   const LIMITES = { nome: 60, resumo: 90, texto: 360, bom: 120, confira: 120, alt: 160, palavras: 160 };
-  // Um anúncio público identifica o vendedor e o item, sem validar comissão.
-  function anuncioShopee(p) {
-    const m = /^https:\/\/shopee\.com\.br\/product\/[1-9]\d*\/([1-9]\d*)$/.exec(p.shopee);
-    return !!m && p.id === 'shopee-' + m[1] && !p.shopeeConferida;
-  }
   function produto(p, loja) {
     const e = [], diz = (c, m) => e.push({ campo: c, msg: m }), dep = loja.departamentos.some(d => d.id === p.dep), com = loja.comodos.some(d => d.id === p.comodo);
     if (!p.nome || p.nome.trim().length < 3) diz("nome", "Escreva o nome do produto.");
@@ -61,10 +56,10 @@ const REGRAS = (() => {
     if (!p.asin && !p.busca && !p.shopee) diz("amazon", "Informe o link da Amazon ou as palavras da busca.");
     if (p.shopee) {
       const hunter = typeof module !== "undefined" ? require("./global-hunter.js") : GLOBAL_HUNTER;
-      if (!anuncioShopee(p) && !hunter.linkValido(p.shopee)) diz("shopee", "Confira o link curto gerado na conta Shopee Brasil.");
-      if (!anuncioShopee(p) && (!p.shopeeConferida || !DATA.test(p.shopeeConferida) || !Number.isFinite(Date.parse(p.shopeeConferida)) ||
+      if (!hunter.linkValido(p.shopee)) diz("shopee", "Confira o link curto gerado na conta Shopee Brasil.");
+      if (!p.shopeeConferida || !DATA.test(p.shopeeConferida) || !Number.isFinite(Date.parse(p.shopeeConferida)) ||
           new Date(p.shopeeConferida).toISOString().slice(0,10) !== p.shopeeConferida ||
-          p.shopeeConferida > new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'})))
+          p.shopeeConferida > new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'}))
         diz("shopee", "Falta a data da conferência do destino e da atribuição no portal.");
       if (!["economico","select","premium","atacado"].includes(p.segmento) || p.foto || !p.origem)
         diz("shopee", "A Shopee exige linha e imagem individual autorizada.");
@@ -101,6 +96,6 @@ const REGRAS = (() => {
     u.protocol = "https:"; u.hostname = "www.amazon.com.br"; u.hash = ""; for (const k of ["ref", "ref_", "linkCode", "linkId", "ascsubtag", "camp", "creative", "pf_rd_r", "pf_rd_p", "pd_rd_r", "pd_rd_w", "pd_rd_wg"]) u.searchParams.delete(k);
     u.searchParams.set("tag", tag); return { link: u.href };
   }
-  return { anuncioShopee, ASIN, LIMITES, lerAmazon, lerML, paginaAmazon, proibido, slug, produto, oferta };
+  return { ASIN, LIMITES, lerAmazon, lerML, paginaAmazon, proibido, slug, produto, oferta };
 })();
 if (typeof module !== "undefined") module.exports = REGRAS;

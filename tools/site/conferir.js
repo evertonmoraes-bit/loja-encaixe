@@ -205,9 +205,6 @@ for (const f of paginas) {
         const m = u.pathname.match(/^\/dp\/(.+)$/); if (m && !R.ASIN.test(m[1])) erro(f, `ASIN errado: ${h}`);
       } else if (/(^|\.)(mercadoli(vre|bre)\.[a-z.]+|meli\.la)$/.test(u.hostname)) {
         if (/^www\.mercadolivre\.com\.br$/.test(u.hostname) && /^\/(ajuda|l)\//.test(u.pathname)) continue; n.ml++; pago(); if (h !== PERFIL_ML && R.lerML(h).link !== h) erro(f, `link do Mercado Livre sem o seu código: ${h}`);
-      } else if (u.hostname === 'shopee.com.br') {
-        n.shopee++; pago();
-        if (!TODOS.some(p=>p.shopee===h && R.anuncioShopee(p))) erro(f,'Anúncio da Shopee fora do cadastro');
       } else if (u.hostname === 's.shopee.com.br') {
         n.shopee++; pago();
         if (!require('../../painel/global-hunter').linkValido(h) || !TODOS.some(p=>p.shopee===h)) erro(f,'Link Shopee não aprovado no cadastro');

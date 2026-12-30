@@ -317,7 +317,7 @@
         h("p",{class:"p-dica"},oferta.link),
         ...(!novo ? [h("strong",{},"Confira a equivalência com "+p.nome+". O endereço desta ficha e a busca da Amazon serão mantidos. Revise os textos para refletir os dois destinos.")] : []),
         { c:"shopee", t:"marca", r:"Conferi na minha conta o destino e a atribuição deste link para o produto, a variante e a quantidade acima. Verifiquei a autenticidade, a permissão e a imagem." }
-      ]}] : p.shopee ? [{titulo:"Shopee",campos:[h("p",{},p.shopee),h("small",{},p.shopeeConferida ? "Conferência registrada em "+BR(p.shopeeConferida) : "Anúncio direto sem link de afiliado")]}] : []),
+      ]}] : p.shopee ? [{titulo:"Shopee",campos:[h("p",{},p.shopee),h("small",{},"Conferência registrada em "+BR(p.shopeeConferida))]}] : []),
       { titulo: "Links de afiliado", campos: [
         { c: "amazon", r: "Amazon: link do produto ou código (ASIN)", t: "link", colar: 1, v: p.asin || "", olha: t => { if (!t) return null; const r = REGRAS.lerAmazon(t, TAG); return r.asin ? { ok: `${r.aviso ? r.aviso + " " : ""}O botão vai abrir amazon.com.br/dp/${r.asin} com o identificador ${TAG}.` } : r } },
         { c: "busca", r: "Palavras para buscar na Amazon", v: p.busca, dica: "Com o link do produto, a ficha também oferece essa busca para ver outras opções. Sem o link, a busca é o destino principal." },
