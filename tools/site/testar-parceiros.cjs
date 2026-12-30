@@ -41,7 +41,7 @@ function botoes(p, bloco, area) {
     if (!p.asin && p.busca) assert(todos.indexOf(shopee[0]) < todos.findIndex(a=>a.includes('data-loja="amazon"')), onde);
     assert(shopee[0].includes('rel="noopener sponsored"') && shopee[0].includes('target="_blank"'),onde);
     assert.equal(shopee[0].match(/href="([^"]+)"/)?.[1],p.shopee,onde);
-    assert(require(path.join(raiz,'painel/global-hunter.js')).linkValido(p.shopee),onde);
+    assert(require(path.join(raiz,'painel/global-hunter.js')).linkValido(p.shopee) || require(path.join(raiz,'painel/regras.js')).anuncioShopee(p),onde);
   }
   const links = todos.filter(a=>!shopee.includes(a)).map((a, i) => {
     if (i === 0 || (i === 1 && p.ml))

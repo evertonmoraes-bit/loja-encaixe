@@ -50,7 +50,7 @@ const VITRINE = (() => {
       <span class="moldura"><img ${imagem} alt="" loading="lazy" decoding="async"></span>
       <div class="corpo"><span class="cat">${esc(p.cat)} · ${linhas[p.segmento]}</span>
       <h2><a href="../produtos/${id}.html">${nome}</a></h2><p>${esc(p.resumo)}</p></div>
-      <div class="pe"><span class="tipo">${p.ref ? 'Foto de referência' : p.shopee ? 'Confira a variante' : 'Imagem ilustrativa'}</span>${botoes}<small class="legenda-afiliado">Link de afiliado</small></div></li>`;
+      <div class="pe"><span class="tipo">${p.ref ? 'Foto de referência' : p.shopee ? 'Confira a variante' : 'Imagem ilustrativa'}</span>${botoes}<small class="legenda-afiliado">${p.shopee?.startsWith('https://shopee.com.br/product/') ? 'Link direto' : 'Link de afiliado'}</small></div></li>`;
   }
   return {cartao, linha, linhas, destinos, direto};
 })();

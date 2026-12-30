@@ -358,7 +358,7 @@ for (const p of TODOS) {
   const desc = novo ? `${p.resumo} Veja os pontos fortes e o que conferir antes de comprar.` : `${p.resumo} Veja o que conferir antes de comprar e compare os preços na loja parceira.`;
   // A legenda abre as fotos do anúncio apenas quando há um destino individual.
   const anuncio = ls.find(l => l.id === 'ml') || (p.asin && ls.find(l => l.id === 'amazon')) || ls.find(l=>l.id==='shopee');
-  const verFotos = anuncio ? `<a class="fotos-anuncio" data-loja="${anuncio.id}" href="${esc(anuncio.href)}" ${fora}>Ver fotos ${anuncio.nome}<span class="so-leitor"> (link de afiliado, abre em outra aba)</span></a> · Link de afiliado` : '';
+  const verFotos = anuncio ? `<a class="fotos-anuncio" data-loja="${anuncio.id}" href="${esc(anuncio.href)}" ${fora}>Ver fotos ${anuncio.nome}<span class="so-leitor"> (${REGRAS.anuncioShopee(p) ? 'link direto' : 'link de afiliado'}, abre em outra aba)</span></a> · Link de afiliado` : '';
   const buscaAlternativa = p.asin && p.busca ? amazon({ ...p, asin: undefined }) : null;
   const t1 = `${p.nome}: ${novo ? 'o que conferir' : 'como escolher'} | Encaixe`;
   pagina({
@@ -375,11 +375,11 @@ for (const p of TODOS) {
     <p class="texto">${esc(p.texto)}</p>
     <ul class="bons">${p.bom.map(b => `<li>${I.certo}<span>${esc(b)}</span></li>`).join('')}</ul>
     ${temML(p) && p.avisoVariante ? `<p class="aviso-variante"><strong>Antes de escolher</strong> ${esc(p.avisoVariante)}</p>` : ''}
-    <p class="aviso-compra">Preço e frete no anúncio. ${p.shopee ? 'Confira a variante, a quantidade e a entrega na Shopee.' : temML(p) ? 'Veja as fotos do anúncio no Mercado Livre e confirme a quantidade antes de comprar.' : p.asin ? (buscaAlternativa ? 'O primeiro botão abre o produto. O segundo busca outras opções.' : 'O botão da Amazon abre a página do produto.') : 'A busca na Amazon mostra opções de diferentes modelos.'} <a href="../transparencia.html">Link de afiliado</a></p>
+    <p class="aviso-compra">Preço e frete no anúncio. ${p.shopee ? 'Confira a variante, a quantidade e a entrega na Shopee.' : temML(p) ? 'Veja as fotos do anúncio no Mercado Livre e confirme a quantidade antes de comprar.' : p.asin ? (buscaAlternativa ? 'O primeiro botão abre o produto. O segundo busca outras opções.' : 'O botão da Amazon abre a página do produto.') : 'A busca na Amazon mostra opções de diferentes modelos.'} <a href="../transparencia.html">${REGRAS.anuncioShopee(p) ? 'Link direto sem comissão' : 'Link de afiliado'}</a></p>
     <div class="comprar" id="comprar">${botoes(p)}${buscaAlternativa ? `<a class="btn outra" href="${buscaAlternativa}" ${fora}>Ver outras opções na Amazon<span class="so-leitor"> (abre em outra aba)</span></a>` : ''}</div>
     ${V10.custoUnitario(p)}
     ${q ? `<p class="posicao" data-ate="${q.ate}">${I.podio}<span><b>Nº ${q.n} em ${esc(q.nome)}</b> entre os mais vendidos da Amazon em ${dataBR(q.data)}. ${listaOficial(q.lista, 'Ver a lista de agora')}</span></p>` : ''}
-    <p class="destino"><b>Publicidade.</b> A Encaixe pode receber comissão por compras qualificadas, sem custo extra para você. Confira a variante e o preço no anúncio.</p>
+    <p class="destino"><b>Publicidade.</b> ${REGRAS.anuncioShopee(p) ? 'A compra é feita na Shopee pelo link direto do anúncio.' : 'A Encaixe pode receber comissão por compras qualificadas, sem custo extra para você.'} Confira a variante e o preço no anúncio.</p>
     ${comparavel(p) ? `<details class="conta-ficha" id="comparar-ofertas">
       <summary>Qual loja sai mais em conta?</summary>
       <p>${esc(p.ml_prova)} Insira os preços, o frete e os descontos das duas lojas. Os valores ficam só nesta página.</p>

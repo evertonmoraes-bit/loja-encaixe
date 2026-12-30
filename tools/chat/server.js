@@ -43,6 +43,7 @@ const catalogo = LOJA.produtos
   .filter(p => p.ativo !== false)
   .map(p => ({
     id: p.id,
+    lojas: [p.shopee && "Shopee", p.ml && "Mercado Livre", (p.asin || p.busca) && "Amazon"].filter(Boolean),
     nome: p.nome,
     categoria: p.dep || p.comodo || "",
     resumo: p.resumo || "",
@@ -100,8 +101,9 @@ async function openai(messages) {
   const pergunta = normalizar(messages.filter(m => m.role === "user").at(-1)?.content || "");
   const tokens = [...new Set(pergunta.split(/[^a-z0-9]+/).filter(x => x.length > 2 &&
     !/^(uma|para|com|por|quero|qual|que|como|tem|voce|voces|preciso|escolher|comprar)$/.test(x)))];
-  const produtos = catalogo.map(p => {
-    const texto = normalizar([p.nome, p.categoria, p.resumo, p.busca, p.palavras, p.medidas].join(" "));
+  const parceiros = ["shopee", "amazon", "mercado livre"].filter(loja => pergunta.includes(loja));
+  const produtos = catalogo.filter(p => !parceiros.length || p.lojas.some(loja => parceiros.includes(normalizar(loja)))).map(p => {
+    const texto = normalizar([p.nome, p.categoria, p.resumo, p.busca, p.palavras, p.medidas, ...p.lojas].join(" "));
     const nome = normalizar(p.nome);
     const pontos = tokens.reduce((n, token) => n + (nome.includes(token) ? 4 : texto.includes(token) ? 1 : 0), 0);
     return { p, pontos };
