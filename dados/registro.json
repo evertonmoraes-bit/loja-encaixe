@@ -140,5 +140,25 @@
    "posicoes": 61,
    "versao": 2
   }
+ },
+ {
+  "quando": "30/12/2026 às 07:08",
+  "titulo": "Tudo certo",
+  "itens": [
+   "1327 produtos, 1427 páginas e 12767 links de loja conferidos; os da Amazon estão todos com lojaencaixe-20.",
+   "Mais 124 produtos desde a última conferência.",
+   "Mais 112 produtos com botão do Mercado Livre desde a última conferência.",
+   "Para conferir o preço hoje: Colchão inflável Mor solteiro; Pilhas alcalinas Duracell AA, 24 unidades; Tigelas de inox com tampa Electrolux; Protetor solar facial Nivea Sun FPS 70; Parafusadeira e furadeira WAP 12 V; Faqueiro Tramontina Búzios, 24 peças; Cif Cremoso 450 ml; Argan Óleo Reparador Lola 50 ml."
+  ],
+  "n": {
+   "produtos": 1327,
+   "amazon": 10858,
+   "ml": 118,
+   "shopee": 0,
+   "comparador": 8,
+   "ofertas": [],
+   "posicoes": 61,
+   "versao": 2
+  }
  }
 ]
