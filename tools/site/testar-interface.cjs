@@ -223,7 +223,7 @@ async function testar(){
     await p.keyboard.press('Escape');
     assert.deepEqual(erros,[]);
     console.log('Atalhos, 17 eletrodomésticos, 16 itens de climatização e zoom da chaleira conferidos.');
-    await p.route('**/config.js*',r=>r.fulfill({contentType:'application/javascript',body:fs.readFileSync('config.js','utf8').replace('CHAT_IA = false','CHAT_IA = true')}));
+    await p.route('**/config.js*',r=>r.fulfill({contentType:'application/javascript',body:fs.readFileSync('config.js','utf8').replace(/const CHAT_IA = [^;]+;/, "const CHAT_IA = true;")}));
     await p.route('**/api/chat',r=>r.fulfill({status:405,body:''}));
     await visita('/');
     await p.click('#chat-abrir');await p.fill('#chat-input','frete');await p.press('#chat-input','Enter');

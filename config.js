@@ -29,5 +29,5 @@ const OFERTAS = {
 if (typeof module !== "undefined") module.exports = {TAG, ID_SHOPEE, ID_MAGALU, LINKS_ML, PERFIL_ML, LOJAS, OFERTAS};
 
 // false para ajuda local, true para mesma origem ou URL HTTPS completa de /api/chat.
-const CHAT_IA = false;
+const CHAT_IA = "https://assistente-encaixe-production.up.railway.app/api/chat";
 if (typeof module !== "undefined") module.exports.CHAT_IA = CHAT_IA;

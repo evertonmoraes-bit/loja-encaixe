@@ -18,6 +18,6 @@ module.exports = (req,res) => {
     res.writeHead(404); return res.end();
   }
   res.writeHead(200,{"Content-Type":type,"Cache-Control":"no-store"});
-  if(file==="/config.js") return res.end(fs.readFileSync(full,"utf8").replace("CHAT_IA = false","CHAT_IA = true"));
+  if(file==="/config.js") return res.end(fs.readFileSync(full,"utf8").replace(/const CHAT_IA = [^;]+;/, "const CHAT_IA = true;"));
   fs.createReadStream(full).on("error",()=>res.destroy()).pipe(res);
 };
