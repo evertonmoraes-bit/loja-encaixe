@@ -63,7 +63,7 @@ function catalogo(t,todos){
   const atalhos=[
     todos.some(require('./base').temML) ? '<a href="?loja=ml">Mercado Livre</a>' : '',
     todos.some(p=>p.temaEncaixe) ? '<a href="../descobertas/">Explorar por tema</a>' : '',
-    diretos ? '<a href="?colecao=direto">Amazon direta ('+diretos+')</a>' : '',
+    diretos ? '<a href="?colecao=direto&amp;loja=amazon">Amazon direta ('+diretos+')</a>' : '',
     todos.some(p=>p.categoria==='Eletrodomésticos') ? '<a href="?categoria=Eletrodom%C3%A9sticos">Eletrodomésticos</a>' : ''
   ].join('');
   return t.replace('<div class="acessos">','<div class="acessos">'+atalhos)
@@ -92,7 +92,7 @@ function inicio(t,todos,card){
   const destaques=ids.map(id=>diretos.find(p=>p.id===id)).filter(Boolean);
   const atalhos=destaques.length ? `<section class="wrap lancamentos diretos" aria-labelledby="titulo-diretos">
   <div class="cab junto"><div><h2 id="titulo-diretos">Direto ao produto na Amazon</h2><p>Brinquedos e ferramentas com anúncio específico. Compare o modelo, a tensão e os itens do kit antes de comprar.</p></div>
-  <a class="seta" href="produtos/?colecao=direto">Ver todos (${diretos.length})</a></div>
+  <a class="seta" href="produtos/?colecao=direto&amp;loja=amazon">Ver todos (${diretos.length})</a></div>
   <div class="rola-caixa"><ul class="grade rola" data-rola="Produtos com link direto">${destaques.map(p=>card(p,'h3')).join('\n')}</ul></div></section>
 ` : '';
   const recentes=itens.filter(p=>!destaques.includes(p)).slice(0,12);

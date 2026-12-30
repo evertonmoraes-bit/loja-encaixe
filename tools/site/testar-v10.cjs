@@ -59,6 +59,13 @@ async function teste() {
       assert.equal(visiveis.length,Math.min(48,esperados.length));
       assert(visiveis.every(v=>esperados.some(o=>o.id===v)));
     }
+    for(const loja of ['', 'amazon', 'ml', 'shopee']){
+      const esperados=TODOS.filter(o=>loja==='amazon'?o.asin:loja?o[loja]:o.asin||o.ml||o.shopee);
+      await abrir('/produtos/?colecao=direto'+(loja?'&loja='+loja:''));
+      const ids=await p.locator('#grade .prod').evaluateAll(els=>els.map(el=>el.dataset.id));
+      assert.equal(ids.length, Math.min(24,esperados.length), 'Links diretos '+loja);
+      assert(ids.every(id=>esperados.some(o=>o.id===id)), 'Loja incorreta no filtro '+loja);
+    }
     const kit=TODOS.find(o=>linha(o)==='atacado');
     if(kit){
       await abrir('/produtos/'+kit.id+'.html');

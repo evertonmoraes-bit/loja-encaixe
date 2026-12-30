@@ -4,12 +4,25 @@ const fs = require('node:fs');
 const path = require('node:path');
 const raiz = path.resolve(process.argv[2] || path.join(__dirname, '../..'));
 const ler = arquivo => fs.readFileSync(path.join(raiz, arquivo), 'utf8');
-const { TAG, PERFIL_ML } = require(path.join(raiz, 'config.js'));
+const { TAG, PERFIL_ML, LOJAS } = require(path.join(raiz, 'config.js'));
+const vitrine = require(path.join(raiz, 'vitrine.js'));
 const { lerML } = require(path.join(raiz, 'painel/regras.js'));
 const ativos = JSON.parse(ler('dados/loja.json')).produtos.filter(p => p.ativo !== false);
 const pares = new Map();
 assert.equal(TAG, 'lojaencaixe-20');
 assert(ativos.length, 'Catálogo ativo vazio');
+
+// Teste em memória mesmo antes de a conta gerar o primeiro link.
+{
+  const ficha = {id:'ensaio', busca:'consulta local', shopee:'destino local'};
+  const ordem = p => vitrine.destinos(p, LOJAS).map(l => l.id);
+  assert(vitrine.direto(ficha) && vitrine.direto(ficha, 'shopee'));
+  assert(!vitrine.direto(ficha, 'amazon') && !vitrine.direto(ficha, 'ml'));
+  assert(!vitrine.direto({busca:'consulta local'}));
+  assert.deepEqual(ordem(ficha), ['shopee', 'amazon']);
+  assert.deepEqual(ordem({...ficha, ml:'outro destino'}), ['ml','shopee','amazon']);
+  assert.deepEqual(ordem({...ficha, asin:'B000000000'}), ['amazon','shopee']);
+}
 
 function amazon(href, asin, busca, onde) {
   const u = new URL(href);
@@ -25,6 +38,7 @@ function botoes(p, bloco, area) {
   const shopee = todos.filter(a=>a.includes('data-loja="shopee"'));
   assert.equal(shopee.length,Number(!!p.shopee),onde);
   if (p.shopee) {
+    if (!p.asin && p.busca) assert(todos.indexOf(shopee[0]) < todos.findIndex(a=>a.includes('data-loja="amazon"')), onde);
     assert(shopee[0].includes('rel="noopener sponsored"') && shopee[0].includes('target="_blank"'),onde);
     assert.equal(shopee[0].match(/href="([^"]+)"/)?.[1],p.shopee,onde);
     assert(require(path.join(raiz,'painel/global-hunter.js')).linkValido(p.shopee),onde);

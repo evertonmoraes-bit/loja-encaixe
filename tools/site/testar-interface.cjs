@@ -83,7 +83,7 @@ async function testar(){
     await p.waitForURL('**/produtos/?busca=organizador+de+meias');
     assert.equal(await p.locator('#grade .prod:visible').first().getAttribute('data-id'),'colmeia');
     console.log('Busca da campanha, sugestão no celular e destinos dos parceiros conferidos.');
-    await visita('/produtos/?colecao=direto');
+    await visita('/produtos/?colecao=direto&loja=amazon');
     await conferirDiretos();
     await p.selectOption('#ordem-catalogo','az');
     await p.click('.modo-lista');
@@ -198,8 +198,8 @@ async function testar(){
     console.log('Buscas com BTU, tensão, público e iPhone sem espaço conferidas.');
     assert.deepEqual(erros,[]);
     await visita('/produtos/');
-    await p.click('.acessos a[href="?colecao=direto"]');
-    await p.waitForURL('**/produtos/?colecao=direto');
+    await p.click('.acessos a[href="?colecao=direto&loja=amazon"]');
+    await p.waitForURL('**/produtos/?colecao=direto&loja=amazon');
     await conferirDiretos();
     await p.click('.acessos a[href*="categoria=Eletrodom"]');
     await p.waitForFunction(()=>document.querySelector('#categoria-catalogo').value==='Eletrodomésticos');

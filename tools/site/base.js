@@ -21,7 +21,8 @@ const dataBR = d => d.split('-').reverse().join('/');
 const gira = (l, n) => { const k = l.length ? (NDIA * n) % l.length : 0; return [...l.slice(k), ...l.slice(0, k)] };   // muda a ordem a cada dia
 
 /* ---------- links das lojas ---------- */
-const lojasDe = p => LOJAS.map(l => ({ id: l.id, nome: l.nome, href: l.url(l.id === 'amazon' ? p.busca : p.busca || p.nome, p.id, p) })).filter(l => l.href).sort((a,b) => Number(b.id === 'ml') - Number(a.id === 'ml'));
+const { destinos } = require('../../vitrine.js');
+const lojasDe = p => destinos(p, LOJAS);
 const amazon = p => { const l = lojasDe(p).find(x => x.id === 'amazon'); return l ? esc(l.href) : '' };
 const temML = p => lojasDe(p).some(l => l.id === 'ml');
 const comparavel = p => p.asin && p.ml_igual === 'sim' && temML(p);

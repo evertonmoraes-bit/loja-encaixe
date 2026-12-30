@@ -429,7 +429,7 @@
         && (!soFavoritos||favoritos.has(p.id))
         && (colecao!=="selecao8"||p.colecao==="selecao8")
         && (colecao!=="achados"||p.colecao==="achados")
-        && (colecao!=="direto"||p.asin)
+        && (colecao!=="direto"||VITRINE.direto(p,loja))
         && (colecao!=="buscas"||(!p.asin&&p.busca));
       contextoBusca={filtro,ativo:!!(cat||loja||colecao||tipo),pesquisar:valor=>{
         alterar("busca",valor); expandir(false); titulo.focus();
@@ -441,7 +441,7 @@
       const n=selecionados.length, exibidos=visiveis.length, vazio=$("vazio"), mais=$("ver-mais");
       const nomes={favoritos:"Meus favoritos",achados:"Achados da Encaixe",selecao8:"Novidades da Encaixe",direto:"Produtos com link direto",buscas:"Sugestões de busca"};
       titulo.textContent=tipo&&!termo?"Encaixe "+VITRINE.linhas[tipo]:loja==="shopee"&&!termo&&!cat&&!colecao?"Seleção da Shopee":loja==="ml"&&!termo&&!cat&&!colecao&&temML?"Seleção do Mercado Livre":soVitrine?"Vitrine no Mercado Livre":termo?'Resultados para “'+termo+'”':nomes[colecao]||cat||"Todos os produtos";
-      const detalhe=tipo==="atacado"?"Kits e multipacks. Compare o custo por unidade com frete. A compra é feita na loja parceira.":tipo?"Seleção editorial. Confirme modelo, preço e frete no anúncio.":soFavoritos?"Os favoritos ficam salvos neste navegador.":colecao==="selecao8"||colecao==="achados"||colecao==="buscas"?"Imagens ilustrativas. Confira os modelos na loja parceira.":colecao==="direto"?"Os links abrem a página do produto na Amazon.":"Confira o preço e o modelo na loja parceira.";
+      const detalhe=tipo==="atacado"?"Kits e multipacks. Compare o custo por unidade com frete. A compra é feita na loja parceira.":tipo?"Seleção editorial. Confirme modelo, preço e frete no anúncio.":soFavoritos?"Os favoritos ficam salvos neste navegador.":colecao==="selecao8"||colecao==="achados"||colecao==="buscas"?"Imagens ilustrativas. Confira os modelos na loja parceira.":colecao==="direto"?"Confira o modelo e o preço no anúncio da loja parceira.":"Confira o preço e o modelo na loja parceira.";
       const quantidade=(exibidos<n?exibidos+" de ":"")+n+(n===1?" produto":" produtos");
       sub.textContent=soVitrine?"Confira a vitrine geral da Encaixe no Mercado Livre.":quantidade+" · "+detalhe;
       concluir.textContent=n?"Ver "+n+(n===1?" produto":" produtos"):"Fechar filtros";
