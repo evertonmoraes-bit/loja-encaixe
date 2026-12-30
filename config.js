@@ -12,6 +12,7 @@ const PERFIL_ML = "https://meli.la/29gaSdg";   // link do seu Perfil de afiliado
 const FAIXAS_AMAZON={economica:"-6000",intermediaria:"6001-15000",premium:"15001-"};
 const LOJAS = [
   {id:"amazon", nome:"na Amazon",        url:(q,id,p)=>p&&p.asin?`https://www.amazon.com.br/dp/${p.asin}?tag=${TAG}`:q&&`https://www.amazon.com.br/s?k=${encodeURIComponent(q)}${p&&FAIXAS_AMAZON[p.faixa]?"&rh=p_36%3A"+FAIXAS_AMAZON[p.faixa]:""}&tag=${TAG}`},
+  {id:"shopee", nome:"na Shopee", url:(_q,_id,p)=>p && p.shopee},
   {id:"ml",     nome:"no Mercado Livre", url:(q,id,p)=>LINKS_ML[id]||(p&&p.ml)},
 ];
 // Ofertas: páginas da própria Amazon, onde o desconto e o preço são os do momento.

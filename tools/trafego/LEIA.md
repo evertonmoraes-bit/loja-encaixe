@@ -64,3 +64,23 @@ O TARGET confere as páginas regeneradas na própria rodada. O PROFIT usa apenas
 No Google Ads, atualize o script existente com [google-ads-script.js](google-ads-script.js). Preserve seus limites, configurações locais, destinatário e chave opcional. Confira o resultado em **Visualizar** antes de salvar. Use uma única cópia agendada por conta. A publicação da loja não troca o código dentro do Google Ads.
 
 O sinal vale por três horas a partir da rodada do motor. Sem acesso temporário ao sinal, a última autorização válida mantém o teto sem novas ativações. Se houver uma ordem inválida ou vencida, ou se faltar uma autorização válida em memória, a próxima execução tenta pausar apenas campanhas cujo nome começa com `ENCAIXE | `. A parada de emergência e o limite mensal mantêm a proteção da conta inteira.
+
+## Encaixe Global Hunter na versão 10.0
+
+O especialista acompanha a pausa do HUNTER. Para simular uma rodada em memória, prepare `marketplaces` com as listas opcionais `categorias`, `ofertas` e `registros` no formato da Central. Use somente exportações autorizadas e sem dados pessoais. Veja o [contrato dos indicadores](../site/INDICADORES.md).
+
+```js
+// A partir da raiz do projeto, em uma função assíncrona.
+const { rodada } = require('./tools/trafego/motor.js');
+const estado = require('./tools/trafego/estado.js').novo();
+estado.config.limiteMes = 0;
+const loja = require('./dados/loja.json');
+const resultado = await rodada(estado, { loja, marketplaces });
+const resumo = resultado.insights.globalHunter;
+```
+
+A fila cifrada existente também aceita um comando `{ id, tipo: 'marketplaces', dados: marketplaces }` com identificador único e sem dados pessoais. O último comando novo aceito tem precedência sobre a opção local. A entrada vale por uma rodada. Sem fonte, a conexão mostra dados indisponíveis e não gera alerta. A importação local da Central não envia arquivos ao motor. Mantenha os relatórios fora do repositório e da pasta publicada.
+
+O ATLAS recebe um informe de curadoria e monitoramento. No estado ficam apenas agregados da análise. Os resultados não entram no ranking legado, nas contas do PROFIT, em prompts de IA, nas propostas de campanha ou no sinal público. O TARGET confere se a busca da Amazon ainda existe antes de sugerir anúncios. O especialista não agenda execuções, publica produtos ou compra tráfego.
+
+Teste local após gerar as páginas com `node tools/trafego/testar-global-hunter.cjs`.

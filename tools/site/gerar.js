@@ -8,8 +8,9 @@ const { CONTATO, fs, path, RAIZ, OFERTAS, PERFIL_ML, erro, esc, prod, existe, gu
 const REGRAS = require('../../painel/regras.js');
 const { LOJA, SITE, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, PRODUTOS, NOVOS, DESTAQUES, KITS, GUIAS, PUBLICADO, ATUALIZADO } = require('./dados.js');
 
+const V10 = require('./vitrine10');
 /* ---------- dados para a busca do site ---------- */
-fs.writeFileSync(path.join(RAIZ, 'catalogo.js'), `// Gerado por tools/site/gerar.js. Não edite aqui: os produtos ficam em dados/loja.json.\nconst CATALOGO = ${JSON.stringify(TODOS.map(p => ({ id: p.id, nome: p.nome, cat: p.categoria || p.cat, grupo: p.grupo, faixa: p.faixa, colecao: p.colecao, nivel: p.nivel, ...(V7.novo(p.id) ? {novo:1} : {}), resumo: p.resumo, ...(p.asin ? { asin: p.asin } : {}), ...(p.busca ? { busca: p.busca } : {}), palavras: p.palavras, ...(temML(p) ? { ml: lojasDe(p).find(l => l.id === 'ml').href } : {}), ...(p.foto ? { foto: p.foto } : p.ext ? { ext: p.ext } : {}), ...(DESTAQUES.includes(p.id) ? { sel: 1 } : {}) }))).replace(/\},\{/g, '},\n{')};\n`);
+fs.writeFileSync(path.join(RAIZ, 'catalogo.js'), `// Gerado por tools/site/gerar.js. Não edite aqui: os produtos ficam em dados/loja.json.\nconst CATALOGO = ${JSON.stringify(TODOS.map(p => ({ id: p.id, nome: p.nome, ...V10.projetar(p), cat: p.categoria || p.cat, grupo: p.grupo, faixa: p.faixa, colecao: p.colecao, nivel: p.nivel, ...(V7.novo(p.id) ? {novo:1} : {}), resumo: p.resumo, ...(p.asin ? { asin: p.asin } : {}), ...(p.busca ? { busca: p.busca } : {}), palavras: p.palavras, ...(temML(p) ? { ml: lojasDe(p).find(l => l.id === 'ml').href } : {}), ...(p.foto ? { foto: p.foto } : p.ext ? { ext: p.ext } : {}), ...(DESTAQUES.includes(p.id) ? { sel: 1 } : {}) }))).replace(/\},\{/g, '},\n{')};\n`);
 
 const DATA = CONSULTA && dataBR(CONSULTA), ativas = maisVendidos.filter(posicao);
 // Uma vaga para o primeiro de cada lista e rodízio diário das vagas restantes.
@@ -32,7 +33,7 @@ const campanhas = (LOJA.ofertas || []).filter(o => o.ate >= HOJE).map(o => `<a c
 V8.colecao({TODOS, pagina, cartao:require('./base.js').cartao, ATUALIZADO, ldMigalhas});
 /* ---------- página inicial ---------- */
 const FAQ = [
-  ['A Encaixe vende os produtos?', 'Não. A Encaixe indica produtos e leva você até a loja parceira, que vende, cobra e entrega. Hoje são a Amazon e o Mercado Livre.'],
+  ['A Encaixe vende os produtos?', 'Não. A Encaixe indica produtos e leva você até a loja parceira, que vende, cobra e entrega. O botão de cada produto identifica a loja.'],
   ['Pago mais por comprar pelos links da Encaixe?', 'Não. O preço é o mesmo de quem entra direto na loja. Quando uma compra se qualifica, a Encaixe pode receber uma comissão. Os detalhes estão em <a href="transparencia.html">Como ganhamos dinheiro</a>.'],
   ['Por que não aparece o preço aqui?', 'Os preços mudam ao longo do dia. O valor certo é o que aparece no site da loja quando você abre o produto.'],
   ['De onde vem a lista de mais vendidos?', 'Das listas públicas de mais vendidos da Amazon. A página mostra a data da consulta e o caminho para a lista de agora, porque a posição muda o tempo todo.'],
@@ -62,7 +63,7 @@ pagina({
   arq: 'index.html', og: 'img/banner/v8.webp', aba: 'inicio', mudou: HOJE,
   titulo: 'Encaixe | Perfumes, ferramentas, roupas, brinquedos e tecnologia',
   desc: 'Descubra perfumes, roupas, moda fitness, ferramentas, brinquedos, casa e tecnologia. Compare as opções da Amazon e explore nossa vitrine no Mercado Livre.',
-  busca: 'Loja de afiliados brasileira chamada Encaixe, com mais vendidos, achadinhos, tendências, ofertas e organização para casa. O visitante escolhe por departamento, por cômodo ou pela busca, lê o que conferir antes de comprar e segue para a Amazon ou o Mercado Livre. Tem comparador de lojas. Visual azul profundo, branco e cinza claro, com botões de compra verdes, dourado nas ofertas e imagens próprias de cada produto. Também serve como modelo de site de afiliados.',
+  busca: 'Loja de afiliados brasileira chamada Encaixe, com mais vendidos, achadinhos, tendências, ofertas e organização para casa. O visitante escolhe por departamento, por cômodo ou pela busca, lê o que conferir antes de comprar e segue para o parceiro indicado no botão. Tem comparador de lojas. Visual azul profundo, branco e cinza claro, com botões de compra verdes, dourado nas ofertas e imagens próprias de cada produto. Também serve como modelo de site de afiliados.',
   ld: [ORG, { '@type': 'WebSite', '@id': SITE + '#site', name: 'Encaixe', alternateName: 'Loja Encaixe', url: SITE, inLanguage: 'pt-BR', publisher: { '@id': SITE + '#loja' } }],
   corpo: `
 <section class="hero escuro">
@@ -149,7 +150,7 @@ ${AULAS ? `<section class="sec" id="volta-as-aulas"><div class="wrap"><div class
 </div></div></section>
 
 <section class="garantias topo-linha" aria-label="Como a Encaixe trabalha"><div class="wrap"><ul>
-  <li>${I.sacola}<span><b>Compra na loja parceira</b>Pagamento, entrega e devolução são feitos pela Amazon ou pelo Mercado Livre.</span></li>
+  <li>${I.sacola}<span><b>Compra na loja parceira</b>Pagamento, entrega e devolução seguem as regras da loja indicada no anúncio.</span></li>
   <li>${I.preco}<span><b>Preço sempre do dia</b>Você vê o valor direto na loja, sem preço desatualizado.</span></li>
   <li>${I.lista}<span><b>O que conferir antes</b>Medidas, voltagem e material de cada produto, para não errar na compra.</span></li>
   <li>${I.elo}<span><b>Comissão às claras</b>Os links são de afiliado e não mudam o que você paga. <a href="transparencia.html">Entenda</a></span></li>
@@ -169,7 +170,7 @@ ${faixaInsta('', 'Um canto da casa por vez, no seu feed', `Passo a passo, erros 
 
 <section class="sec junto" id="como-funciona"><div class="wrap">
   <div class="cab"><h2>Como funciona</h2></div>
-  <ol class="passos"><li><b>Escolha o que precisa</b><span>Procure por departamento, por cômodo ou pela busca e veja para que serve cada produto.</span></li><li><b>Veja aonde o botão leva</b><span>Na Amazon, “Ver oferta” abre um produto e “Buscar” mostra uma lista de opções. “Ver vitrine” abre a seleção geral da Encaixe no Mercado Livre.</span></li><li><b>Confira o anúncio</b><span>Compare modelo, medidas, tensão, preço e frete na loja parceira. A Encaixe pode receber comissão pela compra, sem custo extra para você.</span></li></ol>
+  <ol class="passos"><li><b>Escolha o que precisa</b><span>Procure por departamento, por cômodo ou pela busca e veja para que serve cada produto.</span></li><li><b>Veja aonde o botão leva</b><span>“Buscar na Amazon” mostra uma lista de opções. Os botões com o nome do parceiro levam ao anúncio. “Ver vitrine” abre a seleção geral da Encaixe no Mercado Livre.</span></li><li><b>Confira o anúncio</b><span>Compare modelo, medidas, tensão, preço e frete na loja parceira. A Encaixe pode receber comissão pela compra, sem custo extra para você.</span></li></ol>
 </div></section>
 
 <section class="sec junto" id="duvidas"><div class="wrap"><div class="faq">
@@ -258,7 +259,7 @@ ${vitrineML ? `<section class="sec${comparaveis.length ? '' : ' junto'}"><div cl
 
 /* ---------- catálogo completo, índice de categorias, departamentos e cômodos ---------- */
 pagina({
-  arq: 'produtos/index.html', r: '../', og: 'og/inicio.jpg', aba: 'produtos', mudou: ATUALIZADO,
+  arq: 'produtos/index.html', r: '../', scripts: ['vitrine.js'], og: 'og/inicio.jpg', aba: 'produtos', mudou: ATUALIZADO,
   titulo: 'Todos os produtos da loja | Encaixe',
   desc: `Os ${TODOS.length} produtos da Encaixe em tecnologia, Apple, casa, beleza, roupas, academia, ferramentas e brinquedos, com filtros por categoria e loja.`,
   ld: [ldMigalhas([['Produtos', 'produtos/']])],
@@ -266,7 +267,7 @@ pagina({
 <div class="cab grande"><div><h1 id="titulo-grade">Todos os produtos</h1><p id="sub-grade">${TODOS.length} produtos para casa, trabalho e dia a dia. As imagens ilustram o produto; preço, cor e entrega você confere na loja.</p></div></div>
 <div class="filtros seg" id="filtro-loja" role="group" aria-label="Filtrar por loja" hidden><span>Loja</span><button type="button" aria-pressed="true" data-loja="">Todas</button><button type="button" aria-pressed="false" data-loja="amazon">Amazon</button><button type="button" aria-pressed="false" data-loja="ml">Mercado Livre</button></div>
 <div class="filtros" id="filtros" role="group" aria-label="Filtrar por categoria" hidden>${chips(['Tudo'], DEPS)}<span class="rot">Organizar:</span>${chips([], COMODOS)}</div>
-${grade('../', [...NOVOS, ...sel, ...PRODUTOS.filter(p => !sel.includes(p))], { h: 'h2', id: 'id="grade" data-filtro="Tudo" data-passo="24"', dados: p => ` data-id="${p.id}"` })}
+${grade('../', [...NOVOS, ...sel, ...PRODUTOS.filter(p => !sel.includes(p))].slice(0,24), { h: 'h2', id: 'id="grade" data-filtro="Tudo" data-passo="24"', dados: p => ` data-id="${p.id}"` })}
 <div class="vazio" id="vazio" hidden></div>
 <div class="mais-linha" id="mais-linha"><button class="btn linha" id="ver-mais" type="button" hidden></button></div>
 ${vitrineML ? `<template id="sem-ml"><p>Os botões do Mercado Livre estão entrando aos poucos. Por enquanto, veja a nossa vitrine por lá.</p><div class="lojas uma">${vitrineML}</div></template>` : ''}
@@ -342,14 +343,22 @@ ${gs.length ? `<section class="sec"><div class="wrap"><div class="cab"><h2>Guias
 }
 
 /* ---------- produtos ---------- */
+const porSecao = new Map(), porGrupoProduto = new Map();
+for (const p of TODOS) {
+  const secao = p.dep || p.comodo;
+  for (const [indice,chave] of [[porSecao,secao],[porGrupoProduto,secao+'/'+p.grupo]]) {
+    if(!indice.has(chave)) indice.set(chave,[]);
+    indice.get(chave).push(p);
+  }
+}
 for (const p of TODOS) {
   const c = catDe(p), g = p.guia && guia(p.guia), url = `produtos/${p.id}.html`, novo = !!p.dep, q = posicao(p), ls = lojasDe(p), nl = ls.length;
-  const vizinhos = TODOS.filter(x => novo ? x.dep === p.dep : x.comodo === p.comodo), mesmos = [...(p.grupo ? vizinhos.filter(x => x.grupo === p.grupo) : []), ...vizinhos].map(x => x.id);
+  const vizinhos = porSecao.get(p.dep || p.comodo), mesmos = [...(p.grupo ? porGrupoProduto.get((p.dep || p.comodo)+'/'+p.grupo).slice(0,5) : []), ...vizinhos.slice(0,5)].map(x => x.id);
   const juntos = [...p.combina, ...mesmos, ...DESTAQUES].filter((x, i, l) => x !== p.id && existe(x) && l.indexOf(x) === i).slice(0, 4).map(prod);
   const desc = novo ? `${p.resumo} Veja os pontos fortes e o que conferir antes de comprar.` : `${p.resumo} Veja o que conferir antes de comprar e compare os preços na loja parceira.`;
   // A legenda abre as fotos do anúncio apenas quando há um destino individual.
-  const anuncio = ls.find(l => l.id === 'ml') || (p.asin && ls.find(l => l.id === 'amazon'));
-  const verFotos = anuncio ? `<a class="fotos-anuncio" data-loja="${anuncio.id}" href="${esc(anuncio.href)}" ${fora}>Ver fotos ${anuncio.id === 'ml' ? 'no Mercado Livre' : 'na Amazon'}<span class="so-leitor"> (link de afiliado, abre em outra aba)</span></a> · Link de afiliado` : '';
+  const anuncio = ls.find(l => l.id === 'ml') || (p.asin && ls.find(l => l.id === 'amazon')) || ls.find(l=>l.id==='shopee');
+  const verFotos = anuncio ? `<a class="fotos-anuncio" data-loja="${anuncio.id}" href="${esc(anuncio.href)}" ${fora}>Ver fotos ${anuncio.nome}<span class="so-leitor"> (link de afiliado, abre em outra aba)</span></a> · Link de afiliado` : '';
   const buscaAlternativa = p.asin && p.busca ? amazon({ ...p, asin: undefined }) : null;
   const t1 = `${p.nome}: ${novo ? 'o que conferir' : 'como escolher'} | Encaixe`;
   pagina({
@@ -361,13 +370,14 @@ for (const p of TODOS) {
   <div>
     <a class="cat" href="../${c.url}">${esc(c.nome)}</a>
     <h1>${junto(p.nome)}</h1>
-    <ul class="dados">${marcaDe(p) ? `<li>Marca: <b>${esc(marcaDe(p))}</b></li>` : ''}<li>Onde comprar: <b>${ls.map(l => l.id === 'ml' ? 'Mercado Livre' : 'Amazon').join(' e ')}</b></li><li><b>${tipoLink(p)}</b></li></ul>
+    <ul class="dados">${marcaDe(p) ? `<li>Marca: <b>${esc(marcaDe(p))}</b></li>` : ''}<li>Onde comprar: <b>${ls.map(l => l.id === 'ml' ? 'Mercado Livre' : l.id==='shopee' ? 'Shopee' : 'Amazon').join(' e ')}</b></li><li><b>${tipoLink(p)}</b></li></ul>
     <p class="resumo">${esc(p.resumo)}</p>
     <p class="texto">${esc(p.texto)}</p>
     <ul class="bons">${p.bom.map(b => `<li>${I.certo}<span>${esc(b)}</span></li>`).join('')}</ul>
     ${temML(p) && p.avisoVariante ? `<p class="aviso-variante"><strong>Antes de escolher</strong> ${esc(p.avisoVariante)}</p>` : ''}
-    <p class="aviso-compra">Preço e frete no anúncio. ${temML(p) ? 'Veja as fotos do anúncio no Mercado Livre e confirme a quantidade antes de comprar.' : p.asin ? (buscaAlternativa ? 'O primeiro botão abre o produto. O segundo busca outras opções.' : 'O botão da Amazon abre a página do produto.') : 'A busca na Amazon mostra opções de diferentes modelos.'} <a href="../transparencia.html">Link de afiliado</a></p>
+    <p class="aviso-compra">Preço e frete no anúncio. ${p.shopee ? 'Confira a variante, a quantidade e a entrega na Shopee.' : temML(p) ? 'Veja as fotos do anúncio no Mercado Livre e confirme a quantidade antes de comprar.' : p.asin ? (buscaAlternativa ? 'O primeiro botão abre o produto. O segundo busca outras opções.' : 'O botão da Amazon abre a página do produto.') : 'A busca na Amazon mostra opções de diferentes modelos.'} <a href="../transparencia.html">Link de afiliado</a></p>
     <div class="comprar" id="comprar">${botoes(p)}${buscaAlternativa ? `<a class="btn outra" href="${buscaAlternativa}" ${fora}>Ver outras opções na Amazon<span class="so-leitor"> (abre em outra aba)</span></a>` : ''}</div>
+    ${V10.custoUnitario(p)}
     ${q ? `<p class="posicao" data-ate="${q.ate}">${I.podio}<span><b>Nº ${q.n} em ${esc(q.nome)}</b> entre os mais vendidos da Amazon em ${dataBR(q.data)}. ${listaOficial(q.lista, 'Ver a lista de agora')}</span></p>` : ''}
     <p class="destino"><b>Publicidade.</b> A Encaixe pode receber comissão por compras qualificadas, sem custo extra para você. Confira a variante e o preço no anúncio.</p>
     ${comparavel(p) ? `<details class="conta-ficha" id="comparar-ofertas">
@@ -382,7 +392,7 @@ for (const p of TODOS) {
 ${g ? `<section class="sec junto"><div class="wrap"><div class="faixa"><div class="txt"><h2>${esc(g.h1)}</h2><p>${esc(g.desc)}</p><a class="btn escura" href="../guias/${g.id}.html">Ler o guia</a></div><div class="foto">${larga('../', g.foto, '(max-width:860px) 92vw, 700px', { alt: '' })}</div></div></div></section>` : ''}
 <section class="sec junto"><div class="wrap"><div class="cab"><h2>Combina com</h2><a class="seta" href="../${c.url}">Ver tudo de ${esc(c.id === 'apple' ? c.nome : c.nome.toLowerCase())}</a></div>
 ${grade('../', juntos)}</div></section>
-<div class="fixo${nl > 1 ? ' dupla' : ''}" id="fixo">${ls.slice(0, 2).map((l, i) => `<a class="btn ${i ? 'outra' : 'compra'}" data-loja="${l.id}" href="${esc(l.href)}" ${fora}>${nl > 1 ? (l.id === "amazon" && !p.asin ? "Buscar na Amazon" : `Ver ${l.nome}`) : `Ver oferta${l.id === 'ml' || p.asin ? '' : 's'} ${l.nome} ${I.fora}`}<span class="so-leitor"> (abre em outra aba)</span></a>`).join('')}</div>`,
+<div class="fixo${nl > 2 ? ' tripla':''}${nl > 1 ? ' dupla' : ''}" id="fixo">${ls.map((l, i) => `<a class="btn ${i ? 'outra' : 'compra'}" data-loja="${l.id}" href="${esc(l.href)}" ${fora}>${l.id === 'shopee' ? 'Ver na Shopee' : nl > 1 ? (l.id === "amazon" && !p.asin ? "Buscar na Amazon" : `Ver ${l.nome}`) : `Ver oferta${l.id === 'ml' || p.asin ? '' : 's'} ${l.nome} ${I.fora}`}<span class="so-leitor"> (abre em outra aba)</span></a>`).join('')}</div>`,
   });
 }
 // página de produto, departamento ou cômodo que saiu da loja não fica para trás
@@ -451,7 +461,7 @@ ${faixaInsta('', 'Acompanhe o desafio pelo Instagram', `No perfil ${CONTATO.inst
 /* ---------- páginas da loja (conteudo/paginas) ---------- */
 const PAGINAS = [
   ['sobre', 'Sobre a Encaixe', 'Quem é a Encaixe, como escolhemos o que indicar e como falar com a gente.', 'sobre'],
-  ['transparencia', 'Como ganhamos dinheiro', 'Como a Encaixe ganha com links de afiliado da Amazon e do Mercado Livre, e o que isso muda para você.'],
+  ['transparencia', 'Como ganhamos dinheiro', 'Como a Encaixe recebe comissões de afiliado e o que cada botão de compra abre na loja parceira.'],
   ['privacidade', 'Privacidade', 'Veja como a Encaixe trata os dados de navegação, os links de lojas parceiras e os favoritos salvos neste navegador.'],
   ['creditos', 'Créditos das imagens', 'Conheça os autores e as licenças das fotos de referência e a origem das ilustrações da Loja Encaixe.'],
 ];

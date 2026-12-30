@@ -5,6 +5,33 @@
   const P = typeof CATALOGO === "undefined" ? [] : CATALOGO, lojas = typeof LOJAS === "undefined" ? [] : LOJAS;
   const porId = Object.fromEntries(P.map(p => [p.id, p])), amazon = lojas.find(l => l.id === "amazon");
 
+  const calculadora=$("custo-unidade");
+  if(calculadora){
+    const reais=new Intl.NumberFormat('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:4});
+    calculadora.addEventListener("input",()=>{
+      const valor=$("v10-total").value.trim(), quantidade=$("v10-unidades").value.trim();
+      const ok=/^(?:\d{1,3}(?:\.\d{3})+|\d+)(?:,\d{1,2})?$/.test(valor);
+      const centavos=Math.round(Number(valor.replaceAll(".","").replace(",","."))*100);
+      const n=Number(quantidade);
+      calculadora.querySelector("output").textContent=!valor||!quantidade?"Informe o total e a quantidade.":
+        !ok||!Number.isSafeInteger(centavos)||centavos<=0||!/^\d+$/.test(quantidade)||!Number.isSafeInteger(n)||n<1?
+        "Use vírgula nos centavos e uma quantidade inteira positiva.":
+        reais.format(centavos/(100*n))+" por unidade";
+    });
+  }
+
+  const slides = document.querySelectorAll("[data-capa]"), controle = document.querySelector(".v10-setas");
+  if (controle && slides.length > 1) {
+    let pagina = 0;
+    controle.hidden = false;
+    controle.querySelectorAll("button").forEach((botao, i) => botao.addEventListener("click", () => {
+      slides[pagina].hidden = true;
+      pagina = (pagina + (i ? 1 : -1) + slides.length) % slides.length;
+      slides[pagina].hidden = false;
+      controle.querySelector("span").textContent = [pagina+1,slides.length].map(n=>String(n).padStart(2,"0")).join(" / ");
+    }));
+  }
+
   /* ---- informação com prazo (posição na lista, oferta): some sozinha se a página ficar velha ---- */
   const hoje = new Date().toLocaleDateString("sv-SE", { timeZone: "America/Sao_Paulo" });
   document.querySelectorAll("[data-ate]").forEach(e => { if (hoje > e.dataset.ate) e.remove() });
@@ -302,7 +329,7 @@
     aviso.textContent=ok ? (tinha?"Removido dos favoritos":"Salvo nos favoritos deste navegador") : "Armazenamento indisponível. A lista vale só nesta página.";
     avisoTimer=setTimeout(()=>{aviso.textContent=""},2350);
     atualizarLista();
-    if(b.closest("[hidden]")) (document.querySelector("#grade .prod:not([hidden]) .salvar-item")||$("titulo-grade"))?.focus({preventScroll:true});
+    if(!b.isConnected || b.closest("[hidden]")) (document.querySelector("#grade .prod:not([hidden]) .salvar-item")||$("titulo-grade"))?.focus({preventScroll:true});
   });
   function sincronizar(){
     favoritos=lerSalvos(); contarFavoritos();
@@ -321,12 +348,31 @@
   /* Catálogo. Cada combinação pode ser aberta pelo histórico ou por link. */
   const grade=$("grade"), segmento=$("filtro-loja");
   if(grade && segmento && $("categoria-catalogo") && P.length){
-    const ordem=[...grade.children], itens=new Map(ordem.map(li=>[li.dataset.id,li])), passo=Number(grade.dataset.passo)||24;
+    const ordem=grade.dataset.ordem.split(" ").map(id=>porId[id]).filter(Boolean);
+    const passo=Number(grade.dataset.passo)||24;
+    const linha=$("segmento-catalogo");
+    function exibir(lista){
+      const anteriores=new Map([...grade.children].map(li=>[li.dataset.id,li]));
+      const proximos=lista.map(p=>{
+        let li=anteriores.get(p.id);
+        if (!li) {
+          const molde=document.createElement("template");
+          molde.innerHTML=VITRINE.cartao(p,lojas);
+          li=molde.content.firstElementChild;
+        }
+        anteriores.delete(p.id);
+        incluirCoracao(li,p.id);
+        return li;
+      });
+      for(const id of anteriores.keys()) botoes.delete(id);
+      if (grade.children.length!==proximos.length || proximos.some((el,i)=>grade.children[i]!==el))
+        grade.replaceChildren(...proximos);
+    }
     const filtros=$("filtros"), limpar=$("limpar-filtros"), titulo=$("titulo-grade"), sub=$("sub-grade");
     const categorias=$("categoria-catalogo"), ordemLista=$("ordem-catalogo"), grupo=$("grupo-catalogo");
     const opcoes=[...new Set(P.map(p=>p.cat))].sort((a,b)=>a.localeCompare(b,"pt-BR"));
     opcoes.forEach(cat=>categorias.add(new Option(cat,cat)));
-    const campos={categoria:categorias,ordem:ordemLista,colecao:grupo};
+    const campos={categoria:categorias,ordem:ordemLista,colecao:grupo,segmento:linha};
     const ler=()=>new URLSearchParams(location.search);
     const temML=P.some(p=>p.ml);
     const barra=document.createElement("div"), ativos=document.createElement("div");
@@ -358,10 +404,12 @@
     const restaurar=()=>Math.max(passo,Number(history.state?.itens)||passo);
     let limite=restaurar();
     const mostrar=(reset=false)=>{
-      const q=ler(), termo=(q.get("busca")||"").trim(), loja=["ml","amazon"].includes(q.get("loja"))?q.get("loja"):"";
+      const q=ler(), termo=(q.get("busca")||"").trim(), loja=["ml","amazon","shopee"].includes(q.get("loja"))?q.get("loja"):"";
       const cat=opcoes.find(x=>semAcento(x)===semAcento(q.get("categoria")||""))||"";
       const colecao=q.get("favoritos")==="1"?"favoritos":(["selecao8","achados","direto","buscas","favoritos"].includes(q.get("colecao"))?q.get("colecao"):"");
       const ordemAtual=["az","za"].includes(q.get("ordem"))?q.get("ordem"):"";
+      const tipo=Object.hasOwn(VITRINE.linhas,q.get("segmento"))?q.get("segmento"):"";
+      linha.value=tipo;
       const soFavoritos=colecao==="favoritos";
       atualizarLista=soFavoritos?()=>mostrar():()=>{};
       if(reset)limite=passo;
@@ -370,39 +418,35 @@
       if(forma)forma.querySelector(".apagar-busca").hidden=!termo;
       const soVitrine=loja==="ml"&&!temML;
       marcarAba(soFavoritos);
-      filtros.hidden=false; segmento.hidden=!temML;
+      filtros.hidden=false; segmento.hidden=!temML&&!P.some(p=>p.shopee);
       barra.hidden=soVitrine;
       segmento.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.loja===loja)));
-      limpar.disabled=!(loja||cat||colecao||ordemAtual||termo);
-      const base=termo?achar(termo):ordem.map(li=>porId[li.dataset.id]);
-      const filtro=p=>p&&itens.has(p.id)&&filtrarCat(p,cat)
-        && (!loja||itens.get(p.id).querySelector('[data-loja="'+loja+'"]'))
+      limpar.disabled=!(tipo||loja||cat||colecao||ordemAtual||termo);
+      const base=termo?achar(termo):ordem;
+      const filtro=p=>p&&filtrarCat(p,cat)
+        && (!tipo||p.segmento===tipo)
+        && (!loja||(loja==="amazon" ? p.asin||p.busca : p[loja]))
         && (!soFavoritos||favoritos.has(p.id))
         && (colecao!=="selecao8"||p.colecao==="selecao8")
         && (colecao!=="achados"||p.colecao==="achados")
         && (colecao!=="direto"||p.asin)
-        && (colecao!=="buscas"||!p.asin);
-      contextoBusca={filtro,ativo:!!(cat||loja||colecao),pesquisar:valor=>{
+        && (colecao!=="buscas"||(!p.asin&&p.busca));
+      contextoBusca={filtro,ativo:!!(cat||loja||colecao||tipo),pesquisar:valor=>{
         alterar("busca",valor); expandir(false); titulo.focus();
       }};
       const selecionados=base.filter(filtro);
       if(ordemAtual)selecionados.sort((a,b)=>a.nome.localeCompare(b.nome,"pt-BR",{numeric:true})*(ordemAtual==="az"?1:-1));
-      const visiveis=selecionados.slice(0,limite).map(p=>itens.get(p.id)), conjunto=new Set(visiveis);
-      for (const li of visiveis) incluirCoracao(li,li.dataset.id);
-      for(const li of ordem){
-        const oculto=!conjunto.has(li);
-        if(li.hidden!==oculto)li.hidden=oculto;
-      }
-      if(!visiveis.every((el,i)=>el===grade.children[i])) grade.prepend(...visiveis);
+      const visiveis=selecionados.slice(0,limite);
+      exibir(visiveis);
       const n=selecionados.length, exibidos=visiveis.length, vazio=$("vazio"), mais=$("ver-mais");
       const nomes={favoritos:"Meus favoritos",achados:"Achados da Encaixe",selecao8:"Novidades da Encaixe",direto:"Produtos com link direto",buscas:"Sugestões de busca"};
-      titulo.textContent=loja==="ml"&&!termo&&!cat&&!colecao&&temML?"Seleção do Mercado Livre":soVitrine?"Vitrine no Mercado Livre":termo?'Resultados para “'+termo+'”':nomes[colecao]||cat||"Todos os produtos";
-      const detalhe=soFavoritos?"Os favoritos ficam salvos neste navegador.":colecao==="selecao8"||colecao==="achados"||colecao==="buscas"?"Imagens ilustrativas. Confira os modelos na loja parceira.":colecao==="direto"?"Os links abrem a página do produto na Amazon.":"Confira o preço e o modelo na loja parceira.";
+      titulo.textContent=tipo&&!termo?"Encaixe "+VITRINE.linhas[tipo]:loja==="shopee"&&!termo&&!cat&&!colecao?"Seleção da Shopee":loja==="ml"&&!termo&&!cat&&!colecao&&temML?"Seleção do Mercado Livre":soVitrine?"Vitrine no Mercado Livre":termo?'Resultados para “'+termo+'”':nomes[colecao]||cat||"Todos os produtos";
+      const detalhe=tipo==="atacado"?"Kits e multipacks. Compare o custo por unidade com frete. A compra é feita na loja parceira.":tipo?"Seleção editorial. Confirme modelo, preço e frete no anúncio.":soFavoritos?"Os favoritos ficam salvos neste navegador.":colecao==="selecao8"||colecao==="achados"||colecao==="buscas"?"Imagens ilustrativas. Confira os modelos na loja parceira.":colecao==="direto"?"Os links abrem a página do produto na Amazon.":"Confira o preço e o modelo na loja parceira.";
       const quantidade=(exibidos<n?exibidos+" de ":"")+n+(n===1?" produto":" produtos");
       sub.textContent=soVitrine?"Confira a vitrine geral da Encaixe no Mercado Livre.":quantidade+" · "+detalhe;
       concluir.textContent=n?"Ver "+n+(n===1?" produto":" produtos"):"Fechar filtros";
       ativos.replaceChildren();
-      for(const [k,valor] of [["busca",termo],["categoria",cat],["colecao",nomes[colecao]],["loja",loja==="ml"?"Mercado Livre":loja==="amazon"?"Amazon":""]]){
+      for(const [k,valor] of [["busca",termo],["categoria",cat],["colecao",nomes[colecao]],["segmento",tipo?"Encaixe "+VITRINE.linhas[tipo]:""],["loja",loja==="shopee"?"Shopee":loja==="ml"?"Mercado Livre":loja==="amazon"?"Amazon":""]]){
         if(!valor)continue;
         const chip=document.createElement("button");
         chip.type="button";chip.textContent=valor+" ×";chip.setAttribute("aria-label","Remover filtro "+valor);
@@ -433,7 +477,7 @@
       const q=ler();
       if(k==="colecao")q.delete("favoritos");
       if(k==="colecao"&&valor==="favoritos"){q.set("favoritos","1");valor=""}
-      if(k==="limpar")for(const nome of ["categoria","colecao","favoritos","busca","loja","ordem"])q.delete(nome);
+      if(k==="limpar")for(const nome of ["categoria","colecao","favoritos","busca","loja","ordem","segmento"])q.delete(nome);
       else if(valor)q.set(k,valor);else q.delete(k);
       const destino=location.pathname+(q.size?"?"+q:"");
       if(destino!==location.pathname+location.search)history.pushState(null,"",destino);
@@ -451,7 +495,7 @@
   }
 
   if(grade && P.length){
-    addEventListener("claude:export", e => e.detail.setRows("#grade", P.map(p => ({ Produto: p.nome, Categoria: p.cat, "Descrição": p.resumo, Amazon: amazon ? amazon.url(p.busca, p.id, p) || "" : "", "Mercado Livre": p.ml || "" }))));
+    addEventListener("claude:export", e => e.detail.setRows("#grade", P.map(p => ({ Produto: p.nome, Categoria: p.cat, "Descrição": p.resumo, Amazon: amazon ? amazon.url(p.busca, p.id, p) || "" : "", "Mercado Livre": p.ml || "", Shopee: p.shopee || "" }))));
   }
   /* ---- vitrine (página inicial e catálogo): filtro por categoria e por loja, resultado da busca e "mostrar mais" ---- */
   const mostra = (id, sim) => { if ($(id)) $(id).hidden = !sim };

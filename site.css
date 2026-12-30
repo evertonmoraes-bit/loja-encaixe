@@ -1302,11 +1302,11 @@ nav.abas a{position:relative;font-size:clamp(10px,2.85vw,12px);min-width:0}
 .ml-explorar{font-size:.92rem;gap:12px}
 }
 /* Comparação lado a lado nas fichas do mesmo modelo. */
-.ficha .aviso-variante,.conta-ficha{background:#f1f5f9;color:var(--tinta);border-radius:16px;margin-top:18px;line-height:1.5}
+.ficha .aviso-variante,.conta-ficha,#custo-unidade{background:#f1f5f9;color:var(--tinta);border-radius:16px;margin-top:18px;line-height:1.5}
 .ficha .aviso-variante{padding:14px 17px;font-size:15px}
 .aviso-variante strong{display:block;margin-bottom:3px}
 .conta-ficha{container-type:inline-size;max-width:100%;padding:0 16px}
-.conta-ficha summary{cursor:pointer;font-weight:700;min-height:48px;line-height:1.35;padding:16px 0}
+.conta-ficha summary,#custo-unidade summary{cursor:pointer;font-weight:700;min-height:48px;line-height:1.35;padding:16px 0}
 .conta-ficha p,.conta-ficha>a{font-size:15px}
 .conta-ficha>a{display:inline-block;padding:15px 0;text-underline-offset:3px}
 .conta-ficha .conta{margin-top:16px;grid-template-columns:minmax(0,1fr);gap:12px}
@@ -1338,3 +1338,88 @@ nav.abas a{position:relative;font-size:clamp(10px,2.85vw,12px);min-width:0}
 
 .prod .foto-referencia{position:absolute;bottom:7px;left:7px;max-width:calc(100% - 14px);padding:3px 7px;border-radius:6px;background:#101b30db;color:white;font:500 11px/1.25 var(--corpo);pointer-events:none}
 .fotona-caixa figcaption a{text-decoration:underline;text-underline-offset:3px}
+
+/* Vitrine editorial. As fotos conservam a proporção original. */
+.v10{margin-top:22px}
+.v10-painel{position:relative;isolation:isolate;border-radius:24px;overflow:hidden;background:#f0efed}
+.v10-slide:not([hidden]){display:grid;grid-template-columns:55% 45%;position:relative;align-items:center}
+.v10-slide{background:linear-gradient(108deg,#e2ebe7 5%,#efefee 75%);--tom:#09594f}
+.v10-slide[data-capa="liquidificador-oster-1400"]{background:#f6e6dc;--tom:#793321}
+.v10-slide[data-capa="dove-oleo-de-banho"]{background:#f7eadd;--tom:#703d23}
+.v10-slide[data-capa="potes-electrolux"]{background:#e8eaef;--tom:#244568}
+.v10-texto{padding:44px 5% 100px 10%;position:relative;z-index:1}
+.v10-kicker{display:flex;align-items:center;gap:12px;text-transform:uppercase;letter-spacing:.13em;font-size:.8rem;font-weight:700;color:var(--tom)}
+.v10-kicker i{width:28px;height:1px;background:currentColor}
+.v10 h2{font:750 clamp(3rem,5.1vw,4.65rem)/1.04 var(--titulo);letter-spacing:-.054em;color:var(--azul);margin:18px 0 14px;text-wrap:balance}
+.v10-texto p{font-size:clamp(1rem,1.4vw,1.15rem);max-width:40ch;line-height:1.45;color:#324056;margin:0}
+.v10-cta{display:inline-flex;align-items:center;gap:20px;background:var(--azul);color:white;font-weight:650;padding:15px 23px;border-radius:12px;text-decoration:none;margin:26px 0 0}
+.v10-cta:hover{background:var(--tom);color:white}
+.v10-cta svg,.v10-setas svg,.v10-linhas svg:last-child{width:19px;height:19px}
+.v10-foto{position:relative;display:grid;place-items:center;align-self:stretch;min-height:clamp(415px,37vw,466px);overflow:hidden;background:#ffffff20;text-decoration:none}
+.v10-foto img{display:block;height:100%;position:absolute;inset:0;width:100%;object-fit:cover}
+.v10-foto span{position:absolute;display:grid;gap:3px;bottom:22px;right:22px;left:auto;max-width:calc(100% - 44px);padding:11px 18px;border-radius:12px;background:#fffffff2;color:var(--azul);font-size:.98rem}
+.v10-foto small{color:#405166;font-size:.8rem}
+.v10-setas:not([hidden]){display:flex;align-items:center;gap:15px;position:absolute;bottom:26px;left:5.5%;z-index:2;font-size:.88rem;font-weight:600;font-variant-numeric:tabular-nums}
+.v10-setas button{width:43px;height:43px;display:grid;place-items:center;border-radius:50%;border:1px solid #18243759;color:var(--azul);background:transparent;cursor:pointer}
+.v10-setas button:hover{background:white}
+.v10-setas button:first-child{transform:rotate(180deg)}
+.v10-linhas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:24px 0 12px}
+.v10-linhas a{display:flex;gap:14px;align-items:center;min-width:0;text-decoration:none;color:var(--azul);padding:12px clamp(10px,1.5vw,24px)}
+.v10-linhas a+a{border-left:1px solid var(--linha)}
+.v10-linhas a>svg:first-child{flex:none;color:#126453}
+.v10-linhas span{display:grid;gap:4px;line-height:1.2}
+.v10-linhas b{font:700 clamp(1rem,1.4vw,1.2rem)/1.1 var(--titulo);letter-spacing:-.02em}
+.v10-linhas small{font-size:.86rem;color:var(--tinta-2)}
+.v10-linhas svg:last-child{margin-left:auto;flex:none;color:#475569}
+.v10-linhas a:hover{color:var(--verde);background:#f0f9f5;border-radius:10px}
+.v10 [hidden]{display:none}
+#grade .prod[data-segmento] .moldura{background:#f3f4f5}
+#grade .prod[data-segmento] .moldura img{object-fit:contain}
+.indice-v10{columns:3;line-height:2}
+.ml-cab h2{font:700 clamp(1.8rem,3vw,2.45rem)/1.1 var(--titulo);margin:10px 0}
+.fixo.tripla{overflow:auto}
+@media(min-width:961px){.barra-catalogo #filtros{grid-template-columns:repeat(3,minmax(0,1fr)) auto}}
+@media(max-width:1080px){.v10-linhas svg:last-child{display:none}.v10-linhas a{gap:10px}.v10-texto{padding-left:8%}}
+@media(max-width:860px){
+ .v10-linhas{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:15px 0 2px}
+ .v10-linhas a,.v10-linhas a+a{padding:14px;background:#f4f7f6;border-radius:12px;border:0}
+ .v10 h2{font-size:2.7rem}
+ .v10-kicker{font-size:.72rem;gap:10px}
+ .v10-texto{padding-top:30px}
+ .v10-foto img{object-fit:contain}
+ .v10-foto span{bottom:16px;left:10px;right:10px;max-width:none}
+ .indice-v10{columns:1}
+}
+@media(max-width:650px){
+ .v10{margin-top:12px}
+ .v10-painel{border-radius:18px}
+ .v10-slide:not([hidden]){display:flex;flex-direction:column;align-items:stretch}
+ .v10-texto{padding:22px 20px 12px}
+ .v10 h2{font-size:clamp(1.9rem,8vw,2.45rem);margin:12px 0}
+ .v10-texto p{font-size:.95rem}
+ .v10-cta{margin-top:16px;font-size:.9rem;padding:12px 15px;gap:12px}
+ .v10-foto{min-height:0;height:clamp(260px,75vw,350px);order:-1;background:#efefef}
+ .v10-foto span{bottom:10px;padding:7px 12px;font-size:.88rem}
+ .v10-foto small{font-size:.75rem}
+ .v10-texto{padding-bottom:22px}
+ .v10-setas:not([hidden]){bottom:20px;left:auto;right:20px;gap:8px}
+ .v10-setas span{display:none}
+ .v10-setas button{width:40px;height:40px}
+ .v10-linhas b{font-size:1rem}
+ .v10-linhas svg:first-child{width:19px;height:20px}
+ .v10-linhas a,.v10-linhas a+a{padding:12px 8px;gap:7px}
+ .v10-linhas small{font-size:.77rem}
+}
+@media(max-width:370px){.v10-texto{padding-inline:13px}.v10-setas:not([hidden]){right:10px;gap:4px}.v10-linhas svg:first-child{display:none}.v10-linhas b{font-size:.93rem}}
+.v10 h1.so-leitor{width:auto;max-width:90%;font-size:1rem;white-space:normal}
+.v10-foto img{object-fit:contain}
+.v10-foto{background:#efefee}
+@media(max-width:420px){.v10-linhas svg:first-child{display:none}.v10-linhas a,.v10-linhas a+a{padding:12px}}
+@media(max-width:345px){.v10-cta{font-size:.83rem;padding-inline:10px;gap:8px}}
+.v10-conta{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(190px,100%),1fr));gap:10px;margin:16px 0}
+.v10-conta label{font-size:.9rem;font-weight:650}
+.v10-conta input{display:block;width:100%;margin:6px 0;padding:10px;min-height:44px;font-size:1rem;border:1px solid #99aabb;border-radius:8px}
+#custo-unidade{padding:0 16px}
+#custo-unidade[open]{padding-bottom:14px}
+#custo-unidade output{display:block;color:#065f46;font-weight:700}
+#custo-unidade small{color:var(--tinta-2)}

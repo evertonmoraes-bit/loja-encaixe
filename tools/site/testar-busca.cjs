@@ -53,7 +53,8 @@ for(const [q,id] of [
   ["iPhone 18 Pro","iphone-18-pro"],["iphone18promax","iphone-18-pro-max"],
   ["Galaxy A 17","galaxy-a17"],["Galaxy Fit3","galaxy-fit3"],["ssd sn 850x 1TB","ssd-nvme-com-dissipador"],
   ["airfryer 6,2L","airfryer-philips-walita"],["air fryer 6.2 litros","airfryer-philips-walita"],
-  ["iphnoe 17","iphone-17"],["impresora","epson-ecotank-l3250"],["fone com fio","headset-jbl-quantum-100"],
+  ["iphnoe 17","iphone-17"],["impresora","epson-ecotank-l3250"],
+  ["fone com fio","fone-eletric-teck-usbc"],["headset JBL com fio","headset-jbl-quantum-100"],
   ["presilha para cabos","cabos"],["prendedor de fios","cabos"],["suporte para fio do carregador","cabos"],
   ["organizador de meias","colmeia"],["colmeia organizadora para roupas íntimas","colmeia"],
   ["secador de louça dobrável","escorredor"],["escorredores de pratos dobráveis","escorredor"],
@@ -135,6 +136,7 @@ for(const [q,categoria] of [["eletrodomesticos","Eletrodomésticos"],["climatiza
 }
 assert(!ids("iphone 17").includes("iphone-17e"));
 assert(!ids("fone sem fio").includes("headset-jbl-quantum-100"));
+assert(!ids("fone sem fio").includes("fone-eletric-teck-usbc"));
 assert(ids("ar condicionado 9.000 BTUs 127 V").every(id=>id.includes("127v")));
 assert(ids("ar condicionado 9.000 BTUs 127 V").length);
 assert(ids("perf").some(id=>id.startsWith("perfume-")));

@@ -66,7 +66,7 @@
     }
     return loja;
   }
-  const NOME_CAMPO = { nome: "nome", dep: "categoria", comodo: "categoria", asin: "link da Amazon", busca: "busca na Amazon", ml: "link do Mercado Livre", ml_igual: "comparador", ml_prova: "comparador", resumo: "resumo", texto: "descrição", bom: "pontos fortes", confira: "o que conferir", vitrines: "vitrines", posicao: "posição nos mais vendidos", alt: "descrição da imagem", palavras: "palavras da busca", ativo: "mostrar na loja", ext: "imagem", foto: "imagem", origem: "imagem", curto: "texto curto", abre: "abertura", dicas: "dicas", titulo: "título", desc: "resumo", link: "link", ate: "prazo", loja: "loja" };
+  const NOME_CAMPO = { segmento: "linha comercial", shopee: "link da Shopee", shopeeConferida: "data de conferência", nome: "nome", dep: "categoria", comodo: "categoria", asin: "link da Amazon", busca: "busca na Amazon", ml: "link do Mercado Livre", ml_igual: "comparador", ml_prova: "comparador", resumo: "resumo", texto: "descrição", bom: "pontos fortes", confira: "o que conferir", vitrines: "vitrines", posicao: "posição nos mais vendidos", alt: "descrição da imagem", palavras: "palavras da busca", ativo: "mostrar na loja", ext: "imagem", foto: "imagem", origem: "imagem", curto: "texto curto", abre: "abertura", dicas: "dicas", titulo: "título", desc: "resumo", link: "link", ate: "prazo", loja: "loja" };
   const nomeDe = (c, id) => { const x = (dados[c] || []).find(y => y.id === id) || (base[c] || []).find(y => y.id === id) || {}; return x.nome || x.titulo || id };
   function mudancas() {
     const d = diferenca(base, dados), l = [], T = { produtos: ["Produto novo", "Produto"], departamentos: ["Categoria nova", "Categoria"], comodos: ["Cômodo novo", "Cômodo"], ofertas: ["Oferta nova", "Oferta"] };
@@ -148,6 +148,7 @@
   // c: campo, r: rótulo, t: tipo, v: valor. O que está sendo digitado fica guardado: trocar de aplicativo não perde nada.
   function formulario(id, blocos, { guardar: aoGuardar, texto = "Guardar", extra }) {
     const K = K_FORM + id, antes = JSON.parse(le(sessionStorage, K) || "null") || {}, campos = {}, partes = [];
+    delete antes.shopee;  // Toda confirmação de vínculo precisa ser explícita na ficha atual.
     const lerCampo = f => f.t === "caixas" ? [...f.el.querySelectorAll("input:checked")].map(i => i.value) : f.t === "marca" ? f.el.checked : f.t === "linhas" ? f.el.value.split("\n").map(x => x.trim()).filter(Boolean) : f.el.value.trim();
     const ler = () => Object.fromEntries(Object.values(campos).map(f => [f.c, lerCampo(f)]));
     const erro = (f, msg) => { f.erro.textContent = msg || ""; f.erro.hidden = !msg; if (f.el.setAttribute && f.t !== "caixas") f.el.setAttribute("aria-invalid", msg ? "true" : "false") };
@@ -288,7 +289,7 @@
     const lista = h("ul", { class: "p-lista" }), mais = h("div", { class: "mais-linha" }); let limite = 30;
     const mostrar = () => {
       const q = semAcento(buscaP).split(/\s+/).filter(Boolean), l = dados.produtos.filter(p => (!catP || catP === (p.dep ? "dep:" + p.dep : "comodo:" + p.comodo) || (catP === "fora" && p.ativo === false)) && q.every(x => semAcento(p.nome + " " + p.palavras).includes(x)));
-      lista.replaceChildren(...l.slice(0, limite).map(p => h("li", { class: "p-prod" }, mini(p), h("a", { href: "#produto/" + p.id }, h("b", {}, p.nome), h("small", {}, [catNome(p), p.asin ? "Amazon: produto" : "Amazon: busca", p.ml && "Mercado Livre", p.ativo === false && "fora da loja"].filter(Boolean).join(" · "))))));
+      lista.replaceChildren(...l.slice(0, limite).map(p => h("li", { class: "p-prod" }, mini(p), h("a", { href: "#produto/" + p.id }, h("b", {}, p.nome), h("small", {}, [catNome(p), p.asin ? "Amazon: produto" : p.busca && "Amazon: busca", p.ml && "Mercado Livre", p.shopee && "Shopee", p.ativo === false && "fora da loja"].filter(Boolean).join(" · "))))));
       if (!l.length) lista.append(h("li", { class: "p-dica" }, "Nenhum produto com esse filtro.")); mais.replaceChildren(...(l.length > limite ? [botao(`Mostrar mais (${l.length - limite})`, () => { limite += 40; mostrar() })] : []));
     };
     mostrar();
@@ -296,13 +297,14 @@
       h("div", { class: "p-busca dupla" }, h("input", { type: "search", value: buscaP, placeholder: "Procurar produto", "aria-label": "Procurar produto", oninput: e => { buscaP = e.target.value; mostrar() } }), h("select", { "aria-label": "Categoria", onchange: e => { catP = e.target.value; mostrar() } }, h("option", { value: "" }, "Todas as categorias"), opsCat().map(g => h("optgroup", { label: g.grupo }, g.ops.map(([k, t]) => h("option", { value: k, selected: k === catP }, t)))), h("option", { value: "fora", selected: catP === "fora" }, "Fora da loja"))), lista, mais];
   }
   const ORIGENS = [["", "Escolha"], ["Foto feita por nós", "Foto feita por mim"], ["Imagem criada pela Encaixe", "Imagem criada por mim ou para a Encaixe"], ["Imagem cedida pela marca, com autorização", "Cedida pela marca, com autorização"], ["Imagem de banco com licença de uso", "Banco de imagens, com licença"]];
-  function telaProduto(id) {
-    const novo = !id, p = novo ? { id: "", nome: "", ml: "", bom: [], confira: [], combina: [], vitrines: [], posicao: null } : dados.produtos.find(x => x.id === id); if (!p) return [cabeca("Produto não encontrado"), h("a", { class: "btn linha", href: "#produtos" }, "Ver os produtos")];
+  function telaProduto(id, oferta) {
+    const novo = !id, p = novo ? { id: "", nome: oferta?.nome || "", ml: "", bom: [], confira: [], combina: [], vitrines: [], posicao: null } : dados.produtos.find(x => x.id === id); if (!p) return [cabeca("Produto não encontrado"), h("a", { class: "btn linha", href: "#produtos" }, "Ver os produtos")];
     let nova = null, original = null;   // imagem escolhida agora
     const ver = h("img", { class: "p-foto", alt: "Imagem do produto", width: 240, height: 240, src: novo ? "../img/produtos/padrao-640.webp" : verFoto(p) }), jeito = h("select", { "aria-label": "Enquadramento", hidden: true, onchange: () => refazer() }, h("option", { value: "1" }, "Mostrar a imagem inteira"), h("option", { value: "" }, "Cortar no centro")), msgFoto = h("p", { class: "p-pe", role: "status" }), semFoto = novo && h("small", {}, "Sem imagem, a loja mostra a caixa da Encaixe.");
     const refazer = async () => { nova = await preparar(original, !!jeito.value); ver.src = `data:image/${nova.ext === "jpg" ? "jpeg" : "webp"};base64,${nova[640]}` };
     const escolher = async e => { const a = e.target.files[0]; if (!a) return; try { original = await carregarImagem(a); jeito.hidden = false; if (semFoto) semFoto.hidden = true; const l = Math.min(original.naturalWidth, original.naturalHeight); jeito.value = Math.abs(original.naturalWidth / original.naturalHeight - 1) < .12 ? "" : "1"; await refazer(); msgFoto.replaceChildren(l < 600 ? h("em", { class: "p-erro" }, `Imagem pequena (${original.naturalWidth} × ${original.naturalHeight}). Pode ficar sem nitidez.`) : h("em", { class: "p-ok" }, "Imagem pronta. Diga abaixo de onde ela é.")) } catch (x) { nova = null; msgFoto.replaceChildren(h("em", { class: "p-erro" }, x.message)) } };
-    const f = formulario(novo ? "novo" : p.id, [
+    const chaveFormulario = oferta ? "shopee-"+oferta.id+"/"+(oferta.vincular||"") : novo ? "novo" : p.id;
+    const f = formulario(chaveFormulario, [
       { titulo: "O que é", campos: [
         { c: "nome", r: "Nome do produto", v: p.nome, max: REGRAS.LIMITES.nome, ex: "Ex.: Garrafa térmica Stanley 710 ml", dica: "Marca, modelo e medida, sem preço." },
         { c: "cat", r: "Categoria", t: "lista", v: p.dep ? "dep:" + p.dep : p.comodo ? "comodo:" + p.comodo : "", ops: [["", "Escolha"], ...opsCat()] },
@@ -310,6 +312,12 @@
         { c: "texto", r: "Descrição comercial", t: "area", l: 4, v: p.texto, max: REGRAS.LIMITES.texto, dica: "Para quem serve e que problema resolve. Preço, desconto e nota ficam na loja parceira." },
         { c: "bom", r: "Pontos fortes", t: "linhas", l: 4, v: p.bom, dica: "Um por linha. Só o que está na descrição oficial." },
         { c: "confira", r: "Confira antes de comprar", t: "linhas", l: 4, v: p.confira, dica: "Um por linha: medida, voltagem, o que vem na caixa." }] },
+      ...(oferta ? [{ titulo: "Shopee · Encaixe "+oferta.segmento, campos:[
+        h("p",{},oferta.nome+" · "+oferta.marca+" · "+oferta.modelo+" · "+oferta.quantidade+" un."),
+        h("p",{class:"p-dica"},oferta.link),
+        ...(!novo ? [h("strong",{},"Confira a equivalência com "+p.nome+". O endereço desta ficha e a busca da Amazon serão mantidos. Revise os textos para refletir os dois destinos.")] : []),
+        { c:"shopee", t:"marca", r:"Conferi na minha conta o destino e a atribuição deste link para o produto, a variante e a quantidade acima. Verifiquei a autenticidade, a permissão e a imagem." }
+      ]}] : p.shopee ? [{titulo:"Shopee",campos:[h("p",{},p.shopee),h("small",{},"Conferência registrada em "+BR(p.shopeeConferida))]}] : []),
       { titulo: "Links de afiliado", campos: [
         { c: "amazon", r: "Amazon: link do produto ou código (ASIN)", t: "link", colar: 1, v: p.asin || "", olha: t => { if (!t) return null; const r = REGRAS.lerAmazon(t, TAG); return r.asin ? { ok: `${r.aviso ? r.aviso + " " : ""}O botão vai abrir amazon.com.br/dp/${r.asin} com o identificador ${TAG}.` } : r } },
         { c: "busca", r: "Palavras para buscar na Amazon", v: p.busca, dica: "Com o link do produto, a ficha também oferece essa busca para ver outras opções. Sem o link, a busca é o destino principal." },
@@ -321,17 +329,33 @@
         { c: "autorizo", r: "Tenho autorização para publicar esta imagem na loja", t: "marca", v: false },
         { c: "alt", r: "O que aparece na imagem", v: p.alt, max: REGRAS.LIMITES.alt, ex: "Ex.: Garrafa preta com alça sobre a mesa", dica: "Uma frase para quem usa leitor de tela." }] },
       { titulo: "Onde aparece", campos: [
+        ...(!oferta ? [{c:"segmento",r:"Linha comercial",t:"lista",v:p.segmento||"",ops:[["","Usar a classificação editorial"], ...Object.entries(VITRINE.linhas).map(([k,n])=>[k,"Encaixe "+n])]}] : []),
         { c: "vitrines", r: "Vitrines", t: "caixas", v: p.vitrines || [], ops: VITRINES },
         { c: "palavras", r: "Outras palavras para a busca do site", v: p.palavras, max: REGRAS.LIMITES.palavras, ex: "garrafa squeeze academia" },
         { c: "ativo", r: "Mostrar na loja", t: "marca", v: p.ativo !== false }] },
     ], {
       texto: novo ? "Guardar produto" : "Guardar mudanças",
-      extra: [h("a", { class: "btn linha", href: "#produtos", onclick: () => poe(sessionStorage, K_FORM + (novo ? "novo" : p.id), null) }, "Cancelar"), !novo && !base.produtos.some(x => x.id === p.id) ? duasVezes("Apagar", "Toque de novo para apagar", () => { dados.produtos = dados.produtos.filter(x => x.id !== p.id); delete fotos[p.id]; guardar("Produto apagado."); location.hash = "#produtos" }) : null],
+      extra: [h("a", { class: "btn linha", href: "#produtos", onclick: () => poe(sessionStorage, K_FORM + chaveFormulario, null) }, "Cancelar"), !novo && !base.produtos.some(x => x.id === p.id) ? duasVezes("Apagar", "Toque de novo para apagar", () => { dados.produtos = dados.produtos.filter(x => x.id !== p.id); delete fotos[p.id]; guardar("Produto apagado."); location.hash = "#produtos" }) : null],
       guardar: (v, limpar) => {
         const e = [], x = copia(p), [tipo, cat] = v.cat.split(":");
         if (novo) { x.id = REGRAS.slug(v.nome); for (let i = 2; dados.produtos.some(y => y.id === x.id); i++) x.id = REGRAS.slug(v.nome).slice(0, 56) + "-" + i }
         delete x.dep; delete x.comodo; if (cat) x[tipo] = cat;
         for (const c of ["nome", "resumo", "texto", "alt", "palavras", "bom", "confira", "vitrines"]) x[c] = v[c];
+        if (oferta) {
+          const aprovada=CENTRAL.candidato(oferta.id,dados.produtos,hoje());
+          if (!v.shopee || !aprovada || aprovada.link!==oferta.link || aprovada.vincular!==oferta.vincular)
+            e.push({campo:"shopee",msg:"Revalide o link e a oferta na Central."});
+          if (!nova || !original || Math.min(original.naturalWidth,original.naturalHeight)<1000)
+            e.push({campo:"autorizo",msg:"Escolha uma imagem autorizada da variante com pelo menos 1.000 px em cada lado."});
+          if (!novo && (v.busca!==p.busca || v.ml || v.amazon || !v.ativo || p.id!==oferta.vincular))
+            e.push({campo:"shopee",msg:"Para vincular, mantenha a ficha ativa e os destinos originais."});
+          if (dados.produtos.some(y=>y.id!==p.id && REGRAS.slug(y.nome)===REGRAS.slug(x.nome)))
+            e.push({campo:"nome",msg:"Já existe uma ficha com esse nome. Confira o modelo e a quantidade."});
+          x.shopee=oferta.link; x.shopeeConferida=hoje();
+          x.segmento=REGRAS.slug(oferta.segmento);
+          x.marca=oferta.marca;x.modelo=oferta.modelo;x.quantidade=oferta.quantidade;
+          if(oferta.gtin)x.gtin=oferta.gtin;
+        } else if(v.segmento)x.segmento=v.segmento; else delete x.segmento;
         if (v.amazon) { const r = REGRAS.lerAmazon(v.amazon, TAG); if (r.erro) e.push({ campo: "amazon", msg: r.erro }); else { if (x.asin && x.asin !== r.asin) x.posicao = null; x.asin = r.asin } } else delete x.asin;
         if (v.busca) x.busca = v.busca; else delete x.busca;
         if (v.ml) { const r = REGRAS.lerML(v.ml, PERFIL_ML); if (r.erro) e.push({ campo: "ml", msg: r.erro }); else if (dados.produtos.some(y => y.id !== x.id && y.ml === r.link)) e.push({ campo: "ml", msg: "Este link já está em outro produto." }); else x.ml = r.link } else x.ml = "";
@@ -439,12 +463,15 @@
   }
 
   /* ---------- navegação ---------- */
-  const NAV = [["inicio", "Início"], ["ml", "Mercado Livre"], ["produtos", "Produtos"], ["mais", "Mais vendidos"], ["ofertas", "Ofertas"], ["categorias", "Categorias"], ["registro", "Registro"], ["chave", "Chave"]];
-  const TELAS = { inicio, ml: telaML, produtos: telaProdutos, produto: telaProduto, novo: () => telaProduto(""), mais: telaMais, ofertas: telaOfertas, categorias: telaCategorias, registro: telaRegistro, chave: telaChave, publicar: telaPublicar };
+  const NAV = [["inicio", "Início"], ["marketplaces", "Marketplaces"], ["ml", "Mercado Livre"], ["produtos", "Produtos"], ["mais", "Mais vendidos"], ["ofertas", "Ofertas"], ["categorias", "Categorias"], ["registro", "Registro"], ["chave", "Chave"]];
+  const TELAS = { inicio, marketplaces: () => CENTRAL.tela({h,loja:dados,hoje,botao}), preparar: id=>{
+      const oferta = CENTRAL.candidato(id,dados.produtos,hoje());
+      return oferta ? telaProduto(oferta.vincular||"",oferta) : [cabeca("Oferta sem aprovação atual"),h("a",{href:"#marketplaces"},"Voltar à Central")];
+    }, ml: telaML, produtos: telaProdutos, produto: telaProduto, novo: () => telaProduto(""), mais: telaMais, ofertas: telaOfertas, categorias: telaCategorias, registro: telaRegistro, chave: telaChave, publicar: telaPublicar };
   function abrir() {
     const [nome, ...resto] = decodeURIComponent(location.hash.slice(1) || "inicio").split("/"), t = TELAS[nome] ? nome : "inicio", y = scrollY, mesma = tela.dataset.tela === location.hash;
     tela.replaceChildren(...[].concat(TELAS[t](resto.join("/"))).flat(2).filter(Boolean)); tela.dataset.tela = location.hash;
-    const aqui = { produto: "produtos", novo: "produtos" }[t] || t; $("nav").replaceChildren(...NAV.map(([k, n]) => h("a", { href: "#" + k, "aria-current": k === aqui ? "page" : null }, n))); const at = $("nav").querySelector("[aria-current]"); if (at) $("nav").scrollLeft = at.offsetLeft - 24;
+    const aqui = { preparar: "marketplaces", produto: "produtos", novo: "produtos" }[t] || t; $("nav").replaceChildren(...NAV.map(([k, n]) => h("a", { href: "#" + k, "aria-current": k === aqui ? "page" : null }, n))); const at = $("nav").querySelector("[aria-current]"); if (at) $("nav").scrollLeft = at.offsetLeft - 24;
     barra(); if (mesma) scrollTo(0, y); else { scrollTo(0, 0); const h1 = tela.querySelector("h1"); if (h1 && nome !== "inicio") h1.focus({ preventScroll: true }) }
   }
   async function recarregar() {

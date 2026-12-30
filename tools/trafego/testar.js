@@ -3,6 +3,7 @@
 const assert = require('assert/strict'), fs = require('fs'), path = require('path'), vm = require('vm');
 const { rodada, sinal } = require('./motor.js'), S = require('./estado.js'), P = require('./politica.js'), COFRE = require('../../painel/trafego/cofre.js'), PL = require('../../painel/trafego/planilha.js'), ED = require('../../painel/trafego/editor.js');
 const loja = require('../../dados/loja.json'), H = (d, h = '15:00') => new Date(`${d}T${h}:00Z`), T = []; const teste = (n, f) => T.push([n, f]);
+require('./destinos-teste.cjs')(loja);
 const cmd = (tipo, dados = {}) => ({ id: 't' + Math.random(), tipo, dados }), roda = (e, d, o = {}) => rodada(e, { loja, quando: H(d), ...o });
 const nova = () => roda(S.novo(), '2026-12-24'), aprovada = async () => { let e = await nova(); const p = e.propostas[0]; return roda(e, '2026-12-24', { comandos: [cmd('aprovar', { id: p.id, hash: p.hash })] }) };
 const nums = (nome, de, n, m) => Array.from({ length: n }, (_, i) => ({ campanha: nome, data: S.menos(de, -i), impressoes: 500, conversoes: null, ...m }));

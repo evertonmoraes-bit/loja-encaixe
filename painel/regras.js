@@ -53,7 +53,20 @@ const REGRAS = (() => {
     if (!p.nome || p.nome.trim().length < 3) diz("nome", "Escreva o nome do produto.");
     else if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.id || "")) diz("nome", "O nome precisa ter letras ou números.");
     if (!!p.dep === !!p.comodo || (p.dep ? !dep : !com)) diz("cat", "Escolha a categoria.");
-    if (!p.asin && !p.busca) diz("amazon", "Informe o link da Amazon ou as palavras da busca.");
+    if (!p.asin && !p.busca && !p.shopee) diz("amazon", "Informe o link da Amazon ou as palavras da busca.");
+    if (p.shopee) {
+      const hunter = typeof module !== "undefined" ? require("./global-hunter.js") : GLOBAL_HUNTER;
+      if (!hunter.linkValido(p.shopee)) diz("shopee", "Confira o link curto gerado na conta Shopee Brasil.");
+      if (!p.shopeeConferida || !DATA.test(p.shopeeConferida) || !Number.isFinite(Date.parse(p.shopeeConferida)) ||
+          new Date(p.shopeeConferida).toISOString().slice(0,10) !== p.shopeeConferida ||
+          p.shopeeConferida > new Date().toLocaleDateString('sv-SE',{timeZone:'America/Sao_Paulo'}))
+        diz("shopee", "Falta a data da conferência do destino e da atribuição no portal.");
+      if (!["economico","select","premium","atacado"].includes(p.segmento) || p.foto || !p.origem)
+        diz("shopee", "A Shopee exige linha e imagem individual autorizada.");
+      if (p.asin && loja.produtos.some(outro=>outro.id!==p.id && outro.asin===p.asin))
+        diz("amazon","O ASIN já está vinculado a outra ficha.");
+      if (loja.produtos.some(outro=>outro.id!==p.id && outro.shopee===p.shopee)) diz("shopee", "Link da Shopee repetido.");
+    }
     if (p.asin && !ASIN.test(p.asin)) diz("amazon", "O código da Amazon (ASIN) está incompleto.");
     if (p.ml) { const r = lerML(p.ml); if (r.erro || r.link !== p.ml) diz("ml", r.erro || "O link do Mercado Livre não pode ter texto junto.") }
     if (!p.resumo) diz("resumo", "Escreva o resumo."); if (!p.texto) diz("texto", "Escreva a descrição.");

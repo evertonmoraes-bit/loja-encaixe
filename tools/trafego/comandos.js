@@ -8,6 +8,13 @@ function metricas(e, lista, via) {
   return `${n} linha(s) de campanha`;
 }
 const A = {
+  marketplaces: (e, d, h, entradas) => {
+    if (!d || Array.isArray(d) || typeof d !== 'object' || !Object.keys(d).length ||
+      Object.keys(d).some(k => !['ofertas', 'categorias', 'registros'].includes(k) || !Array.isArray(d[k])))
+      falha('formato do relatório de marketplaces inválido');
+    entradas.marketplaces = d; // Apenas nesta rodada. A memória recebe somente os agregados.
+    return 'Relatório encaminhado ao Encaixe Global Hunter.';
+  },
   robo: (e, d) => { if (!LISTA.includes(d.id) || typeof d.ligado !== 'boolean') falha('robô desconhecido'); e.robos[d.id].ligado = d.ligado; return `${d.id.toUpperCase()} ${d.ligado ? 'ativado' : 'pausado'}.` },
   parada: (e, d, h) => { e.parada = { dia: h.dia, hora: h.hora, por: 'everton' }; return 'Parada de emergência ligada. Todas as campanhas ficam pausadas.' },
   liberar: e => { e.parada = null; return 'Parada de emergência desligada.' },
@@ -30,8 +37,9 @@ const A = {
   metricas: (e, d) => `Números do Google registrados: ${metricas(e, d.lista, 'painel')}.`
 };
 function aplicar(e, lista, hoje, anota) {
-  const feitos = new Set(e.aplicados);
-  for (const c of Array.isArray(lista) ? lista : []) { if (!c || typeof c.id !== 'string' || c.id.length > 60 || feitos.has(c.id)) continue; feitos.add(c.id); e.aplicados.push(c.id); try { if (!Object.hasOwn(A, c.tipo)) falha('comando desconhecido'); anota({ robo: 'everton', texto: A[c.tipo](e, c.dados || {}, hoje) }) } catch (x) { anota({ robo: 'everton', texto: `Comando não aplicado (${c.tipo}): ${x.message}.`, falhou: true }) } }
+  const feitos = new Set(e.aplicados), entradas = {};
+  for (const c of Array.isArray(lista) ? lista : []) { if (!c || typeof c.id !== 'string' || c.id.length > 60 || feitos.has(c.id)) continue; feitos.add(c.id); e.aplicados.push(c.id); try { if (!Object.hasOwn(A, c.tipo)) falha('comando desconhecido'); anota({ robo: 'everton', texto: A[c.tipo](e, c.dados || {}, hoje, entradas) }) } catch (x) { anota({ robo: 'everton', texto: `Comando não aplicado (${c.tipo}): ${x.message}.`, falhou: true }) } }
   e.aplicados = e.aplicados.slice(-2000);
+  return entradas;
 }
 module.exports = { aplicar, metricas };

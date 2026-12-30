@@ -20,7 +20,7 @@ async function testar(){
     const visao=async w=>{await p.setViewportSize({width:w,height:w>500?940:812});await p.evaluate(()=>new Promise(ok=>requestAnimationFrame(()=>requestAnimationFrame(ok))))};
     for(const url of ['/','/produtos/','/selecao/?linha=perfumes','/produtos/perfume-feminino-de-peonia.html','/ofertas/','/comparar/','/climatizacao/','/departamentos/ferramentas.html']){
       await visita(url);
-      assert.equal(await p.getAttribute('html','data-versao'),'8.1');
+      assert.equal(await p.getAttribute('html','data-versao'),'10.0');
       for(const w of [320,360,390,430,768,1366]){
         await visao(w);
         const m=await p.evaluate(()=>{

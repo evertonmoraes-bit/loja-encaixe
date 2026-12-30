@@ -21,13 +21,25 @@ function amazon(href, asin, busca, onde) {
 
 function botoes(p, bloco, area) {
   const onde = p.id + ' #' + area;
-  const links = (bloco.match(/<a\b[^>]*>/g) || []).map((a, i) => {
+  const todos = bloco.match(/<a\b[^>]*>/g) || [];
+  const shopee = todos.filter(a=>a.includes('data-loja="shopee"'));
+  assert.equal(shopee.length,Number(!!p.shopee),onde);
+  if (p.shopee) {
+    assert(shopee[0].includes('rel="noopener sponsored"') && shopee[0].includes('target="_blank"'),onde);
+    assert.equal(shopee[0].match(/href="([^"]+)"/)?.[1],p.shopee,onde);
+    assert(require(path.join(raiz,'painel/global-hunter.js')).linkValido(p.shopee),onde);
+  }
+  const links = todos.filter(a=>!shopee.includes(a)).map((a, i) => {
     if (i === 0 || (i === 1 && p.ml))
       assert.equal(a.match(/\sdata-loja="([^"]*)"/)?.[1], p.ml && !i ? 'ml' : 'amazon', onde + ': loja do botão');
     assert(a.match(/\srel="([^"]*)"/)?.[1].split(/\s+/).includes('sponsored'), onde + ': falta sponsored');
     return a.match(/\shref="([^"]+)"/)?.[1].replaceAll('&amp;', '&');
   });
   // Quando há duas lojas, o Mercado Livre vem primeiro e a busca alternativa sempre por último.
+  if (p.shopee && !p.asin && !p.busca) {
+    assert.deepEqual(links,p.ml?[p.ml]:[],onde);
+    return;
+  }
   const alternativa = area === 'comprar' && p.asin && p.busca;
   assert.equal(links.length, 1 + (p.ml ? 1 : 0) + (alternativa ? 1 : 0), onde + ': quantidade de botões');
   amazon(links[p.ml ? 1 : 0], p.asin, p.busca, onde);
@@ -38,11 +50,12 @@ function botoes(p, bloco, area) {
 for (const p of ativos) {
   const html = ler('produtos/' + p.id + '.html');
   const legenda = html.match(/<figcaption>([\s\S]*?)<\/figcaption>/)?.[1] || '';
-  const fotos = legenda.match(/<a class="fotos-anuncio" data-loja="(ml|amazon)" href="([^"]+)" target="_blank" rel="noopener sponsored">/);
-  assert.equal(!!fotos, !!(p.ml || p.asin), p.id + ': fotos do anúncio');
+  const fotos = legenda.match(/<a class="fotos-anuncio" data-loja="(ml|amazon|shopee)" href="([^"]+)" target="_blank" rel="noopener sponsored">/);
+  assert.equal(!!fotos, !!(p.ml || p.asin || p.shopee), p.id + ': fotos do anúncio');
   if (fotos) {
-    assert.equal(fotos[1], p.ml ? 'ml' : 'amazon', p.id + ': prioridade das fotos');
+    assert.equal(fotos[1], p.ml ? 'ml' : p.asin ? 'amazon' : 'shopee', p.id + ': prioridade das fotos');
     if (p.ml) assert.equal(fotos[2], p.ml, p.id + ': link das fotos no Mercado Livre');
+    else if (!p.asin) assert.equal(fotos[2],p.shopee);
     else amazon(fotos[2].replaceAll('&amp;', '&'), p.asin, null, p.id + ': fotos na Amazon');
   }
   if (p.ml) {

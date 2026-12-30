@@ -6,7 +6,9 @@ const VALOR = /mochila|faculdade|calculadora|panela|cadeir|carrinho|berco/;
 const vivas = e => e.campanhas.filter(c => c.situacao === 'autorizada');
 function candidatas(e, loja) {
   const porLocal = {};
-  for (const r of e.ranking) if (r.generico && !P.palavra(r.busca).length) (porLocal[r.local] ||= []).push(r);
+  // Se o HUNTER estiver pausado, o ranking pode ser anterior à troca do parceiro.
+  const buscas = new Map(loja.produtos.filter(p => p.ativo !== false && !p.asin && p.busca).map(p => [p.id, p.busca]));
+  for (const r of e.ranking) if (r.generico && buscas.get(r.id) === r.busca && !P.palavra(r.busca).length) (porLocal[r.local] ||= []).push(r);
   return Object.entries(porLocal).map(([local, l]) => {
     const dep = loja.departamentos.find(d => d.id === local), com = loja.comodos.find(d => d.id === local), base = dep ? `${P.SITE}departamentos/${local}.html` : `${P.SITE}categorias/${local}.html`;
     if (P.destino(base, 'google').length || l.length < 6) return null;

@@ -4,25 +4,27 @@
 //   ANTHROPIC_API_KEY  opcional: textos com inteligência artificial.
 const fs = require('fs'), path = require('path'), S = require('./estado.js'), P = require('./politica.js'), C = require('./comandos.js'), COFRE = require('../../painel/trafego/cofre.js');
 const hunter = require('./robos/hunter.js'), creative = require('./robos/creative.js'), target = require('./robos/target.js'), profit = require('./robos/profit.js'), atlas = require('./robos/atlas.js');
+const globalHunter = require('./robos/global-hunter.js');
 const INTEGRA = (e, hoje, temIA) => {
   const viaScript = Object.values(e.metricas).some(d => Object.entries(d).some(([dia, m]) => m.via === 'script' && dia >= S.menos(hoje.dia, 2)));
   return [
     ['GitHub', 'ligado', 'Roda os robôs de hora em hora e guarda a memória cifrada.'],
     ['Google Ads', viaScript ? 'ligado' : 'espera', viaScript ? 'O script manda os números e obedece às pausas.' : 'Falta colar o script na sua conta do Google Ads. Até lá, cole o relatório em Dinheiro.'],
     ['Amazon Associados', 'manual', 'Comissão entra pelo relatório que você cola. A API da Amazon exige 10 vendas qualificadas em 30 dias.'],
+    ['Encaixe Global Hunter', e.insights?.globalHunter?.estado === 'disponivel' ? 'manual' : 'espera', e.insights?.globalHunter?.texto || 'Dados de marketplaces indisponíveis.'],
     ['Mercado Livre Afiliados', 'manual', 'Não achei API pública de comissões. Os termos não aceitam anúncio em buscador, então o Google Ads só leva a páginas sem link deles.'],
     ['Meta Ads e Instagram', 'parcial', 'As legendas e o roteiro ficam prontos. Não há campanha paga nem publicação automática.'],
     ['Google Analytics 4 e Tag Manager', 'espera', 'Falta o código da sua conta. A instalação muda a segurança e a página de privacidade da loja.'],
     ['Inteligência artificial', temIA ? 'ligado' : 'espera', temIA ? 'Escreve variações de anúncio e revisa o plano da semana.' : 'Falta a chave da API. Sem ela, os robôs trabalham por regra.']
   ].map(([nome, estado, texto]) => ({ nome, estado, texto }));
 };
-async function rodada(e, { comandos = [], recebidos = [], paradaRapida = null, loja, quando = new Date(), chaveIA = '', buscar } = {}) {
+async function rodada(e, { comandos = [], recebidos = [], marketplaces, paradaRapida = null, loja, quando = new Date(), chaveIA = '', buscar } = {}) {
   const hoje = S.agora(quando), antes = e.mensagens.length; e = structuredClone(e); e.criado ||= hoje.iso; e.rodada++; e.alertas = [];
   const anota = d => e.decisoes.push({ dia: hoje.dia, hora: hoje.hora, ...d });
   const fala = de => (para, texto, tipo = 'mensagem', quem) => { const m = { dia: hoje.dia, hora: hoje.hora, rodada: e.rodada, de: quem || de, para, tipo, texto }, ult = [...e.mensagens].reverse().find(x => x.de === m.de && x.para === para && x.tipo === tipo); if (!ult || ult.texto !== texto) e.mensagens.push(m) };
   const agir = de => ({ tipo, campanha, motivo, sempre }) => { const c = e.campanhas.find(x => x.nome === campanha && x.situacao === 'autorizada'); if (!c || tipo !== 'pausar') return; if (!e.config.pausarSozinho && !sempre) { e.alertas.push({ nivel: 'grave', robo: de, id: 'pausa-' + c.id, texto: `Recomendo pausar ${campanha}: ${motivo}.` }); return } c.situacao = 'pausada'; c.motivo = motivo; anota({ robo: de, texto: `Pausei ${campanha}: ${motivo}.`, medir: true, campanha, antes: S.soma(e, S.menos(hoje.dia, 7), hoje.dia, campanha) }); fala(de)('todos', `Pausei ${campanha}: ${motivo}.`, 'acao') };
   const propor = p => { const hash = S.marca(p.dados); if (e.propostas.some(x => x.situacao === 'pendente' && x.tipo === p.tipo && x.dados.id === p.dados.id)) return; e.propostas.push({ ...p, id: `${p.tipo}-${p.dados.id}-${hash}`, hash, situacao: 'pendente', quando: hoje.dia }); fala('atlas')('everton', `Preciso da sua aprovação: ${p.titulo}. ${p.motivo}`, 'aprovacao') };
-  C.aplicar(e, comandos, hoje, anota);
+  const entradas = C.aplicar(e, comandos, hoje, anota);
   for (const r of recebidos) try { C.metricas(e, r, 'script') } catch (x) { e.alertas.push({ nivel: 'aviso', robo: 'target', id: 'script', texto: `O script do Google mandou números que não consegui ler: ${x.message}.` }) }
   if (paradaRapida && paradaRapida.ligada && !e.parada) { e.parada = { dia: hoje.dia, hora: hoje.hora, por: 'botão do painel' }; anota({ robo: 'everton', texto: 'Parada de emergência ligada pelo botão do painel.' }) }
   for (const p of e.propostas) if (p.situacao === 'pendente' && p.quando < S.menos(hoje.dia, 14)) { p.situacao = 'vencida'; anota({ robo: 'atlas', texto: `Proposta vencida sem resposta: ${p.titulo}.` }) }
@@ -32,6 +34,7 @@ async function rodada(e, { comandos = [], recebidos = [], paradaRapida = null, l
   const roda = async (id, f, r = e.robos[id]) => { if (!r.ligado) { r.fez = 'Pausado por você.'; return null } try { const x = await f(); r.ultima = `${hoje.dia} ${hoje.hora}`; if (typeof x === 'string') r.fez = x; r.erro = null; return x } catch (x) { r.erro = x.message.slice(0, 200); e.alertas.push({ nivel: 'grave', robo: id, id: 'erro-' + id, texto: `${id.toUpperCase()} parou com erro: ${r.erro}` }); return null } };
   e.dinheiro = profit.contar(e, hoje.dia);
   await roda('hunter', () => hunter(ctx('hunter')));
+  globalHunter({ e, loja, hoje, diz: fala('hunter') }, entradas.marketplaces ?? marketplaces);
   await roda('target', () => { const n = target.cuidar(ctx('target')); return n ? `Acompanhei ${n} campanha(s).` : 'Nenhuma campanha no ar para acompanhar.' });
   await roda('profit', () => profit.vigiar(ctx('profit')));
   const plano = await roda('atlas', () => atlas.negociar(ctx('atlas'))) || [];

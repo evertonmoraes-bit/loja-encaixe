@@ -39,8 +39,11 @@ jobs:
         run: |
           node tools/site/testar-busca.cjs catalogo.js --catalogo-ativo
           node tools/site/testar-parceiros.cjs
+          node tools/site/testar-hunter.cjs
+          node tools/site/testar-indicadores.cjs
           export NODE_PATH="$RUNNER_TEMP/og/node_modules"
           OG_CHROME="$(command -v google-chrome)" node tools/site/testar-compra.cjs
+          OG_CHROME="$(command -v google-chrome)" node tools/site/testar-v10.cjs
       - name: Anotar no registro
         id: registro
         if: github.event_name != 'push'
@@ -66,10 +69,10 @@ jobs:
           # Confere também a versão servida, aguardando a atualização dos caches.
           for i in {1..10}; do
             if curl -fsSL "https://lojaencaixe.com.br/produtos/?v=$GITHUB_SHA" -o "$RUNNER_TEMP/catalogo.html" &&
-              grep -q 'data-versao="8.1"' "$RUNNER_TEMP/catalogo.html" &&
+              grep -q 'data-versao="10.0"' "$RUNNER_TEMP/catalogo.html" &&
               curl -fsSL "https://lojaencaixe.com.br/site.js?v=$GITHUB_SHA" -o "$RUNNER_TEMP/site-publicado.js" &&
               cmp -s site.js "$RUNNER_TEMP/site-publicado.js"; then
-              echo "Catálogo 8.1 e site.js confirmados no domínio oficial."
+              echo "Catálogo 10.0 e site.js confirmados no domínio oficial."
               exit 0
             fi
             sleep 8

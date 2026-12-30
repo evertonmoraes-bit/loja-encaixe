@@ -44,16 +44,17 @@ const comCards = (t,lista) => t.replace('@cards@',()=>lista.join('\n'));
 const incluir = (html,conteudo) => html.replace(/(<main id="conteudo">)[\s\S]*?(<\/main>)/,(_,a,b)=>a+conteudo+b);
 const versaoVisitas=sha(fs.readFileSync(path.join(__dirname,'visitas.js'))).slice(0,10);
 function versoes(t,V) {
-  t=t.replace("connect-src 'self'", "connect-src 'self' https://injmeagkpmkhxdttlzet.supabase.co")
+  t=t.replace('data-versao="8.1"', 'data-versao="10.0"').replace("connect-src 'self'", "connect-src 'self' https://injmeagkpmkhxdttlzet.supabase.co")
      .replace('</footer>', '<div class="wrap"><p id="visitas-encaixe" hidden></p></div></footer>')
      .replace('</head>', '<script defer src="/tools/site/visitas.js?v='+versaoVisitas+'"></script></head>');
   return t.replace(/(site\.css|site\.js|catalogo\.js|config\.js)\?v=[0-9a-f]+/g,(_,f)=>V[f]);
 }
 function montar(html,{arq,r,V,TODOS,esc,cartao,PERFIL_ML,temML,amazon,fora}) {
   const n = TODOS.length, achados = TODOS.filter(p=>p.colecao==='achados').length;
-  const dados = id => TODOS.find(p=>p.id===id);
+  const dados = require('./base').existe;
+  const selecionarProduto = id => dados(id) ? require('./base').prod(id) : undefined;
   const contagem = t=>t.replace(/500 (?=produtos|itens)/g,n+' ').replace(/123 novidades/g,achados+' novidades').replace('Ver os 123','Ver os '+achados);
-  const selecionar = ids => ids.map(dados).filter(Boolean);
+  const selecionar = ids => ids.map(selecionarProduto).filter(Boolean);
   const card = (p,h) => cartao(r,p,{h,extra:' data-id="'+esc(p.id)+'"'});
   const area = t=>t.replaceAll('@raiz@',r);
   let menu = V8.menu(area(modelos.menu),r,TODOS);
@@ -67,13 +68,14 @@ function montar(html,{arq,r,V,TODOS,esc,cartao,PERFIL_ML,temML,amazon,fora}) {
       .replace(/12 opções/g,modelos.modelos.filter(t=>dados(t.match(/data-id="([^"]+)"/)[1])).length+' opções');
     html=html.replace(/<section class="hero escuro">[\s\S]*?<\/section>/,()=>topo);
   } else if(arq==='produtos/index.html'){
-    const ordem=selecionar(modelos.ordem), inclusoes=TODOS.filter(p=>!ordem.includes(p));
-    html=incluir(html,contagem(comCards(V8.catalogo(modelos.catalogo,TODOS),V8.intercalar([...inclusoes,...ordem]).sort((a,b)=>Number(temML(b))-Number(temML(a))).map(p=>card(p,'h2')))));
+    const ordem=selecionar(modelos.ordem), conhecidos=new Set(ordem), inclusoes=TODOS.filter(p=>!conhecidos.has(p));
+    const fila=V8.intercalar([...inclusoes,...ordem]).sort((a,b)=>Number(temML(b))-Number(temML(a)));
+    html=incluir(html,require('./vitrine10').catalogo(contagem(V8.catalogo(modelos.catalogo,TODOS)),fila));
   } else if(arq==='departamentos/academia.html'){
     const academia=modelos.academia.replace('18 opções',TODOS.filter(p=>p.dep==='academia' && ['Feminino','Masculino'].includes(p.grupo)).length+' opções');
     html=html.replace(/(<main id="conteudo">)[\s\S]*?(?=<section class="sec curta" id="g-(?:feminino|masculino)")/,(_,a)=>a+academia);
   } else if(arq.startsWith('produtos/')){
-    const p=dados(path.basename(arq,'.html'));
+    const p=selecionarProduto(path.basename(arq,'.html'));
     if(p && !p.asin) html=html.replaceAll('Ver ofertas na Amazon','Buscar na Amazon');
     if(p && ['selecao8','descobertas'].includes(p.colecao))html=html.replace('class="ficha"','class="ficha v8-ficha"');
     if(p && ['achados','selecao8','descobertas'].includes(p.colecao)){
@@ -82,7 +84,7 @@ function montar(html,{arq,r,V,TODOS,esc,cartao,PERFIL_ML,temML,amazon,fora}) {
       if(p.temaEncaixe && Object.hasOwn(require('./temas.json'),p.temaEncaixe))html=html.replace(/<a class="cat"[^>]*>.*?<\/a>/,()=>'<a class="cat" href="../descobertas/'+p.temaEncaixe+'.html">'+esc(require('./temas.json')[p.temaEncaixe].nome)+'</a>');
       else if(p.categoria) html=html.replace(/<a class="cat"[^>]*>.*?<\/a>/,()=>'<a class="cat" href="../produtos/?categoria='+encodeURIComponent(p.categoria)+'">'+esc(p.categoria)+'</a>');
     }
-    if(p && faixa(p) && !p.asin) {
+    if(p && faixa(p) && p.busca && !p.asin) {
       const extras='<div class="faixa-item">'+faixa(p)+'<small>Faixa sugerida. Confirme o preço no anúncio. <a href="'+amazon({...p,faixa:undefined})+'" '+fora+'>Ver todas as faixas na Amazon</a></small></div>';
       html=html.replace('<p class="resumo">',()=>extras+'<p class="resumo">');
     }
@@ -111,7 +113,7 @@ function colecoes({RAIZ,TODOS,mapa,CONTATO,SITE,ATUALIZADO,cartao,esc,amazon,tem
     const p=dados.get(t.match(/data-id="([^"]+)"/)[1]);
     if(!p)continue;
     const attrs=t.match(/<li class="prod"([^>]+)>/)[1];
-    if(temML(p)||p.asin||p.foto||p.ext) clima.push(cartao('../',p,{extra:attrs}));
+    if(temML(p)||p.shopee||p.asin||p.foto||p.ext) clima.push(cartao('../',p,{extra:attrs}));
     else clima.push(t.replace(/(<h3><a [^>]+>).*?<\/a>/,(_,a)=>a+esc(p.nome)+'</a>')
       .replace(/data-loja="amazon" href="[^"]*"/,()=> 'data-loja="amazon" href="'+amazon(p)+'"'));
   }

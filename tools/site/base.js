@@ -6,8 +6,9 @@ const { SITE, CONTATO, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, FOTO, GUIAS 
 
 const erro = m => { throw new Error(m) };
 const esc = t => String(t).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
-const prod = id => TODOS.find(p => p.id === id) || erro('Produto não existe: ' + id);
-const existe = id => TODOS.some(p => p.id === id);
+const porId = new Map(TODOS.map(p=>[p.id,p])), cadastro = new Map(TUDO.map(p=>[p.id,p]));
+const prod = id => porId.get(id) || erro('Produto não existe: ' + id);
+const existe = id => porId.has(id);
 const guia = id => GUIAS.find(g => g.id === id) || erro('Guia não existe: ' + id);
 const catDe = p => p.dep ? { ...DEPARTAMENTOS.find(d => d.id === p.dep), url: `departamentos/${p.dep}.html` } : { ...COMODOS.find(c => c.id === p.comodo), url: `categorias/${p.comodo}.html` };
 
@@ -25,7 +26,7 @@ const amazon = p => { const l = lojasDe(p).find(x => x.id === 'amazon'); return 
 const temML = p => lojasDe(p).some(l => l.id === 'ml');
 const comparavel = p => p.asin && p.ml_igual === 'sim' && temML(p);
 const acaoCurta = (l, p) => l.id === 'ml' ? 'Ver no Mercado Livre' : acao(l, p);
-const acao = (l, p) => l.id === 'amazon' && !p.asin ? 'Buscar na Amazon' : l.id === 'amazon' ? 'Ver preço na Amazon' : `Ver oferta${l.id === 'ml' || (l.id === 'amazon' && p.asin) ? '' : 's'} ${l.nome}`;
+const acao = (l, p) => l.id === 'shopee' ? 'Ver na Shopee' : l.id === 'amazon' && !p.asin ? 'Buscar na Amazon' : l.id === 'amazon' ? 'Ver preço na Amazon' : `Ver oferta${l.id === 'ml' || (l.id === 'amazon' && p.asin) ? '' : 's'} ${l.nome}`;
 const fora = 'target="_blank" rel="noopener sponsored"';
 
 /* ---------- posição na lista oficial ---------- */
@@ -45,9 +46,9 @@ const I = {
 const marca = '<svg viewBox="0 0 32 32" aria-hidden="true"><rect x="3" y="3" width="26" height="26" rx="6.5" fill="none" stroke="currentColor" stroke-width="4.5"/><rect x="11" y="11" width="10" height="10" rx="1.8" fill="#059669"/></svg>';
 const fotoReferencia = p => p.origem?.startsWith('Foto de referência de ');
 const fotoCompacta = p => !!p && ['achados', 'selecao8', 'descobertas'].includes(p.colecao) && !p.foto && !p.ext && !fs.existsSync(path.join(RAIZ, 'img/produtos', p.id + '-640.webp'));
-const arqFoto = (id, t) => { const p = TUDO.find(p => p.id === id) || {}; if (fotoCompacta(p)) t = 320; return `img/produtos/${p.foto || id}-${t}.${!p.foto && p.ext || 'webp'}` };   // "foto": imagem padrão da loja; "ext": foto enviada pelo painel em aparelho que não grava WebP
+const arqFoto = (id, t) => { const p = cadastro.get(id) || {}; if (fotoCompacta(p)) t = 320; return `img/produtos/${p.foto || id}-${t}.${!p.foto && p.ext || 'webp'}` };   // "foto": imagem padrão da loja; "ext": foto enviada pelo painel em aparelho que não grava WebP
 const junto = t => esc(t).replace(/\bWi-Fi\b/g, '<span class="nq">Wi-Fi</span>');
-const foto = (r, id, sizes, { alt, ja } = {}) => fotoCompacta(TUDO.find(p => p.id === id)) ? `<img src="${r}${arqFoto(id,320)}" data-original="${r}${arqFoto(id,320)}" width="${require("./versao7").dimensoes(id)[0]}" height="${require("./versao7").dimensoes(id)[1]}" alt="${esc(alt === undefined ? (FOTO[id] || '') : alt)}" ${ja ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">` : `<img src="${r}${arqFoto(id, 640)}" srcset="${[320, 640, 1000].map(t => `${r}${arqFoto(id, t)} ${t}w`).join(', ')}" sizes="${sizes}" width="640" height="640" alt="${esc(alt === undefined ? (FOTO[id] || '') : alt)}"${ja ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
+const foto = (r, id, sizes, { alt, ja } = {}) => fotoCompacta(cadastro.get(id)) ? `<img src="${r}${arqFoto(id,320)}" data-original="${r}${arqFoto(id,320)}" width="${require("./versao7").dimensoes(id)[0]}" height="${require("./versao7").dimensoes(id)[1]}" alt="${esc(alt === undefined ? (FOTO[id] || '') : alt)}" ${ja ? 'fetchpriority="high"' : 'loading="lazy"'} decoding="async">` : `<img src="${r}${arqFoto(id, 640)}" srcset="${[320, 640, 1000].map(t => `${r}${arqFoto(id, t)} ${t}w`).join(', ')}" sizes="${sizes}" width="640" height="640" alt="${esc(alt === undefined ? (FOTO[id] || '') : alt)}"${ja ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
 const larga = (r, id, sizes, { alt, ja } = {}) => `<img src="${r}img/larga/${id}-800.webp" srcset="${r}img/larga/${id}-800.webp 800w, ${r}img/larga/${id}-1600.webp 1600w" sizes="${sizes}" width="1600" height="900" alt="${esc(alt === undefined ? (FOTO[id] || '') : alt)}"${ja ? ' fetchpriority="high"' : ' loading="lazy"'} decoding="async">`;
 const G4 = '(max-width:640px) 46vw, (max-width:1080px) 30vw, 290px';
 const ogDe = arq => fs.existsSync(path.join(RAIZ, 'og', arq + '.jpg')) ? `og/${arq}.jpg` : 'og/inicio.jpg';
@@ -58,7 +59,7 @@ const botoes = (p, { peq, so } = {}) => lojasDe(p).filter(l => !so || l.id === s
 // marca: só a que está escrita no nome do produto. Acessório "para iPhone" não é da Apple, então fica sem marca.
 const MARCAS = ['MTX', 'NIG Brinquedos', 'Devir', 'Grow', 'Samsung', 'JBL', 'Logitech', 'Tapo', 'Soundcore', 'Roku', 'Epson', 'Kingston', 'ELG', 'Philips Walita', 'Stanley', 'Electrolux', 'Mondial', 'Elgin', 'Oster', 'Tramontina', 'Lyor', 'Nivea', 'Elseve', 'Dove', 'La Roche-Posay', 'CeraVe', 'Lola', 'Cetaphil', 'Neutrogena', 'Clear Men', 'WAP', 'Sparta', 'Scotch', 'Force Line', 'WD-40', 'Vonder', 'Clamper', 'Mor', 'Duracell', 'Sanremo', 'Cif', 'Finish', 'Lysoform', 'Scott', 'Pato', 'LEGO', 'Play-Doh', 'UNO', 'Fisher-Price', 'Bellacotton', 'Mibee', 'Glaco', 'Honey-Can-Do', 'Mega Bloks', 'Hot Wheels', 'Pampers', 'Huggies', 'MamyPoko', 'Turma da Mônica'];
 const marcaDe = p => { const n = ` ${p.nome.replace(/[:,]/g, ' ')} `; return /^Echo /.test(p.nome) ? 'Amazon' : p.dep === 'apple' ? (/ para iPhone /.test(n) ? '' : 'Apple') : MARCAS.find(m => n.includes(` ${m} `)) || '' };
-const tipoLink = p => temML(p) ? 'Anúncio no Mercado Livre' : p.asin ? (p.busca || fotoReferencia(p) ? 'Link direto' : 'Modelo exato') : 'Busca na Amazon';   // com ASIN o botão abre a página do produto; sem ele, uma busca
+const tipoLink = p => p.shopee ? 'Anúncio na Shopee' : temML(p) ? 'Anúncio no Mercado Livre' : p.asin ? (p.busca || fotoReferencia(p) ? 'Link direto' : 'Modelo exato') : 'Busca na Amazon';   // com ASIN o botão abre a página do produto; sem ele, uma busca
 // ordem da vitrine: primeiro quem abre o modelo exato; depois, as fotos realistas antes dos desenhos 3D. Fraldas ficam na ordem de tamanho.
 const vitrineDe = ps => ps.some(p => p.grupo === 'Fraldas') ? ps : ps.map((p, i) => [(p.asin ? 0 : fotoReferencia(p) || /inteligência artificial/.test(p.origem || '') || p.dep === 'apple' ? 1 : 2), i, p]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
 
@@ -106,13 +107,13 @@ let V; // o endereço do estilo e dos scripts muda junto com o arquivo: ninguém
 const versao = f => `${f}?v=${require('crypto').createHash('sha256').update(fs.readFileSync(path.join(RAIZ, f))).digest('hex').slice(0, 10)}`;
 const mapa = [];
 function pagina({ arq, r = '', titulo, desc, og, tipo = 'website', ld, corpo, aba = '', categoria = '', classe = '', busca = '', semIndice, scripts = [], mudou }) {
-  V = V || Object.fromEntries(['site.css', 'site.js', 'config.js', 'catalogo.js', 'comparar.js'].map(f => [f, versao(f)]));
+  V = V || Object.fromEntries(['site.css', 'site.js', 'config.js', 'catalogo.js', 'comparar.js', 'vitrine.js'].map(f => [f, versao(f)]));
   const url = SITE + arq.replace(/(^|\/)index\.html$/, '$1'), ini = r || './', aqui = k => k === aba || k === categoria ? ' aria-current="page"' : '';
   const menu = [['Produtos', `${r}produtos/`, 'produtos'], ['Comparar', `${r}comparar/`, 'comparar', 1], ['Guias', `${r}guias/`, 'guias'], ['Dúvidas', `${ini}#duvidas`, 'duvidas', 1], ['Sobre', `${r}sobre.html`, 'sobre', 1]];
   const abas = [['Início', ini, 'inicio', I.casa], ['Mais vendidos', `${r}mais-vendidos/`, 'mais-vendidos', I.podio], ['Categorias', `${r}categorias/`, 'categorias', I.grade], ['Ofertas', `${r}ofertas/`, 'ofertas', I.preco]];
   const html = `<!DOCTYPE html>
 <!-- Página gerada por tools/site/gerar.js. Não edite aqui: produtos e links ficam em dados/loja.json (painel da loja); IDs de afiliado, em config.js. -->
-<html lang="pt-BR" data-versao="8.1" data-raiz="${r}">
+<html lang="pt-BR" data-versao="10.0" data-raiz="${r}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -138,7 +139,7 @@ ${semIndice ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <link rel="preload" href="${r}fontes/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${r}fontes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${r}${V['site.css']}">
-${['config.js', 'catalogo.js', 'site.js', ...scripts].map(f => `<script src="${r}${V[f]}" defer></script>`).join('\n')}${ld ? `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>` : ''}
+${['config.js', 'catalogo.js', ...scripts.filter(f=>f==='vitrine.js'), 'site.js', ...scripts.filter(f=>f!=='vitrine.js')].map(f => `<script src="${r}${V[f]}" defer></script>`).join('\n')}${ld ? `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body${classe ? ` class="${classe}"` : ''}>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -168,7 +169,7 @@ ${corpo.trim()}
     <div>
       <a class="logo" href="${ini}">${marca}encaixe</a>
       <p>Indicações de produtos e guias de organização para casa. A venda, a entrega e a devolução são feitas pela loja parceira.</p>
-      <p><b>Publicidade.</b> ${AVISO} Compras qualificadas pelos links do Mercado Livre também podem gerar comissão.</p>
+      <p><b>Publicidade.</b> ${AVISO} Compras qualificadas pelos links do Mercado Livre e da Shopee também podem gerar comissão.</p>
     </div>
     <div><h2>Comprar</h2><ul>${VITRINES.map(v => `<li><a href="${r}${v.id}/">${v.nome}</a></li>`).join('')}<li><a href="${r}comparar/">Comparar lojas</a></li><li><a href="${r}produtos/">Todos os produtos</a></li></ul></div>
     <div><h2>Categorias</h2><ul>${DEPS.map(d => `<li><a href="${r}departamentos/${d.id}.html">${esc(d.nome)}</a></li>`).join('')}</ul></div>

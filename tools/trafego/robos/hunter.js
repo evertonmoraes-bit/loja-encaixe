@@ -22,7 +22,7 @@ function nota(p, loja, e, dia) {
   return { id: p.id, nome: p.nome, local, grupo: p.grupo || null, nota: total, confianca: coberto, partes: pt, falta, url: `${SITE}produtos/${p.id}.html`, generico: !p.asin && !!p.busca, busca: p.busca || null };
 }
 module.exports = function hunter({ e, loja, hoje, diz }) {
-  const vivos = loja.produtos.filter(p => p.ativo !== false && !p.foto), antes = new Map(e.ranking.map((r, i) => [r.id, i]));
+  const vivos = loja.produtos.filter(p => p.ativo !== false && !p.foto && (p.asin || p.busca?.trim())), antes = new Map(e.ranking.map((r, i) => [r.id, i]));
   const r = vivos.map(p => nota(p, loja, e, hoje.dia)).sort((a, b) => b.nota - a.nota || b.confianca - a.confianca || a.nome.localeCompare(b.nome));
   const novos = antes.size ? r.filter(x => !antes.has(x.id)) : [], vencidas = vivos.filter(p => p.posicao && p.posicao.data < menos(hoje.dia, 14));
   e.ranking = r; const t = r[0], ep = [...new Set(r.map(x => naEpoca(hoje.dia, x.local)).filter(Boolean).map(x => x[3]))];

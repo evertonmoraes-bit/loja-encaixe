@@ -15,7 +15,7 @@ const ORIGIN = preview ? "http://127.0.0.1:" + PORTA : process.env.CHAT_ALLOWED_
 let pausaAte = 0;
 const LIMITES = new Map();
 const FAQ = [
-  ["A Encaixe vende os produtos?", "Não. A Encaixe indica produtos e leva você até a loja parceira, que vende, cobra e entrega. Hoje são a Amazon e o Mercado Livre."],
+  ["A Encaixe vende os produtos?", "Não. A Encaixe indica produtos e leva você até a loja parceira, que vende, cobra e entrega. Veja o nome do parceiro no botão de cada produto."],
   ["Pago mais por comprar pelos links da Encaixe?", "Não. O preço é o mesmo de quem entra direto na loja. A loja pode pagar uma comissão à Encaixe pelas compras qualificadas."],
   ["Por que não aparece o preço aqui?", "Os preços mudam ao longo do dia. O valor certo é o que aparece no site da loja quando você abre o produto."],
   ["Como funcionam o frete e a devolução?", "Frete, prazo e devolução seguem as regras da loja parceira e aparecem na página do produto antes do pagamento."],
@@ -59,7 +59,7 @@ Quando houver dúvida, diga que o visitante deve conferir a ficha e a loja parce
 Indique no máximo três produtos. Use somente links exatos do catálogo, em texto simples, sem Markdown.
 Não prometa que um produto vende ou entrega. Não peça dados pessoais, pagamento ou senha.
 Se perguntarem sobre temas médicos, segurança ou violência, dê cautela comum e sugira orientação profissional quando apropriado.
-A loja não vende diretamente: vende a Amazon ou o Mercado Livre. Links podem ser páginas de indicação.
+A venda e a entrega são da loja parceira indicada na ficha. Os links de busca podem mostrar vários produtos.
 `;
 
 function responder(res, status, body) {

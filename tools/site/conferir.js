@@ -4,7 +4,7 @@ const fs = require('fs'), path = require('path'), RAIZ = path.resolve(__dirname,
 const { TAG, PERFIL_ML } = require('../../config.js'), R = require('../../painel/regras.js'), { AVISO, HOJE, arqFoto, lojasDe } = require('./base.js'), { LOJA, TODOS, SITE, CONTATO } = require('./dados.js');
 const TAG_DA_LOJA = 'lojaencaixe-20';   // ID de Associado da loja. Se um dia ele mudar de propósito, mude aqui e em config.js
 
-const erros = [], n = { paginas: 0, amazon: 0, ml: 0, internos: 0, imagens: 0 }, erro = (onde, m) => { const t = `${onde}: ${m}`; if (!erros.includes(t)) erros.push(t) };
+const erros = [], n = { paginas: 0, amazon: 0, shopee: 0, ml: 0, internos: 0, imagens: 0 }, erro = (onde, m) => { const t = `${onde}: ${m}`; if (!erros.includes(t)) erros.push(t) };
 if (TAG !== TAG_DA_LOJA) erro('config.js', `o ID de Associado é ${TAG}, mas o da loja é ${TAG_DA_LOJA}`);
 
 /* ---------- dados ---------- */
@@ -105,12 +105,16 @@ const existe = f => fs.existsSync(path.join(RAIZ, f)), titulos = new Map();
 // Analisa a grade, o botão principal da ficha e o botão fixo do celular.
 function conferirDestino(p, bloco, origem, rotulo, fixo = false) {
   const ml = lojasDe(p).find(l => l.id === 'ml');
+  const destinosShopee = [...bloco.matchAll(/<a\b[^>]*data-loja="shopee"[^>]*href="([^"]+)"[^>]*>/g)];
+  if (p.shopee ? destinosShopee.length !== 1 || des(destinosShopee[0][1])!==p.shopee : destinosShopee.length)
+    erro(origem, p.id + ': destino Shopee divergente em ' + rotulo);
   const parceiros = [...bloco.matchAll(/<a\b[^>]*data-loja="(ml|amazon)"[^>]*href="([^"]+)"[^>]*>/g)];
   const linksML = parceiros.filter(m => m[1] === 'ml');
   if (ml ? linksML.length !== 1 || parceiros[0] !== linksML[0] || des(linksML[0][2]) !== ml.href : linksML.length)
     erro(origem, p.id + ': confira o destino e a prioridade do Mercado Livre em ' + rotulo);
   const botoes = [...bloco.matchAll(/<a\b[^>]*href="([^"]+)"[^>]*>/g)]
     .filter(m => fixo ? m[1].startsWith('https://www.amazon.com.br/') : m[0].includes('data-loja="amazon"'));
+  if (!p.asin && !p.busca && p.shopee && !botoes.length) return;
   if (botoes.length !== 1) return erro(origem, p.id + ': esperado um botão Amazon em ' + rotulo);
   let alvo;
   try { alvo = new URL(des(botoes[0][1])) } catch { return erro(origem, p.id + ': endereço inválido em ' + rotulo) }
@@ -144,6 +148,19 @@ if (existe(arqGrade)) {
     if (cartoes.has(m[1])) erro(arqGrade, 'cartão repetido: ' + m[1]);
     cartoes.set(m[1], m[0]);
   }
+}
+// Reproduz todos os cartões incrementais com o código e o índice servidos ao navegador.
+const indice = JSON.parse(html('catalogo.js').split('const CATALOGO = ').slice(1).join('const CATALOGO = ').trim().slice(0,-1));
+const ordem = html(arqGrade).match(/data-ordem="([^"]+)"/)?.[1].split(' ') || [];
+if (ordem.length !== TODOS.length || indice.length !== TODOS.length || new Set(ordem).size !== TODOS.length ||
+    [...cartoes.keys()].join(' ') !== ordem.slice(0,24).join(' ')) erro(arqGrade,'ordem ou página inicial incompleta');
+const idsAtivos = new Set(ordem);
+for (const p of indice) {
+  if (!idsAtivos.has(p.id)) erro(arqGrade,'falta item na ordem do catálogo');
+  const cartao = require('../../vitrine').cartao(p,require('../../config').LOJAS);
+  if (cartoes.has(p.id) && cartoes.get(p.id) !== cartao) erro(arqGrade,'cartão estático divergente: '+p.id);
+  if ([...cartao.matchAll(/<a [^>]*data-loja=[^>]*>/g)].some(m=>!m[0].includes('rel="noopener sponsored"') || !m[0].includes('target="_blank"'))) erro(arqGrade,'atribuição ausente em '+p.id);
+  cartoes.set(p.id,cartao);
 }
 if (cartoes.size !== TODOS.length) erro(arqGrade, 'a quantidade de cartões difere do catálogo ativo');
 for (const p of TODOS) {
@@ -188,6 +205,9 @@ for (const f of paginas) {
         const m = u.pathname.match(/^\/dp\/(.+)$/); if (m && !R.ASIN.test(m[1])) erro(f, `ASIN errado: ${h}`);
       } else if (/(^|\.)(mercadoli(vre|bre)\.[a-z.]+|meli\.la)$/.test(u.hostname)) {
         if (/^www\.mercadolivre\.com\.br$/.test(u.hostname) && /^\/(ajuda|l)\//.test(u.pathname)) continue; n.ml++; pago(); if (h !== PERFIL_ML && R.lerML(h).link !== h) erro(f, `link do Mercado Livre sem o seu código: ${h}`);
+      } else if (u.hostname === 's.shopee.com.br') {
+        n.shopee++; pago();
+        if (!require('../../painel/global-hunter').linkValido(h) || !TODOS.some(p=>p.shopee===h)) erro(f,'Link Shopee não aprovado no cadastro');
       } else if (h.startsWith(SITE)) erro(f, `use o endereço interno: ${h}`); else if (h !== CONTATO.insta && !OUTROS.test(h) && !(f === 'creditos.html' && u.protocol === 'https:')) erro(f, `site de fora não previsto: ${h}`);
     } else if (/^(mailto|tel):/.test(h)) continue;
     else if (painel && h.startsWith('#')) continue;
@@ -206,7 +226,7 @@ const noMapa = new Set();
 for (const m of fs.readFileSync(path.join(RAIZ, 'sitemap.xml'), 'utf8').matchAll(/<loc>([^<]+)<\/loc>/g)) { let a = m[1].replace(SITE, ''); if (!a || a.endsWith('/')) a += 'index.html'; noMapa.add(a); if (!existe(a)) erro('sitemap.xml', `página que não existe: ${m[1]}`) }
 for (const f of paginas) if (!noMapa.has(f) && !/<meta name="robots" content="noindex/.test(fs.readFileSync(path.join(RAIZ, f), 'utf8'))) erro(f, 'página que sobrou: não faz mais parte da loja');
 
-const resumo = `${n.paginas} páginas, ${TODOS.length} produtos, ${n.webp} arquivos WebP de produtos, ${n.compactas} produtos só com miniatura, ${n.amazon} links da Amazon com ${TAG_DA_LOJA}, ${n.ml} links do Mercado Livre, ${n.internos} links internos e ${n.imagens} arquivos conferidos`;
+const resumo = `${n.paginas} páginas, ${TODOS.length} produtos, ${n.webp} arquivos WebP de produtos, ${n.compactas} produtos só com miniatura, ${n.amazon} links da Amazon com ${TAG_DA_LOJA}, ${n.ml} links do Mercado Livre, ${n.shopee} links da Shopee, ${n.internos} links internos e ${n.imagens} arquivos conferidos`;
 if (avisos.length && require.main === module) console.log(`Apple, ${avisos.length} para revisar (não impede a publicação):\n${avisos.map(a => ' - ' + a).join('\n')}`);
 if (erros.length) { console.log(`${resumo}.\n${erros.length} problema(s):\n${erros.slice(0, 60).map(e => ' - ' + e).join('\n')}${erros.length > 60 ? `\n … e mais ${erros.length - 60}` : ''}`); if (require.main === module) process.exit(1) }
 else console.log(`${resumo}: tudo certo.`);
