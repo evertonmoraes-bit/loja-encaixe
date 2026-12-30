@@ -298,7 +298,8 @@
   }
   const ORIGENS = [["", "Escolha"], ["Foto feita por nós", "Foto feita por mim"], ["Imagem criada pela Encaixe", "Imagem criada por mim ou para a Encaixe"], ["Imagem cedida pela marca, com autorização", "Cedida pela marca, com autorização"], ["Imagem de banco com licença de uso", "Banco de imagens, com licença"]];
   function telaProduto(id, oferta) {
-    const novo = !id, p = novo ? { id: "", nome: oferta?.nome || "", ml: "", bom: [], confira: [], combina: [], vitrines: [], posicao: null } : dados.produtos.find(x => x.id === id); if (!p) return [cabeca("Produto não encontrado"), h("a", { class: "btn linha", href: "#produtos" }, "Ver os produtos")];
+    const editorial = oferta && typeof LOTE_SHOPEE!=="undefined" ? LOTE_SHOPEE.rascunho(oferta) : null;
+    const novo = !id, p = novo ? { id: "", nome: oferta?.nome || "", ml: "", bom: [], confira: [], combina: [], vitrines: [], posicao: null, ...editorial } : dados.produtos.find(x => x.id === id); if (!p) return [cabeca("Produto não encontrado"), h("a", { class: "btn linha", href: "#produtos" }, "Ver os produtos")];
     let nova = null, original = null;   // imagem escolhida agora
     const ver = h("img", { class: "p-foto", alt: "Imagem do produto", width: 240, height: 240, src: novo ? "../img/produtos/padrao-640.webp" : verFoto(p) }), jeito = h("select", { "aria-label": "Enquadramento", hidden: true, onchange: () => refazer() }, h("option", { value: "1" }, "Mostrar a imagem inteira"), h("option", { value: "" }, "Cortar no centro")), msgFoto = h("p", { class: "p-pe", role: "status" }), semFoto = novo && h("small", {}, "Sem imagem, a loja mostra a caixa da Encaixe.");
     const refazer = async () => { nova = await preparar(original, !!jeito.value); ver.src = `data:image/${nova.ext === "jpg" ? "jpeg" : "webp"};base64,${nova[640]}` };
@@ -352,6 +353,7 @@
           if (dados.produtos.some(y=>y.id!==p.id && REGRAS.slug(y.nome)===REGRAS.slug(x.nome)))
             e.push({campo:"nome",msg:"Já existe uma ficha com esse nome. Confira o modelo e a quantidade."});
           x.shopee=oferta.link; x.shopeeConferida=hoje();
+          if (editorial && aprovada?.vendedorId===oferta.vendedorId) { x.shopeeItem=oferta.id; x.shopeeVendedor=oferta.vendedorId }
           x.segmento=REGRAS.slug(oferta.segmento);
           x.marca=oferta.marca;x.modelo=oferta.modelo;x.quantidade=oferta.quantidade;
           if(oferta.gtin)x.gtin=oferta.gtin;
@@ -463,8 +465,8 @@
   }
 
   /* ---------- navegação ---------- */
-  const NAV = [["inicio", "Início"], ["marketplaces", "Marketplaces"], ["ml", "Mercado Livre"], ["produtos", "Produtos"], ["mais", "Mais vendidos"], ["ofertas", "Ofertas"], ["categorias", "Categorias"], ["registro", "Registro"], ["chave", "Chave"]];
-  const TELAS = { inicio, marketplaces: () => CENTRAL.tela({h,loja:dados,hoje,botao}), preparar: id=>{
+  const NAV = [["inicio", "Início"], ["marketplaces", "Marketplaces"], ["shopee", "Shopee"], ["ml", "Mercado Livre"], ["produtos", "Produtos"], ["mais", "Mais vendidos"], ["ofertas", "Ofertas"], ["categorias", "Categorias"], ["registro", "Registro"], ["chave", "Chave"]];
+  const TELAS = { inicio, shopee: () => LOTE_SHOPEE.tela({h,loja:dados,hoje,botao,copiar}), marketplaces: () => CENTRAL.tela({h,loja:dados,hoje,botao}), preparar: id=>{
       const oferta = CENTRAL.candidato(id,dados.produtos,hoje());
       return oferta ? telaProduto(oferta.vincular||"",oferta) : [cabeca("Oferta sem aprovação atual"),h("a",{href:"#marketplaces"},"Voltar à Central")];
     }, ml: telaML, produtos: telaProdutos, produto: telaProduto, novo: () => telaProduto(""), mais: telaMais, ofertas: telaOfertas, categorias: telaCategorias, registro: telaRegistro, chave: telaChave, publicar: telaPublicar };

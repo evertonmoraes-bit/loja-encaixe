@@ -38,7 +38,17 @@ const CENTRAL = (() => {
   }
   function candidato(id,produtos,hoje){
     if (!fonte.ofertas) return null;
-    return analisar(produtos,fonte,hoje).hunter.ranking.find(o=>o.id===id&&(o.selecionado||o.vincular));
+    const o=analisar(produtos,fonte,hoje).hunter.ranking.find(o=>o.id===id&&(o.selecionado||o.vincular));
+    return o && {...o,vendedorId:fonte.ofertas.find(x=>x.id===id)?.vendedorId};
+  }
+  function lote(produtos,hoje){
+    if (!fonte.ofertas?.length) return new Map();
+    const vendedores=new Map(fonte.ofertas.map(x=>[x.id,x.vendedorId]));
+    const resultado=new Map();
+    for(const o of analisar(produtos,fonte,hoje).hunter.ranking){
+      if(!resultado.has(o.id)||o.selecionado)resultado.set(o.id,{...o,vendedorId:vendedores.get(o.id)});
+    }
+    return resultado;
   }
   function tela({h,loja,hoje,botao}) {
     const raiz=h('div',{class:'central'}), aviso=h('p',{role:'status',class:'mc-aviso'});
@@ -154,5 +164,5 @@ const CENTRAL = (() => {
     catch(e){aviso.textContent=e.message}
     return raiz;
   }
-  return {tela,candidato};
+  return {tela,candidato,lote};
 })();
