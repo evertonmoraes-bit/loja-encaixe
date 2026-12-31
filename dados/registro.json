@@ -160,5 +160,25 @@
    "posicoes": 61,
    "versao": 2
   }
+ },
+ {
+  "quando": "31/12/2026 às 14:23",
+  "titulo": "Tudo certo",
+  "itens": [
+   "1377 produtos, 1477 páginas e 13370 links de loja conferidos; os da Amazon estão todos com lojaencaixe-20.",
+   "Mais 50 produtos desde a última conferência.",
+   "Mais 50 produtos com botão do Mercado Livre desde a última conferência.",
+   "Para conferir o preço hoje: Filtro de linha Clamper, 5 tomadas; Kit de 12 potes herméticos Electrolux; Creme hidratante Cetaphil; Fone JBL Tune 530BT; SSD Kingston NV3 de 1 TB; Finish em tabletes para lava-louças, 30 unidades; Celular Samsung Galaxy A17 de 256 GB; Copo térmico Stanley Quencher 1,18 L."
+  ],
+  "n": {
+   "produtos": 1377,
+   "amazon": 11221,
+   "ml": 168,
+   "shopee": 0,
+   "comparador": 8,
+   "ofertas": [],
+   "posicoes": 61,
+   "versao": 2
+  }
  }
 ]
