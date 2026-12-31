@@ -80,7 +80,7 @@ async function teste() {
     await abrir('/painel/#shopee');
     await p.locator('.sp-lista .sp-card').first().waitFor();
     assert.equal(await p.locator('.sp-lista .sp-card').count(),5);
-    assert.equal(await p.locator('.sp-nums b').first().innerText(),'100');
+    assert.equal(await p.locator('.sp-nums b').first().innerText(),'128');
     assert.equal(await p.locator('.sp-lista a').count(),0);
     const lote=require('../../painel/shopee-100.json');
     await p.locator('.sp-filtros input').fill(lote[0].id);
@@ -92,6 +92,18 @@ async function teste() {
     await p.getByRole('button',{name:'Próximos',exact:true}).click();
     assert.equal(await p.locator('.sp-lista h2').first().innerText(),lote[5].nome);
     assert(!await p.evaluate(()=>localStorage.getItem('encaixe-painel-rascunho')));
+    await p.getByRole('link',{name:'Ver lote de 40 produtos'}).click();
+    await p.getByText('Lote de 40 produtos',{exact:true}).waitFor();
+    const grupo=require('../../painel/shopee-40.json');
+    assert.equal(await p.locator('.sp-nums b').first().innerText(),'40');
+    for(let i=0;i<8;i++){
+      const urls=await p.locator('.sp-lista code').allTextContents();
+      assert.deepEqual(urls,grupo.slice(i*5,i*5+5).map(x=>'https://shopee.com.br/product/'+x.vendedorId+'/'+x.id));
+      assert.equal(await p.locator('.sp-lista a').count(),0);
+      if(i<7)await p.getByRole('button',{name:'Próximos',exact:true}).click();
+    }
+    for (const w of [320,390,768,1366]) await largura(w);
+    assert(await p.getByRole('button',{name:'Próximos',exact:true}).isDisabled());
     await abrir('/painel/#marketplaces');
     await p.locator('.mc-cards').waitFor();
     assert.equal(await p.locator('.mc-canal').count(),3);

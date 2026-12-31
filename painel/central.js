@@ -39,14 +39,13 @@ const CENTRAL = (() => {
   function candidato(id,produtos,hoje){
     if (!fonte.ofertas) return null;
     const o=analisar(produtos,fonte,hoje).hunter.ranking.find(o=>o.id===id&&(o.selecionado||o.vincular));
-    return o && {...o,vendedorId:fonte.ofertas.find(x=>x.id===id)?.vendedorId};
+    return o;
   }
   function lote(produtos,hoje){
     if (!fonte.ofertas?.length) return new Map();
-    const vendedores=new Map(fonte.ofertas.map(x=>[x.id,x.vendedorId]));
     const resultado=new Map();
     for(const o of analisar(produtos,fonte,hoje).hunter.ranking){
-      if(!resultado.has(o.id)||o.selecionado)resultado.set(o.id,{...o,vendedorId:vendedores.get(o.id)});
+      if(!resultado.has(o.id)||o.selecionado)resultado.set(o.id,o);
     }
     return resultado;
   }

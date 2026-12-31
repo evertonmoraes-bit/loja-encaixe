@@ -110,6 +110,7 @@ const GLOBAL_HUNTER = (() => {
     const q = unidades(p);
     const ch = ['id:' + p.id], link = oferta ? p.link : p.shopee;
     if (linkValido(link)) ch.push('link:' + link);
+    if (!oferta && codigo(p.shopeeItem)) ch.push('id:' + p.shopeeItem);
     if (gtinValido(p.gtin)) ch.push('gtin:' + p.gtin.padStart(14, '0'));
     if (typeof p.asin === 'string' && /^[A-Z0-9]{10}$/.test(p.asin)) ch.push('asin:' + p.asin);
     const ml = p.mlId || (!oferta && p.ml_pagina?.match(/\bMLB-?\d+\b/)?.[0]);
@@ -181,7 +182,7 @@ const GLOBAL_HUNTER = (() => {
     if (faltam.length) motivos.push('Revisar pontos e evidências de ' + faltam.join(', ') + '.');
     else if (nota !== null && nota <= LIMITES.notaExclusiva) motivos.push('Pontuação de até 80.');
     return {
-      id: o.id, nome: o.nome, categoriaId: o.categoriaId, categoria: c?.caminho || null,
+      id: o.id, vendedorId: o.vendedorId, nome: o.nome, categoriaId: o.categoriaId, categoria: c?.caminho || null,
       marca, modelo, gtin:gtinValido(o.gtin)?o.gtin:null, quantidade, segmento, nota, pontos, motivos, duplicadoDe: null, selecionado: false,
       link, preco, comissao, diferencaPreco, marcaDetectada: marca ? !!procurar(marca) : null,
       data: Number.isFinite(dia(o.data)) ? o.data : null, fonte: FONTES.has(o.fonte) ? o.fonte : null, lote: null
@@ -210,10 +211,11 @@ const GLOBAL_HUNTER = (() => {
     const { indice, procurar } = indexar(produtos), { mapa, fila } = mapear(produtos, categorias, data);
     const linhas = ofertas.map((o, i) => ({ item: avaliar(o, i, mapa, data, procurar), chaves: chaves(o, true), origem:o }));
     // Um link não pode comprovar ao mesmo tempo a atribuição de dois produtos distintos.
-    const repetidos = new Set(), links = new Map(), conflitos = new Set(), porId = new Map(), ambiguos = new Set();
+    const repetidos = new Set(), links = new Map(), conflitos = new Set(), porId = new Map(), ambiguos = new Set(), vendedores = new Map();
     for (const { item } of linhas) {
       if (porId.has(item.id)) repetidos.add(item.id);
-      if (porId.has(item.id) && porId.get(item.id) !== item.link) ambiguos.add(item.id);
+      if (porId.has(item.id) && (porId.get(item.id) !== item.link || vendedores.get(item.id) !== item.vendedorId)) ambiguos.add(item.id);
+      vendedores.set(item.id,item.vendedorId);
       porId.set(item.id,item.link);
     }
     for (const { item } of linhas) if (ambiguos.has(item.id))

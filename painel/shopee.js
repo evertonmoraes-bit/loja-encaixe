@@ -5,10 +5,10 @@ const LOTE_SHOPEE = (() => {
   const origem = p => 'https://shopee.com.br/product/' + p.vendedorId + '/' + p.id;
   const normal = x => x.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
   const numero = v => typeof v==='string' && /^[1-9][0-9]{1,18}$/.test(v);
-  let itens;
-  function conferir(rows, deps) {
+  let itens, revisao;
+  function conferir(rows, deps, tamanho=100) {
     const ids=new Set(), nomes=new Set();
-    if(!Array.isArray(rows)||rows.length!==100) throw Error('Lote incompleto.');
+    if(!Array.isArray(rows)||rows.length!==tamanho) throw Error('Lote incompleto.');
     for(const r of rows){
       if(!numero(r?.id)||!numero(r.vendedorId)||ids.has(r.id)||!deps.has(r.dep)||
         ![1,2].includes(r.prioridade)||!Array.isArray(r.bom)||!Array.isArray(r.confira)||
@@ -18,6 +18,22 @@ const LOTE_SHOPEE = (() => {
       ids.add(r.id); nomes.add(normal(r.nome));
     }
     return rows;
+  }
+  // Reutiliza as fichas comuns aos dois lotes pelo par vendedor e item.
+  function sincronizar(base, grupo, deps) {
+    conferir(base,deps);
+    const anteriores=new Map(base.map(p=>[p.id,p]));
+    if(!Array.isArray(grupo)) throw Error('Seleção ausente.');
+    const selecao=grupo.map(p=>{
+      const anterior=anteriores.get(p?.id);
+      if(!anterior) return p;
+      if(p.vendedorId!==anterior.vendedorId || Object.keys(p).length!==2)
+        throw Error('Referência de vendedor ou item divergente.');
+      return anterior;
+    });
+    conferir(selecao,deps,40);
+    const todas=[...base,...selecao.filter(p=>!anteriores.has(p.id))];
+    return {todas:conferir(todas,deps,128),selecao};
   }
   function rascunho(oferta) {
     if(!oferta || oferta.vincular || !oferta.selecionado) return;
@@ -30,7 +46,7 @@ const LOTE_SHOPEE = (() => {
     const a=document.createElement('a'), url=URL.createObjectURL(new Blob([conteudo],{type:tipo}));
     a.download=nome; a.href=url; a.click(); setTimeout(()=>URL.revokeObjectURL(url),3000);
   };
-  function tela({h,loja,hoje,botao,copiar}) {
+  function tela({h,loja,hoje,botao,copiar,lote}) {
     const raiz=h('section',{class:'sp-lote'});
     const deps=new Map(loja.departamentos.map(d=>[d.id,d.nome]));
     const aviso=h('p',{class:'p-dica',role:'status'},'Carregando referências…');
@@ -40,19 +56,26 @@ const LOTE_SHOPEE = (() => {
       h('a',{href:'#marketplaces',class:'btn clara'},'Importar na Central')),aviso);
     async function carregar(){
       if(!itens){
-        const resposta=await fetch('shopee-100.json',{cache:'no-cache'});
-        if(!resposta.ok)throw Error('Falha na leitura.');
-        itens=conferir(await resposta.json(),deps);
+        const ler=async nome=>{
+          const resposta=await fetch(nome,{cache:'no-cache'});
+          if(!resposta.ok)throw Error('Falha na leitura.');
+          return resposta.json();
+        };
+        const [base,grupo]=await Promise.all([ler('shopee-100.json'),ler('shopee-40.json')]);
+        const resultado=sincronizar(base,grupo,deps);
+        itens=resultado.todas;
+        revisao=resultado.selecao;
       }
       const selecionadas=CENTRAL.lote(loja.produtos,hoje());
-      const dados=itens.map(p=>{
+      const somenteRevisao=lote==='40';
+      const dados=(somenteRevisao?revisao:itens).map(p=>{
         const o=selecionadas.get(p.id);
         const equivalente=loja.produtos.find(x=>(x.shopeeItem===p.id&&x.shopeeVendedor===p.vendedorId) ||
           (o?.link && x.shopee===o.link)|| REGRAS.slug(x.nome)===REGRAS.slug(p.nome));
         let estado='Aguardando link';
         if(equivalente) estado=equivalente.shopee && equivalente.shopeeItem===p.id &&
           equivalente.shopeeVendedor===p.vendedorId ? 'Já cadastrada':'Conferir duplicidade';
-        else if(o) estado=rascunho(o)?'Preparar ficha':'Revisar na Central';
+        else if(o) estado=o.vendedorId!==p.vendedorId?'Conferir vendedor':rascunho(o)?'Preparar ficha':'Revisar na Central';
         return {...p,estado};
       });
       const disponiveis=dados.filter(p=>p.estado==='Preparar ficha').length;
@@ -117,13 +140,17 @@ const LOTE_SHOPEE = (() => {
         }));
       }
       for(const el of [busca,cats,pri,estado])el.addEventListener(el===busca?'input':'change',()=>{pagina=0;render()});
-      raiz.append(resumo,guia,h('div',{class:'sp-filtros'},busca,cats,pri,estado),
+      const lotes=h('div',{class:'sp-controle'},
+        h('strong',{},somenteRevisao?'Lote de 40 produtos':'Todos os pré-cadastros'),
+        h('a',{class:'btn peq linha',href:somenteRevisao?'#shopee':'#shopee/40'},
+          somenteRevisao?'Ver todos os pré-cadastros':'Ver lote de 40 produtos'));
+      raiz.append(lotes,resumo,guia,h('div',{class:'sp-filtros'},busca,cats,pri,estado),
         h('div',{class:'sp-controle'},h('div',{},resultado,volta,avanca),h('div',{},limpar,csv,copiarGrupo)),lista);
       render();
     }
     carregar().catch(()=>{aviso.textContent='Não foi possível exibir o lote. Recarregue a página ou verifique a importação na Central.'});
     return raiz;
   }
-  return {tela,rascunho,conferir,origem};
+  return {tela,rascunho,conferir,sincronizar,origem};
 })();
 if(typeof module!=='undefined')module.exports=LOTE_SHOPEE;

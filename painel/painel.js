@@ -344,7 +344,7 @@
         for (const c of ["nome", "resumo", "texto", "alt", "palavras", "bom", "confira", "vitrines"]) x[c] = v[c];
         if (oferta) {
           const aprovada=CENTRAL.candidato(oferta.id,dados.produtos,hoje());
-          if (!v.shopee || !aprovada || aprovada.link!==oferta.link || aprovada.vincular!==oferta.vincular)
+          if (!v.shopee || !aprovada || aprovada.vendedorId!==oferta.vendedorId || aprovada.link!==oferta.link || aprovada.vincular!==oferta.vincular)
             e.push({campo:"shopee",msg:"Revalide o link e a oferta na Central."});
           if (!nova || !original || Math.min(original.naturalWidth,original.naturalHeight)<1000)
             e.push({campo:"autorizo",msg:"Escolha uma imagem autorizada da variante com pelo menos 1.000 px em cada lado."});
@@ -353,7 +353,7 @@
           if (dados.produtos.some(y=>y.id!==p.id && REGRAS.slug(y.nome)===REGRAS.slug(x.nome)))
             e.push({campo:"nome",msg:"Já existe uma ficha com esse nome. Confira o modelo e a quantidade."});
           x.shopee=oferta.link; x.shopeeConferida=hoje();
-          if (editorial && aprovada?.vendedorId===oferta.vendedorId) { x.shopeeItem=oferta.id; x.shopeeVendedor=oferta.vendedorId }
+          if (/^[1-9]\d+$/.test(oferta.id) && /^[1-9]\d+$/.test(oferta.vendedorId) && aprovada?.vendedorId===oferta.vendedorId) { x.shopeeItem=oferta.id; x.shopeeVendedor=oferta.vendedorId }
           x.segmento=REGRAS.slug(oferta.segmento);
           x.marca=oferta.marca;x.modelo=oferta.modelo;x.quantidade=oferta.quantidade;
           if(oferta.gtin)x.gtin=oferta.gtin;
@@ -466,7 +466,7 @@
 
   /* ---------- navegação ---------- */
   const NAV = [["inicio", "Início"], ["marketplaces", "Marketplaces"], ["shopee", "Shopee"], ["ml", "Mercado Livre"], ["produtos", "Produtos"], ["mais", "Mais vendidos"], ["ofertas", "Ofertas"], ["categorias", "Categorias"], ["registro", "Registro"], ["chave", "Chave"]];
-  const TELAS = { inicio, shopee: () => LOTE_SHOPEE.tela({h,loja:dados,hoje,botao,copiar}), marketplaces: () => CENTRAL.tela({h,loja:dados,hoje,botao}), preparar: id=>{
+  const TELAS = { inicio, shopee: lote => LOTE_SHOPEE.tela({h,loja:dados,hoje,botao,copiar,lote}), marketplaces: () => CENTRAL.tela({h,loja:dados,hoje,botao}), preparar: id=>{
       const oferta = CENTRAL.candidato(id,dados.produtos,hoje());
       return oferta ? telaProduto(oferta.vincular||"",oferta) : [cabeca("Oferta sem aprovação atual"),h("a",{href:"#marketplaces"},"Voltar à Central")];
     }, ml: telaML, produtos: telaProdutos, produto: telaProduto, novo: () => telaProduto(""), mais: telaMais, ofertas: telaOfertas, categorias: telaCategorias, registro: telaRegistro, chave: telaChave, publicar: telaPublicar };

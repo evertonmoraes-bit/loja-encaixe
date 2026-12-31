@@ -188,3 +188,11 @@ test('vínculo explícito preserva a busca e não conta como novo produto', () =
   assert.equal(p.busca,'pesquisa original');
   assert(!p.shopee);
 });
+
+test('um item não pode ser atribuído a dois vendedores nem recadastrado com outro link',()=>{
+  const o=oferta(33);
+  assert.equal(item(o).vendedorId,o.vendedorId);
+  assert.equal(avaliar([o,{...o,vendedorId:'outro'}]).selecionados.length,0);
+  const anterior={id:'outra-ficha',nome:'Título anterior',shopeeItem:o.id,shopeeVendedor:o.vendedorId};
+  assert.equal(avaliar([o],[anterior]).selecionados.length,0);
+});

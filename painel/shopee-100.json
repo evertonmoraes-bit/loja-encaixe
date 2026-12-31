@@ -453,15 +453,15 @@
   "id": "19098205730",
   "vendedorId": "1541348350",
   "dep": "utilidades",
-  "nome": "Aspirador portátil Gaabor GVCW-M15A 2 em 1",
-  "resumo": "O formato de mão ajuda a alcançar migalhas nos cantos do sofá ou do carro.",
-  "texto": "O Gaabor GVCW-M15A é uma opção para limpezas rápidas em áreas pequenas. Se a ideia é chegar entre as almofadas ou aos trilhos do banco, verifique o comprimento e a largura da ponta do bocal.",
+  "nome": "Aspirador Gaabor Smart Sweep GVCW-M15A 2 em 1",
+  "resumo": "Reservatório de 1,5 L e formato portátil para limpar piso, cantos e estofados.",
+  "texto": "Depois de aspirar a sala, passe ao espaço entre o braço e a almofada do sofá. Para essa tarefa, vale olhar quais bocais vêm na caixa e se a ponta mais estreita alcança a fresta.",
   "bom": [
-   "Corpo portátil para a limpeza de pequenas superfícies",
-   "Modelo GVCW-M15A da linha 2 em 1"
+   "Potência de 650 W.",
+   "Sucção de 16.000 Pa no modelo GVCW-M15A."
   ],
   "confira": [
-   "Confira os acessórios e a forma de alimentação."
+   "Confirme a tensão e os acessórios incluídos com o aspirador."
   ],
   "prioridade": 2
  },
@@ -469,15 +469,15 @@
   "id": "20298661096",
   "vendedorId": "811879342",
   "dep": "utilidades",
-  "nome": "Aspirador vertical Britânia BAS1200C de 1.200 W",
-  "resumo": "O formato 2 em 1 combina a limpeza do piso com o uso em espaços pequenos.",
-  "texto": "O Britânia BAS1200C permite passar do chão para uma área menor, como o assento do sofá. Para escolher um lugar onde guardar o aparelho, compare a altura da haste montada com o espaço livre no armário.",
+  "nome": "Aspirador vertical Britânia BAS1200C 2 em 1",
+  "resumo": "A base gira 360° para contornar cadeiras, e o aparelho também vira aspirador de mão.",
+  "texto": "Comece pelas migalhas debaixo da mesa e use o modo portátil nos assentos. O cabo tem alcance de até 5,5 m, uma boa referência para escolher de qual tomada partir.",
   "bom": [
-   "Configuração vertical e portátil",
-   "Potência de 1.200 W no modelo BAS1200C"
+   "Motor de 1.200 W e filtro HEPA.",
+   "Uso vertical no piso e portátil nos estofados."
   ],
   "confira": [
-   "Verifique a tensão e os bocais incluídos."
+   "Verifique a tensão do aparelho e os bocais que acompanham a versão escolhida."
   ],
   "prioridade": 2
  },
@@ -726,14 +726,14 @@
   "vendedorId": "811034337",
   "dep": "casa-e-cozinha",
   "nome": "Air fryer forno Philco PFR2200P de 12 L",
-  "resumo": "O formato de forno permite distribuir os alimentos em níveis diferentes.",
-  "texto": "Se o jantar combina legumes e frango, vale olhar a área de cada bandeja além dos 12 litros. A Philco PFR2200P tem potência de 1.800 W. Compare as medidas externas com a bancada e confira os acessórios da versão escolhida.",
+  "resumo": "Duas assadeiras para distribuir os alimentos e um cesto de 4 L para porções menores.",
+  "texto": "Para legumes em rodelas, as assadeiras deixam espaço para espalhar os pedaços. Já as batatas em palitos podem ir no cesto. Os 12 litros indicam a capacidade do forno inteiro. O painel também tem funções para reaquecer e desidratar.",
   "bom": [
-   "Formato de forno com abertura frontal",
-   "Capacidade de 12 litros e potência de 1.800 W"
+   "Potência de 1.800 W e temperatura de 80 °C a 200 °C.",
+   "Temporizador de até 90 minutos com desligamento automático."
   ],
   "confira": [
-   "Confira a tensão e quais bandejas acompanham a versão."
+   "Confira a tensão e se a oferta inclui as duas assadeiras, o cesto e o coletor."
   ],
   "prioridade": 2
  },
@@ -817,14 +817,14 @@
   "vendedorId": "388739239",
   "dep": "casa-e-cozinha",
   "nome": "Kit com 10 panos de prato estampados",
-  "resumo": "Dez panos de prato estampados para organizar as trocas e separar tarefas na cozinha.",
-  "texto": "Uma forma de dividir o kit é deixar cinco panos para a louça e cinco para a bancada. Para saber se as peças têm o tamanho que você prefere, meça um pano que já usa e compare com a largura e o comprimento informados para cada unidade.",
+  "resumo": "Dez peças para alternar durante a semana e separar os panos por tarefa.",
+  "texto": "Deixe uma pilha à mão para secar copos e outra para pratos e talheres. Se o kit tiver desenhos diferentes, dá até para escolher uma estampa para cada uso.",
   "bom": [
-   "Conjunto com 10 panos de prato",
-   "Acabamento estampado"
+   "Dez panos de cozinha no conjunto.",
+   "Estampas para compor a cozinha."
   ],
   "confira": [
-   "Confira a composição e as medidas de cada pano"
+   "Verifique as medidas, a composição do tecido e se os desenhos são sortidos."
   ],
   "prioridade": 2
  },
@@ -892,14 +892,15 @@
   "id": "21997092513",
   "vendedorId": "811879342",
   "dep": "casa-e-cozinha",
-  "nome": "Multiprocessador Britânia BMP900P 5 em 1",
-  "resumo": "Reúna várias etapas do preparo em uma base com acessórios intercambiáveis.",
-  "texto": "Na hora de preparar uma salada, o que muda o corte é o acessório usado. Confira quais discos e lâminas vêm com o BMP900P e compare o tamanho da tigela com a quantidade que você costuma preparar de uma vez.",
+  "nome": "Processador de alimentos Britânia BMP900P",
+  "resumo": "Para picar os temperos do refogado e adiantar o preparo dos legumes.",
+  "texto": "Para picar cebola, procure a lâmina de corte. Se a ideia é preparar salada de cenoura ralada e pepino fatiado, os acessórios de ralar e fatiar são decisivos na escolha da versão.",
   "bom": [
-   "Modelo Britânia BMP900P 5 em 1"
+   "Lâmina para picar ingredientes.",
+   "Preparo de pequenas porções para molhos e refogados."
   ],
   "confira": [
-   "Confira as peças incluídas e a tensão da versão selecionada."
+   "A potência varia entre as fichas do modelo. Confirme a etiqueta e os acessórios da caixa."
   ],
   "prioridade": 2
  },
@@ -1192,15 +1193,15 @@
   "id": "23198845672",
   "vendedorId": "502619181",
   "dep": "beleza",
-  "nome": "Trio de óleos de banho Nivea de 200 ml",
-  "resumo": "São 600 ml de óleo de banho divididos em três frascos de 200 ml.",
-  "texto": "Os três frascos de óleo de banho Nivea somam 600 ml. Quem divide a compra com outras pessoas pode separar um frasco de 200 ml para cada uma. Para repor uma versão específica, compare o nome da linha com o que aparece no seu rótulo.",
+  "nome": "Óleo de banho Nivea com 3 frascos de 200 ml",
+  "resumo": "O trio soma 600 ml em frascos separados para usar em casa ou levar na bolsa de treino.",
+  "texto": "Na linha de banho da Nivea, o óleo de 200 ml é um sabonete líquido que forma espuma. Quem divide a compra pode separar um frasco para cada pessoa sem precisar transferir o produto para outro recipiente.",
   "bom": [
-   "Três frascos de óleo de banho Nivea",
-   "200 ml por unidade"
+   "Três embalagens individuais de 200 ml.",
+   "Textura de óleo que faz espuma no banho."
   ],
   "confira": [
-   "Confirme a versão do óleo de banho e o volume de cada frasco."
+   "Confirme se os três frascos são da mesma versão do óleo de banho."
   ],
   "prioridade": 2
  },
@@ -1418,15 +1419,15 @@
   "id": "20299562331",
   "vendedorId": "339973519",
   "dep": "ferramentas",
-  "nome": "Kit com 5 fitas isolantes Hella de 19 mm × 5 m",
-  "resumo": "Cinco rolos de fita isolante de 19 mm de largura, com 25 metros no total.",
-  "texto": "Cada rolo de fita isolante Hella tem 5 m de comprimento e 19 mm de largura. O kit soma 25 m divididos em cinco rolos, o que permite separar um para cada caixa de ferramentas ou manter parte do conjunto de reserva.",
+  "nome": "Fita isolante Hella com 5 rolos de 19 mm × 5 m",
+  "resumo": "São 25 metros de fita no total, divididos em cinco rolos.",
+  "texto": "Para quem organiza ferramentas em mais de um local, o kit permite deixar um rolo em cada maleta e guardar os demais para reposição. Cada rolo tem 19 mm de largura.",
   "bom": [
-   "Kit com 5 fitas isolantes Hella",
-   "19 mm de largura e 5 m por rolo"
+   "Cinco rolos independentes.",
+   "Comprimento de 5 m por rolo."
   ],
   "confira": [
-   "Confira as cores e a especificação da fita."
+   "Consulte na embalagem as especificações de uso da fita para a aplicação desejada."
   ],
   "prioridade": 2
  },
@@ -1434,15 +1435,15 @@
   "id": "23397989109",
   "vendedorId": "939446263",
   "dep": "ferramentas",
-  "nome": "Lavadora de alta pressão Vonder LAV1600",
-  "resumo": "Compare a vazão e os acessórios da lavadora de alta pressão Vonder LAV1600.",
-  "texto": "Ao comparar lavadoras, coloque a vazão dos modelos na mesma unidade de medida, como litros por hora. No caso da Vonder LAV1600, confira também a tensão e quais acessórios acompanham a máquina para a tarefa que você tem em mente.",
+  "nome": "Lavadora de alta pressão Vonder LAV 1600",
+  "resumo": "O bico regulável permite alternar entre jato concentrado e em leque.",
+  "texto": "Na limpeza do quintal, o leque alcança uma faixa mais larga do piso. A mangueira de 5 m dá liberdade para circular em volta do carro, e o motor para quando você solta o gatilho.",
   "bom": [
-   "Lavadora de alta pressão Vonder",
-   "Referência LAV1600"
+   "Vazão de 306 litros por hora.",
+   "Lança com bico ajustável e acessório para detergente."
   ],
   "confira": [
-   "Compare a vazão e os acessórios que acompanham a máquina"
+   "Há versões de 127 V e 220 V. Selecione a tensão compatível com o local de uso."
   ],
   "prioridade": 2
  },
@@ -1450,15 +1451,15 @@
   "id": "19699244527",
   "vendedorId": "371728614",
   "dep": "roupas",
-  "nome": "Short feminino Selene sem costura em poliamida",
-  "resumo": "O short da Selene combina tecido de poliamida e modelagem sem costura.",
-  "texto": "Para escolher o short sem costura da Selene, compare as medidas de cintura e quadril com a tabela da marca. Observe a altura do cós e o comprimento da perna nas fotos para avaliar o caimento da peça de poliamida.",
+  "nome": "Short de treino Selene em poliamida sem costura",
+  "resumo": "Short fitness de modelagem sem costura para combinar com top ou camiseta.",
+  "texto": "Na hora de escolher entre um short curto e um mais comprido, a medida da parte interna da perna é a mais útil. Pegue seu short de treino preferido e meça da virilha até a barra.",
   "bom": [
-   "Short feminino da Selene.",
-   "Modelo sem costura."
+   "Confecção em poliamida.",
+   "Modelagem sem costura da linha fitness."
   ],
   "confira": [
-   "Compare as medidas de cintura e quadril com a tabela da marca."
+   "Consulte a tabela Selene para cintura e quadril e observe a altura do cós."
   ],
   "prioridade": 2
  },
@@ -1466,15 +1467,15 @@
   "id": "19897425032",
   "vendedorId": "800864347",
   "dep": "roupas",
-  "nome": "Sutiã tomara que caia Nayane Rodrigues com bojo e aro",
-  "resumo": "Para blusas e vestidos de ombros à mostra, o modelo combina bojo e aro.",
-  "texto": "O sutiã tomara que caia da Nayane Rodrigues tem bojo e aro. Antes de escolher o tamanho, confira as medidas do busto e da faixa logo abaixo dele na tabela da marca. Observe também a altura do bojo em relação ao decote que pretende usar.",
+  "nome": "Sutiã tomara que caia Nayane Rodrigues com aro e bojo",
+  "resumo": "Uma opção sem alças para decotes retos, vestidos de festa e blusas de um ombro só.",
+  "texto": "A linha superior do bojo é o detalhe que define se o sutiã vai aparecer no decote. Tenha à mão a peça com que pretende usá-lo e observe também o recorte das costas.",
   "bom": [
    "Modelagem tomara que caia.",
-   "Bojo e aro na mesma peça."
+   "Estrutura com aro e bojo."
   ],
   "confira": [
-   "Compare a altura do bojo com a do decote."
+   "Escolha o tamanho pela medida do busto e pela circunferência logo abaixo dele."
   ],
   "prioridade": 2
  },
@@ -1482,15 +1483,15 @@
   "id": "23897693321",
   "vendedorId": "389315825",
   "dep": "tecnologia",
-  "nome": "Smart TV Multi Roku de 43 polegadas Full HD TL082E",
-  "resumo": "Três entradas HDMI para conectar videogame, receptor e outros aparelhos.",
-  "texto": "A Multi TL082E reúne uma tela Full HD de 43 polegadas, Roku e conexão Wi-Fi. Para instalar em um rack, confira a distância entre os pés da TV. Se preferir a parede, compare a furação do aparelho com o suporte.",
+  "nome": "Smart TV Multi Roku TL082E de 43″ Full HD",
+  "resumo": "Três entradas HDMI para conectar videogame, receptor e notebook ao mesmo tempo.",
+  "texto": "A plataforma Roku reúne os aplicativos na tela inicial, e a TV se conecta à rede por Wi-Fi. Na hora de escolher o rack, use a distância entre os pés como referência. As 43 polegadas medem a tela na diagonal.",
   "bom": [
-   "Tela de 43 polegadas com resolução Full HD",
-   "Sistema Roku, Wi-Fi e três entradas HDMI"
+   "Tela de 43 polegadas com resolução Full HD.",
+   "Conexão Wi-Fi e três portas HDMI."
   ],
   "confira": [
-   "Confira a largura do rack e o padrão de fixação."
+   "Para instalação na parede, confira se a furação da TV é compatível com o suporte."
   ],
   "prioridade": 2
  },
@@ -1499,14 +1500,14 @@
   "vendedorId": "1386771889",
   "dep": "academia",
   "nome": "Bicicleta de spinning V3 para até 120 kg",
-  "resumo": "Na bicicleta de spinning V3, o limite de 120 kg se refere ao peso de quem pedala.",
-  "texto": "A V3 é uma bicicleta de spinning para pessoas de até 120 kg. Para comparar modelos, procure na ficha como se ajusta a resistência e qual é o peso do volante de inércia. Confira também quanto espaço a bicicleta ocupa montada.",
+  "resumo": "Pedale em casa com uma bicicleta estacionária para treinos de spinning.",
+  "texto": "Antes de reservar um canto da sala para a V3, considere o espaço dos pedais em movimento. Se duas pessoas vão usar a bicicleta, a faixa de ajuste do selim faz diferença na escolha.",
   "bom": [
-   "Bicicleta de spinning modelo V3.",
-   "Limite de 120 kg para quem pedala."
+   "Treino de bicicleta em ambiente interno.",
+   "Peso máximo indicado de 120 kg para quem pedala."
   ],
   "confira": [
-   "Confira as medidas da bicicleta montada."
+   "Veja a altura mínima e máxima do selim e como funciona o ajuste de resistência."
   ],
   "prioridade": 2
  }
