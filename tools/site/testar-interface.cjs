@@ -8,6 +8,10 @@ async function testar(){
     p.setDefaultTimeout(6500);
     await p.route('**/*',route=>{
       const u=new URL(route.request().url());
+      // Na etapa de ajuda local não há servidor. A etapa de falha da IA intercepta sua própria configuração.
+      if(u.origin===origem && u.pathname==='/config.js')return route.fulfill({
+        contentType:'application/javascript',body:fs.readFileSync('config.js','utf8').replace(/const CHAT_IA = [^;]+;/, 'const CHAT_IA = false;')
+      });
       const arq=path.resolve(raiz,'.'+decodeURIComponent(u.pathname)+(u.pathname.endsWith('/')?'index.html':''));
       if(u.origin===origem&&arq.startsWith(raiz+path.sep)&&fs.statSync(arq,{throwIfNoEntry:false})?.isFile())return route.fulfill({path:arq});
       erros.push(u.pathname);return route.abort();
@@ -123,7 +127,10 @@ async function testar(){
     await visita('/produtos/');
     await p.click('#chat-abrir');
     for(const [q,re] of [['quero perfume premium',/10 resultados/],['prazo de entrega',/CEP/],['meus favoritos',/coração/]]){
-      await p.fill('#chat-input',q);await p.press('#chat-input','Enter');assert.match(await p.locator('.ajuda-local').last().innerText(),re);
+      const respostas=p.locator('#chat-mensagens .ajuda-local'), n=await respostas.count();
+      await p.fill('#chat-input',q);await p.press('#chat-input','Enter');
+      await respostas.nth(n).waitFor();
+      assert.match(await respostas.last().innerText(),re);
     }
     await p.keyboard.press('Escape');assert(!await p.isVisible('#chat-painel'));
     console.log('Ajuda local conferida');

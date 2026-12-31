@@ -126,6 +126,14 @@ function conferirDestino(p, bloco, origem, rotulo, fixo = false) {
 // A imagem precisa corresponder ao próprio produto na grade e na ficha.
 function conferirFoto(p, bloco, origem, ficha) {
   const { arquivos, compacta, tamanho } = fotos.get(p.id);
+  // Exigir a identificação da ficha em vez de aceitar um ilustrativo no piloto.
+  const guia = require('./piloto').resumo(p);
+  if (guia) {
+    const trecho = ficha ? bloco.match(/<figure class="fotona-caixa decisao">[\s\S]*?<\/figure>/)?.[0] : bloco;
+    if(!trecho?.includes('data-sem-foto="'+p.id+'"') || /<img\b/.test(trecho) ||
+       (ficha && !trecho.includes('class="fotos-anuncio"'))) erro(origem,p.id+': guia ou destino das fotos divergentes');
+    return;
+  }
   const tag = ficha ? bloco.match(/class="fotona"[^>]*>\s*(<img\b[^>]*>)/)?.[1] : bloco.match(/<img\b[^>]*>/)?.[0];
   if (!tag) return erro(origem, p.id + ': imagem ausente');
   const a = Object.fromEntries([...tag.matchAll(/\s([\w-]+)="([^"]*)"/g)].map(m => [m[1], des(m[2])]));
@@ -208,6 +216,8 @@ for (const f of paginas) {
       } else if (u.hostname === 's.shopee.com.br') {
         n.shopee++; pago();
         if (!require('../../painel/global-hunter').linkValido(h) || !TODOS.some(p=>p.shopee===h)) erro(f,'Link Shopee não aprovado no cadastro');
+      } else if (Object.entries(require('./piloto').itens).some(([id,item])=>f==='produtos/'+id+'.html' && item.fonte===h)) {
+        if(!rel.includes('noopener')) erro(f,'falta proteção na fonte técnica');
       } else if (h.startsWith(SITE)) erro(f, `use o endereço interno: ${h}`); else if (h !== CONTATO.insta && !OUTROS.test(h) && !(f === 'creditos.html' && u.protocol === 'https:')) erro(f, `site de fora não previsto: ${h}`);
     } else if (/^(mailto|tel):/.test(h)) continue;
     else if (painel && h.startsWith('#')) continue;

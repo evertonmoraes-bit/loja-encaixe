@@ -46,11 +46,16 @@ const VITRINE = (() => {
       const texto = id==='ml' ? 'Ver no Mercado Livre' : id==='shopee' ? 'Ver na Shopee' : p.asin ? 'Ver preço na Amazon' : 'Buscar na Amazon';
       return `<a class="btn ${i?'outra':'compra'} peq" data-loja="${id}" href="${esc(href)}" target="_blank" rel="noopener sponsored" aria-label="${texto} — ${nome} (abre em outra aba)">${texto} ${seta}</a>`;
     }).join('');
+    const guia = p.escolha;
+    const voltar = typeof location!=='undefined' && location.protocol==='file:' ? '../index.html' : '../';
+    const info = guia ? `<p class="pl-uso" data-sem-foto="${id}"><b>Para quem quer</b>${esc(guia.uso.charAt(0).toLowerCase()+guia.uso.slice(1))}.</p>
+      <p class="pl-observe">${esc(guia.atencao)}</p>
+      <div class="pl-atalhos"><a href="../produtos/${id}.html">Ver detalhes</a>${guia.comparar?`<a href="${voltar}?fone=${id}#comparar-fones">Comparar</a>`:''}</div>` : '';
     return `<li class="prod" data-id="${id}" data-segmento="${p.segmento}">
-      <span class="moldura"><img ${imagem} alt="" loading="lazy" decoding="async"></span>
+      ${guia?'':`<span class="moldura"><img ${imagem} alt="" loading="lazy" decoding="async"></span>`}
       <div class="corpo"><span class="cat">${esc(p.cat)} · ${linhas[p.segmento]}</span>
-      <h2><a href="../produtos/${id}.html">${nome}</a></h2><p>${esc(p.resumo)}</p></div>
-      <div class="pe"><span class="tipo">${p.ref ? 'Foto de referência' : p.shopee ? 'Confira a variante' : 'Imagem ilustrativa'}</span>${botoes}<small class="legenda-afiliado">Link de afiliado</small></div></li>`;
+      <h2><a href="../produtos/${id}.html">${nome}</a></h2>${info || `<p>${esc(p.resumo)}</p>`}</div>
+      <div class="pe"><span class="tipo">${guia ? 'Ver fotos no anúncio' : p.ref ? 'Foto de referência' : p.shopee ? 'Confira a variante' : 'Imagem ilustrativa'}</span>${botoes}<small class="legenda-afiliado">Link de afiliado</small></div></li>`;
   }
   return {cartao, linha, linhas, destinos, direto};
 })();

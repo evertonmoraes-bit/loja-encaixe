@@ -50,6 +50,9 @@
     if (noPerfil() || (!location.hash && (/^(ig|instagram)$/i.test(origem) ||
         /^https:\/\/([a-z0-9-]+\.)*instagram\.com(\/|$)/i.test(document.referrer) ||
         /Instagram/i.test(navigator.userAgent)))) feed.open=true;
+    // Acesso vindo do perfil social deve encontrar atalhos mesmo em telas pequenas.
+    if(feed.open && !location.hash && document.querySelector(".pl-inicio"))
+      document.querySelector(".pl-inicio").before(feed.parentElement);
     window.addEventListener("hashchange",()=>{ if (noPerfil()) feed.open=true });
   }
 
@@ -62,9 +65,13 @@
     .replace(/(\d)(?=btus?\b)/g,"$1 ")
     .replace(/\b(btus?)\s*\/\s*h\b/g,"$1")
     .replace(/(\d)\s*v(?:olts?)?\b/g,"$1v")
-    .replace(/\b(\d+)[,.](\d+)(?=\b|(?:ml|kg|cm|mm|litros?|l)\b)/g,"$1decimal$2")
+    .replace(/\b(\d+)[,.](\d+)(?=\b|(?:ml|kg|cm|mm|litros?|l|w|watts?)\b)/g,"$1decimal$2")
     .replace(/(\d)\s*litros?\b/g,"$1l")
-    .replace(/(\d)\s*(gb|tb|mb|ml|kg|cm|mm|l)\b/g,"$1$2")
+    .replace(/(\d)\s*mililitros?\b/g,"$1ml")
+    .replace(/(\d)\s*(?:quilos?|quilogramas?)\b/g,"$1kg")
+    .replace(/(\d)\s*gramas?\b/g,"$1g")
+    .replace(/(\d)\s*watts?\b/g,"$1w")
+    .replace(/(\d)\s*(gb|tb|mb|ml|kg|cm|mm|l|w|g|mah)\b/g,"$1$2")
     .replace(/\b(iphone|ipad|fit|airpods?)(?=\d)/g,"$1 ")
     .replace(/\b(iphone \d+)(?=pro\b|promax\b)/g,"$1 ")
     .replace(/\b(iphone \d+) e$/g,"$1e")
@@ -74,7 +81,10 @@
     .replace(/\bwi[ -]?fi\b/g,"wifi")
     .replace(/\b(com|sem) fios?\b/g,"$1fio")
     .replace(/\bair[ -]?frye?rs?\b/g,"air fryer")
-    .replace(/\b(?:fritadeiras? sem oleo|fritadeiras? a ar)\b/g,"air fryer")
+    .replace(/\bfritadeiras? (?:sem oleo|a ar|de ar)\b/g,"air fryer")
+    .replace(/\b(?:televisor(?:es)?|televisao|televisoes)\b/g,"tv")
+    .replace(/\bcarregador(?:es)? portat(?:il|eis)\b/g,"power bank")
+    .replace(/\bpowerbanks?\b/g,"power bank")
     .replace(/\bfones? (?:de )?ouvidos?\b/g,"fone")
     .split(/[^a-z0-9]+/).filter(Boolean);
   const sinonimos = new Map([
@@ -82,6 +92,8 @@
     ["smartphone","celular"],["headphone","fone"],["laptop","notebook"],["pc","computador"],
     ["fragrancia","perfume"],["wireless","semfio"],["litro","l"],["fritadeira","air fryer"],
     ["lencois","lencol"],["paes","pao"],["caes","cao"],["portateis","portatil"],
+    ["automovel","carro"],["automoveis","carro"],["refrigerador","geladeira"],["refrigeradores","geladeira"],
+    ["verticais","vertical"],["digitais","digital"],["multifuncionais","multifuncional"],
     ["celulares","celular"],["infantis","infantil"],["pinceis","pincel"],["papeis","papel"],["moveis","movel"]
   ]);
   const termoBase = x => {
@@ -177,10 +189,11 @@
     }
     return resultados.sort((a,b)=>b.prioridade-a.prioridade || b.nota-a.nota).map(x=>x.p);
   }
+  const enderecoCatalogo=raiz+"produtos/"+(location.protocol==="file:"?"index.html":"");
   const naAmazon = texto => {
     const a = document.createElement("a");
     // Uma falha no carregamento da configuração não deve abrir uma busca sem atribuição.
-    a.href = raiz + "produtos/";
+    a.href = enderecoCatalogo;
     a.textContent = "Explorar o catálogo da Encaixe";
     if (!texto.trim() || typeof amazon?.url !== "function" || typeof TAG !== "string" || !TAG) return a;
     const link = amazon.url(texto);
@@ -202,20 +215,41 @@
     if (texto.length < 2) { fechar(); $("busca-aviso").textContent = ""; return }
     const todos = achar(texto);
     const achados = contextoBusca ? todos.filter(contextoBusca.filtro) : todos;
-    for (const p of achados.slice(0, 6)) {
-      const a = document.createElement("a"), img = new Image(52, 52), s = document.createElement("span"), b = document.createElement("b"), m = document.createElement("small");
-      a.href = `${raiz}produtos/${p.id}.html`; img.src = `${raiz}img/produtos/${p.foto || p.id}-320.${p.ext || "webp"}`; img.alt = ""; b.textContent = p.nome; m.textContent = p.cat; s.append(b, m); a.append(img, s); caixa.append(a);
+    // Não ilustrar resultados com fotos de referência. A sugestão de categoria
+    // parte das próprias fichas encontradas, inclusive com filtros combinados.
+    const prefixo=semAcento(texto);
+    const categoria=prefixo.length>=3 && achados.find(p=>p.cat && semAcento(p.cat).startsWith(prefixo))?.cat;
+    const sugerirCategoria=categoria && !contextoBusca?.categoria;
+    for (const p of achados.slice(0, sugerirCategoria?5:6)) {
+      const a = document.createElement("a"), b = document.createElement("b"), m = document.createElement("small");
+      a.href = `${raiz}produtos/${p.id}.html`; a.className="busca-ficha";
+      b.textContent = p.nome; m.textContent = p.cat;
+      a.append(b, m); caixa.append(a);
+    }
+    if(sugerirCategoria){
+      const q=new URLSearchParams(contextoBusca?location.search:"");
+      q.delete("busca"); q.set("categoria",categoria);
+      const a=document.createElement("a"); a.className="busca-categoria";
+      a.href=enderecoCatalogo+"?"+q;
+      a.textContent="Explorar a categoria "+categoria;
+      caixa.append(a);
     }
     if (achados.length || todos.length) {
       const a = document.createElement("a");
       a.className = "todos";
       const q = achados.length && contextoBusca ? new URLSearchParams(location.search) : new URLSearchParams();
-      q.set("busca", texto); a.href = raiz+"produtos/?"+q;
+      q.set("busca", texto); a.href = enderecoCatalogo+"?"+q;
       const n = achados.length || todos.length;
       a.textContent = "Ver "+n+(n===1?" resultado":" resultados")+(!achados.length?" no catálogo inteiro":contextoBusca?.ativo?" com os filtros atuais":"");
       caixa.append(a);
     } else {
-      const q = document.createElement("p"); q.append("Nenhum produto encontrado. ", naAmazon(texto)); caixa.append(q);
+      const q = document.createElement("p"), a=document.createElement("a");
+      q.textContent="Nenhum produto encontrado. Tente menos palavras ou confira a grafia.";
+      a.className="todos"; a.href=enderecoCatalogo; a.textContent="Explorar o catálogo";
+      caixa.append(q);
+      const externa=naAmazon(texto);
+      if(externa.target==="_blank"){externa.className="busca-categoria";caixa.append(externa)}
+      caixa.append(a);
     }
     $("busca-aviso").textContent = achados.length ? `${achados.length} ${achados.length > 1 ? "produtos encontrados" : "produto encontrado"}` :
       todos.length ? "Há resultados no catálogo inteiro, mas nenhum com os filtros atuais." : "Nenhum produto encontrado";
@@ -223,6 +257,7 @@
   }
   const fechar = () => { caixa.hidden = true };
   if (campo) {
+    if(location.protocol==="file:")forma.action=enderecoCatalogo;
     const apagar=document.createElement("button");
     apagar.type="button"; apagar.className="apagar-busca"; apagar.setAttribute("aria-label","Limpar busca");
     apagar.textContent="×"; apagar.hidden=true; forma.append(apagar);
@@ -403,6 +438,25 @@
     });
     const restaurar=()=>Math.max(passo,Number(history.state?.itens)||passo);
     let limite=restaurar();
+    // Para cada filtro, conte o que sobraria com a nova opção e os demais
+    // critérios preservados. Uma opção ativa continua visível para remoção.
+    const grupos={categoria:categorias,colecao:grupo,segmento:linha};
+    const rotulos=new Map(Object.values(grupos).flatMap(c=>Array.from(c.options,o=>[o,o.value==="selecao8"?"Novidades":o.text])));
+    function refinar(base,combina) {
+      for(const [chave,controle] of Object.entries(grupos)){
+        for(const o of controle.options){
+          if(!o.value)continue;
+          const n=base.filter(combina({[chave]:o.value})).length;
+          o.hidden=!n&&!o.selected;
+          o.disabled=o.hidden;
+          o.text=rotulos.get(o)+" ("+n+")";
+        }
+      }
+      for(const b of segmento.querySelectorAll("button[data-loja]")){
+        const mercado=b.dataset.loja;
+        b.hidden=!!mercado && b.getAttribute("aria-pressed")!=="true" && !base.some(combina({loja:mercado}));
+      }
+    }
     const mostrar=(reset=false)=>{
       const q=ler(), termo=(q.get("busca")||"").trim(), loja=["ml","amazon","shopee"].includes(q.get("loja"))?q.get("loja"):"";
       const cat=opcoes.find(x=>semAcento(x)===semAcento(q.get("categoria")||""))||"";
@@ -411,7 +465,6 @@
       const tipo=Object.hasOwn(VITRINE.linhas,q.get("segmento"))?q.get("segmento"):"";
       linha.value=tipo;
       const soFavoritos=colecao==="favoritos";
-      atualizarLista=soFavoritos?()=>mostrar():()=>{};
       if(reset)limite=passo;
       categorias.value=cat; grupo.value=colecao; ordemLista.value=ordemAtual;
       if(campo && document.activeElement!==campo) campo.value=termo;
@@ -423,15 +476,18 @@
       segmento.querySelectorAll("button").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.loja===loja)));
       limpar.disabled=!(tipo||loja||cat||colecao||ordemAtual||termo);
       const base=termo?achar(termo):ordem;
-      const filtro=p=>p&&filtrarCat(p,cat)
-        && (!tipo||p.segmento===tipo)
-        && (!loja||(loja==="amazon" ? p.asin||p.busca : p[loja]))
-        && (!soFavoritos||favoritos.has(p.id))
-        && (colecao!=="selecao8"||p.colecao==="selecao8")
-        && (colecao!=="achados"||p.colecao==="achados")
-        && (colecao!=="direto"||VITRINE.direto(p,loja))
-        && (colecao!=="buscas"||(!p.asin&&p.busca));
-      contextoBusca={filtro,ativo:!!(cat||loja||colecao||tipo),pesquisar:valor=>{
+      const combina=({categoria=cat,segmento=tipo,loja:mercado=loja,colecao:grupo=colecao}={})=>p=>p&&filtrarCat(p,categoria)
+        && (!segmento||p.segmento===segmento)
+        && (!mercado||(mercado==="amazon" ? p.asin||p.busca : p[mercado]))
+        && (grupo!=="favoritos"||favoritos.has(p.id))
+        && (grupo!=="selecao8"||p.colecao==="selecao8")
+        && (grupo!=="achados"||p.colecao==="achados")
+        && (grupo!=="direto"||VITRINE.direto(p,mercado))
+        && (grupo!=="buscas"||(mercado!=="ml"&&!p.asin&&p.busca));
+      const filtro=combina();
+      refinar(base,combina);
+      atualizarLista=soFavoritos?()=>mostrar():()=>refinar(base,combina);
+      contextoBusca={filtro,categoria:cat,ativo:!!(cat||loja||colecao||tipo),pesquisar:valor=>{
         alterar("busca",valor); expandir(false); titulo.focus();
       }};
       const selecionados=base.filter(filtro);
@@ -443,7 +499,8 @@
       titulo.textContent=tipo&&!termo?"Encaixe "+VITRINE.linhas[tipo]:loja==="shopee"&&!termo&&!cat&&!colecao?"Seleção da Shopee":loja==="ml"&&!termo&&!cat&&!colecao&&temML?"Seleção do Mercado Livre":soVitrine?"Vitrine no Mercado Livre":termo?'Resultados para “'+termo+'”':nomes[colecao]||cat||"Todos os produtos";
       const detalhe=tipo==="atacado"?"Kits e multipacks. Compare o custo por unidade com frete. A compra é feita na loja parceira.":tipo?"Seleção editorial. Confirme modelo, preço e frete no anúncio.":soFavoritos?"Os favoritos ficam salvos neste navegador.":colecao==="selecao8"||colecao==="achados"||colecao==="buscas"?"Imagens ilustrativas. Confira os modelos na loja parceira.":colecao==="direto"?"Confira o modelo e o preço no anúncio da loja parceira.":"Confira o preço e o modelo na loja parceira.";
       const quantidade=(exibidos<n?exibidos+" de ":"")+n+(n===1?" produto":" produtos");
-      sub.textContent=soVitrine?"Confira a vitrine geral da Encaixe no Mercado Livre.":quantidade+" · "+detalhe;
+      const aviso=termo&&!ordemAtual?"O nome e a categoria têm prioridade na busca.":detalhe;
+      sub.textContent=soVitrine?"Confira a vitrine geral da Encaixe no Mercado Livre.":quantidade+(n?" · "+aviso:"");
       concluir.textContent=n?"Ver "+n+(n===1?" produto":" produtos"):"Fechar filtros";
       ativos.replaceChildren();
       for(const [k,valor] of [["busca",termo],["categoria",cat],["colecao",nomes[colecao]],["segmento",tipo?"Encaixe "+VITRINE.linhas[tipo]:""],["loja",loja==="shopee"?"Shopee":loja==="ml"?"Mercado Livre":loja==="amazon"?"Amazon":""]]){
@@ -463,7 +520,28 @@
             const link=document.createElement("a"); link.href="?"+new URLSearchParams({busca:termo});
             link.textContent="Ver "+base.length+(base.length===1?" resultado":" resultados")+" sem filtros";
             vazio.append("Nenhum produto com esses filtros. ",link);
-          }else vazio.append("Nenhum item para essa combinação. Experimente limpar os filtros. ");
+          }else if(termo){
+            const h=document.createElement("h2"), texto=document.createElement("p"), opcoes=document.createElement("div");
+            h.textContent="Não encontramos produtos para essa busca.";
+            texto.textContent="Tente menos palavras, confira a grafia ou explore as categorias.";
+            opcoes.className="busca-recuperar";
+            const rever=document.createElement("button");
+            rever.className="btn escura busca-rever"; rever.type="button"; rever.textContent="Rever busca";
+            rever.onclick=()=>{campo.focus();campo.select();fechar()};
+            opcoes.append(rever);
+            if(maisCats?.showModal){
+              const ver=document.createElement("button"); ver.type="button"; ver.className="btn linha";
+              ver.textContent="Ver categorias"; ver.onclick=()=>maisCats.showModal();
+              opcoes.append(ver);
+            }else{
+              const a=document.createElement("a"); a.href=enderecoCatalogo; a.textContent="Ver catálogo";
+              opcoes.append(a);
+            }
+            vazio.append(h,texto,opcoes);
+          }else{
+            const a=document.createElement("a"); a.href=enderecoCatalogo; a.textContent="Limpar filtros";
+            vazio.append("Nenhum item para essa combinação. ",a);
+          }
           if(loja==="ml"){
             const link=document.createElement("a");link.href="?loja=ml";
             link.textContent="Ver toda a seleção do Mercado Livre";vazio.append(" ",link);
@@ -586,13 +664,32 @@
       chatPainel.hidden=true; chatAbrir.setAttribute("aria-expanded","false");
     });
   }
+  // Consultas da vitrine usam o mesmo índice publicado que a página de produtos.
+  // Uma busca sem correspondências não deve sugerir um item de outro parceiro.
+  function buscaShopee(texto) {
+    return /\b(shopee|collshp)\b/.test(texto) &&
+      !/\b(amazon|mercado livre|frete|entrega|prazo|troca|devolucao|pedidos?|rastreio|reembolso|pagamento|pix|boleto|parcelas?|parcelamento|cupom|afiliados?|comissao|favorit[oa]s?|salvos?|funciona|regras|politica|atendimento)\b/.test(texto);
+  }
+  function termosDaAjuda(texto) {
+    return palavras(texto).filter(t=>!LIGACAO.has(t)&&!/^(ola|oi|bom|dia|boa|tarde|noite|quero|preciso|procuro|me|mostre|mostra|indique|busco|buscar|ver|um|uma|qual|quais|tem|voces|como|onde|posso|comprar|encontrar|melhor|mim|por|favor|que|quanto|custa|preco|valor|escolher|sugestao|sugestoes)$/.test(t));
+  }
   function ajudaLocal(pergunta){
     const texto=semAcento(pergunta);
     const bloco=document.createElement("div"); bloco.className="chat-msg bot ajuda-local";
     function opcao(destino,rotulo){
       const a=document.createElement("a"); a.href=raiz+destino;a.textContent=rotulo;bloco.append(a);
     }
-    if (/\b(frete|entrega|prazo|troca|devolucao|pedido|rastreio|reembolso)\b/.test(texto)){
+    if (buscaShopee(texto)) {
+      const consulta=termosDaAjuda(texto.replace(/(?:https?:\/\/)?collshp\.com\/lojaencaixe\/?/g," "))
+        .filter(t=>!/^(shopee|collshp|lojaencaixe|loja|encaixe|vitrines?|selecao|catalogo|produtos?|itens|ofertas?|disponiveis|disponivel|opcoes|novidades|achadinhos|recomendacoes|melhores|mostrar|recomenda|temos|ha|esta|estao)$/.test(t))
+        .join(" ");
+      const ofertas=(consulta ? achar(consulta) : P).filter(p=>p.shopee && p.shopeeNoChat===1);
+      bloco.textContent=ofertas.length
+        ? "Confira os detalhes na Encaixe e consulte o preço e a disponibilidade no anúncio da Shopee."
+        : "Não encontrei uma oferta da Shopee conferida para esse pedido no catálogo da Encaixe.";
+      for(const p of ofertas.slice(0,3))opcao("produtos/"+p.id+".html",p.nome);
+      if(ofertas.length>3)opcao("produtos/?loja=shopee"+(consulta?"&busca="+encodeURIComponent(consulta):""),"Ver seleção da Shopee");
+    }else if (/\b(frete|entrega|prazo|troca|devolucao|pedido|rastreio|reembolso)\b/.test(texto)){
       bloco.textContent="Confira o frete pelo CEP no anúncio. Para rastrear, trocar ou devolver, acesse seus pedidos na loja onde comprou.";
       opcao("comparar/#conta","Comparar preço com frete");
     }else if (/\b(favorit[oa]s?|salvos?)\b/.test(texto)){
@@ -602,7 +699,7 @@
       bloco.textContent="Compare o mesmo modelo nas duas lojas, incluindo frete e cupom. Confira o preço e o parcelamento no anúncio antes de comprar.";
       opcao("comparar/#conta","Calcular o total");opcao("ofertas/","Ver ofertas");
     }else{
-      let consulta=palavras(pergunta).filter(t=>!LIGACAO.has(t)&&!/^(ola|oi|bom|dia|boa|tarde|noite|quero|preciso|procuro|me|mostre|mostra|indique|busco|buscar|ver|um|uma|qual|quais|tem|voces|como|onde|posso|comprar|encontrar|melhor|mim|por|favor|que|quanto|custa|preco|valor|escolher|sugestao|sugestoes)$/.test(t)).join(" ");
+      let consulta=termosDaAjuda(pergunta).join(" ");
       if(/\bgavetas?\b/.test(texto)){
         bloco.textContent="Meça largura, profundidade e altura útil da gaveta. Para espaços pequenos, prefira divisórias ajustáveis.";
         opcao("guias/gaveta.html","Ver guia de gavetas"); consulta="gaveta";
@@ -650,7 +747,7 @@
     const mensagem = texto.trim(); if (!mensagem || chatForm.querySelector('button[type="submit"]').disabled) return;
     adicionarMensagem(mensagem, "user");
     chatInput.value = ""; chatInput.style.height = "";
-    if(!remoto){ajudaLocal(mensagem);chatInput.focus();return}
+    if(!remoto || buscaShopee(semAcento(mensagem))){ajudaLocal(mensagem);chatInput.focus();return}
     chatHistorico.push({ role: "user", content: mensagem });
     const controle=new AbortController(), tempo=setTimeout(()=>controle.abort(),12000);
     const botao = chatForm.querySelector('button[type="submit"]'); botao.disabled = true;

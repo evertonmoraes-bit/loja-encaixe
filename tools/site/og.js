@@ -10,6 +10,7 @@ const esc = t => t.replace(/&/g, '&amp;').replace(/</g, '&lt;');
 const mime = { '.jpg': 'image/jpeg', '.webp': 'image/webp', '.png': 'image/png', '.woff2': 'font/woff2' };
 const u = f => 'data:' + mime[path.extname(f)] + ';base64,' + fs.readFileSync(path.join(RAIZ, f)).toString('base64');
 const titulo = u('fontes/bricolage.woff2'), texto = u('fontes/instrument.woff2');
+const {resumo} = require('./piloto');
 const p1 = id => [arqFoto(id, 1000)], NEUTRO = { 'echo-dot': ['Caixa de som com assistente de voz', 'Música, alarme e luz da casa, tudo por voz.'] };
 const banner = (arq, t, s, claro) => ({ arq, t, s, claro, fundo: `img/larga/b-${arq}-1600.webp`, meia: 1 });
 const paginas = [
@@ -23,7 +24,7 @@ const paginas = [
   ...GUIAS.map(g => ({ arq: g.id, r: 'Guia de organização', t: g.h1, s: g.curto, imgs: p1(g.foto) })),
   ...COMODOS.map(c => ({ arq: 'categoria-' + c.id, r: 'Compre por cômodo', t: c.titulo, s: c.curto.replace(' e ', ', ') + ' e mais.', imgs: p1(c.foto) })),
   ...DEPARTAMENTOS.filter(d => fotosDe(d).length).map(d => ({ arq: 'dep-' + d.id, r: 'Compre por departamento', t: d.titulo, s: d.curto + '.', imgs: fotosDe(d).length > 3 ? fotosDe(d).flatMap(p1) : p1(fotosDe(d)[0]) })),
-  ...TODOS.map(p => ({ arq: 'produto-' + p.id, r: fotoReferencia(p) ? (p.id === 'airtag-2-kit-4' ? 'Foto de referência · KKPCW · CC BY-SA 4.0' : 'Foto de referência') : p.cat, t: (NEUTRO[p.id] || [p.nome])[0], s: (NEUTRO[p.id] || [0, p.resumo])[1], ...(p.foto ? { so: 1 } : { imgs: p1(p.id) }) })),
+  ...TODOS.map(p => ({ arq: 'produto-' + p.id, r: !resumo(p) && fotoReferencia(p) ? (p.id === 'airtag-2-kit-4' ? 'Foto de referência · KKPCW · CC BY-SA 4.0' : 'Foto de referência') : p.cat, t: (NEUTRO[p.id] || [p.nome])[0], s: (NEUTRO[p.id] || [0, p.resumo])[1], ...((p.foto || resumo(p)) ? { so: 1 } : { imgs: p1(p.id) }) })),
 ].filter(p => !process.argv[2] || p.arq.includes(process.argv[2]));
 const marca = '<svg viewBox="0 0 32 32"><rect x="3" y="3" width="26" height="26" rx="6.5" fill="none" stroke="#fff" stroke-width="4.5"/><rect x="11" y="11" width="10" height="10" rx="1.8" fill="#10B981"/></svg>';
 const html = p => `<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><style>

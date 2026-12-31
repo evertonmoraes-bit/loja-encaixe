@@ -67,6 +67,9 @@ function montar(html,{arq,r,V,TODOS,esc,cartao,PERFIL_ML,temML,amazon,fora}) {
     const topo=contagem(comCards(V8.inicio(modelos.inicio,TODOS,card),cards))
       .replace(/12 opções/g,modelos.modelos.filter(t=>dados(t.match(/data-id="([^"]+)"/)[1])).length+' opções');
     html=html.replace(/<section class="hero escuro">[\s\S]*?<\/section>/,()=>topo);
+    // Mantenha as coleções, o acesso por âncoras e todos os destinos históricos.
+    html=html.replace(/<!-- colecoes -->([\s\S]+?)(?=<section class="garantias )/,(_,trecho)=>
+      '<details class="pl-colecoes"><summary class="wrap">Explorar outras coleções da Encaixe</summary>'+trecho+'</details>');
   } else if(arq==='produtos/index.html'){
     const ordem=selecionar(modelos.ordem), conhecidos=new Set(ordem), inclusoes=TODOS.filter(p=>!conhecidos.has(p));
     const fila=V8.intercalar([...inclusoes,...ordem]).sort((a,b)=>Number(temML(b))-Number(temML(a)));
@@ -100,6 +103,7 @@ function colecoes({RAIZ,TODOS,mapa,CONTATO,SITE,ATUALIZADO,cartao,esc,amazon,tem
   const V=Object.fromEntries(['site.css','site.js','catalogo.js','config.js'].map(f=>[f,f+'?v='+sha(fs.readFileSync(path.join(RAIZ,f))).slice(0,10)]));
   const dados=new Map(TODOS.map(p=>[p.id,p]));
   function gravar(dir,html){
+    html = html.replace('</head>','<link rel="stylesheet" href="../escolha.css"><link rel="stylesheet" href="../busca-piloto.css"><script defer src="../funil-local.js"></script></head>');
     html = html.replaceAll('@instagramUrl@', CONTATO.insta).replaceAll('@instagramNome@', CONTATO.instaNome);
     const pasta=path.join(RAIZ,dir);
     fs.mkdirSync(pasta,{recursive:true});

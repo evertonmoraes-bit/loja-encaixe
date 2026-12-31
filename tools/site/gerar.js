@@ -9,6 +9,7 @@ const REGRAS = require('../../painel/regras.js');
 const { LOJA, SITE, COMODOS, DEPARTAMENTOS, LISTAS, TUDO, TODOS, PRODUTOS, NOVOS, DESTAQUES, KITS, GUIAS, PUBLICADO, ATUALIZADO } = require('./dados.js');
 
 const V10 = require('./vitrine10');
+const piloto = require('./piloto');
 /* ---------- dados para a busca do site ---------- */
 fs.writeFileSync(path.join(RAIZ, 'catalogo.js'), `// Gerado por tools/site/gerar.js. Não edite aqui: os produtos ficam em dados/loja.json.\nconst CATALOGO = ${JSON.stringify(TODOS.map(p => ({ id: p.id, nome: p.nome, ...V10.projetar(p), cat: p.categoria || p.cat, grupo: p.grupo, faixa: p.faixa, colecao: p.colecao, nivel: p.nivel, ...(V7.novo(p.id) ? {novo:1} : {}), resumo: p.resumo, ...(p.asin ? { asin: p.asin } : {}), ...(p.busca ? { busca: p.busca } : {}), palavras: p.palavras, ...(temML(p) ? { ml: lojasDe(p).find(l => l.id === 'ml').href } : {}), ...(p.foto ? { foto: p.foto } : p.ext ? { ext: p.ext } : {}), ...(DESTAQUES.includes(p.id) ? { sel: 1 } : {}) }))).replace(/\},\{/g, '},\n{')};\n`);
 
@@ -60,9 +61,9 @@ const maca = temGrupo('iPhone') && temGrupo('Mac') ? `<section class="sec primei
 ` : '';
 const premium = ['iphone-18-pro-max', 'macbook-pro-14-m6', 'forno-eletrico', 'airpods-pro-3', 'cafeteira-eletrica', 'apple-watch-series-12', 'panelas', 'imac-24-m6', 'escorredor-de-inox', 'ipad-air-m4', 'garrafa-termica-de-mesa', 'potes-de-vidro-com-tampa-de-bambu'].filter(existe).map(prod);   // escolha da loja, sem promessa de preço nem de posição
 pagina({
-  arq: 'index.html', og: 'img/banner/v8.webp', aba: 'inicio', mudou: HOJE,
-  titulo: 'Encaixe | Perfumes, ferramentas, roupas, brinquedos e tecnologia',
-  desc: 'Descubra perfumes, roupas, moda fitness, ferramentas, brinquedos, casa e tecnologia. Compare as opções da Amazon e explore nossa vitrine no Mercado Livre.',
+  arq: 'index.html', scripts: ['inicio.js'], og: 'img/banner/v8.webp', aba: 'inicio', mudou: HOJE,
+  titulo: 'Loja Encaixe | Compare produtos da Amazon e do Mercado Livre',
+  desc: 'Encontre produtos para sua rotina. Compare recursos de fones e calcule o preço final com frete e descontos na Amazon e no Mercado Livre.',
   busca: 'Loja de afiliados brasileira chamada Encaixe, com mais vendidos, achadinhos, tendências, ofertas e organização para casa. O visitante escolhe por departamento, por cômodo ou pela busca, lê o que conferir antes de comprar e segue para o parceiro indicado no botão. Tem comparador de lojas. Visual azul profundo, branco e cinza claro, com botões de compra verdes, dourado nas ofertas e imagens próprias de cada produto. Também serve como modelo de site de afiliados.',
   ld: [ORG, { '@type': 'WebSite', '@id': SITE + '#site', name: 'Encaixe', alternateName: 'Loja Encaixe', url: SITE, inLanguage: 'pt-BR', publisher: { '@id': SITE + '#loja' } }],
   corpo: `
@@ -293,7 +294,7 @@ function extrasDe(id, r) {
   const antes = dq && dq.length ? secao(x.destaque.titulo, x.destaque.texto, prateleira(r, dq.map(prod), x.destaque.titulo), { cinza: 1 }) : '';
   const depois = [
     ...tabs.map((t, i) => secao(t.titulo, '', `<div class="tab-caixa" tabindex="0" role="region" aria-label="${esc(t.titulo)}"><table class="tab larga"><thead><tr><th scope="col">Modelo</th>${t.colunas.map(c => `<th scope="col">${esc(c)}</th>`).join('')}</tr></thead><tbody>\n${linhasDe(t).map(([p, ...v]) => `<tr><th scope="row"><a href="${r}produtos/${p}.html">${junto(prod(p).nome)}</a></th>${v.map((y, k) => `<td data-l="${esc(t.colunas[k])}">${esc(y)}</td>`).join('')}</tr>`).join('\n')}\n</tbody></table></div><p class="nota">${esc(t.nota)}</p>`, { id: t.id, cinza: !(i % 2) })),
-    ks.length ? secao(x.kits.titulo, x.kits.texto, `<div class="kits">${ks.map(k => `<article class="kit"><div class="fotos">${k.itens.map(i => foto(r, i, '(max-width:860px) 31vw, 135px', { alt: '' })).join('')}</div><div class="txt"><h3>${esc(k.nome)}</h3><p>${esc(k.texto)}</p><ul>${k.itens.map(i => `<li><a href="${r}produtos/${i}.html">${esc(prod(i).nome)}${I.seta}</a></li>`).join('')}</ul></div></article>`).join('\n')}</div>`, { id: 'kits', cinza: 1 }) : '',
+    ks.length ? secao(x.kits.titulo, x.kits.texto, `<div class="kits">${ks.map(k => `<article class="kit">${k.itens.some(i=>piloto.resumo(prod(i))) ? '' : `<div class="fotos">${k.itens.map(i => foto(r, i, '(max-width:860px) 31vw, 135px', { alt: '' })).join('')}</div>`}<div class="txt"><h3>${esc(k.nome)}</h3><p>${esc(k.texto)}</p><ul>${k.itens.map(i => `<li><a href="${r}produtos/${i}.html">${esc(prod(i).nome)}${I.seta}</a></li>`).join('')}</ul></div></article>`).join('\n')}</div>`, { id: 'kits', cinza: 1 }) : '',
     li ? secao(x.lista.titulo, x.lista.texto, `<ol class="lista-pronta">${li.map(([p, nome, q, busca]) => `<li><span>${p ? `<a href="${r}produtos/${p}.html">${esc(nome)}</a>` : `<a href="${amazon({ id: '', busca })}" ${fora}>${esc(nome)}<span class="so-leitor"> (abre em outra aba)</span> ${I.fora}</a>`}<small>${esc(q)}</small></span></li>`).join('')}</ol>${li.some(i => !i[0]) ? '<p class="nota"><b>Publicidade.</b> Os itens com seta abrem a busca na Amazon, com link de afiliado.</p>' : ''}`, { id: x.lista.id, cinza: 1 }) : '',
     x.texto ? `<section class="sec"><div class="wrap dicas"><h2>${esc(x.texto.titulo)}</h2>${x.texto.p.map(t => `<p>${esc(t)}</p>`).join('')}</div></section>` : '',
   ].join('\n');
@@ -314,12 +315,14 @@ for (const d of DEPARTAMENTOS) {
     arq: url, r: '../', og: ogDe('dep-' + d.id), categoria: d.id, mudou: ATUALIZADO, titulo: `${d.seo || d.titulo} | Encaixe`, desc: d.desc, semIndice: !ps.length,
     ld: [ldMigalhas([[d.nome, url]]), ldLista(d.titulo, d.desc, url, ps)],
     corpo: `<div class="wrap">${migalhas('../', [[d.nome]])}
-${guia ? `<div class="guia-capa guia-${d.id}">
+${d.id==='tecnologia' ? `<div class="pl-tec-topo"><span class="pl-rotulo">${ps.length} produtos</span><h1>${esc(d.titulo)}</h1>
+<p>Comece pelas conexões dos seus aparelhos. Para fones, confira o tipo de encaixe e a autonomia por carga. Para acessórios de mesa, confira as portas e o espaço disponível.</p></div>` : guia ? `<div class="guia-capa guia-${d.id}">
  <div class="guia-texto"><span>${ps.length} produtos</span><h1>${esc(d.titulo)}</h1><p>${esc(d.abre)}</p><a href="#kits">${d.id==='infantil'?'Ideias para brincar em família':'Escolher pelo projeto'}</a></div>
  <img src="../img/banner/guia-${d.id}.webp" width="1280" height="720" alt="${d.id==='infantil'?'Cozinha em miniatura e um chá de faz de conta':'Parafusadeira, trena, esquadro e chaves sobre uma bancada'}" fetchpriority="high">
 </div>` : `<div class="capa-cat${d.larga ? '' : ' capa-dep'}"><div class="txt"><h1>${esc(d.titulo)}</h1><p>${esc(d.abre)}</p></div>${d.larga ? `<div class="foto">${larga('../', d.larga, '(max-width:860px) 92vw, 680px', { ja: 1, alt: d.larga_alt || '' })}</div>` : `<div class="mosaico" aria-hidden="true">${fs4.map((id, i) => foto('../', id, '(max-width:860px) 46vw, 330px', { alt: '', ja: i < 2 })).join('')}</div>`}</div>`}</div>
+${d.id==='tecnologia' ? `<nav class="wrap pl-tec" aria-label="Escolher tecnologia"><a href="../#comparar-fones">Comparar fones ${I.seta}</a><a href="../produtos/?categoria=Tecnologia">Filtrar produtos ${I.seta}</a></nav>`:''}
 ${escolhas}
-${gs.length ? `<div class="wrap"><nav class="saltos" aria-label="Nesta página">${[...gs.map(g => [g.id, g.nome]), ...ex.saltos].map(([i, t]) => `<a href="#${i}">${esc(t)}</a>`).join('')}</nav></div>
+${d.id==='tecnologia' && !gs.length ? piloto.grupos(ps,grade) : gs.length ? `<div class="wrap"><nav class="saltos"  aria-label="Nesta página">${[...gs.map(g => [g.id, g.nome]), ...ex.saltos].map(([i, t]) => `<a href="#${i}">${esc(t)}</a>`).join('')}</nav></div>
 ${ex.antes}${gs.map(g => `<section class="sec curta" id="${g.id}"><div class="wrap"><div class="cab"><h2>${esc(g.nome)}</h2></div>\n${grade('../', g.ps,guia?{classe:' guia-lista'}:{})}</div></section>`).join('\n')}` : `${ex.antes}<section class="sec"><div class="wrap">${ps.length ? grade('../', vitrineDe(ps), { h: 'h2' }) : '<p class="vazio">Os produtos deste departamento estão chegando.</p>'}</div></section>`}
 ${ps.length ? ex.depois : ''}
 ${d.id === 'casa-e-cozinha' ? `<section class="sec junto"><div class="wrap"><div class="cab"><div><h2>Organização para a cozinha</h2><p>Potes, etiquetas e organizadores para o que já está em casa.</p></div><a class="seta" href="../categorias/cozinha.html">Ver tudo de cozinha</a></div>
@@ -355,28 +358,30 @@ for (const p of TODOS) {
   const c = catDe(p), g = p.guia && guia(p.guia), url = `produtos/${p.id}.html`, novo = !!p.dep, q = posicao(p), ls = lojasDe(p), nl = ls.length;
   const vizinhos = porSecao.get(p.dep || p.comodo), mesmos = [...(p.grupo ? porGrupoProduto.get((p.dep || p.comodo)+'/'+p.grupo).slice(0,5) : []), ...vizinhos.slice(0,5)].map(x => x.id);
   const juntos = [...p.combina, ...mesmos, ...DESTAQUES].filter((x, i, l) => x !== p.id && existe(x) && l.indexOf(x) === i).slice(0, 4).map(prod);
-  const desc = novo ? `${p.resumo} Veja os pontos fortes e o que conferir antes de comprar.` : `${p.resumo} Veja o que conferir antes de comprar e compare os preços na loja parceira.`;
+  const desc = piloto.porId(p) ? p.resumo : novo ? `${p.resumo} Veja os pontos fortes e o que conferir antes de comprar.` : `${p.resumo} Veja o que conferir antes de comprar e compare os preços na loja parceira.`;
   // A legenda abre as fotos do anúncio apenas quando há um destino individual.
   const anuncio = ls.find(l => l.id === 'ml') || (p.asin && ls.find(l => l.id === 'amazon')) || ls.find(l=>l.id==='shopee');
-  const verFotos = anuncio ? `<a class="fotos-anuncio" data-loja="${anuncio.id}" href="${esc(anuncio.href)}" ${fora}>Ver fotos ${anuncio.nome}<span class="so-leitor"> (link de afiliado, abre em outra aba)</span></a> · Link de afiliado` : '';
+  const verFotos = anuncio ? `<a class="fotos-anuncio" data-loja="${anuncio.id}" href="${esc(anuncio.href)}" ${fora}>Ver fotos ${piloto.porId(p)?'do anúncio ':''}${anuncio.nome}${p.avisoVariante ? " (confira a versão)" : ""}<span class="so-leitor"> (link de afiliado, abre em outra aba)</span></a> · Link de afiliado` : '';
   const buscaAlternativa = p.asin && p.busca ? amazon({ ...p, asin: undefined }) : null;
+  const orientacao = piloto.resumo(p);
   const t1 = `${p.nome}: ${novo ? 'o que conferir' : 'como escolher'} | Encaixe`;
   pagina({
-    arq: url, r: '../', og: ogDe('produto-' + p.id), categoria: c.id, classe: 'com-fixo', scripts: comparavel(p) ? ['comparar.js'] : [], mudou: p.mudou || ATUALIZADO, titulo: t1.length > 70 ? `${p.nome} | Encaixe` : t1, desc,
-    ld: [ldMigalhas([[c.nome, c.url], [p.nome, url]]), { '@type': 'WebPage', name: p.nome, description: desc, url: SITE + url, inLanguage: 'pt-BR', ...(p.foto ? {} : { primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${arqFoto(p.id, 1000)}`, width: V7.largura(arqFoto(p.id,1000)), height: V7.largura(arqFoto(p.id,1000),1) } }), isPartOf: { '@type': 'WebSite', name: 'Encaixe', url: SITE } }],
+    arq: url, r: '../', og: orientacao ? 'icone-180.png' : ogDe('produto-' + p.id), categoria: c.id, classe: 'com-fixo', scripts: comparavel(p) ? ['comparar.js'] : [], mudou: p.mudou || ATUALIZADO, titulo: t1.length > 70 ? `${p.nome} | Encaixe` : t1, desc,
+    ld: [ldMigalhas([[c.nome, c.url], [p.nome, url]]), { '@type': 'WebPage', name: p.nome, description: desc, url: SITE + url, inLanguage: 'pt-BR', ...(p.foto || orientacao ? {} : { primaryImageOfPage: { '@type': 'ImageObject', url: `${SITE}${arqFoto(p.id, 1000)}`, width: V7.largura(arqFoto(p.id,1000)), height: V7.largura(arqFoto(p.id,1000),1) } }), isPartOf: { '@type': 'WebSite', name: 'Encaixe', url: SITE } }],
     corpo: `<div class="wrap">${migalhas('../', [[c.nome, c.url], [p.nome]])}
 <div class="ficha">
-  <figure class="fotona-caixa"><div class="fotona">${foto('../', p.id, '(max-width:860px) 92vw, 640px', { ja: 1 })}</div><figcaption>${fotoReferencia(p) ? `<a href="../creditos.html#foto-${p.id}">${esc(p.origem)}</a>. Confira o modelo, a cor e os itens incluídos no anúncio.` : p.foto ? 'Ainda não temos imagem deste produto.' : p.origem ? `${esc(p.origem)}. Confira no anúncio o modelo, a cor e os itens incluídos.` : novo ? 'Imagem ilustrativa criada pela Encaixe, sem vínculo com a marca.' : 'Imagem ilustrativa do tipo de produto, feita pela Encaixe. Marca, cor, medida e quantidade mudam em cada anúncio.'}${verFotos ? '<br>' + verFotos : ''}</figcaption></figure>
+  ${orientacao?piloto.detalhes(p,verFotos):`<figure class="fotona-caixa"><div class="fotona">${foto('../', p.id, '(max-width:860px) 92vw, 640px', { ja: 1 })}</div><figcaption>${fotoReferencia(p) ? `<a href="../creditos.html#foto-${p.id}">${esc(p.origem)}</a>. Confira o modelo, a cor e os itens incluídos no anúncio.` : p.foto ? 'Ainda não temos imagem deste produto.' : p.origem ? `${esc(p.origem)}. Confira no anúncio o modelo, a cor e os itens incluídos.` : novo ? 'Imagem ilustrativa criada pela Encaixe, sem vínculo com a marca.' : 'Imagem ilustrativa do tipo de produto, feita pela Encaixe. Marca, cor, medida e quantidade mudam em cada anúncio.'}${verFotos ? '<br>' + verFotos : ''}</figcaption></figure>`}
   <div>
     <a class="cat" href="../${c.url}">${esc(c.nome)}</a>
     <h1>${junto(p.nome)}</h1>
-    <ul class="dados">${marcaDe(p) ? `<li>Marca: <b>${esc(marcaDe(p))}</b></li>` : ''}<li>Onde comprar: <b>${ls.map(l => l.id === 'ml' ? 'Mercado Livre' : l.id==='shopee' ? 'Shopee' : 'Amazon').join(' e ')}</b></li><li><b>${tipoLink(p)}</b></li></ul>
+    <ul class="dados">${marcaDe(p) ? `<li>Marca: <b>${esc(marcaDe(p))}</b></li>` : ''}<li>Onde consultar · <b>${ls.map(l => l.id === 'ml' ? 'Mercado Livre' : l.id==='shopee' ? 'Shopee' : p.asin ? 'Amazon' : 'Busca na Amazon').join(' e ')}</b></li>${orientacao?'':`<li><b>${tipoLink(p)}</b></li>`}</ul>
     <p class="resumo">${esc(p.resumo)}</p>
     <p class="texto">${esc(p.texto)}</p>
     <ul class="bons">${p.bom.map(b => `<li>${I.certo}<span>${esc(b)}</span></li>`).join('')}</ul>
     ${temML(p) && p.avisoVariante ? `<p class="aviso-variante"><strong>Antes de escolher</strong> ${esc(p.avisoVariante)}</p>` : ''}
-    <p class="aviso-compra">Preço e frete no anúncio. ${p.shopee ? 'Confira a variante, a quantidade e a entrega na Shopee.' : temML(p) ? 'Veja as fotos do anúncio no Mercado Livre e confirme a quantidade antes de comprar.' : p.asin ? (buscaAlternativa ? 'O primeiro botão abre o produto. O segundo busca outras opções.' : 'O botão da Amazon abre a página do produto.') : 'A busca na Amazon mostra opções de diferentes modelos.'} <a href="../transparencia.html">Link de afiliado</a></p>
+    <p class="aviso-compra">Podemos receber comissão. Confira preço, vendedor e frete na loja parceira. ${p.avisoVariante ? 'Verifique se as versões coincidem.' : p.ml && !p.asin && p.busca ? 'O Mercado Livre abre o anúncio. A Amazon mostra resultados de busca.' : p.shopee ? 'Confira a variante, a quantidade e a entrega na Shopee.' : temML(p) ? 'Veja as fotos do anúncio no Mercado Livre e confirme a quantidade antes de comprar.' : p.asin ? (buscaAlternativa ? 'O primeiro botão abre o produto. O segundo busca outras opções.' : 'O botão da Amazon abre a página do produto.') : 'A busca na Amazon mostra opções de diferentes modelos.'} <a href="../transparencia.html">Link de afiliado</a></p>
     <div class="comprar" id="comprar">${botoes(p)}${buscaAlternativa ? `<a class="btn outra" href="${buscaAlternativa}" ${fora}>Ver outras opções na Amazon<span class="so-leitor"> (abre em outra aba)</span></a>` : ''}</div>
+    <a class="pl-relato" data-informar-problema href="mailto:${CONTATO.email}?subject=${encodeURIComponent('Revisar anúncio · '+p.id)}">Informar um problema no anúncio</a>
     ${V10.custoUnitario(p)}
     ${q ? `<p class="posicao" data-ate="${q.ate}">${I.podio}<span><b>Nº ${q.n} em ${esc(q.nome)}</b> entre os mais vendidos da Amazon em ${dataBR(q.data)}. ${listaOficial(q.lista, 'Ver a lista de agora')}</span></p>` : ''}
     <p class="destino"><b>Publicidade.</b> A Encaixe pode receber comissão por compras qualificadas, sem custo extra para você. Confira a variante e o preço no anúncio.</p>
@@ -392,7 +397,7 @@ for (const p of TODOS) {
 ${g ? `<section class="sec junto"><div class="wrap"><div class="faixa"><div class="txt"><h2>${esc(g.h1)}</h2><p>${esc(g.desc)}</p><a class="btn escura" href="../guias/${g.id}.html">Ler o guia</a></div><div class="foto">${larga('../', g.foto, '(max-width:860px) 92vw, 700px', { alt: '' })}</div></div></div></section>` : ''}
 <section class="sec junto"><div class="wrap"><div class="cab"><h2>Combina com</h2><a class="seta" href="../${c.url}">Ver tudo de ${esc(c.id === 'apple' ? c.nome : c.nome.toLowerCase())}</a></div>
 ${grade('../', juntos)}</div></section>
-<div class="fixo${nl > 2 ? ' tripla':''}${nl > 1 ? ' dupla' : ''}" id="fixo">${ls.map((l, i) => `<a class="btn ${i ? 'outra' : 'compra'}" data-loja="${l.id}" href="${esc(l.href)}" ${fora}>${l.id === 'shopee' ? 'Ver na Shopee' : nl > 1 ? (l.id === "amazon" && !p.asin ? "Buscar na Amazon" : `Ver ${l.nome}`) : `Ver oferta${l.id === 'ml' || p.asin ? '' : 's'} ${l.nome} ${I.fora}`}<span class="so-leitor"> (abre em outra aba)</span></a>`).join('')}</div>`,
+<div class="fixo${nl > 2 ? ' tripla':''}${nl > 1 ? ' dupla' : ''}" id="fixo">${ls.map((l, i) => `<a class="btn ${i ? 'outra' : 'compra'}" data-loja="${l.id}" href="${esc(l.href)}" ${fora}>${orientacao ? (l.id==='ml'?'Ver no Mercado Livre':p.asin?'Ver na Amazon':'Buscar na Amazon') : l.id === 'shopee' ? 'Ver na Shopee' : nl > 1 ? (l.id === "amazon" && !p.asin ? "Buscar na Amazon" : `Ver ${l.nome}`) : `Ver oferta${l.id === 'ml' || p.asin ? '' : 's'} ${l.nome} ${I.fora}`}<span class="so-leitor"> (abre em outra aba)</span></a>`).join('')}</div>`,
   });
 }
 // página de produto, departamento ou cômodo que saiu da loja não fica para trás

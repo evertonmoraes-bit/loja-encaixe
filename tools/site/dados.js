@@ -16,7 +16,7 @@ const CONTATO = { whats: "(14) 99653-4053", whatsLink: "https://wa.me/5514996534
    "ativo": false tira o produto da loja sem apagar nada. */
 const COMODOS = LOJA.comodos, LISTAS = LOJA.listas;
 const DEPARTAMENTOS = LOJA.departamentos.map(d => ({ curto: "", dicas: [], ...d, titulo: d.titulo || d.nome, desc: d.desc || `${d.nome}: produtos escolhidos pela Encaixe, com o que conferir antes de comprar na loja parceira.`, abre: d.abre || "Veja para que serve cada produto e o que conferir antes de comprar." }));
-const TUDO = LOJA.produtos.map(p => ({ vitrines: [], combina: [], palavras: "", ...p, cat: ((p.dep ? DEPARTAMENTOS : COMODOS).find(c => c.id === (p.dep || p.comodo)) || {}).nome }));
+const TUDO = LOJA.produtos.map(p => ({ vitrines: [], combina: [], palavras: "", ...p, cat: ((p.dep ? DEPARTAMENTOS : COMODOS).find(c => c.id === (p.dep || p.comodo)) || {}).nome })).map(require("./piloto").exibir);
 const TODOS = TUDO.filter(p => p.ativo !== false), PRODUTOS = TODOS.filter(p => p.comodo), NOVOS = TODOS.filter(p => p.dep);
 const FOTO = Object.fromEntries(TUDO.map(p => [p.id, p.alt]));
 

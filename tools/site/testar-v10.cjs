@@ -6,6 +6,7 @@ const {linhas,linha}=require('../../vitrine');
 const H=require('../../painel/global-hunter');
 const {TODOS}=require('./dados');
 const {HOJE}=require('./base');
+const {projetar}=require('./vitrine10');
 const origem='https://lojaencaixe.com.br', raiz=path.resolve(__dirname,'../..');
 const erros=[];
 const entrada={
@@ -33,6 +34,29 @@ async function teste() {
     });
     const abrir=async pag=>{await p.goto(origem+pag);await p.evaluate(()=>document.fonts.ready)};
     const largura=async w=>{await p.setViewportSize({width:w,height:864});assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),p.url()+' em '+w)};
+    // Ensaio em memória. Os links de teste jamais são visitados.
+    const exemplo={...TODOS[0],shopee:entrada.ofertas[0].link,shopeeConferida:HOJE,
+      shopeeVendedor:'123',shopeeItem:'456'};
+    assert.equal(projetar(exemplo).shopeeNoChat,1);
+    for(const invalido of [{ativo:false},{shopee:''},{shopeeVendedor:''},{shopeeItem:''},
+      {shopeeConferida:''},{shopeeConferida:'2024-02-31'},{shopeeConferida:'2999-01-01'}]){
+      assert(!projetar({...exemplo,...invalido}).shopeeNoChat);
+    }
+    await abrir('/');
+    await p.evaluate(projecao=>{
+      CATALOGO.push({id:'teste-aprovado',nome:'Organizador TX849',cat:'Teste',...projecao},
+        {id:'teste-pendente',nome:'Organizador TX849 e TX850',cat:'Teste',shopee:projecao.shopee},
+        {id:'teste-outro',nome:'Organizador TX849',cat:'Teste',busca:'Organizador TX849'});
+    },projetar(exemplo));
+    await p.click('#chat-abrir');
+    for(const [modelo,links] of [['TX849',['produtos/teste-aprovado.html']],['TX850',[]]]){
+      await p.fill('#chat-input','Quero o organizador '+modelo+' da Shopee');
+      await p.press('#chat-input','Enter');
+      await p.locator('#chat-mensagens .ajuda-local').last().waitFor();
+      const resposta=p.locator('#chat-mensagens .chat-msg').last();
+      assert.match(await resposta.innerText(),/Shopee/);
+      assert.deepEqual(await resposta.locator('a').evaluateAll(as=>as.map(a=>a.getAttribute('href'))),links);
+    }
     await abrir('/');
     const slides=p.locator('[data-capa]');
     if(await slides.count()>1)for(const w of [320,390,768,1366]){

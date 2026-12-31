@@ -103,9 +103,10 @@ function inicio(t,todos,card){
   const vitrine=amostra.length?`<section class="wrap lancamentos" aria-labelledby="destaques-temas"><div class="cab junto"><div><h2 id="destaques-temas">Achados para o seu dia</h2><p>Escolha um produto e veja o que conferir antes de comprar.</p></div><a class="seta" href="descobertas/">Ver os ${linhas.length} temas</a></div><div class="rola-caixa"><ul class="grade rola" data-rola="Achados para o seu dia">${amostra.map(g=>card(g.lista[0],'h3')).join('')}</ul></div></section>`:'';
   const destaque=require('./mercado-livre').capaML(todos);
   const capaAtiva=(destaque ? capa.replace(/<section class="colecao wrap"[\s\S]*?<\/section>/,()=>destaque) : capa).replace('</section>',()=>'</section>'+require('./semana').faixa(todos));
+  const inicioLoja = require('./inicio');
   const principal = require('./vitrine10').capa(todos);
   const ambiente = principal ? capaAtiva.replace(/<h1(\b[^>]*)>([\s\S]*?)<\/h1>/g,'<h2$1>$2</h2>') : capaAtiva;
-  return principal+require('./instagram').atalhos(todos)+ambiente+require('./mercado-livre').guiaDeEscolha(todos)+vitrine+t.slice(inicio,fim)+atalhos+prateleira+t.slice(fim).replaceAll('Novos na vitrine','Outros achados');
+  return principal+inicioLoja.comparador(todos)+require('./instagram').atalhos(todos)+require('./mercado-livre').guiaDeEscolha(todos)+'<!-- colecoes -->'+ambiente+vitrine+t.slice(inicio,fim)+atalhos+prateleira+t.slice(fim).replaceAll('Novos na vitrine','Outros achados');
 }
 function colecao({TODOS,pagina,cartao,ATUALIZADO,ldMigalhas}){
   const itens=selecao(TODOS), arq='selecao/index.html';

@@ -27,7 +27,7 @@ const amazon = p => { const l = lojasDe(p).find(x => x.id === 'amazon'); return 
 const temML = p => lojasDe(p).some(l => l.id === 'ml');
 const comparavel = p => p.asin && p.ml_igual === 'sim' && temML(p);
 const acaoCurta = (l, p) => l.id === 'ml' ? 'Ver no Mercado Livre' : acao(l, p);
-const acao = (l, p) => l.id === 'shopee' ? 'Ver na Shopee' : l.id === 'amazon' && !p.asin ? 'Buscar na Amazon' : l.id === 'amazon' ? 'Ver preço na Amazon' : `Ver oferta${l.id === 'ml' || (l.id === 'amazon' && p.asin) ? '' : 's'} ${l.nome}`;
+const acao = (l, p) => l.id === 'shopee' ? 'Ver na Shopee' : l.id === 'amazon' && !p.asin ? 'Buscar na Amazon' : l.id === 'amazon' ? 'Ver preço na Amazon' : l.id==='ml' ? 'Ver no Mercado Livre' : `Ver oferta${l.id === 'ml' || (l.id === 'amazon' && p.asin) ? '' : 's'} ${l.nome}`;
 const fora = 'target="_blank" rel="noopener sponsored"';
 
 /* ---------- posição na lista oficial ---------- */
@@ -65,12 +65,14 @@ const tipoLink = p => p.shopee ? 'Anúncio na Shopee' : temML(p) ? 'Anúncio no 
 const vitrineDe = ps => ps.some(p => p.grupo === 'Fraldas') ? ps : ps.map((p, i) => [(p.asin ? 0 : fotoReferencia(p) || /inteligência artificial/.test(p.origem || '') || p.dep === 'apple' ? 1 : 2), i, p]).sort((a, b) => a[0] - b[0] || a[1] - b[1]).map(x => x[2]);
 
 function cartao(r, p, { extra = '', h = 'h3', selo = '', so } = {}) {
+  const ajuda = require('./piloto').cartao(p,r);
   return `<li class="prod"${require("./versao7").atributos(p,esc)}${extra}>
-  <span class="moldura">${foto(r, p.id, G4, { alt: '' })}${fotoReferencia(p) ? '<small class="foto-referencia">Foto de referência</small>' : ''}</span>
+  ${ajuda ? '' : `
+  <span class="moldura">${foto(r, p.id, G4, { alt: '' })}${fotoReferencia(p) ? '<small class="foto-referencia">Foto de referência</small>' : ''}</span>`}
   <div class="corpo">${selo || `<span class="cat">${esc((p.colecao==='selecao8' && p.categoria ? p.categoria+' · '+p.grupo : marcaDe(p) || p.grupo || p.cat))}</span>`}
   <${h}><a href="${r}produtos/${p.id}.html">${junto(p.nome)}</a></${h}>
-  <p>${esc(p.resumo)}</p></div>
-  <div class="pe">${so === 'ml' ? '<span class="tipo">Mercado Livre</span>' : p.asin && ["achados","selecao8"].includes(p.colecao) && !p.ext && !p.foto ? '<span class="tipo exato">Link direto · Imagem ilustrativa</span>' : require("./versao7").faixa(p) || `<span class="tipo${p.asin ? ' exato' : ''}">${["selecao8","descobertas"].includes(p.colecao) && !p.asin ? "Imagem ilustrativa" : tipoLink(p)}</span>`}${botoes(p, { peq: 1, so })}<small class="legenda-afiliado">Link de afiliado</small></div>
+  ${ajuda || `<p>${esc(p.resumo)}</p>`}</div>
+  <div class="pe">${ajuda ? '<span class="tipo">Ver fotos no anúncio</span>' : so === 'ml' ? '<span class="tipo">Mercado Livre</span>' : p.asin && ["achados","selecao8"].includes(p.colecao) && !p.ext && !p.foto ? '<span class="tipo exato">Link direto · Imagem ilustrativa</span>' : require("./versao7").faixa(p) || `<span class="tipo${p.asin ? ' exato' : ''}">${["selecao8","descobertas"].includes(p.colecao) && !p.asin ? "Imagem ilustrativa" : tipoLink(p)}</span>`}${botoes(p, { peq: 1, so })}<small class="legenda-afiliado">Link de afiliado</small></div>
 </li>`;
 }
 const seloPos = p => { const q = posicao(p); return q ? `<span class="pos" data-ate="${q.ate}">Nº ${q.n} em ${esc(q.curto)}</span>` : `<span class="cat">${esc(marcaDe(p) || p.cat)}</span>` };
@@ -89,7 +91,7 @@ const faixaInsta = (r, titulo, texto, id = '') => `<section class="sec junto"${i
 const migalhas = (r, itens) => `<nav class="migalhas" aria-label="Você está em"><a href="${r || './'}">Início</a>${itens.map(([t, u]) => `<span aria-hidden="true">/</span>${u ? `<a href="${r}${u}">${esc(t)}</a>` : `<span aria-current="page">${esc(t)}</span>`}`).join('')}</nav>`;
 const ldMigalhas = itens => ({ '@type': 'BreadcrumbList', itemListElement: [['Início', ''], ...itens].map(([t, u], i) => ({ '@type': 'ListItem', position: i + 1, name: t, item: SITE + u })) });
 const ldLista = (nome, desc, url, ps) => ({ '@type': 'CollectionPage', name: nome, description: desc, url: SITE + url, inLanguage: 'pt-BR', mainEntity: { '@type': 'ItemList', numberOfItems: ps.length, itemListElement: ps.map((p, i) => ({ '@type': 'ListItem', position: i + 1, name: p.nome, url: `${SITE}produtos/${p.id}.html` })) } });
-const ORG = { '@type': 'Organization', '@id': SITE + '#loja', name: 'Encaixe', alternateName: 'Loja Encaixe', url: SITE, logo: SITE + 'icone-512.png', description: 'Indicações de produtos e guias de organização para casa.', sameAs: [CONTATO.insta] };
+const ORG = { '@type': 'Organization', '@id': SITE + '#loja', name: 'Encaixe', alternateName: 'Loja Encaixe', url: SITE, logo: SITE + 'icone-512.png', description: 'Guias de compra e comparações de produtos da Amazon e do Mercado Livre.', sameAs: [CONTATO.insta] };
 const atalho = (url, t, d, extra = '') => `<a class="loja" href="${esc(url)}" ${fora}${extra}><span><b>${t}</b><span>${d}</span></span><i>${I.fora}</i></a>`;
 
 /* ---------- vitrines ---------- */
@@ -108,7 +110,7 @@ let V; // o endereço do estilo e dos scripts muda junto com o arquivo: ninguém
 const versao = f => `${f}?v=${require('crypto').createHash('sha256').update(fs.readFileSync(path.join(RAIZ, f))).digest('hex').slice(0, 10)}`;
 const mapa = [];
 function pagina({ arq, r = '', titulo, desc, og, tipo = 'website', ld, corpo, aba = '', categoria = '', classe = '', busca = '', semIndice, scripts = [], mudou }) {
-  V = V || Object.fromEntries(['site.css', 'site.js', 'config.js', 'catalogo.js', 'comparar.js', 'vitrine.js'].map(f => [f, versao(f)]));
+  V = V || Object.fromEntries(['site.css', 'site.js', 'config.js', 'catalogo.js', 'comparar.js', 'vitrine.js', 'inicio.js', 'inicio.css', 'escolha.css', 'busca-piloto.css', 'funil-local.js'].map(f => [f, versao(f)]));
   const url = SITE + arq.replace(/(^|\/)index\.html$/, '$1'), ini = r || './', aqui = k => k === aba || k === categoria ? ' aria-current="page"' : '';
   const menu = [['Produtos', `${r}produtos/`, 'produtos'], ['Comparar', `${r}comparar/`, 'comparar', 1], ['Guias', `${r}guias/`, 'guias'], ['Dúvidas', `${ini}#duvidas`, 'duvidas', 1], ['Sobre', `${r}sobre.html`, 'sobre', 1]];
   const abas = [['Início', ini, 'inicio', I.casa], ['Mais vendidos', `${r}mais-vendidos/`, 'mais-vendidos', I.podio], ['Categorias', `${r}categorias/`, 'categorias', I.grade], ['Ofertas', `${r}ofertas/`, 'ofertas', I.preco]];
@@ -130,8 +132,8 @@ ${semIndice ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${url}">
 <meta property="og:image" content="${SITE}${og}">
-<meta property="og:image:width" content="${og==='img/banner/v8.webp'?1983:1200}">
-<meta property="og:image:height" content="${og==='img/banner/v8.webp'?793:630}">
+<meta property="og:image:width" content="${og==='icone-180.png'?180:og==='img/banner/v8.webp'?1983:1200}">
+<meta property="og:image:height" content="${og==='icone-180.png'?180:og==='img/banner/v8.webp'?793:630}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0F172A">
 <link rel="icon" href="${r}icone.svg" type="image/svg+xml">
@@ -140,11 +142,13 @@ ${semIndice ? '<meta name="robots" content="noindex">' : `<link rel="canonical" 
 <link rel="preload" href="${r}fontes/instrument.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="${r}fontes/bricolage.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="${r}${V['site.css']}">
-${['config.js', 'catalogo.js', ...scripts.filter(f=>f==='vitrine.js'), 'site.js', ...scripts.filter(f=>f!=='vitrine.js')].map(f => `<script src="${r}${V[f]}" defer></script>`).join('\n')}${ld ? `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>` : ''}
+<link rel="stylesheet" href="${r}${V['escolha.css']}">
+<link rel="stylesheet" href="${r}${V['busca-piloto.css']}">${arq === 'index.html' ? `\n<link rel="stylesheet" href="${V['inicio.css']}">` : ''}
+${['config.js', 'catalogo.js', ...scripts.filter(f=>f==='vitrine.js'), 'site.js', ...scripts.filter(f=>f!=='vitrine.js'), 'funil-local.js'].map(f => `<script src="${r}${V[f]}" defer></script>`).join('\n')}${ld ? `\n<script type="application/ld+json">${JSON.stringify({ '@context': 'https://schema.org', '@graph': ld }).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body${classe ? ` class="${classe}"` : ''}>
 <a class="pular" href="#conteudo">Pular para o conteúdo</a>
-<aside class="aviso" id="topo" aria-label="Publicidade: links de afiliado"><div class="wrap"><b>Publicidade</b> · ${AVISO} <a href="${r}transparencia.html">Saiba mais</a></div></aside>
+<aside class="aviso" id="topo" aria-label="Publicidade: links de afiliado"><div class="wrap"><b>Publicidade</b> · ${AVISO} Links do Mercado Livre também podem gerar comissão. <a href="${r}transparencia.html">Saiba mais</a></div></aside>
 <header class="topo">
   <div class="wrap topo-in">
     <a class="logo" href="${ini}" aria-label="Encaixe, página inicial">${marca}encaixe</a>
@@ -170,12 +174,12 @@ ${corpo.trim()}
     <div>
       <a class="logo" href="${ini}">${marca}encaixe</a>
       <p>Indicações de produtos e guias de organização para casa. A venda, a entrega e a devolução são feitas pela loja parceira.</p>
-      <p><b>Publicidade.</b> ${AVISO} Compras qualificadas pelos links do Mercado Livre e da Shopee também podem gerar comissão.</p>
+      <p><b>Publicidade.</b> ${AVISO} Compras qualificadas pelos links do Mercado Livre também podem gerar comissão.</p>
     </div>
     <div><h2>Comprar</h2><ul>${VITRINES.map(v => `<li><a href="${r}${v.id}/">${v.nome}</a></li>`).join('')}<li><a href="${r}comparar/">Comparar lojas</a></li><li><a href="${r}produtos/">Todos os produtos</a></li></ul></div>
     <div><h2>Categorias</h2><ul>${DEPS.map(d => `<li><a href="${r}departamentos/${d.id}.html">${esc(d.nome)}</a></li>`).join('')}</ul></div>
     <div><h2>Organização</h2><ul>${COMODOS.map(c => `<li><a href="${r}categorias/${c.id}.html">${esc(c.nome)}</a></li>`).join('')}<li><a href="${r}guias/">Guias</a></li><li><a href="${r}desafio.html">Desafio 7 cantos</a></li></ul></div>
-    <div><h2>Encaixe</h2><ul><li><a href="${r}sobre.html">Sobre a Encaixe</a></li><li><a href="${r}transparencia.html">Como ganhamos dinheiro</a></li><li><a href="${r}privacidade.html">Privacidade</a></li><li><a href="${r}creditos.html">Créditos das imagens</a></li><li><a href="${ini}#duvidas">Dúvidas</a></li></ul></div>
+    <div><h2>Encaixe</h2><ul><li><a href="${r}sobre.html">Sobre a Encaixe</a></li><li><a href="${r}transparencia.html#criterios">Como selecionamos</a></li><li><a href="${r}transparencia.html">Como ganhamos dinheiro</a></li><li><a href="${r}privacidade.html">Privacidade</a></li><li><a href="${r}creditos.html">Créditos das imagens</a></li><li><a href="${ini}#duvidas">Dúvidas</a></li></ul></div>
     <div><h2>Atendimento</h2><ul><li><a href="${CONTATO.whatsLink}" target="_blank" rel="noopener">WhatsApp ${CONTATO.whats}</a></li><li><a href="mailto:${CONTATO.email}">${CONTATO.email}</a></li><li><a href="${CONTATO.insta}" target="_blank" rel="noopener">Instagram ${CONTATO.instaNome}</a></li></ul></div>
   </div>
   <div class="wrap"><div class="fim"><span>© 2026 Encaixe</span><span>CNPJ ${CONTATO.cnpj}</span><span>Imagens ilustrativas criadas pela Encaixe, sem vínculo com as marcas. Preço e modelo são os da loja parceira.</span></div></div>

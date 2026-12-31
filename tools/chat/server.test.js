@@ -33,8 +33,23 @@ test("Chat da Encaixe sem chamadas externas",async t=>{
   assert.match(payload.instructions,/colmeias para gaveta/i);
   assert.equal(payload.store,false);
   assert.deepEqual(payload.input,messages);
+  const perguntar = content => post([{role:"user",content}]);
+  const suspensa = await perguntar("Tem oferta da Shopee?");
+  assert.match((await suspensa.json()).message,/Shopee estão suspensas/);
+  assert.equal(global.fetch.mock.callCount(),1);
+  for (const [pergunta,id,alerta] of [
+    ["hub Chrome Technology USB","hub-chrome-usb-a-4",/número de saídas/],
+    ["Headset USB reuniões","headset-office-usb",/formato do plugue/]
+  ]) {
+    assert.equal((await perguntar(pergunta)).status,200);
+    const contexto=JSON.parse(payload.instructions.split("mais relevantes): ").at(-1));
+    const p=contexto.produtos.find(item=>item.id===id);
+    assert(p,id);
+    assert.match(p.orientacao,alerta);
+    assert.doesNotMatch(JSON.stringify(p),/USB-A|4 portas|três portas na lateral/);
+  }
   global.fetch.mock.mockImplementation(async()=>Response.json({error:{code:"credit_balance_exhausted"}},{status:429}));
   assert.equal((await post(messages)).status,502);
   assert.equal((await post(messages)).status,503);
-  assert.equal(global.fetch.mock.callCount(),2);
+  assert.equal(global.fetch.mock.callCount(),4);
 });

@@ -3,6 +3,7 @@
 const http = require("http");
 const fs = require("fs");
 const path = require("path");
+const piloto = require("../site/piloto");
 
 const RAIZ = path.resolve(__dirname, "..", "..");
 const LOJA = JSON.parse(fs.readFileSync(path.join(RAIZ, "dados", "loja.json"), "utf8"));
@@ -39,14 +40,19 @@ setInterval(() => {
 
 const limpar = texto => String(texto || "").replace(/[\u0000-\u001f]/g, " ").trim();
 const normalizar = texto => String(texto || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase();
+// A vitrine e o assistente devem descrever as mesmas variantes e ressalvas.
+// Não usar termos de busca comerciais como se fossem especificações do produto.
+const temShopee = LOJA.produtos.some(p => p.ativo !== false && p.shopee);
 const catalogo = LOJA.produtos
   .filter(p => p.ativo !== false)
+  .map(piloto.exibir)
   .map(p => ({
     id: p.id,
     nome: p.nome,
     categoria: p.dep || p.comodo || "",
     resumo: p.resumo || "",
-    busca: p.busca || p.nome,
+    busca: piloto.resumo(p) ? p.nome : p.busca || p.nome,
+    ...(piloto.resumo(p) ? { orientacao: piloto.resumo(p).atencao } : {}),
     palavras: p.palavras || "",
     medidas: p.medidas || "",
     url: `https://lojaencaixe.com.br/produtos/${p.id}.html`
@@ -55,6 +61,8 @@ const catalogo = LOJA.produtos
 const instruction = `Você é o assistente da Loja Encaixe.
 Responda em português do Brasil, de forma objetiva e segura.
 Use somente o FAQ e os produtos fornecidos no contexto. Não invente preço, desconto, estoque, nota, avaliação, prazo de entrega, compatibilidade, especificações ou certificação.
+Respeite o campo orientacao de cada ficha. Se houver divergência, informe a dúvida e peça a confirmação do vendedor antes da compra.
+${temShopee ? "" : "As ofertas da Shopee estão suspensas. Não recomende produtos ou links da Shopee."}
 Quando houver dúvida, diga que o visitante deve conferir a ficha e a loja parceira.
 Indique no máximo três produtos. Use somente links exatos do catálogo, em texto simples, sem Markdown.
 Não prometa que um produto vende ou entrega. Não peça dados pessoais, pagamento ou senha.
@@ -98,6 +106,9 @@ function lerJson(req) {
 async function openai(messages) {
   if (!API_KEY) throw new Error("missing_api_key");
   const pergunta = normalizar(messages.filter(m => m.role === "user").at(-1)?.content || "");
+  if (!temShopee && /\b(shopee|collshp)\b/.test(pergunta) && !/\b(amazon|mercado livre)\b/.test(pergunta)) {
+    return "As ofertas da Shopee estão suspensas na Loja Encaixe. Você pode consultar as opções da Amazon e do Mercado Livre.";
+  }
   const tokens = [...new Set(pergunta.split(/[^a-z0-9]+/).filter(x => x.length > 2 &&
     !/^(uma|para|com|por|quero|qual|que|como|tem|voce|voces|preciso|escolher|comprar)$/.test(x)))];
   const produtos = catalogo.map(p => {

@@ -1,0 +1,20 @@
+/* Sugestões textuais e próximos passos quando não há correspondências. */
+.sugestoes .busca-ficha,
+.sugestoes .busca-categoria {
+  display: block;
+  min-height: 44px;
+  padding: 10px 12px;
+  overflow-wrap: anywhere;
+}
+.sugestoes .busca-ficha small {display:block;margin-top:3px}
+.sugestoes .busca-categoria {color:var(--verde-escuro);font-weight:600}
+.sugestoes .busca-categoria:hover {background:var(--cinza)}
+.sugestoes .busca-categoria::after {content:" →"}
+#vazio h2 {font-size:clamp(20px,2vw,26px);line-height:1.2;color:var(--tinta);margin-bottom:8px}
+#vazio a {overflow-wrap:anywhere;text-underline-offset:3px}
+.busca-recuperar {display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:18px 0}
+.busca-recuperar .btn {min-height:44px;padding:10px 18px}
+@media (max-width:540px) {
+  #vazio {padding:18px}
+  .busca-recuperar .btn {flex:1 1 135px;padding-inline:10px;font-size:15px}
+}
