@@ -180,5 +180,23 @@
    "posicoes": 61,
    "versao": 2
   }
+ },
+ {
+  "quando": "01/01/2027 às 14:38",
+  "titulo": "Tudo certo",
+  "itens": [
+   "1377 produtos, 1477 páginas e 13385 links de loja conferidos; os da Amazon estão todos com lojaencaixe-20.",
+   "Para conferir o preço hoje: Desinfetante Lysoform Original, 5 litros; Kit de 10 potes de vidro de 640 ml; Loção hidratante corporal CeraVe; Pilhas recarregáveis Elgin AA, 4 unidades; Liquidificador Oster 1400 Full; Protetor solar Neutrogena Sun Fresh FPS 70; Roku Streaming Stick HD; Suporte de alumínio para notebook."
+  ],
+  "n": {
+   "produtos": 1377,
+   "amazon": 11229,
+   "ml": 168,
+   "shopee": 0,
+   "comparador": 8,
+   "ofertas": [],
+   "posicoes": 61,
+   "versao": 2
+  }
  }
 ]
